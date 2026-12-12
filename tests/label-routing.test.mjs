@@ -76,8 +76,11 @@ test('automation never hands a task to Security before the QA decision (#320)', 
   // Security + DevOps without any decision: the task goes back to QA.
   assert.deepEqual(collapsePipelineStages(['x', 'agent:security', 'agent:devops']), ['x', 'agent:qa']);
   assert.equal(resolvePipelineStage(['agent:security', 'agent:devops', 'agent:qa:rejected']), 'agent:qa');
-  const flowSync = fs.readFileSync('workers/automate/scripts/agent-flow-sync.mjs', 'utf8');
-  assert.doesNotMatch(flowSync, /sync-review-pair|syncReviewPair/);
+  // agent-flow-sync is retired in #319; while it exists it must not pair QA + Security.
+  const flowSyncPath = 'workers/automate/scripts/agent-flow-sync.mjs';
+  if (fs.existsSync(flowSyncPath)) {
+    assert.doesNotMatch(fs.readFileSync(flowSyncPath, 'utf8'), /sync-review-pair|syncReviewPair/);
+  }
   assert.match(skill, /nenhuma automação aplica `agent:security` antes de `agent:qa:accepted`/);
 });
 
