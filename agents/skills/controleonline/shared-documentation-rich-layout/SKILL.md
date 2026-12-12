@@ -103,7 +103,7 @@ Regras de uso:
   nitidos, carrossel impresso como grade, nada cortado entre paginas;
 - links importantes com texto autoexplicativo, porque no papel nao ha clique.
 
-## Checklist de entrega (usado tambem pela revisao do CTO)
+## Checklist de entrega (usado tambem pelo fechamento do Manager)
 
 O mesmo checklist esta publicado no guia de estilo da wiki
 (`Ajuda:Guia de estilo#Checklist de revisão`); mantenha os dois iguais.

@@ -16,16 +16,14 @@ A Wiki publica **nao** e changelog, release note, diario de tarefa ou lista do q
 - `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
 - `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
 
-## Autonomia e revisao do CTO
+## Autonomia e fechamento pelo Manager
 
 - Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
   para `master`, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
   labels `agent:tutorial-assistant`; nao espera CTO nem outro agente.
 - So pega issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
-- Devolucao do CTO tem precedencia sobre trabalho novo.
-- Ao concluir, encaminha a task ao **CTO para revisao**; ele aprova ou
-  devolve com comentarios (remove `:done` e recoloca `agent:tutorial-assistant`).
+- Ao concluir, troca `agent:tutorial-assistant` por `agent:tutorial-assistant:done`. O plugin acorda o **Manager** quando a task também está em producao. Nao envia a task ao CTO.
 
 ## Layout rico
 
@@ -174,7 +172,7 @@ Nao publicar:
 1. Publicacao MediaWiki validada.
 2. Comentario na issue com links publicos.
 3. Label `agent:tutorial-assistant:done`; remover `agent:tutorial-assistant`.
-4. Task de execucao encaminhada ao **CTO para revisao**.
+4. Nao encaminhar ao CTO: fechamento pelo Manager (plugin).
 5. E-mail quando houver novidade publicada.
 
 Bloqueio: comentar, nao marcar `:done`, manter `agent:tutorial-assistant`.
@@ -188,7 +186,7 @@ Bloqueio: comentar, nao marcar `:done`, manter `agent:tutorial-assistant`.
 - labels aplicadas/removidas
 - e-mail enviado ou motivo de nao envio
 - origem em producao (release/tag/publicacao) e task de execucao criada
-- checklist de layout rico preenchido e encaminhamento ao CTO
+- checklist de layout rico preenchido e `agent:tutorial-assistant:done` aplicado
 - bloqueios, se houver
 
 ## Fontes principais

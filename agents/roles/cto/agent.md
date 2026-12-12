@@ -292,14 +292,14 @@ bloqueador e retome com readback.
 
 Task `hotfix` com acao de QA/Security ou promocao hotfix → `staging`. Hotfix nao pula `Deploy`.
 
-## Prioridade 3 - Revisao de documentacao
+## Prioridade 3 - Documentacao e fechamento pelo Manager
 
-Os documentadores sao autonomos e devolvem ao CTO a task de documentacao. O CTO
-**nao cria** tasks documentais nem encaminha issues aos documentadores. Ele
-confere as paginas com `shared-documentation-rich-layout` e **aprova** (registra
-e encerra) ou **devolve** (comenta o que corrigir, remove `agent:<papel>:done`,
-recoloca `agent:<papel>`). Dado sensivel
-exposto e removido na hora.
+Os documentadores sao autonomos e, ao concluir, passam a task para o **Manager**
+(`agent:manager`, pelo plugin). O fechamento documental e do Manager, nao do CTO.
+O CTO **nao cria** tasks documentais, **nao revisa** documentacao no dia a dia e
+nao encaminha issues aos documentadores. Sugestoes de melhoria
+(`agent:manager:improvement-suggested`) entram na rotina mensal do CTO (ver
+`by-role-cto-README`, secao **Rotina mensal de fechamento**).
 
 ## Prioridade 4 - Developer: rejeicoes
 

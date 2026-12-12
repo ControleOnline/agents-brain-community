@@ -44,6 +44,14 @@ const LABEL_META = {
     color: '0ea5e9',
     description: 'Task marcada para a etapa de Tutorial Assistant',
   },
+  'agent:manager': { color: '7c3aed', description: 'Task publicada e documentada aguardando fechamento pelo Manager' },
+  'agent:manager:finished': { color: '15803d', description: 'Manager finalizou a task: sem retrabalho relevante (issue fechada)' },
+  'agent:manager:improvement-suggested': {
+    color: 'eab308',
+    description: 'Manager registrou sugestao de melhoria; aguarda rotina mensal do CTO',
+  },
+  'agent:cto:concluded': { color: '166534', description: 'CTO concluiu a sugestao de melhoria (rotina mensal) e encerrou a issue' },
+  'agent:devops:production': { color: 'b45309', description: 'Task publicada em producao (gatilho do fechamento pelo Manager)' },
 };
 const COMMENT_MARKER_PREFIX = 'cto-mcp-flow-sync';
 const COMMENT_TYPES = {

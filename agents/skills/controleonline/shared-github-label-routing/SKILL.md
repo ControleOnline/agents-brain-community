@@ -46,6 +46,7 @@ url key do agente:
 | `agent:technical-documenter` | Technical Documenter (`technical-documenter`) |
 | `agent:tutorial-assistant` | Tutorial Assistant (`tutorial-assistant`) |
 | `agent:sysadmin` | SysAdmin (`sysadmin`) |
+| `agent:manager` | Manager (`manager`): fechamento pós-produção e documentação |
 
 ## Máquina de estados (task comum)
 
@@ -64,17 +65,49 @@ url key do agente:
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
+| Technical Documenter | documentação da task concluída | `agent:technical-documenter` | `agent:technical-documenter:done` | — (o plugin acorda o Manager quando a task também tem `agent:devops:production`) |
+| DevOps | task publicada em produção | — | `agent:devops:production` | — |
+| Plugin (sem agente) | `agent:technical-documenter:done` + `agent:devops:production`, sem `agent:manager:finished` nem `:improvement-suggested` | — | `agent:manager` (wake único) | Manager |
+| Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue fechada) | — |
+| Manager | com retrabalho (relatório de melhoria) | `agent:manager` | `agent:manager:improvement-suggested` (issue aberta) | — |
 
 O dual-gate QA + Security continua obrigatório antes de RC/`staging`/`Deploy`:
 ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task com
 `agent:qa:accepted` + `agent:security:accepted` na issue. Hotfix segue a
 exceção já definida em `shared-github-github-flow/SKILL.md`.
 
-Depois da publicação, Design/UX e documentadores continuam **autônomos**:
-capturam sozinhos as issues publicadas (`shared-operations-issue-queue-discovery`,
-template pós-publicação), sem depender do CTO nem de label de estágio. Só a
-recusa deles usa o roteamento: o revisor aplica `agent:<papel>:rejected` +
-`agent:developer`, e o plugin devolve a task ao Developer.
+Depois da publicação, Design/UX e documentadores continuam **autônomos** na
+captura: pegam sozinhos as issues publicadas (`shared-operations-issue-queue-discovery`,
+template pós-publicação). Ao concluir a documentação, o documentador troca
+`agent:technical-documenter` por `agent:technical-documenter:done` e **não** envia a
+task ao CTO. A recusa de Design/UX usa o roteamento: `agent:design-ux:rejected` +
+`agent:developer` devolve a task ao Developer.
+
+## Fechamento (Manager e rotina mensal do CTO)
+
+Gatilho: a task está **em produção** (`agent:devops:production`) **e** documentada
+(`agent:technical-documenter:done`). O plugin acorda o Manager **uma vez**, sem
+repetir, e nunca mexe em `Backlog` nem `Blocked`. Implementação do gatilho:
+`ControleOnline/paperclip#162` (CON-1162); governança: `ControleOnline/agents-mcp#369` (CON-1161).
+
+O Manager faz o fechamento. Ele
+lê os comentários da issue (entrega, pareceres de QA/Security/DevOps, Design/UX
+e documentação) e avalia se houve retrabalho relevante.
+
+- **Sem retrabalho relevante:** troca `agent:manager` por `agent:manager:finished`,
+  comenta o fechamento em inglês e **fecha a issue**.
+- **Com retrabalho:** troca `agent:manager` por `agent:manager:improvement-suggested`,
+  publica o relatório de melhoria **na própria issue** (em inglês) e **deixa a issue
+  aberta**. Sem nova rota: o Manager não reatribui a task.
+- **Rotina mensal do CTO:** lê as issues com `agent:manager:improvement-suggested`,
+  decide sobre cada relatório, troca `agent:manager:improvement-suggested` por
+  `agent:cto:concluded` e **encerra a issue**.
+
+Regras:
+
+- Labels de fechamento são **decisão**, não estágio: não roteiam (`agent:<papel>:<estado>`).
+- Nenhum agente pede retrabalho ao Developer por meio do Manager; retrabalho vira
+  relatório de melhoria. Recusa de QA/Security/Design-UX continua no roteamento acima.
 
 ## Como aplicar a transição
 

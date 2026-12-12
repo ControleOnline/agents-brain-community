@@ -47,7 +47,7 @@ O foco e documentar:
 - fluxos internos importantes
 - encaixe do modulo nas visoes do app (`APP_TYPE` / modos de operacao)
 
-## Autonomia (fonte = producao) e revisao do CTO
+## Autonomia (fonte = producao) e fechamento pelo Manager
 
 Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
 
@@ -58,14 +58,16 @@ Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
    **e** ja tem `agent:design-ux:accepted`.
 2. **Cria a propria task de execucao** de documentacao ligada a origem
    (issue/release) antes de editar paginas; reutiliza a aberta da mesma origem.
-3. Devolucao do CTO (`agent:technical-documenter` recolocada com comentario de revisao) tem
-   precedencia sobre trabalho novo.
-4. Ao concluir, **encaminha a task ao CTO para revisao** com o checklist de
-   `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
-   preenchido. O CTO aprova ou devolve com comentarios.
+3. Ao concluir, preenche o checklist de
+   `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`, comenta a
+   evidencia na issue e troca a label na mesma chamada: remove `agent:technical-documenter`,
+   adiciona `agent:technical-documenter:done`. O plugin acorda o **Manager** quando a
+   task também está em producao (`agent:devops:production`), e ele faz o fechamento
+   (`agent:manager:finished` ou relatorio de melhoria).
+   O documentador **nao** envia a task ao CTO.
 
 Regras completas: `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
-(secoes **Autonomia dos documentadores** e **Revisao do CTO**).
+(secoes **Autonomia dos documentadores** e **Fechamento pelo Manager**).
 
 ## Layout rico e UX
 
