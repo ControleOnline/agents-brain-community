@@ -257,24 +257,26 @@
     "description": "Servidores do ecossistema. A skill by-role-sysadmin-server-provisioning cita estas chaves. Todo servidor abre so SSH e aceita SSH so do gateway.",
     "provider": "Oracle Cloud Infrastructure (Free Tier)",
     "ssh_gateway": {
-      "tenancy": "luizkim",
+      "tenancy": null,
       "region": "sa-saopaulo-1",
       "shape": "VM.Standard.E2.1.Micro",
       "host": null,
       "allowed_sources": [
         "0.0.0.0/0"
       ],
-      "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir."
+      "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir.",
+      "account": "conta Free Tier dedicada da empresa para o gateway (nome do tenancy entra aqui quando o acesso de API existir)"
     },
     "targets": {
       "orchestrator": {
-        "tenancy": "controleonline",
+        "tenancy": null,
         "region": "sa-saopaulo-1",
         "shape": "VM.Standard.A1.Flex",
         "ocpus": 2,
         "memory_gb": 12,
         "database": "externo (Locaweb DBaaS)",
-        "description": "Servidor do orquestrador. Banco continua externo."
+        "description": "Servidor do orquestrador. Banco continua externo.",
+        "account": "conta Free Tier corporativa do dono (nome do tenancy entra aqui quando o acesso de API existir)"
       }
     },
     "budget": {
