@@ -66,16 +66,17 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando,
-  **exceto Developer, DevOps e SysAdmin, que sao so Claude sem reserva**: neles,
-  esperar cota e o comportamento correto e nao se configura `modelFallback`.
-  Nos demais, configure `runtime_config.modelFallback` com IAs **diferentes** da principal
-  (Gemini Flash, Flash-Lite, OpenRouter `:free`, gpt-oss/Groq). Valor
+  **exceto os `no_fallback_roles` de `agent_models` da configuracao, que usam um so provedor
+  sem reserva**: neles, esperar cota e o comportamento correto e nao se configura
+  `modelFallback`. Nos demais, configure `runtime_config.modelFallback` com IAs
+  **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
+  gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta Claude** (5 h) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
 - **Agentes pausados ou em `error`:** reative com
-  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (adapter
-  pago fora da regra → IA gratuita; erro de startup → issue no fork).
+  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
+  fora de `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no fork).
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
@@ -96,8 +97,8 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
-- Claude so nos agentes definidos no papel CTO; demais em contas gratuitas,
-  todos com reservas.
+- Modelo e reservas de cada agente: `agent_models` do
+  `config/ecosystem.config.json`.
 
 ## Encerramento da rodada
 
@@ -106,7 +107,7 @@ dono vai para o relatorio, um bloqueio por vez.
 
 ## Autonomia: checklist de governanca do Paperclip
 
-Checklist unico do CTO (ControleOnline/agents-mcp#332). Toda instancia de
+Checklist unico do CTO (agents-mcp#332). Toda instancia de
 CTO — interativa, autonoma ou em qualquer canal — confere o Paperclip por
 estes itens, na mesma ordem. Cada item e verificavel por API/painel.
 
@@ -134,8 +135,7 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   retry, parar de parecer `running`, nao abrir a proxima task nem acumular
   `in_progress`, esperar a cota voltar ou a reserva assumir e retomar o fluxo
   normal. Nenhum agente fica pausado. **Documentadores nao sao prioridade:**
-  podem ficar em IA gratuita; erro de cota de documentador (inclusive o
-  Tutorial Assistant) nao e urgente e se resolve quando a cota volta.
+  podem ficar em IA gratuita; erro de cota de documentador nao e urgente e se resolve quando a cota volta.
 - [ ] **5. Checagem de governanca e do CTO, no `agents-mcp`.** Toda instrucao
   do dono sobre como checar/operar o Paperclip vira item deste checklist (ou do
   papel `agents/roles/cto/agent.md`), nunca so memoria de uma instancia.
@@ -144,20 +144,14 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   Paperclip — nunca ajuste pontual so no Paperclip. Agente que resolve mal
   recebe instrucao melhor, nao trabalho feito por ele.
 - [ ] **6. Comunicacao com o dono.** Chave/codigo para ele colar vai em
-  mensagem propria, **so a chave, sem texto junto**. Contas da ControleOnline
+  mensagem propria, **so a chave, sem texto junto**. Contas da organizacao
   usam sempre a conta corporativa do dono, resolvida da memoria/ambiente da
   instancia (nao escrever o endereco neste repositorio publico).
-- So o Claude e pago, nos agentes definidos pelo dono. Developer, DevOps e
-  SysAdmin sao so Claude (`claude_local`, **modelo Haiku**
-  `claude-haiku-4-5` explicito em `adapterConfig.model`; modelo vazio/nulo
-  cai no Opus e queima a cota de 5 h — Opus nunca e o padrao na
-  ControleOnline), sem
-  `modelFallback`:
-  na cota esperam o retry sem trocar de IA. Os demais e as reservas deles usam
-  contas gratuitas, com `modelFallback` de IAs diferentes da principal.
-  **Tudo que for Claude na ControleOnline e Haiku** (`claude-haiku-4-5`
-  explicito): principal, reserva Claude, primary restaurado do
-  `modelFallbackState` e Claude CLI no servidor; outras IAs como estao.
+- Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
+  `adapterConfig.model`). Os `no_fallback_roles` ficam sem `modelFallback` e,
+  na cota, esperam o retry sem trocar de IA. A cota do provedor principal e
+  compartilhada: com o modelo padrao em todos, esperar cota e esperado, e as reservas
+  cobrem os papeis que as tem.
 - Task normal segue a fila do GitHub/Paperclip por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas ao Claude no
