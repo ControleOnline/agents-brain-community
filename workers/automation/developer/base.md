@@ -55,12 +55,11 @@ Siga `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
 - resolva conflitos antes de continuar
 - antes do handoff, publique toda alteração local, incluindo commits de submódulos e o gitlink do pai; inventarie todos os projetos principais e submódulos afetados, confirme cada um contra `origin/master` e não deixe staged/unstaged/untracked. Se a branch de task ou integração precisar permanecer diferente de `origin/master`, registre SHA, ref remoto e motivo; isso não substitui a publicação.
 
-## Entrega em dev (merge, sem PR)
+## Entrega em dev (PR `task-{id_issue}` → `dev`)
 
 Quando a entrega resultar em mudança de código ou arquivos:
 
-- **não abra PR**
-- faça **merge** de `task-{id_issue}` em **`dev`**; esta é a entrega final do Developer para a integração contínua
+- abra a PR `task-{id_issue}` → `dev` e faça o **merge** dela; esta é a única PR do Developer e a entrega final do Developer para a integração contínua
 - **não** mergeie em `staging` nem em `master` (`staging` é exclusivo do RC do DevOps)
 - deixe claro na issue qual branch e quais commits foram mergeados em `dev`
 - antes do merge, confirme que `dev` está atualizado com `origin/master`; no mesmo comentário, liste os projetos/submódulos afetados, SHAs e refs remotos publicados e o resultado da conferência contra `origin/master`

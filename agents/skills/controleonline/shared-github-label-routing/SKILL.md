@@ -52,17 +52,17 @@ url key do agente:
 
 | Agente termina | Resultado | Remove | Adiciona | Plugin entrega a |
 | --- | --- | --- | --- | --- |
-| (entrada) | issue em `Ready`/`Working` sem label de estágio | — | `agent:developer` (flow-sync) | Developer |
-| Developer | entrega publicada (`DELIVERY_PROOF:`) | `agent:developer` | `agent:qa` | QA |
+| (entrada) | issue em `Ready` importada pelo plugin | — | — (agente default do plugin) | Developer |
+| Developer | entrega publicada (`DELIVERY_PROOF:`) | `agent:developer` | `agent:developer:done` + `agent:qa` | QA |
 | QA | aprovado | `agent:qa` | `agent:qa:accepted` + `agent:security` | Security |
 | QA | recusado | `agent:qa` | `agent:qa:rejected` + `agent:developer` | Developer |
 | Security | aprovado | `agent:security` | `agent:security:accepted` + `agent:devops` | DevOps |
 | Security | recusado | `agent:security` | `agent:security:rejected` + `agent:developer` | Developer |
-| Developer | correção de recusa entregue | `agent:developer`, decisões da entrega anterior | `agent:qa` | QA |
+| Developer | correção de recusa entregue | `agent:developer`, decisões da entrega anterior (inclusive `agent:devops:done`) | `agent:developer:done` + `agent:qa` | QA |
 | humano/board | move task aprovada para `Deploy HLG` | — | — (a coluna é o gatilho) | DevOps (RC → `staging`) |
 | DevOps | RC congelada publicada em `staging` | `agent:devops` | — (task fica em `In Review` para o humano) | — |
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
-| DevOps | delta publicado em `master` | `agent:devops` | — (pré-publicação encerrada) | — |
+| DevOps | delta publicado em `master` | `agent:devops` | `agent:devops:done` (conclusão do DevOps) | — |
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
@@ -110,6 +110,40 @@ Regras:
 - Nenhum agente pede retrabalho ao Developer por meio do Manager; retrabalho vira
   relatório de melhoria. Recusa de QA/Security/Design-UX continua no roteamento acima.
 
+## Entrega completa — seis tags (agents-mcp#318)
+
+Uma issue só está **completa** quando carrega as seis labels abaixo, todas
+exatas (sem equivalência, sem label legada no lugar):
+
+1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem tela recebe a mesma label com a justificativa "sem tela")
+2. `agent:developer:done` — Developer publicou a entrega (`DELIVERY_PROOF:`)
+3. `agent:qa:accepted` — QA aprovou
+4. `agent:security:accepted` — Security aprovou
+5. `agent:devops:done` — DevOps publicou o delta em `master`; é a conclusão do DevOps
+6. `agent:design-ux:accepted` — Design/UX aprovou a tela publicada
+
+Faltando qualquer uma, a issue está **incompleta**. A lista vive em código em
+`workers/automate/project/complete-delivery.mjs` e é travada pelo teste
+`tests/complete-delivery-tags.test.mjs`.
+
+Quem aplica: cada papel grava a própria label ao concluir (tabela acima).
+`agent:developer:done` e `agent:devops:done` são labels de decisão: não
+roteiam. Em correção de recusa, o Developer remove as decisões da entrega
+anterior, inclusive `agent:devops:done`, e grava `agent:developer:done` de novo;
+`agent:design-ux:prototype-accepted` permanece.
+
+Quem confere no fechamento: o **CTO**. Ele só fecha a issue (ou marca `Done`)
+com as seis tags presentes; issue aberta com as seis está completa e deve ser
+fechada por ele. Consulta sem ambiguidade, somente leitura:
+
+```bash
+npm run delivery-audit -- --repo ControleOnline/<repo>
+```
+
+O script lista as issues abertas em **Completas** e **Incompletas**, com as
+tags que faltam. No GitHub, a busca equivalente das completas é
+`is:issue is:open label:"agent:design-ux:prototype-accepted" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done" label:"agent:design-ux:accepted"`.
+
 ## Como aplicar a transição
 
 Faça a troca em **uma única chamada**, para nunca deixar a issue com zero ou
@@ -130,6 +164,16 @@ Depois da troca:
 2. encerre o próprio run no Paperclip normalmente (`done`), **sem** reatribuir
    a task, sem criar task de entrega para o CTO e sem mover coluna;
 3. o plugin reatribui a mesma task ao próximo agente e o acorda.
+
+## Mecanismo único de roteamento
+
+O plugin `paperclip.github-issues` é o **único** mecanismo de roteamento
+(ControleOnline/agents-mcp#319). A entrada também é dele: a issue em `Ready`
+vira task Paperclip com o agente default (Developer), sem label semeada por
+script. O antigo `agent-flow-sync.mjs` (one-shot, `FLOW_DRY_RUN=true` por
+padrão, sem agendamento) foi aposentado. Não recrie script, workflow ou rotina
+paralela de roteamento: o que faltar vira correção no plugin do fork
+(`fork-plugins/packages/plugins`), configurável e visível no painel.
 
 ## Quando o plugin não roteia
 

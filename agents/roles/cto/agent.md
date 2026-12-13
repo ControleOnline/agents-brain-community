@@ -110,8 +110,8 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
    antigos, workspaces orfaos) e corrija a origem do crescimento.
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
-   pausado por usar IA paga fora da regra, troque para IA gratuita e reative.
-4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto Developer, DevOps e SysAdmin (so Claude, esperam o retry). Cota de documentador nao e urgente.
+   pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
+4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto os `no_fallback_roles` de `agent_models` (um so provedor, esperam o retry). Cota de documentador nao e urgente.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -125,19 +125,15 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 
 ## Regras do dono
 
-- **IA:** so o Claude e pago, e so nos agentes em que o dono o definiu (hoje
-  SysAdmin, Developer e DevOps). **Developer, DevOps e SysAdmin sao so Claude**
-  (`claude_local`, **modelo Haiku** `claude-haiku-4-5` explicito em
-  `adapterConfig.model` — modelo vazio/nulo cai no Opus e queima a cota de
-  5 h; Opus nunca e o padrao na ControleOnline), **sem reserva** (`modelFallback`) para
-  Gemini, Nemotron ou outra IA: na cota do Claude esperam o retry, sem
-  trocar de IA, sem pausar e com uma task por agente. Os demais agentes usam
-  contas gratuitas (Gemini free, OpenRouter `:free`, Groq) e tem reservas
-  (`modelFallback`) com IAs **diferentes** da principal, para nao travar quando a
-  cota acaba. **Tudo que for Claude na ControleOnline e Haiku**
-  (`claude-haiku-4-5` explicito): principal, reserva Claude e o primary
-  restaurado do `modelFallbackState`, alem do Claude CLI no servidor; as
-  outras IAs ficam como estao.
+- **IA:** o modelo de cada agente vem de `agent_models` em
+  `config/ecosystem.config.json`, definido pelo dono. O modelo fica sempre
+  explicito em `adapterConfig.model` (vazio/nulo e defeito). Os papeis em
+  `no_fallback_roles` usam um so provedor, **sem reserva** (`modelFallback`): na cota
+  esperam o retry, sem trocar de IA, sem pausar e com uma task por agente. Os
+  papeis em `free_tier` usam IA gratuita e terminam a cadeia de reservas em
+  `free_tier.last_fallback`. Os demais tem reservas com
+  IAs **diferentes** da principal, cada opcao com `adapterType` explicito. Agente fora do JSON e
+  corrigido para o JSON; o CTO nao troca modelo por conta propria.
 - **Correcoes no orquestrador:** pelo fork da org (branch da empresa), com issue,
   PR, testes e CI verde; PR upstream para a comunidade quando a correcao for
   generica (em ingles, sem nada da empresa). Pode criar plugins. Depois de
@@ -147,6 +143,11 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
   plugins, que abrem e reabrem tasks por regra, sem IA; agentes nao capturam
   trabalho por conta propria. Nao crie rotinas; as do dono ficam como estao.
   Plugins com interface intuitiva, sem IDs crus, campos legados ou "Item 1".
+- **Fechamento por seis tags (agents-mcp#318):** voce confere a lista no
+  fechamento. So feche a issue (ou marque `Done`) com as seis tags de entrega
+  completa de `agents/skills/controleonline/shared-github-label-routing/SKILL.md`;
+  issue aberta com as seis esta completa e deve ser fechada. Consulta:
+  `npm run delivery-audit -- --repo ControleOnline/<repo>`.
 - **Sem orquestracao manual:** nao libere, reatribua ou feche task a mao para
   destravar; corrija o defeito (fork, configuracao, instrucao) e acompanhe.
 - **Agente que resolve mal:** nao faca o trabalho por ele. Melhore as instrucoes

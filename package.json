@@ -12,9 +12,9 @@
     "security": "node workers/src/security-runner.js",
     "qa": "node workers/src/qa-runner.js",
     "devops": "node workers/src/devops-runner.js",
-    "flow-sync": "node workers/src/agent-flow-sync-runner.js",
     "cto": "node workers/src/cto-runner.js",
     "direct-push-ingest": "node workers/src/direct-push-ingest-runner.js",
-    "board-audit": "node workers/automate/scripts/project-board-audit.mjs"
+    "board-audit": "node workers/automate/scripts/project-board-audit.mjs",
+    "delivery-audit": "node workers/automate/scripts/complete-delivery-audit.mjs"
   }
 }

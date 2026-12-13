@@ -51,6 +51,46 @@ skill enquanto o Paperclip for o sistema em uso.
   revisao (o CTO aprova e marca `done`, ou devolve ao documentador). Nao
   cria outras issues Paperclip.
 
+## Conexao MCP OAuth com o Paperclip (401 recorrente)
+
+Clientes MCP externos (Muse, conector `claude.ai`) acessam
+`https://ia.controleonline.com/mcp/paperclip` por OAuth. Agentes executados
+pelo proprio Paperclip usam `PAPERCLIP_API_KEY` e nao dependem desse fluxo.
+
+Causa observada (auditoria 11/12/2026, `ControleOnline/agents-mcp#312`):
+
+- o desafio `WWW-Authenticate` do recurso e o
+  `/.well-known/oauth-protected-resource` anunciam apenas
+  `paperclip:read paperclip:write paperclip:configure`, sem `offline_access`;
+  cliente que pede so os escopos anunciados pode nao receber refresh token;
+- o `token_endpoint` (`/mcp/oauth/token`) rejeita `grant_type=refresh_token`
+  sem o parametro `resource` com `400 invalid_target` ("Client and matching
+  resource are required"). A RFC 8707 torna `resource` opcional no refresh,
+  entao cliente que o omite falha no refresh e passa a receber `401
+  invalid_token` quando o access token expira.
+
+Contorno / reconexao:
+
+1. Reautorize o conector no cliente (Muse: refazer o login do servidor MCP;
+   `claude.ai`: Settings > Connectors > Controle Online > reconectar) com o
+   usuario humano dono da conexao. Agente nao conclui OAuth por ninguem.
+2. Na autorizacao, solicite `offline_access` junto dos escopos `paperclip:*`
+   e envie `resource=https://ia.controleonline.com/mcp/paperclip` tanto no
+   authorize quanto em todo refresh.
+3. Valide: `POST /mcp/paperclip` com o novo token deve deixar de responder
+   `401`; repita apos o tempo de expiracao do access token.
+4. Se o cliente nao permitir configurar escopo/resource, registre
+   `NEXT_ACTION` para o servidor Paperclip aceitar refresh sem `resource`
+   (usando o recurso da concessao original) e anunciar `offline_access`.
+
+Diagnostico rapido (sem credenciais):
+
+```bash
+curl -si -X POST https://ia.controleonline.com/mcp/paperclip | grep -i www-authenticate
+curl -s -X POST -d 'grant_type=refresh_token&refresh_token=x&client_id=x' \
+  https://ia.controleonline.com/mcp/oauth/token   # invalid_target = exige resource
+```
+
 ## Proibicoes
 
 - Nao cite nem use outro coding agent como executor operacional.

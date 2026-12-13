@@ -86,8 +86,8 @@ Todo agent **deve estender** `operations/paperclip-direct-execution.md`.
 A skill `github-flow.md` e a fonte canonica de:
 
 - branch `task-{id_issue}` derivada de `master`
-- entrega do Developer em **`dev`** por **merge** (sem PR)
-- proibicao de PR para `Developer`, `QA` e `Security` no fluxo normal
+- entrega do Developer em **`dev`** pela PR `task-{id_issue}` → `dev`, aberta e mergeada pelo próprio Developer
+- `QA` e `Security` nao abrem PR no fluxo normal
 - `staging` = tasks individuais promovidas pelo `DevOps` (sem pacote agregado)
 - apos `Deploy`: `DevOps` mescla somente a branch da task → `master`; com o par QA+Security → `Done`, sem o par → `Working` para segunda validacao
 
@@ -95,7 +95,7 @@ Todo agent que toque em branch, integracao ou promocao deve seguir essa skill.
 
 ## Issue Flow Governance (resumo)
 
-- `Developer` entrega em **`dev`**, sem PR
+- `Developer` entrega em **`dev`** pela PR `task-{id_issue}` → `dev`, que ele mesmo abre e mergeia; no board, move apenas `Ready` → `Working` da task que capturou
 - `QA` / `Security` decidem por labels; evidencia = merge em **`dev`**
 - recusa: Developer corrige e re-mergeia em **`dev`**
 - `DevOps` promove cada task individual para **`staging`**, `In Review` → `Deploy` → `master`; com o par QA+Security → `Done`, sem o par → `Working` para segunda validacao

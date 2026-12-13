@@ -101,7 +101,7 @@ antes de `Working` e na publicacao.
 2. Implementar, testar, sincronizar com `origin/master`.
 3. Atualizar a branch com `origin/master` e publicar somente a branch da task.
 4. Comentar na issue o bloco `DELIVERY_PROOF:` com branch, SHA, base master, PR/merge em `dev` e testes.
-5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected` da entrega anterior) e adicionar `agent:qa`. O plugin Paperclip entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). O Developer nao aplica labels de decisao (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
+5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected`/`agent:devops:done` da entrega anterior) e adicionar `agent:qa` + `agent:developer:done`. O plugin Paperclip entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). `agent:developer:done` e uma das seis tags de entrega completa (`shared-github-label-routing`, agents-mcp#318). O Developer nao aplica labels de decisao de validadores (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
 6. So entao captura a proxima task.
 
 Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.

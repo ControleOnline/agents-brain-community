@@ -90,3 +90,13 @@ test('single Design/UX agent replaces Design and UX; legacy labels stay readable
   assert.equal(canonicalStageLabel('agent:marketing'), 'agent:marketing-analyst');
   assert.equal(canonicalStageLabel('agent:qa'), 'agent:qa');
 });
+
+test('label routing has a single mechanism: the Paperclip plugin, no parallel flow-sync script (#319)', () => {
+  assert.equal(fs.existsSync('workers/automate/scripts/agent-flow-sync.mjs'), false);
+  assert.equal(fs.existsSync('workers/src/agent-flow-sync-runner.js'), false);
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  assert.equal(pkg.scripts['flow-sync'], undefined);
+  assert.doesNotMatch(skill, /\(flow-sync\)/);
+  assert.match(skill, /Mecanismo único de roteamento/);
+  assert.match(skill, /#319/);
+});

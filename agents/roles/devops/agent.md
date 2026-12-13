@@ -19,10 +19,23 @@ adiante, sem esperar ser acionado pelo CTO.
 | --- | --- | --- | --- |
 | Merge em `dev` | task mergeada em `dev` | confere o alinhamento de `dev` e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
 | Staging | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → `staging`; remove `agent:devops` | humano (`In Review`, homologacao) |
-| RC para `master` | tasks da RC homologada em `Deploy` | mesma RC congelada → `master` | CTO (decide `Done`) |
+| RC para `master` | tasks da RC homologada em `Deploy` | mesma RC congelada → `master`; remove `agent:devops` e aplica `agent:devops:done` em cada issue da RC | CTO (confere as seis tags e decide `Done`) |
 | Release | RC mergeada em `master` | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
-Design/UX nao sao gate de nenhum desses momentos.
+Design/UX nao sao gate de nenhum desses momentos (ver "Gate de staging — regra unica").
+
+### Gate de staging — regra unica (agents-mcp#316)
+
+Decisao do Luiz (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+do Developer (prototipo), nao antes de staging. Portanto o DevOps so coloca uma
+task em RC/`staging` com o **par** `agent:qa:accepted` + `agent:security:accepted`
+(excecao: `hotfix`). Design/UX **nao** e gate de staging: o aceite de Design/UX
+entra antes do Developer (`agent:design-ux:prototype-accepted`) e a revisao
+pos-publicacao (`agent:design-ux:accepted`/`:rejected`) nao bloqueia RC,
+`staging` nem `master`. Rejeicao pos-publicacao de Design/UX volta como
+correcao ao Developer, sem despublicar a RC. A validacao completa
+(QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
+nao de staging.
 
 ## Papel — duas funcoes
 
@@ -57,6 +70,11 @@ Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC c
 Com todas as tasks da RC em `Deploy`, publique a nova versão em `master` e
 registre o handoff ao CTO; DevOps não move a task no board.
 Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (label de decisao, nao roteia). E o gatilho de producao do fechamento pelo Manager (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao **Fechamento**).
+
+`agent:devops:done` é a conclusão do DevOps: aplicada em cada issue da RC
+quando o delta chega a `master`, e só então. É uma das seis tags de entrega
+completa (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
+agents-mcp#318).
 
 ### Política temporária de força
 

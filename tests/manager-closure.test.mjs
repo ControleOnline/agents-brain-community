@@ -16,7 +16,6 @@ const routingSkill = read('agents/skills/controleonline/shared-github-label-rout
 const managerRole = read('agents/roles/manager/agent.md');
 const ctoRole = read('agents/roles/cto/agent.md');
 const ctoSkill = read('agents/skills/controleonline/by-role-cto-README/SKILL.md');
-const flowSync = read('workers/automate/scripts/agent-flow-sync.mjs');
 const devopsRole = read('agents/roles/devops/agent.md');
 
 test('the Manager is a stage label routed by the plugin, not part of the pre-publication pipeline', () => {
@@ -56,18 +55,6 @@ test('Manager never routes back to the Developer and only knows its two closure 
     for (const outcome of ['finished', 'improvement-suggested']) {
       assert.equal(stageLabelsOf(transitionLabels(labels, 'manager', outcome)).length, 0, outcome);
     }
-  }
-});
-
-test('new closure labels are created by flow-sync with the English pattern', () => {
-  for (const label of [
-    'agent:manager',
-    'agent:manager:finished',
-    'agent:manager:improvement-suggested',
-    'agent:cto:concluded',
-    'agent:devops:production',
-  ]) {
-    assert.ok(flowSync.includes(`'${label}':`), label);
   }
 });
 

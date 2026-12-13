@@ -253,6 +253,19 @@ Gate de staging/RC (task comum):
 - `agent:qa:accepted`
 - `agent:security:accepted`
 
+### Gate de staging — regra unica (agents-mcp#316)
+
+Decisao do Luiz (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+do Developer (prototipo), nao antes de staging. Portanto o DevOps so coloca uma
+task em RC/`staging` com o **par** `agent:qa:accepted` + `agent:security:accepted`
+(excecao: `hotfix`). Design/UX **nao** e gate de staging: o aceite de Design/UX
+entra antes do Developer (`agent:design-ux:prototype-accepted`) e a revisao
+pos-publicacao (`agent:design-ux:accepted`/`:rejected`) nao bloqueia RC,
+`staging` nem `master`. Rejeicao pos-publicacao de Design/UX volta como
+correcao ao Developer, sem despublicar a RC. A validacao completa
+(QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
+nao de staging.
+
 ## DevOps — integração contínua por task (sem RC)
 
 No CTO, DevOps é **P1**. Hotfix é **P2**.
@@ -321,9 +334,10 @@ Detalhes: `agents/skills/controleonline/shared-github-master-publication/SKILL.m
 | Acao | Developer | Validadores | DevOps |
 |------|-----------|-------------|--------|
 | Branch `task-{id}` a partir de `master` | sim | nao | so excecao |
-| Merge `task-{id}` → `dev` | não | não | CTO/DevOps conforme subtask |
+| Abrir e mergear PR `task-{id}` → `dev` | **sim** | nao | nao |
 | Merge `task-{id}` → `staging` | **nao** | **nao** | **sim** |
-| Abrir PR de produto / task | **nao** | **nao** | **nao** (salvo excecao) |
+| Abrir outra PR de produto / task (fora de `task-{id}` → `dev`) | **nao** | **nao** | **nao** (salvo excecao) |
+| Mover `Ready` → `Working` da task capturada | **sim** (única movimentação de board) | nao | nao |
 | Labels `:accepted` / `:rejected` | nao | sim | nao |
 | Criar task pai RC | **nao** | **nao** | **nao** |
 | Merge delta → `master` | **nao** | **nao** | **sim** (coluna Deploy) |

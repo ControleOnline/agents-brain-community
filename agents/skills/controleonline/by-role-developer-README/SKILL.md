@@ -25,8 +25,8 @@
 - desempate **dentro de cada tipo**: `p0` → `p1` → `p2` → … (sem `p*` por ultimo) → depois `createdAt` crescente → menor numero da issue; `updatedAt` nao altera a posicao
 - branch permitida: apenas `task-{id_issue}` derivada de **`master`**
 - branches proibidas para trabalho direto: `master`, `main`, `dev`, `staging` e qualquer outra fora da task
-- **PR proibida** no fluxo normal
-- destino da entrega: branch `task-{id}` publicada + merge em `dev` + label `agent:developer` → `agent:qa` na issue
+- PR obrigatória e única: `task-{id_issue}` → `dev`, aberta e mergeada pelo próprio Developer; nenhuma outra PR no fluxo normal
+- destino da entrega: branch `task-{id}` publicada + PR `task-{id}` → `dev` mergeada + label `agent:developer` → `agent:qa` na issue
 
 ## Regras de execucao
 

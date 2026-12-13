@@ -105,7 +105,6 @@ test('all agents prioritize Working and DevOps prioritizes Deploy first', () => 
   const discovery = fs.readFileSync('agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md', 'utf8');
   const devops = fs.readFileSync('agents/skills/controleonline/by-role-devops-README/SKILL.md', 'utf8');
   const dispatch = fs.readFileSync('workers/automate/scripts/agent-project-dispatch.mjs', 'utf8');
-  const projectDispatch = fs.readFileSync('workers/automate/scripts/developer-project-dispatch.mjs', 'utf8');
 
   assert.match(discovery, /todos os agentes[\s\S]*limite[\s\S]*`Working`/i);
   assert.match(discovery, /DevOps,[\s\S]*`Deploy`[\s\S]*`Working`/i);
@@ -113,26 +112,16 @@ test('all agents prioritize Working and DevOps prioritizes Deploy first', () => 
   assert.match(devops, /`Done`/i);
   assert.match(devops, /`Deploy`[\s\S]*`Working`[\s\S]*`Ready`/i);
   assert.match(dispatch, /prioritizeWorkingItems/);
-  assert.match(projectDispatch, /workingItems/);
-  assert.match(projectDispatch, /workingColumnLimit/);
-  assert.match(projectDispatch, /DEVELOPER_WORK_STATUSES.*Working/);
-  assert.match(projectDispatch, /workingCandidates/);
-  assert.doesNotMatch(projectDispatch, /candidateItems = workingCandidates.length/);
-  assert.match(projectDispatch, /ecosystem\.config\.json/);
-  assert.match(projectDispatch, /DEVELOPER_WORKING_LIMIT/);
-  assert.match(projectDispatch, /Working column limit is unavailable/is);
-  assert.match(projectDispatch, /Working .*limite configurado|Working está em .*não há vaga.*Ready/is);
-  assert.match(projectDispatch, /Somente Working/);
 });
 
-test('Developer dispatch has no autonomous schedule and only consumes CTO-owned Working tasks', () => {
-  const workflow = fs.readFileSync('workers/automate/workflows/developer-project-dispatch.yml', 'utf8');
-  const projectDispatch = fs.readFileSync('workers/automate/scripts/developer-project-dispatch.mjs', 'utf8');
-  assert.doesNotMatch(workflow, /schedule:\s*[\s\S]*cron:/);
-  assert.match(workflow, /workflow_dispatch/);
-  assert.match(projectDispatch, /const candidateItems = workingCandidates/);
-  assert.doesNotMatch(projectDispatch, /moveProjectItem\(project\.id, target\.id/);
-  assert.doesNotMatch(projectDispatch, /candidateItems = workingCandidates.length/);
+test('legacy developer-project-dispatch is retired and not referenced by active runtime', () => {
+  assert.equal(fs.existsSync('workers/automate/workflows/developer-project-dispatch.yml'), false);
+  assert.equal(fs.existsSync('workers/automate/scripts/developer-project-dispatch.mjs'), false);
+  const developerRunner = fs.readFileSync('workers/src/developer-runner.js', 'utf8');
+  const developerReadme = fs.readFileSync('workers/automate/developer/README.md', 'utf8');
+  assert.doesNotMatch(developerRunner, /developer-project-dispatch/);
+  assert.doesNotMatch(developerReadme, /developer-project-dispatch\.yml/);
+  assert.match(developerReadme, /developer-pr-dispatch\.mjs/);
 });
 
 test('first pass includes QA checklist and master synchronization gate', () => {
