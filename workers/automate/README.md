@@ -1,6 +1,6 @@
 # Automate
 
-Esta pasta concentra a politica e a base executavel dos runners operacionais do ecossistema `ControleOnline`.
+Esta pasta concentra a politica e a base executavel dos runners operacionais do ecossistema.
 
 ## Agentes cobertos
 
@@ -18,7 +18,7 @@ Esta pasta concentra a politica e a base executavel dos runners operacionais do 
 - `review-checklists.md`: checklists canonicos que devem ser copiados para a task durante a revisao
 - `pull-request-review.md`: politica atual de review de `QA`
 - `security-pull-request-review.md`: politica atual de review de `Security`
-- `master-publication.md`: regra de aprovacao e promocao exclusiva do `DevOps` na publicacao de `master`
+- `master-publication.md`: regra de aprovacao e promocao exclusiva do `DevOps` na publicacao na branch de producao
 
 ## Objetivo
 

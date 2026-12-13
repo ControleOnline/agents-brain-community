@@ -24,7 +24,7 @@ test('classification is unambiguous: all six or incomplete with missing list', (
 });
 
 test('audit splits open issues into complete and incomplete', () => {
-  const rows = auditIssues('ControleOnline/x', [
+  const rows = auditIssues('example-org/x', [
     { number: 1, title: 'done', labels: COMPLETE_DELIVERY_TAGS.map((name) => ({ name })) },
     { number: 2, title: 'published, open', labels: [{ name: 'agent:qa:accepted' }, { name: 'agent:security:accepted' }] },
   ]);

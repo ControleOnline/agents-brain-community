@@ -6,13 +6,14 @@ import {
   retryAsync,
   retryableError,
 } from './retry.js';
+import { defaultOwner } from '../automate/common/ecosystem-config.mjs';
 
 const GRAPHQL_API = 'https://api.github.com/graphql';
 const REST_API = 'https://api.github.com';
 const RETRY = githubRetryConfig('INGEST');
 
 const CONFIG = {
-  org: process.env.QA_PROJECT_ORG || process.env.PROJECT_ORG || 'ControleOnline',
+  org: process.env.QA_PROJECT_ORG || process.env.PROJECT_ORG || defaultOwner(),
   projectNumber: Number(process.env.QA_PROJECT_NUMBER || process.env.PROJECT_NUMBER || 1),
   status: process.env.DEVOPS_UNTRACKED_STATUS || process.env.QA_UNTRACKED_STATUS || 'Work',
   repository: process.env.GITHUB_REPOSITORY,
@@ -335,7 +336,7 @@ async function getRepositoryAssignableActor(repositoryFullName) {
 
 async function assignIssueToDeveloper(issueId, repositoryId, actorId, issueRef, issueNumber) {
   const customInstructions = [
-    `Atue como o agent Developer da ControleOnline para a issue ${issueRef}.`,
+    `Atue como o agent Developer da org ${CONFIG.org} para a issue ${issueRef}.`,
     'Antes de agir, leia e siga `agents/roles/developer/agent.md` no repositório alvo.',
     'Leia também o `AGENTS.md` mais específico do código afetado.',
     `Trabalhe a partir do branch \`task-${issueNumber}\` derivado de \`master\`, reutilizando-o quando ele já existir.`,

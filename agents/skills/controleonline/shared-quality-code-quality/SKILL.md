@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Definir a barra comum de qualidade de codigo para `Developer` e `Quality Assurance` no ecossistema `ControleOnline`.
+Definir a barra comum de qualidade de codigo para `Developer` e `Quality Assurance` no ecossistema.
 
 Esta skill e a fonte oficial para criterios compartilhados de:
 
@@ -45,7 +45,7 @@ Se houver conflito entre um AGENTS local e esta skill para criterios de qualidad
 
 ## Teste automatizado versionado x artefato de execução
 
-Quando houver teste na entrega, a entrega do teste e o **codigo automatizado versionado**, integrado na task e publicado no destino previsto (`dev` para Developer). Ela exige:
+Quando houver teste na entrega, a entrega do teste e o **codigo automatizado versionado**, integrado na task e publicado no destino previsto (branch de integracao para Developer). Ela exige:
 
 1. arquivo de teste executavel (por exemplo, PHPUnit, Jest, Node test ou Playwright);
 2. comando ou runner que descubra o teste em auditorias futuras;

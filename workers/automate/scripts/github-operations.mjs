@@ -6,11 +6,11 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
+import { defaultOwner, ecosystemConfig, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const REST_URL = 'https://api.github.com';
 const RETRY = githubRetryConfig('GITHUB_MANAGER');
-const DEFAULT_ALLOWED_LOGINS = 'luizkim,external-coding-agent,external-coding-agent,external-agent';
 const DEFAULT_AGENT_LABELS = 'agent:developer,agent:security,agent:qa,agent:devops,agent:sysadmin';
 const COMMAND_PREFIXES = ['/github-manager', '/github-ops'];
 const PROTECTED_PROJECT_STATUSES = new Set(['blocked', 'backlog']);
@@ -18,6 +18,14 @@ const MASTER_BRANCHES = new Set(['master', 'main']);
 
 function env(name, fallback = '') {
   return (process.env[name] || fallback).trim();
+}
+
+// Logins autorizados: env sobrescreve; padrao em config github.manager_allowed_logins.
+function allowedLogins() {
+  const override = env('GITHUB_MANAGER_ALLOWED_LOGINS');
+  if (override) return parseCsv(override);
+  const configured = ecosystemConfig()?.github?.manager_allowed_logins?.value;
+  return Array.isArray(configured) ? configured.map((login) => String(login).trim()).filter(Boolean) : [];
 }
 
 function parseCsv(value) {
@@ -71,7 +79,7 @@ async function githubGraphQL(query, variables = {}) {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${auth}`,
-            'User-Agent': 'controleonline-github-manager',
+            'User-Agent': userAgent('github-manager'),
           },
           body: JSON.stringify({ query, variables }),
         });
@@ -116,7 +124,7 @@ async function githubRest(path, options = {}) {
             Authorization: `Bearer ${auth}`,
             'X-GitHub-Api-Version': '2022-11-28',
             'Content-Type': 'application/json',
-            'User-Agent': 'controleonline-github-manager',
+            'User-Agent': userAgent('github-manager'),
             ...(options.headers || {}),
           },
         });
@@ -176,7 +184,7 @@ function readIssueCommentCommand() {
   }
 
   const allowed = new Set(
-    parseCsv(env('GITHUB_MANAGER_ALLOWED_LOGINS', DEFAULT_ALLOWED_LOGINS)).map((login) => login.toLowerCase())
+    allowedLogins().map((login) => login.toLowerCase())
   );
   const actor = (event.comment?.user?.login || '').toLowerCase();
   if (allowed.size > 0 && !allowed.has(actor)) {
@@ -867,7 +875,7 @@ function serializeAuditIssue(item) {
 }
 
 async function runManagerAudit(explicitDryRun = null) {
-  const org = env('GITHUB_MANAGER_PROJECT_ORG', 'ControleOnline');
+  const org = env('GITHUB_MANAGER_PROJECT_ORG', defaultOwner());
   const projectNumber = Number(env('GITHUB_MANAGER_PROJECT_NUMBER', '1'));
   const dryRun =
     explicitDryRun === null

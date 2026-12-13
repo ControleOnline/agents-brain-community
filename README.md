@@ -1,6 +1,6 @@
 # agents-mcp
 
-Repositório de orquestração dos agents, skills e workers do ecossistema ControleOnline.
+Repositório de orquestração dos agents, skills e workers do ecossistema (org em `owner.value` de `config/ecosystem.config.json`).
 
 ## Estrutura
 
@@ -29,7 +29,7 @@ workers/            # execução (scripts, runners, automações)
 
 ## Nota
 
-Este repositório é a fonte canônica. A execução ocorre diretamente pelo Paperclip usando `agents/roles/*/agent.md`.
+Este repositório é a fonte canônica. A execução ocorre diretamente pelo orquestrador usando `agents/roles/*/agent.md`.
 
 ## Configuracao do fork (obrigatoria)
 

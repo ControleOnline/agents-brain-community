@@ -26,7 +26,7 @@ O foco e registrar informacoes que ajudem o time a entender:
 ## Autonomia e fechamento pelo Manager
 
 - Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
-  para `master`, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
+  para a branch de producao, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
   labels `agent:technical-documenter`; nao espera CTO nem outro agente.
 - So pega issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
@@ -43,7 +43,7 @@ mobile, com fallback quando o destino nao tiver o componente.
 ## Independencia operacional (sem ProjectV2)
 
 - **Nao use ProjectV2** para fila, status, coluna ou handoff.
-- Fonte oficial: issues do GitHub em toda a org `ControleOnline` (ou no escopo definido pelo prompt).
+- Fonte oficial: issues do GitHub em toda a org `<OWNER>` (ou no escopo definido pelo prompt).
 - Labels + estado da issue + comentarios sao a fonte de verdade.
 - O agent pode **criar labels** oficiais ausentes nos repositorios.
 
@@ -105,7 +105,7 @@ Modelo minimo de secao no `AGENTS.md`:
 
 | Categoria | Destino |
 | --- | --- |
-| Home do módulo | https://github.com/ControleOnline/<repo>/wiki |
+| Home do módulo | https://github.com/<OWNER>/<repo>/wiki |
 
 ### Por categoria — <nome>
 
@@ -117,7 +117,7 @@ Modelo minimo de secao no `AGENTS.md`:
 
 | Módulo | Entrada |
 | --- | --- |
-| outro-repo | https://github.com/ControleOnline/outro-repo/wiki |
+| outro-repo | https://github.com/<OWNER>/outro-repo/wiki |
 ```
 
 ## Visoes de modulo

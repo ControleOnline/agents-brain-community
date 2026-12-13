@@ -20,7 +20,7 @@ Os componentes dependem do que esta instalado no destino. Nunca presuma.
   predefinicoes do kit (`Predefinição:Hero`, `Cards`, `Callout`, `Passos`,
   `Abas`, `Ficha`, `Carrossel`, `Galeria`, `Botao`). A fonte viva de exemplos e
   o **guia de estilo** da propria wiki:
-  `https://ajuda.controleonline.com/wiki/Ajuda:Guia_de_estilo` (codigo + resultado
+  `<HELP_CENTER_URL>/wiki/Ajuda:Guia_de_estilo` (codigo + resultado
   de cada componente, regras de UX e o checklist de revisao). Em caso de
   divergencia entre esta skill e o guia, o guia vale para a Central de Ajuda e a
   divergencia e registrada na task.
@@ -121,7 +121,7 @@ O mesmo checklist esta publicado no guia de estilo da wiki
 
 ## Fontes
 
-- Guia de estilo da Central de Ajuda: `https://ajuda.controleonline.com/wiki/Ajuda:Guia_de_estilo`
+- Guia de estilo da Central de Ajuda: `<HELP_CENTER_URL>/wiki/Ajuda:Guia_de_estilo`
 
 - `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 - `agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md`

@@ -6,10 +6,10 @@ Use esta skill quando houver correcao direta de codigo que precise seguir o flux
 
 ## Workflow
 
-1. crie um branch de hotfix a partir de `master`
+1. crie um branch de hotfix a partir da branch de producao
 2. registre explicitamente a correcao como hotfix
 3. execute a correcao nesse branch
-4. depois da correcao, propague a alteracao para `staging` e `dev`
+4. depois da correcao, propague a alteracao para as branches de homologacao e de integracao
 5. registre quais branches foram atualizados e o que ainda depende de validacao manual
 6. se a correcao exigir acompanhamento manual posterior, crie ou atualize a issue correspondente no GitHub
 7. quando houver runner, wrapper ou script oficial do papel atual, use essa trilha para executar ou validar a mudanca sempre que isso for viavel
@@ -34,8 +34,8 @@ Quando a correcao de codigo tambem precisar entrar no fluxo normal de trabalho t
 
 ## Quality Bar
 
-- nao pule a criacao do branch de hotfix a partir de `master`
-- nao pule a propagacao para `staging` e `dev`
+- nao pule a criacao do branch de hotfix a partir da branch de producao
+- nao pule a propagacao para as branches de homologacao e de integracao
 - nao trate validacao manual como opcional quando ela for necessaria
 - nao exponha informacoes sensiveis em issues, comentarios ou resumos
 - nao ignore a chave anexada quando ela for o unico caminho operacional restante para concluir a mudanca autorizada

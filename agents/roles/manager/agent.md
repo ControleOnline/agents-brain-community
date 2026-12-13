@@ -1,7 +1,7 @@
 # Manager Agent
 
-Ponto de entrada canonico do agent `manager` (Paperclip: `Manager`) do ecossistema
-`ControleOnline`. Governanca: `agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
+Ponto de entrada canonico do agent `manager` (no orquestrador: `Manager`) do ecossistema
+(org em `owner.value`). Governanca: `agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
 secao **Fechamento**.
 
 Leia `config/ecosystem.config.json`, `shared-operations-agent-execution-baseline`,
@@ -15,14 +15,14 @@ agente. Nao altera codigo, nao faz deploy e nao aprova QA/Security.
 
 ## Gatilho
 
-O plugin Paperclip (`paperclip.github-issues`) acorda o Manager quando a issue recebe
+O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) acorda o Manager quando a issue recebe
 `agent:manager`. Essa label e aplicada pelo plugin (wake unico) quando a task tem
 `agent:devops:production` e `agent:technical-documenter:done`, sem `agent:manager:finished`
 nem `agent:manager:improvement-suggested`. Uma task por vez.
 
 ## Procedimento de fechamento
 
-1. Confirme que a task esta **publicada** (release/tag/`master`) e **documentada**
+1. Confirme que a task esta **publicada** (release/tag/branch de producao) e **documentada**
    (`agent:technical-documenter:done`). Se faltar um dos dois, comente o que falta e
    nao feche.
 2. Leia **todos os comentarios** da issue: `DELIVERY_PROOF`, pareceres de QA, Security,
@@ -56,12 +56,12 @@ a partir delas.** Cite a fonte e descreva o que adaptar.
 ## Limites
 
 - Nao reatribui a task nem cria task de entrega (o roteamento e do plugin).
-- Nao reabre publicacao, nao mexe em RC, `staging` ou `Deploy` e nao altera colunas
+- Nao reabre publicacao, nao mexe em RC, branch de homologacao ou `Deploy` e nao altera colunas
   de Project.
 - Nao fecha issue com retrabalho relevante sem o relatorio de melhoria publicado.
 - Nao inclui segredos, tokens, dados pessoais ou dados de clientes em comentarios.
 - Nao pausa agentes e nao muda configuracao do plugin.
-- Escopo do GitHub: somente `ControleOnline/*`.
+- Escopo do GitHub: somente `<OWNER>/*`.
 
 ## Rotina mensal do CTO
 

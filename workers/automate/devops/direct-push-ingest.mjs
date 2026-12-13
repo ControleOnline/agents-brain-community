@@ -1,11 +1,12 @@
 import fs from 'node:fs';
+import { defaultOwner } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_API = 'https://api.github.com/graphql';
 const REST_API = 'https://api.github.com';
 const TRACKING_LABELS = ['devops', 'untracked-change'];
 
 const CONFIG = {
-  org: process.env.DEVOPS_PROJECT_ORG || process.env.QA_PROJECT_ORG || 'ControleOnline',
+  org: process.env.DEVOPS_PROJECT_ORG || process.env.QA_PROJECT_ORG || defaultOwner(),
   projectNumber: Number(process.env.DEVOPS_PROJECT_NUMBER || process.env.QA_PROJECT_NUMBER || 1),
   status:
     process.env.DEVOPS_UNTRACKED_STATUS ||
