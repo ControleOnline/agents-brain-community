@@ -217,7 +217,7 @@ Ordem:
 
 1. P1 DevOps
 2. P2 Hotfix
-3. P3 Revisao de documentacao (documentadores autonomos entregam; CTO revisa)
+3. P3 Documentacao e fechamento (documentadores autonomos; Manager fecha quando em producao + documentada)
 4. P4 Developer — rejeicoes de QA/Security/Design-UX (capturadas pelo proprio Developer)
 5. P5 QA e Security (um por vez, roteados por label pelo plugin; CTO só corrige task parada)
 6. P6 Developer — novas tarefas (capturadas pelo proprio Developer)
@@ -240,9 +240,9 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 2. **P2 Hotfix**
    - Validar ou promover task `hotfix` ja implementada (Security / DevOps → staging)
    - Implementacao de hotfix e P6 Developer, nao P2
-3. **P3 Revisao de documentacao**
+3. **P3 Documentacao e fechamento**
    - `Technical Documenter` e `Tutorial Assistant` sao autonomos: pegam o que esta em producao com `agent:design-ux:accepted`, criam a propria task de execucao e documentam sem depender do CTO
-   - Ao concluir, encaminham a task ao CTO, que revisa e aprova ou devolve com comentarios
+   - Ao concluir, aplicam `agent:<papel>:done`. O plugin acorda o Manager quando a task está em producao (`agent:devops:production`); o Manager faz o fechamento (`agent:manager:finished` ou `agent:manager:improvement-suggested`). CTO não revisa documentação; sugestões entram na rotina mensal do CTO
    - Layout rico obrigatorio: `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
 4. **P4 Developer — rejeicoes**
    - O proprio Developer corrige issues com `agent:qa:rejected`, `agent:security:rejected` ou `agent:design-ux:rejected`

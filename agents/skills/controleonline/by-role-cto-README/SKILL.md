@@ -46,4 +46,20 @@ operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 - `Done`/`closed` sem o par `agent:qa:accepted` + `agent:security:accepted` → reabre
 - com o par, aplica as labels de solicitacao documental ausentes
 - normaliza `Working` acima de 5 conforme o papel
-- não cria tasks documentais: so revisa as que os documentadores devolvem
+- não cria tasks documentais e não revisa documentação no dia a dia: o fechamento é do Manager (`agent:manager`)
+
+## Rotina mensal de fechamento (sugestões do Manager)
+
+Rotina mensal do CTO no Paperclip. **Quem cria a rotina no Paperclip é o dono**
+(regra "Rotinas: não crie"); o CTO só executa o texto abaixo quando ela disparar.
+
+Procedimento:
+
+1. Liste as issues abertas com `agent:manager:improvement-suggested` no repositório (somente `ControleOnline/*`).
+2. Para cada issue, leia o relatório de melhoria do Manager (em inglês) e decida:
+   aceitar e abrir task no Paperclip para o papel dono da mudança, ou registrar que não será feito, com motivo em uma linha.
+3. Troque `agent:manager:improvement-suggested` por `agent:cto:concluded` em uma única chamada.
+4. Encerre a issue (`state=closed`) com comentário curto em inglês: decisão + link da task criada, se houver.
+5. Não reatribua a task por essa rotina; a rotina é fechamento, não roteamento.
+
+Sem sugestões no mês, não faça nada. Não aplique `agent:cto:concluded` em issue sem relatório do Manager.

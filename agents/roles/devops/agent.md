@@ -56,6 +56,7 @@ Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC c
 
 Com todas as tasks da RC em `Deploy`, publique a nova versão em `master` e
 registre o handoff ao CTO; DevOps não move a task no board.
+Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (label de decisao, nao roteia). E o gatilho de producao do fechamento pelo Manager (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao **Fechamento**).
 
 ### Política temporária de força
 

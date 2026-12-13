@@ -170,7 +170,7 @@ Candidata quando a entrega esta **publicada** (issue `Done`/`closed`, RC promovi
 
 Com `agent:design-ux:accepted` a issue fica liberada para os documentadores.
 
-Conclusao documental: comentar + `agent:<papel>:done` + remover `agent:<papel>` + encaminhar a task de execucao ao CTO para revisao. Sem `accepted`/`rejected`. Os documentadores tambem descobrem trabalho de forma autonoma na producao (ver `shared-documentation-documentation-governance`, **Autonomia dos documentadores**).
+Conclusao documental: comentar + `agent:<papel>:done` + remover `agent:<papel>`; o fechamento e do Manager (plugin, quando houver `agent:devops:production`), nao do CTO para revisao. Sem `accepted`/`rejected`. Os documentadores tambem descobrem trabalho de forma autonoma na producao (ver `shared-documentation-documentation-governance`, **Autonomia dos documentadores**).
 
 ## Template de elegibilidade — papeis de revisao (`qa`, `security`)
 

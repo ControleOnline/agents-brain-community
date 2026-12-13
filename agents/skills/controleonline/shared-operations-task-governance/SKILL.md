@@ -73,12 +73,10 @@ revisor; não invente um aprovador quando a regra de aprovação não se aplicar
   GitHub **exatamente uma** issue elegível pelas regras do papel: publicada,
   com `agent:design-ux:accepted` e sem a label
   `agent:<papel>:done`. Produz a documentação, aplica `agent:<papel>:done`,
-  remove a label de solicitação e encaminha a task ao CTO para revisão; o
-  CTO aprova e encerra, ou devolve com comentário, removendo `:done` e
-  recolocando `agent:<papel>`. Nunca mais de uma issue por execução; com
+  remove a label de solicitação e adiciona `agent:manager` na mesma chamada;
+  o plugin acorda o Manager, que faz o fechamento (`agent:manager:finished` ou relatório de melhoria). Nunca mais de uma issue por execução; com
   bloqueio, comentam na issue e não marcam `:done`.
-- O CTO só cria e encaminha tasks (e revisa as entregas devolvidas a ele);
-  não executa a etapa de outro papel.
+- O CTO só cria e encaminha tasks e corrige task parada; não executa a etapa de outro papel e não revisa documentação no dia a dia.
 - **Uma task por vez por executor**: cada agente executor tem no máximo uma
   task de execução ativa por vez. O CTO só encaminha nova task a um
   executor quando a anterior dele tiver sido devolvida; os papéis autônomos só
