@@ -242,5 +242,37 @@
       "npm_scope": "@controleonline",
       "description": "Vendor Composer e escopo npm dos pacotes da organizacao."
     }
+  },
+  "infrastructure": {
+    "description": "Servidores do ecossistema. A skill by-role-sysadmin-server-provisioning cita estas chaves. Todo servidor abre so SSH e aceita SSH so do gateway.",
+    "provider": "Oracle Cloud Infrastructure (Free Tier)",
+    "ssh_gateway": {
+      "tenancy": null,
+      "region": "sa-saopaulo-1",
+      "shape": "VM.Standard.E2.1.Micro",
+      "host": null,
+      "allowed_sources": [
+        "0.0.0.0/0"
+      ],
+      "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir.",
+      "account": "conta Free Tier dedicada da empresa para o gateway (nome do tenancy entra aqui quando o acesso de API existir)"
+    },
+    "targets": {
+      "orchestrator": {
+        "tenancy": null,
+        "region": "sa-saopaulo-1",
+        "shape": "VM.Standard.A1.Flex",
+        "ocpus": 2,
+        "memory_gb": 12,
+        "database": "externo (Locaweb DBaaS)",
+        "description": "Servidor do orquestrador. Banco continua externo.",
+        "account": "conta Free Tier corporativa do dono (nome do tenancy entra aqui quando o acesso de API existir)"
+      }
+    },
+    "budget": {
+      "monthly_usd": 0,
+      "alert": true,
+      "description": "So recursos Always Free; alerta de orcamento antes da primeira VM."
+    }
   }
 }
