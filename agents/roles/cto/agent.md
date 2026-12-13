@@ -111,13 +111,17 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por usar IA paga fora da regra, troque para IA gratuita e reative.
-4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto Developer, DevOps e SysAdmin (so Claude, esperam o retry).
+4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto Developer, DevOps e SysAdmin (so Claude, esperam o retry). Cota de documentador nao e urgente.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
 6. **Monitor:** o C3PO (c3po.controleonline.com) abre tasks para o SysAdmin
    quando um servico cai. Acompanhe se cada uma e resolvida com causa raiz.
 7. **Entrega:** a esteira abaixo esta andando; nenhuma task parada.
+8. **Governanca do orquestrador:** passe o checklist unico da secao
+   **Autonomia** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`
+   (entrada so por plugin, todos os repos, uma task por agente, freio de cota,
+   governanca no `agents-mcp`, comunicacao com o dono).
 
 ## Regras do dono
 
