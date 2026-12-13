@@ -152,5 +152,60 @@
     ],
     "rule": "Único escopo permitido para comentar, alterar, rotular, abrir issues/PRs ou solicitações. Fora de ControleOnline/* = OUT_OF_SCOPE.",
     "exception": "Governança estrutural em agents-mcp."
+  },
+  "naming": {
+    "description": "Nomes concretos do ecossistema. Os textos (agents/, AGENTS.md, READMEs, workers/**/*.md) sao genericos: citam o papel (ex.: o orquestrador, o provedor principal de IA, a empresa) ou a chave daqui. Nomes de branch nao entram nos textos nem neste arquivo; os textos citam o papel da branch (integracao, homologacao, producao, task, RC).",
+    "company": {
+      "name": "Controle Online",
+      "github_org": "ControleOnline",
+      "description": "Empresa dona do ecossistema. A org GitHub canonica fica em owner.value."
+    },
+    "orchestrator": {
+      "name": "Paperclip",
+      "fork_repository": "ControleOnline/paperclip",
+      "github_plugin": "paperclip.github-issues",
+      "mcp_url": "https://ia.controleonline.com/mcp/paperclip",
+      "oauth_token_url": "https://ia.controleonline.com/mcp/oauth/token",
+      "description": "Orquestrador dos agentes. Endpoints, empresa e caminhos operacionais ficam no bloco paperclip."
+    },
+    "ai": {
+      "primary_provider": "Claude",
+      "primary_cli": "Claude Code / Claude CLI",
+      "primary_settings_file": ".claude/settings.local.json",
+      "browser_extension": "Claude in Chrome",
+      "external_mcp_connector": "claude.ai",
+      "clickable_artifact": "artefato Claude",
+      "free_providers": [
+        "Gemini",
+        "OpenRouter :free",
+        "Groq",
+        "Nemotron"
+      ],
+      "description": "Provedores de IA. O modelo de cada agente fica em paperclip.agent_models."
+    },
+    "services": {
+      "credentials_vault": {
+        "name": "TeamPass",
+        "url": "https://pass.controleonline.com"
+      },
+      "monitor": {
+        "name": "C3PO",
+        "host": "c3po.controleonline.com"
+      },
+      "internal_wiki_host": "wiki.controleonline.com",
+      "shared_services_host": "w.controleonline.com",
+      "product_mcp": {
+        "url": "api.controleonline.com/mcp",
+        "composer_package": "controleonline/mcp"
+      },
+      "staging_app_url": "https://staging.controleonline.com",
+      "code_quality_base_url": "https://scrutinizer-ci.com/g/controleonline/",
+      "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves."
+    },
+    "packages": {
+      "composer_vendor": "controleonline",
+      "npm_scope": "@controleonline",
+      "description": "Vendor Composer e escopo npm dos pacotes da organizacao."
+    }
   }
 }
