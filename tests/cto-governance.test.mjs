@@ -208,16 +208,16 @@ test('CTO keeps the board moving on its own and records permanent knowledge in a
   assert.match(baseline, /shared-operations-company-standards/);
 });
 
-test('cto paperclip governance checklist registers the six owner rules (#332)', () => {
+test('cto orchestrator governance checklist registers the six owner rules (#332)', () => {
   const ops = fs.readFileSync(
     'agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md',
     'utf8',
   );
-  const section = ops.split('## Autonomia: checklist de governanca do Paperclip')[1];
+  const section = ops.split('## Autonomia: checklist de governanca do orquestrador')[1];
   assert.ok(section, 'checklist section must exist');
   const items = section.match(/^- \[ \] \*\*\d\./gm) ?? [];
   assert.equal(items.length, 6);
-  assert.match(section, /nao cria task manual no Paperclip como rotina/i);
+  assert.match(section, /nao cria task manual no orquestrador como rotina/i);
   assert.match(section, /Unica excecao:\*\* task especifica que o dono aprovar/i);
   assert.match(section, /todos os repositorios da org automaticamente/i);
   assert.match(section, /`Backlog` e `Blocked` sao intocados/);
