@@ -66,16 +66,17 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando,
-  **exceto Developer, DevOps e SysAdmin, que sao so Claude sem reserva**: neles,
-  esperar cota e o comportamento correto e nao se configura `modelFallback`.
-  Nos demais, configure `runtime_config.modelFallback` com IAs **diferentes** da principal
-  (Gemini Flash, Flash-Lite, OpenRouter `:free`, gpt-oss/Groq). Valor
+  **exceto os `claude_only_roles` de `paperclip.agent_models`, que sao so Claude
+  sem reserva**: neles, esperar cota e o comportamento correto e nao se configura
+  `modelFallback`. Nos demais, configure `runtime_config.modelFallback` com IAs
+  **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
+  gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta Claude** (5 h) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
 - **Agentes pausados ou em `error`:** reative com
-  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (adapter
-  pago fora da regra → IA gratuita; erro de startup → issue no fork).
+  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
+  fora de `paperclip.agent_models` → alinhe ao JSON; erro de startup → issue no fork).
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
@@ -96,8 +97,8 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
-- Claude so nos agentes definidos no papel CTO; demais em contas gratuitas,
-  todos com reservas.
+- Modelo e reservas de cada agente: `paperclip.agent_models` em
+  `config/ecosystem.config.json`.
 
 ## Encerramento da rodada
 
@@ -128,17 +129,11 @@ dono vai para o relatorio, um bloqueio por vez.
   acumular `in_progress`, esperar a cota voltar ou a reserva assumir e
   retomar o fluxo normal. Nenhum agente fica pausado; documentadores
   em IA gratuita nao sao prioridade quando a cota acaba.
-- So o Claude e pago, nos agentes definidos pelo dono. Developer, DevOps e
-  SysAdmin sao so Claude (`claude_local`, **modelo Haiku**
-  `claude-haiku-4-5` explicito em `adapterConfig.model`; modelo vazio/nulo
-  cai no Opus e queima a cota de 5 h — Opus nunca e o padrao na
-  ControleOnline), sem
-  `modelFallback`:
-  na cota esperam o retry sem trocar de IA. Os demais e as reservas deles usam
-  contas gratuitas, com `modelFallback` de IAs diferentes da principal.
-  **Tudo que for Claude na ControleOnline e Haiku** (`claude-haiku-4-5`
-  explicito): principal, reserva Claude, primary restaurado do
-  `modelFallbackState` e Claude CLI no servidor; outras IAs como estao.
+- Modelos seguem `paperclip.agent_models` (modelo sempre explicito em
+  `adapterConfig.model`). Os `claude_only_roles` ficam sem `modelFallback` e,
+  na cota, esperam o retry sem trocar de IA. A cota de 5 h da conta Claude e
+  compartilhada: com Opus como padrao, esperar cota e esperado, e as reservas
+  cobrem os papeis que as tem.
 - Task normal segue a fila do GitHub/Paperclip por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas ao Claude no
