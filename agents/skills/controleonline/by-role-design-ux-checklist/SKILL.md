@@ -5,7 +5,7 @@ description: Checklist unico Design/UX - Parte A tela (visual) e Parte B jornada
 
 # Design/UX Checklist
 
-Checklist unico do agent `design-ux` (ControleOnline/agents-mcp#355): **Parte A — Tela** (visual) e **Parte B — Jornada** (UX).
+Checklist unico do agent `design-ux` (`<OWNER>/agents-mcp#355`): **Parte A — Tela** (visual) e **Parte B — Jornada** (UX).
 Use as duas partes no **prototipo** (fase design-first, layouts mobile e desktop) e na **tela real aberta no browser** (pos-publicacao).
 
 ## Parte 0 — Artefato (fase design-first)

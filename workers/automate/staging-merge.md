@@ -1,14 +1,14 @@
-# Integracao (dev) e staging (RC congelada)
+# Branch de integracao e branch de homologacao (RC congelada)
 
 ## Regra geral
 
-- Developer integra somente `task-{id}` em `dev`.
-- DevOps monta uma branch `rc/X.Y.Z-rc.N` a partir do `master` atual.
+- Developer integra somente a branch da task na branch de integracao.
+- DevOps monta uma branch de RC (versao X.Y.Z-rc.N) a partir da branch de producao atual.
 - A RC recebe individualmente de 1 a 5 tasks com os quatro accepts.
-- Depois do manifesto e freeze, o snapshot da RC e promovido para `staging`.
-- Staging é o ambiente de homologação da **composição congelada**, não branch de trabalho.
-- Depois da autorizacao humana em `Deploy`, DevOps promove a **mesma RC** para `master`.
-- `staging -> master`, `dev -> staging` e branches agregadoras manuais sao proibidos.
+- Depois do manifesto e freeze, o snapshot da RC e promovido para a branch de homologacao.
+- A branch de homologação é o ambiente da **composição congelada**, não branch de trabalho.
+- Depois da autorizacao humana em `Deploy`, DevOps promove a **mesma RC** para a branch de producao.
+- Homologacao -> producao, integracao -> homologacao e branches agregadoras manuais sao proibidos.
 
 Fonte: `shared-github-github-flow` + `shared-github-release-candidate`.
 
@@ -21,7 +21,7 @@ Qualquer commit, task, gitlink, SHA ou versao diferente do manifesto apos o free
 A RC so congela com:
 - 1 a 5 tasks;
 - quatro accepts em cada task;
-- base master registrada;
+- base da branch de producao registrada;
 - SHAs completos de todos os repositorios/submodulos afetados;
 - build da composicao;
 - browser/smoke aplicavel;
@@ -31,4 +31,4 @@ A RC so congela com:
 
 ## Ownership
 
-Developer nao publica staging/master. DevOps cria/promove RC. CTO controla board. Humano autoriza Deploy.
+Developer nao publica nas branches de homologacao/producao. DevOps cria/promove RC. CTO controla board. Humano autoriza Deploy.

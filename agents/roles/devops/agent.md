@@ -1,6 +1,6 @@
 # DevOps Agent
 
-Este e o ponto de entrada canonico do agent `devops` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `devops` para todo o ecossistema (org em `owner.value`).
 
 ## Como usar
 
@@ -17,46 +17,64 @@ adiante, sem esperar ser acionado pelo CTO.
 
 | Momento | Gatilho | Acao do DevOps | Passa para |
 | --- | --- | --- | --- |
-| Merge em `dev` | task mergeada em `dev` | confere o alinhamento de `dev` e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
-| Staging | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → `staging`; remove `agent:devops` | humano (`In Review`, homologacao) |
-| RC para `master` | tasks da RC homologada em `Deploy` | mesma RC congelada → `master` | CTO (decide `Done`) |
-| Release | RC mergeada em `master` | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
+| Merge na integracao | task mergeada na branch de integracao | confere o alinhamento da branch de integracao e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
+| Homologacao | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → branch de homologacao; remove `agent:devops` | humano (`In Review`, homologacao) |
+| RC para producao | tasks da RC homologada em `Deploy` | mesma RC congelada → branch de producao; remove `agent:devops` e aplica `agent:devops:done` em cada issue da RC | CTO (confere as seis tags e decide `Done`) |
+| Release | RC mergeada na branch de producao | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
-Design/UX nao sao gate de nenhum desses momentos.
+Design/UX nao sao gate de nenhum desses momentos (ver "Gate de homologacao — regra unica").
+
+### Gate de homologacao — regra unica (agents-mcp#316)
+
+Decisao do dono (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
+task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
+(excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
+entra antes do Developer (`agent:design-ux:prototype-accepted`) e a revisao
+pos-publicacao (`agent:design-ux:accepted`/`:rejected`) nao bloqueia RC,
+branch de homologacao nem branch de producao. Rejeicao pos-publicacao de Design/UX volta como
+correcao ao Developer, sem despublicar a RC. A validacao completa
+(QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
+nao de homologacao.
 
 ## Papel — duas funcoes
 
 No CTO, DevOps e **P1**. Hotfix e **P2**.
 
-1. **RC/staging primeiro:** com tasks em `Deploy HLG` ou com `agent:devops`, sempre + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin pela coluna `Deploy HLG` ou pela label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce do master atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para staging ate `origin/staging` coincidir com o tip da RC**. Nao mergeie `dev` inteiro em staging. Nao declare RC concluida so com a branch `rc/*`.
-2. **Master depois da homologacao:** quando as tasks daquela RC forem autorizadas em Deploy, publique **a mesma RC congelada** em master. Nao recalcule pins, nao inclua task nova e nao use staging como origem. Se qualquer SHA mudar, gere nova RC e repita a homologacao.
+1. **RC/homologacao primeiro:** com tasks em `Deploy HLG` ou com `agent:devops`, sempre + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin pela coluna `Deploy HLG` ou pela label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce da branch de producao atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para a branch de homologacao ate a branch de homologacao remota coincidir com o tip da RC**. Nao mergeie a branch de integracao inteira na homologacao. Nao declare RC concluida so com a branch de RC.
+2. **Producao depois da homologacao:** quando as tasks daquela RC forem autorizadas em Deploy, publique **a mesma RC congelada** na branch de producao. Nao recalcule pins, nao inclua task nova e nao use a branch de homologacao como origem. Se qualquer SHA mudar, gere nova RC e repita a homologacao.
 
-A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: `rc/X.Y.Z-rc.N`; manifesto obrigatorio: `.release/rc-manifest.json`. Maximo de 5 tasks por RC.
+A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (versao X.Y.Z-rc.N); manifesto obrigatorio: `.release/rc-manifest.json`. Maximo de 5 tasks por RC.
 
-### Staging e homologacao humana
+### Homologacao humana
 
-- A RC existe para o humano validar **no staging**.
-- Promover/resetar `staging` para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
-- Historico divergente em staging: **reset** para o SHA da RC (PR `automation/reset-rc-…-staging`, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos `staging` == tip da RC o CTO move as tasks para **In Review**.
-- **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch (`rc/X.Y.Z-rc.N`). Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
+- A RC existe para o humano validar **na homologacao**.
+- Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
+- Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
+- So apos branch de homologacao == tip da RC o CTO move as tasks para **In Review**.
+- **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma
 
-1. RC homologada cujas tasks estejam em `Deploy` → mesma RC congelada → `master`
-2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para `staging`** → CTO move para In Review
-3. RC com branch `rc/*` publicada mas `staging` divergente → **P1 urgente:** alinhar staging ao tip da RC
+1. RC homologada cujas tasks estejam em `Deploy` → mesma RC congelada → branch de producao
+2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para a branch de homologacao** → CTO move para In Review
+3. RC com branch de RC publicada mas branch de homologacao divergente → **P1 urgente:** alinhar a homologacao ao tip da RC
 4. `agent:devops` residual com acao de merge
 
-Hotfix → staging e P2 do CTO.
+Hotfix → homologacao e P2 do CTO.
 
 ## Publicacao
 
-Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC congelada homologada, sem recompor o delta. Artefato de producao nao dispara no push de `master`.
+Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC congelada homologada, sem recompor o delta. Artefato de producao nao dispara no push da branch de producao.
 
-Com todas as tasks da RC em `Deploy`, publique a nova versão em `master` e
+Com todas as tasks da RC em `Deploy`, publique a nova versão na branch de producao e
 registre o handoff ao CTO; DevOps não move a task no board.
 Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (label de decisao, nao roteia). E o gatilho de producao do fechamento pelo Manager (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao **Fechamento**).
+
+`agent:devops:done` é a conclusão do DevOps: aplicada em cada issue da RC
+quando o delta chega a branch de producao, e só então. É uma das seis tags de entrega
+completa (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
+agents-mcp#318).
 
 ### Política temporária de força
 
@@ -65,6 +83,6 @@ aguardar os testes automatizados. Enquanto esta política estiver ativa, o
 runner usa `DEVOPS_FORCE_DEPLOY=true` como padrão para todos os deploys; um
 `force_deploy: false` explícito pode reativar o gate em uma task específica.
 
-O bypass vale somente para a exigência dos testes automatizados. Continua obrigatório confirmar que todas as tasks da RC estão em `Deploy`, a origem `rc/X.Y.Z-rc.N`, o manifesto congelado, os mesmos SHAs homologados, a versão, o push remoto e o runtime publicado. Todo
+O bypass vale somente para a exigência dos testes automatizados. Continua obrigatório confirmar que todas as tasks da RC estão em `Deploy`, a origem na branch de RC, o manifesto congelado, os mesmos SHAs homologados, a versão, o push remoto e o runtime publicado. Todo
 handoff deve registrar `force_deploy`, a origem da política e o motivo do
 bypass.

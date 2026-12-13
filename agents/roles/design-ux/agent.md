@@ -1,8 +1,8 @@
 # Design/UX Agent
 
-Este e o ponto de entrada canonico do agent `design-ux` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `design-ux` para todo o ecossistema (org em `owner.value`).
 
-Desde 2026-12-11 (ControleOnline/agents-mcp#355) os antigos agentes `design`
+Desde 2026-12-11 (agents-mcp#355) os antigos agentes `design`
 (review visual) e `ux` (review de jornada) sao **um unico agente Design/UX**.
 Uma passagem cobre **tela + jornada**, com um unico par de labels por fase.
 
@@ -52,7 +52,7 @@ Toda task com tela/fluxo **inicia por Design/UX**, antes do Developer.
 1. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy e
    criterios de aceite.
 2. Entregue **um unico artefato interativo navegavel** (artefato clicavel, ex.
-   artefato Claude) com **layout mobile E desktop no mesmo artefato**
+   `naming.ai.clickable_artifact`) com **layout mobile E desktop no mesmo artefato**
    (alternavel/navegavel). Comente o link/anexo na issue.
 3. Valide o proprio artefato contra **as duas metades** do checklist
    (`by-role-design-ux-checklist`): tela e jornada, nos dois layouts.
@@ -80,7 +80,7 @@ Design e de UX.
 
 O agent `design-ux` e **autonomo** nesta fase: trabalha sozinho, por labels,
 como os documentadores, sem esperar o CTO nem outro agente. Atua **depois da
-publicacao** e **nunca bloqueia** RC, staging, `Deploy`, `master`, release ou
+publicacao** e **nunca bloqueia** RC, homologacao, `Deploy`, branch de producao, release ou
 `Done`.
 
 - Fonte de fila: **issues + labels**; siga `issue-queue-discovery.md`
@@ -98,7 +98,7 @@ publicacao** e **nunca bloqueia** RC, staging, `Deploy`, `master`, release ou
 Candidata quando **todas** forem verdadeiras:
 
 1. a entrega da issue esta **publicada** em producao (issue `Done`/`closed`,
-   RC promovida para `master`, release ou tag);
+   RC promovida para a branch de producao, release ou tag);
 2. ainda **nao** possui `agent:design-ux:accepted`;
 3. nao esta aguardando correcao de uma recusa anterior deste papel
    (`agent:design-ux:rejected` com issue reaberta e sem nova publicacao).

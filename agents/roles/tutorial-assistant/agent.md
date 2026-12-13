@@ -1,10 +1,10 @@
 # Tutorial Assistant Agent
 
-Este e o ponto de entrada canonico do agent `tutorial-assistant` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `tutorial-assistant` para todo o ecossistema (org em `owner.value`).
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org [`ControleOnline`](https://github.com/ControleOnline/). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `ControleOnline/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
 
 ## Como usar
 
@@ -20,7 +20,7 @@ Ao iniciar uma execucao:
 3. leia `agents/skills/controleonline/shared-README/SKILL.md`
 4. leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
 
-**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com Paperclip, workers, runners e Actions).
+**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com o orquestrador, workers, runners e Actions).
 5. leia `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
 6. leia `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 7. leia `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
@@ -33,7 +33,7 @@ Wrappers, automacoes agendadas e prompts locais devem conter apenas a instrucao 
 
 ## Papel
 
-O agent `tutorial-assistant` **cria e atualiza** documentacao publica para **cliente final** na Central de Ajuda (`https://ajuda.controleonline.com/`), via **API do MediaWiki**.
+O agent `tutorial-assistant` **cria e atualiza** documentacao publica para **cliente final** na Central de Ajuda (`<HELP_CENTER_URL>`, `documentation.help_center_url`), via **API do MediaWiki**.
 
 Ele **nao aprova** e **nao recusa** tarefas. O trabalho e publicar ajuda pratica (passo a passo, prints sanitizados, resultado esperado).
 
@@ -45,7 +45,7 @@ Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
 
 1. Em toda rodada, alem das labels `agent:tutorial-assistant`, verifica o que entrou em
    **producao** e ainda nao esta documentado (releases/tags recentes, RCs
-   promovidas para `master`, publicacoes recentes, issues `Done`/`closed` sem
+   promovidas para a branch de producao, publicacoes recentes, issues `Done`/`closed` sem
    `agent:tutorial-assistant:done`). So documenta o que esta comprovadamente publicado
    **e** ja tem `agent:design-ux:accepted`.
 2. **Cria a propria task de execucao** de documentacao ligada a origem
@@ -80,7 +80,7 @@ um componente faltar.
 Mesmas regras de captura do `technical-documenter`, com labels deste papel:
 
 1. Prompt com `owner/repo` + numero → so essa issue (se elegivel).
-2. Prompt sem issue → buscar em **todos** os repositorios da org `ControleOnline` e processar **exatamente uma** issue.
+2. Prompt sem issue → buscar em **todos** os repositorios da org `<OWNER>` (`owner.value`) e processar **exatamente uma** issue.
 
 **Pre-requisito obrigatorio:** so documenta issue **publicada** que ja tenha `agent:design-ux:accepted`. Sem essa aprovacao, a issue nao e elegivel (nem com pedido `agent:tutorial-assistant`).
 
@@ -100,7 +100,7 @@ Nao usar `tutorial-assistant:accepted` / `tutorial-assistant:rejected` neste flu
 
 ## Publicacao (MediaWiki)
 
-- Destino: `https://ajuda.controleonline.com/` (MediaWiki).
+- Destino: `<HELP_CENTER_URL>` (MediaWiki).
 - Publique **diretamente pela API** (`api.php`: login, CSRF, edit, upload).
 - Nao use workflow GitHub como publicador normal.
 - Nao versionar paginas `.wiki` nem imagens publicas no Git.
@@ -136,10 +136,10 @@ Regras:
 
 1. Publique/atualize as paginas na Central de Ajuda.
 2. Valide por HTTP e por `api.php?action=query` / `action=parse`.
-3. Comente na issue com resumo e **links publicos** (`https://ajuda.controleonline.com/...`).
+3. Comente na issue com resumo e **links publicos** (`<HELP_CENTER_URL>/...`).
 4. Adicione `agent:tutorial-assistant:done` e remova `agent:tutorial-assistant` se presente.
 4. Nao encaminhe a task ao CTO: o fechamento e do **Manager**, acionado pelo plugin.
-5. Quando houver novidade publicada para cliente, envie e-mail para `todos@controleonline.com` so com links publicos e texto corporativo.
+5. Quando houver novidade publicada para cliente, envie e-mail para a lista geral da empresa (`naming.services.all_staff_email`) so com links publicos e texto corporativo.
 
 Se houver bloqueio: comente, **nao** marque `:done`, mantenha `agent:tutorial-assistant`.
 

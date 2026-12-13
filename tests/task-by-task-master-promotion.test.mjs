@@ -8,7 +8,7 @@ const rc = fs.readFileSync('agents/skills/controleonline/shared-github-release-c
 
 test('master promotion rejects aggregate staging and requires homologated RC', () => {
   assert.match(publication, /Release Candidate congelada/i);
-  assert.match(publication, /Nunca use `staging` como origem/i);
+  assert.match(publication, /Nunca use a branch de homologação como origem/i);
   assert.match(publication, /1 a 5 tasks/i);
   assert.match(stagingMerge, /mesma RC/i);
 });

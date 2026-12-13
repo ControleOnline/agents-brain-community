@@ -2,9 +2,9 @@
 
 ## Escopo
 
-No fluxo normal **nao ha PR do Developer**. A revisao de `QA` e sobre a task/issue e a evidencia mergeada em **`dev`**.
+No fluxo normal **nao ha PR do Developer**. A revisao de `QA` e sobre a task/issue e a evidencia mergeada na **branch de integracao**.
 
-`staging` e exclusivo do pacote RC do `DevOps`. Fonte: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
+A branch de homologacao e exclusiva do pacote RC do `DevOps`. Fonte: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
 
 ## Quando a entrega estiver operacionalmente valida, `QA` deve
 
@@ -16,11 +16,11 @@ No fluxo normal **nao ha PR do Developer**. A revisao de `QA` e sobre a task/iss
 ## Quando a entrega estiver fora da politica, `QA` deve
 
 - registrar `agent:qa:rejected`
-- comentar o desvio (branch incorreta, ausencia de merge em **`dev`**, etc.)
-- orientar o `Developer` a corrigir na `task-{id}` e refazer o **merge em `dev`**
+- comentar o desvio (branch incorreta, ausencia de merge na **branch de integracao**, etc.)
+- orientar o `Developer` a corrigir na branch da task e refazer o **merge na branch de integracao**
 
 ## Restricoes
 
 - `QA` nao finaliza task
 - `QA` nao abre PR
-- `QA` nao exige merge em `staging` do Developer
+- `QA` nao exige merge do Developer na branch de homologacao

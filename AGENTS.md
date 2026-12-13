@@ -1,18 +1,18 @@
-# ControleOnline GitHub Project MCP Agents
+# GitHub Project MCP Agents
 
-Este repositorio e a fonte oficial para automacoes, agents, runners, workflows e instrucoes operacionais do ecossistema ControleOnline.
+Este repositorio e a fonte oficial para automacoes, agents, runners, workflows e instrucoes operacionais do ecossistema (org em `owner.value` de `config/ecosystem.config.json`).
 
 ## Escopo operacional permitido (obrigatório — todos os agents)
 
-**Único escopo permitido:** organização GitHub [`ControleOnline`](https://github.com/ControleOnline/).
+**Único escopo permitido:** organização GitHub configurada em `owner.value` / `allowed_scope.orgs` (`https://github.com/<OWNER>/`).
 
-- É **proibido** comentar, alterar labels/status, abrir/editar issues ou PRs, fazer requests, handoffs ou qualquer mutação em repositórios **fora** de `github.com/ControleOnline/*`.
+- É **proibido** comentar, alterar labels/status, abrir/editar issues ou PRs, fazer requests, handoffs ou qualquer mutação em repositórios **fora** de `github.com/<OWNER>/*`.
 - É **proibido** tratar qualquer outra organização/usuário como escopo de produto, board, fila ou validação, salvo a exceção abaixo.
-- Consultas de leitura em outros escopos só são aceitáveis quando estritamente necessárias para resolver referência histórica; **nunca** gerar comentário, label ou solicitação fora de ControleOnline.
+- Consultas de leitura em outros escopos só são aceitáveis quando estritamente necessárias para resolver referência histórica; **nunca** gerar comentário, label ou solicitação fora da org `<OWNER>`.
 
-**Exceção estrutural única:** edição de governança, runners, workflows e documentação **deste** repositório canônico de agents quando a falha for estrutural (`agents-mcp`). Mutações de produto continuam restritas a `ControleOnline/*`.
+**Exceção estrutural única:** edição de governança, runners, workflows e documentação **deste** repositório canônico de agents quando a falha for estrutural (`agents-mcp`). Mutações de produto continuam restritas a `<OWNER>/*`.
 
-Qualquer agent (CTO, Developer, QA, Security, DevOps, Sysadmin, Documentadores, CEO) que detectar trabalho elegível fora de ControleOnline deve **ignorar** e registrar no contrato de conclusão: `OUT_OF_SCOPE` (org/repo).
+Qualquer agent (CTO, Developer, QA, Security, DevOps, Sysadmin, Documentadores, CEO) que detectar trabalho elegível fora da org `<OWNER>` deve **ignorar** e registrar no contrato de conclusão: `OUT_OF_SCOPE` (org/repo).
 
 ## Fonte canonica
 
@@ -39,11 +39,11 @@ Antes de qualquer acao operacional, leia **`config/ecosystem.config.json`**.
 - Tokens (`GITHUB_TOKEN`) nao ficam no arquivo; use secrets do ambiente.
 - Modelo: `config/ecosystem.config.example.json` — detalhes em `config/README.md`.
 
-## Paperclip Direct Execution
+## Execucao direta pelo orquestrador
 
 Todo agent do ecossistema **deve estender** `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md`.
 
-- Execução direta pelo Paperclip usando `agents/roles/*/agent.md`.
+- Execução direta pelo orquestrador (`naming.orchestrator.name`) usando `agents/roles/*/agent.md`.
 - Workflows, wrappers e assignees tecnicos nao sao canal operacional principal.
 
 ## Estrutura do repositorio
@@ -118,14 +118,14 @@ Ao consultar ou operar no GitHub, os agents podem usar qualquer busca, API, list
 Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
 Para qualquer conflito ou divergência ampla, aplicar também
 `agents/skills/controleonline/shared-github-conflict-resolution/SKILL.md`; a task permanece em
-`Working` para ser refeita e nunca é mesclada diretamente em `master`. Se a
+`Working` para ser refeita e nunca é mesclada diretamente na branch de producao. Se a
 resolução semântica ficar confusa em qualquer etapa, é preferível descartar a
-branch `task-{id_issue}`, recriá-la a partir do `master` remoto atualizado e
+branch da task, recriá-la a partir da branch de producao remota atualizada e
 reexecutar a task desde o início. Nessa recuperação, é permitido ao agent
 retroceder a task no Notion/Project #1 para os passos iniciais, limpar labels,
 aceites e evidências da entrega descartada e reativar os handoffs aplicáveis;
 isso é uma exceção explícita às regras usuais de não movimentação de coluna.
-Agents nunca mesclam diretamente em `master`. Todos
+Agents nunca mesclam diretamente na branch de producao. Todos
 os agents devem ler no Project #1 o limite da coluna `Working` antes de
 capturar uma nova task. Neste ecossistema, o limite canônico é **5 tasks**:
 quando cinco tasks estiverem em `Working`, nenhuma outra entra até uma delas
@@ -134,29 +134,29 @@ estiver em `Deploy`. Agents não movem tasks isoladas para `In Review`: essa
 coluna só é usada quando o `DevOps` cria/congela uma RC e o `CTO` confirma
 que a task esta no inventario.
 
-- branch de trabalho: `task-{id_issue}` derivada de `master`
-- a branch `task-{id_issue}` nasce **sempre** do `master` (nunca de `dev`) e entra em **`dev`** por **PR** `task-{id_issue}` → `dev`; para chegar ao `master`, só por RC criada a partir do `master` com manifesto
+- branch de trabalho: a branch da task (uma por issue), derivada da branch de producao
+- a branch da task nasce **sempre** da branch de producao (nunca da branch de integracao) e entra na **branch de integracao** por **PR** branch da task → branch de integracao; para chegar a branch de producao, só por RC criada a partir da branch de producao com manifesto
 - `Developer` é autônomo: pega sozinho a próxima task dele, uma por vez, e entrega trocando a label de estágio `agent:developer` → `agent:qa`
-- o plugin Paperclip (`paperclip.github-issues`) roteia pela label: `QA` aprovado troca para `agent:security`, `Security` aprovado troca para `agent:devops`; recusa troca para `agent:developer`. O `CTO` não é etapa de roteamento (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`)
+- o plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) roteia pela label: `QA` aprovado troca para `agent:security`, `Security` aprovado troca para `agent:devops`; recusa troca para `agent:developer`. O `CTO` não é etapa de roteamento (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`)
 - O gate de RC exige o par `agent:qa:accepted` + `agent:security:accepted`
 - `Design/UX` são autônomos e atuam **depois da publicação**, por labels; não bloqueiam a publicação. Ajuste pedido volta a task para `todo` (issue reaberta em `Ready`)
 - Documentadores só pegam tasks publicadas com `agent:design-ux:accepted`
-- `DevOps` é autônomo nos momentos definidos (merge em `dev`, staging, RC para `master`, release) e passa adiante
-- `DevOps` reúne tecnicamente de 1 a 5 tasks com o par aceito em uma RC congelada `rc/X.Y.Z-rc.N`, sem criar task pai
-- a RC nasce do `master`, possui manifesto imutável de SHAs e é homologada como composição em `staging`
-- humano confere staging e move as tasks homologadas para **`Deploy`**
-- `DevOps` promove **a mesma RC congelada** diretamente para `master`; `staging` nunca é origem de master
+- `DevOps` é autônomo nos momentos definidos (merge na branch de integracao, homologacao, RC para a branch de producao, release) e passa adiante
+- `DevOps` reúne tecnicamente de 1 a 5 tasks com o par aceito em uma RC congelada (branch de RC, versao X.Y.Z-rc.N), sem criar task pai
+- a RC nasce da branch de producao, possui manifesto imutável de SHAs e é homologada como composição na branch de homologacao
+- humano confere a homologacao e move as tasks homologadas para **`Deploy`**
+- `DevOps` promove **a mesma RC congelada** diretamente para a branch de producao; a branch de homologacao nunca é origem da branch de producao
 - qualquer mudança depois do freeze gera `rc.N+1` e nova homologação
 
-Alinhamento obrigatório dos submódulos: em `master`, cada gitlink aponta para
-a ponta de `master` do submódulo; em `dev`, para a ponta de `dev`; em
-`staging`, para a ponta de `staging`. `.gitmodules` declara a mesma branch.
-Refs `dev`/`staging` ausentes são criadas a partir de `master`; em seguida,
+Alinhamento obrigatório dos submódulos: na branch de producao, cada gitlink aponta para
+a ponta da branch de producao do submódulo; na branch de integracao, para a ponta da branch de integracao; na
+branch de homologacao, para a ponta da branch de homologacao. `.gitmodules` declara a mesma branch.
+Refs de integracao/homologacao ausentes são criadas a partir da branch de producao; em seguida,
 atualiza-se o gitlink do pai por PR protegido. O deploy não está alinhado
 enquanto qualquer nível recursivo apontar para SHA diferente da ponta de sua
 branch correspondente.
 
-O ruleset de cada repositório deve proteger `master`, `dev` e `staging`, exigir
+O ruleset de cada repositório deve proteger as branches de producao, integracao e homologacao, exigir
 Pull Request e tornar obrigatório o check `Submodule branch alignment` do
 workflow `Integration source gate`. A configuração nativa do GitHub protege o
 branch e exige o check; o workflow faz a comparação recursiva dos gitlinks.
@@ -169,7 +169,14 @@ Labels oficiais de review na task:
 - `agent:security:accepted` / `agent:security:rejected`
 - `agent:design-ux:accepted` / `agent:design-ux:rejected`
 
-`QA` e `Security` sao gate de `staging`, `In Review`, `Deploy` e `Done`
+Entrega completa = seis tags na issue (agents-mcp#318):
+`agent:design-ux:prototype-accepted` + `agent:developer:done` +
+`agent:qa:accepted` + `agent:security:accepted` + `agent:devops:done` +
+`agent:design-ux:accepted`. `agent:devops:done` e a conclusao do DevOps
+(delta na branch de producao); o CTO confere a lista no fechamento. Definicao:
+`agents/skills/controleonline/shared-github-label-routing/SKILL.md`.
+
+`QA` e `Security` sao gate da homologacao, `In Review`, `Deploy` e `Done`
 (excecao: hotfix e governanca estrutural de `agents-mcp`). `Design/UX` nao
 e gate: revisam depois da publicacao e liberam a documentacao.
 
@@ -178,23 +185,24 @@ Regras obrigatorias:
 - nenhuma task deve ser atribuida a pessoas, bots ou fallbacks tecnicos como mecanismo de captura de trabalho
 - assignees do GitHub nao participam do roteamento operacional e devem ser removidos quando aparecerem em tasks da fila
 - `Developer` seleciona trabalho apenas quando a issue ainda esta aberta, foi criada por membro da equipe e nao existe pendencia ativa de decisao por `Security`
-- `Developer` so trabalha na `task-{id_issue}` e entrega em **`dev`** por merge, sem abrir PR
-- `Developer` nao mexe diretamente em `master`, `main`, `dev`, `staging`
+- `Developer` so trabalha na branch da task e entrega na **branch de integracao** abrindo a PR branch da task → branch de integracao e mergeando-a (fonte unica: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`)
+- `Developer` move do board apenas `Ready` → `Working` da task que ele mesmo capturou; qualquer outra movimentacao de coluna e do CTO (fonte unica: `agents/roles/developer/agent.md`)
+- `Developer` nao mexe diretamente nas branches de producao, integracao e homologacao
 - `Security` registra apenas labels de aceite/recusa na task
 - quando `Security` recusar, comenta de forma objetiva para o `Developer`
 - se um merge ou rebase se tornar confuso, não force a resolução: descarte e
-  recrie a branch da task desde `master`, refaça a implementação e retroceda a
+  recrie a branch da task desde a branch de producao, refaça a implementação e retroceda a
   task no Notion aos passos iniciais para uma nova rodada de evidências
-- somente o `DevOps` publica `Deploy` → `master` e promove RC congelada → `staging` / `In Review`; para o DevOps, `Deploy` vem antes de `Working`
+- somente o `DevOps` publica `Deploy` → branch de producao e promove RC congelada → branch de homologacao / `In Review`; para o DevOps, `Deploy` vem antes de `Working`
 - agents nao fecham tasks por conta propria fora do rito de colunas do board; `closed` formal segue governanca humana quando aplicavel
 
 ### Validadores ativos; GitHub Actions nao decide gate
 
-- `QA` e `Security` recebem a task do plugin Paperclip pela label de estágio, aplicam labels e participam do gate.
+- `QA` e `Security` recebem a task do plugin GitHub do orquestrador pela label de estágio, aplicam labels e participam do gate.
 - `Design/UX` captura sozinho tasks publicadas e aplicam labels, sem gate.
 - GitHub Actions, checks de PR e workflows não aprovam, reprovam, bloqueiam nem
   substituem decisao de QA/Design-UX/Security.
-- A decisao de cada validador e local no workspace Paperclip, com evidencia
+- A decisao de cada validador e local no workspace do orquestrador, com evidencia
   adequada ao escopo (codigo, tela real no browser, checklist do papel).
 
 ## Fronteira do CTO
@@ -205,7 +213,7 @@ O CTO nao deve substituir a execucao normal de `Developer`, `Security`, `DevOps`
 ou `Sysadmin` quando a trilha ja pertence claramente a um desses agents.
 
 Quando `Security` aceitar e o CTO revalidar a entrega com testes locais,
-a trilha de `staging`/`master` pertence ao `DevOps`, conforme
+a trilha de homologacao/producao pertence ao `DevOps`, conforme
 `agents/skills/controleonline/shared-github-github-flow/SKILL.md` e
 `agents/skills/controleonline/shared-github-master-publication/SKILL.md`.
 
@@ -227,18 +235,18 @@ P4 e P6 sao a fila do Developer autonomo: ele pega sozinho exatamente uma issue 
 
 ## Mode de Acao do Agent (Full Pipeline / CTO)
 
-Quando a automacao unificada (`Controle Online - Full Pipeline`) for executada, ela deve seguir **estritamente** a ordem de prioridade abaixo.
+Quando a automacao unificada (`Full Pipeline`) for executada, ela deve seguir **estritamente** a ordem de prioridade abaixo.
 O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 
 ### Ordem de prioridade
 
 1. **P1 DevOps**
-   - Se existir RC homologada cujas tasks estejam em `Deploy`, promover exatamente essa RC congelada para `master`
-   - Senao, montar RC técnica de 1 a 5 tasks com o par aceito (`qa`+`security`), congelar manifesto e promover o snapshot para `staging` + `In Review`
+   - Se existir RC homologada cujas tasks estejam em `Deploy`, promover exatamente essa RC congelada para a branch de producao
+   - Senao, montar RC técnica de 1 a 5 tasks com o par aceito (`qa`+`security`), congelar manifesto e promover o snapshot para a branch de homologacao + `In Review`
    - `Deploy` autoriza a publicação da composição já homologada; não autoriza recompor SHAs
    - RC é artefato técnico, nunca task/issue agregadora
 2. **P2 Hotfix**
-   - Validar ou promover task `hotfix` ja implementada (Security / DevOps → staging)
+   - Validar ou promover task `hotfix` ja implementada (Security / DevOps → homologacao)
    - Implementacao de hotfix e P6 Developer, nao P2
 3. **P3 Documentacao e fechamento**
    - `Technical Documenter` e `Tutorial Assistant` sao autonomos: pegam o que esta em producao com `agent:design-ux:accepted`, criam a propria task de execucao e documentam sem depender do CTO
@@ -254,7 +262,7 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
    - Design/UX nao entram aqui: revisam depois da publicacao, sem bloquear
 6. **P6 Developer — novos desenvolvimentos**
    - O proprio Developer pega exatamente uma issue elegivel, uma por vez
-   - Branch `task-{id}` a partir de `master`, merge em `dev`, label `agent:developer` → `agent:qa`
+   - Branch da task a partir da branch de producao, merge na branch de integracao, label `agent:developer` → `agent:qa`
 7. **P7 Higiene residual + board**
    - Somente com P1–P6 sem acao executavel
 
@@ -277,16 +285,16 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 `CEO` → `CTO` (produto/TI: Developer, QA, Security, DevOps, SysAdmin,
 Design/UX, documentadores) e `CEO` → `CMO` → `Gerente de Marketing` →
 `Analista de Marketing`. Marketing **nao** fica abaixo de TI/CTO
-(ControleOnline/agents-mcp#356). Regras de revisor/monitor/aprovador por cadeia:
+(agents-mcp#356). Regras de revisor/monitor/aprovador por cadeia:
 `agents/skills/controleonline/shared-operations-task-governance/SKILL.md`.
 
 ## Design-first (antes do Developer) — 2026-12-11
 
 Toda task com tela/fluxo **inicia por Design/UX** (agente unico
-`design-ux`, ControleOnline/agents-mcp#355), antes do Developer.
+`design-ux`, agents-mcp#355), antes do Developer.
 Design/UX define telas, jornada, estados (vazio/loading/erro/sucesso),
 copy e criterios de aceite, e entrega **prototipo interativo navegavel**
-(artefato clicavel, ex. artefato Claude) com link/anexo comentado na issue.
+(artefato clicavel, ex. `naming.ai.clickable_artifact`) com link/anexo comentado na issue.
 Sem prototipo aprovado, Developer nao captura a task.
 
 Labels da fase previa (nao reusar `:accepted`, que e pos-publicacao):

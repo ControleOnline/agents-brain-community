@@ -1,6 +1,6 @@
 ---
 name: shared-operations-module-system
-description: Sistema de modulos da Controle Online — pacotes PHP e UI, agregadores, forks enxutos, dominio/tenant/tema, vitrines/depositos e regras genericas de marketplace.
+description: Sistema de modulos da empresa — pacotes PHP e UI, agregadores, forks enxutos, dominio/tenant/tema, vitrines/depositos e regras genericas de marketplace.
 ---
 
 # Sistema de modulos
@@ -11,12 +11,12 @@ afirmar estrutura; nao presuma modulo pelo nome da tela.
 
 ## Camadas
 
-- **Backend:** cada dominio e um pacote PHP `controleonline/*` em repo
+- **Backend:** cada dominio e um pacote PHP `<composer_vendor>/*` (`naming.packages.composer_vendor`) em repo
   proprio `api-platform-*` (ex.: people, products, integration, mcp).
   O agregador `api-community` compoe os pacotes; regra de negocio mora no
   pacote dono, nao no agregador.
 - **Frontend:** cada dominio e um pacote `ui-*` publicado no npm como
-  `@controleonline/ui-*`; o agregador `app-community` compoe os pacotes e
+  `<npm_scope>/ui-*` (`naming.packages.npm_scope`); o agregador `app-community` compoe os pacotes e
   aplica overlays versionados quando necessario.
 - **Servico novo** nasce como fork enxuto do agregador correspondente
   (`api-community` / `app-community`) so com os modulos necessarios:
@@ -31,11 +31,11 @@ afirmar estrutura; nao presuma modulo pelo nome da tela.
 
 ## Versoes e bump
 
-- Pacotes PHP `controleonline/*` tem **versao fixa** no `composer.json`
+- Pacotes PHP `<composer_vendor>/*` tem **versao fixa** no `composer.json`
   do `api-community`. Depois da tag do pacote, faca o bump no
   `api-community` e libere o agregador pelo fluxo de release; o deploy
   roda pelo workflow. Tag de pacote sem bump nao entrega nada.
-- Pacotes `ui-*` publicam sozinhos no npm ao mesclar na `master`
+- Pacotes `ui-*` publicam sozinhos no npm ao mesclar na branch de producao
   (ver `shared-operations-company-standards`); nao crie tag manual.
 - Ao atualizar o `ui-common` no `app-community`, atualize tambem
   `patches/bottom-navigation.json` e os demais overlays
@@ -56,7 +56,7 @@ afirmar estrutura; nao presuma modulo pelo nome da tela.
 ## IA e MCP
 
 - A IA da empresa acessa o sistema **so pelo MCP**
-  (`api.controleonline.com/mcp`, pacote `controleonline/mcp`, repo
+  (MCP do produto em `naming.services.product_mcp`: URL e pacote Composer; repo
   `api-platform-mcp`). Nada por dentro do sistema: sem acesso direto a
   banco, arquivos ou servicos internos como atalho de produto.
 - Servico novo que a IA precisa consultar expoe isso pelo MCP, com

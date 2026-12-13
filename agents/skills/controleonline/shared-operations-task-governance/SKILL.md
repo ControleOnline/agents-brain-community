@@ -1,6 +1,6 @@
 ---
 name: task-governance
-description: Configure task ownership, review, monitoring, and approval according to the ControleOnline agent hierarchy.
+description: Configure task ownership, review, monitoring, and approval according to the company agent hierarchy.
 ---
 
 # Governança de tasks
@@ -32,7 +32,7 @@ CEO
 
 Marketing **não** fica abaixo de TI/CTO: o CMO reporta ao CEO e é par do CTO.
 Design/UX segue no fluxo de produto/TI (abaixo do CTO) e consome os padrões
-de marca da cadeia de Marketing (ControleOnline/agents-mcp#355, #356).
+de marca da cadeia de Marketing (`<OWNER>/agents-mcp#355`, #356).
 
 Task de Developer é a task criada ou encaminhada para o agente cujo papel é
 `Developer`; quando houver dúvida, use o agente responsável como critério
@@ -61,8 +61,8 @@ revisor; não invente um aprovador quando a regra de aprovação não se aplicar
   `Working`), uma por vez. Ao terminar, troca `agent:developer` por
   `agent:qa`; o plugin de roteamento entrega ao QA, QA aprovado passa a Security e Security
   aprovado passa ao DevOps, sempre por label, sem passar pelo CTO.
-- **DevOps é autônomo**: age sozinho nos momentos já definidos (merge em `dev`,
-  staging, RC para `master`, release) e passa adiante ao CTO, sem esperar
+- **DevOps é autônomo**: age sozinho nos momentos já definidos (merge na branch de integração,
+  homologação, RC para a branch de produção, release) e passa adiante ao CTO, sem esperar
   ser acionado.
 - **Design/UX é autônomo e pós-publicação**: pega por labels issues
   publicadas sem `agent:design-ux:accepted`. Não bloqueiam

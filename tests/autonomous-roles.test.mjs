@@ -73,7 +73,7 @@ test('DevOps acts on its own at the defined moments and hands off', () => {
   const devops = role('devops');
   assert.match(devops, /## Autonomia/);
   assert.match(devops, /sem esperar\s+ser acionado pelo CTO/);
-  for (const moment of [/Merge em `dev`/, /\| Staging \|/, /RC para `master`/, /\| Release \|/]) {
+  for (const moment of [/Merge na integracao/, /\| Homologacao \|/, /RC para producao/, /\| Release \|/]) {
     assert.match(devops, moment);
   }
 });

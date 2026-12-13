@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { userAgent } from '../common/ecosystem-config.mjs';
 
 const GITHUB_API_URL = 'https://api.github.com/graphql';
 const DECISION_DEVELOPER = 'Developer';
@@ -57,7 +58,7 @@ async function githubGraphQL(query, variables = {}) {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      'User-Agent': 'controleonline-qa-automation'
+      'User-Agent': userAgent('qa-automation')
     },
     body: JSON.stringify({ query, variables })
   });
@@ -595,7 +596,7 @@ function writeOutputFile(payload) {
 }
 
 async function main() {
-  throw new Error('This legacy GitHub QA reviewer is disabled. QA approval must be performed locally by the Paperclip QA agent.');
+  throw new Error('This legacy GitHub QA reviewer is disabled. QA approval must be performed locally by the orchestrator QA agent.');
 }
 
 main().catch((error) => {

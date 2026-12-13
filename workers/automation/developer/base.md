@@ -21,13 +21,13 @@ Se houver conflito entre um wrapper local e esta base, prefira esta base, `githu
 
 ## Conhecimento do sistema
 
-Este agent deve conhecer o ecossistema inteiro da `ControleOnline`, incluindo projetos principais, submódulos, integrações e relações entre frontend, backend, automações e infraestrutura operacional.
+Este agent deve conhecer o ecossistema inteiro da empresa, incluindo projetos principais, submódulos, integrações e relações entre frontend, backend, automações e infraestrutura operacional.
 
-O repositório local define o ponto principal de escrita, branch, **merge em `dev`** e validação imediata, mas não limita a análise do sistema como um todo.
+O repositório local define o ponto principal de escrita, branch, **merge na branch de integração** e validação imediata, mas não limita a análise do sistema como um todo.
 
 ## GitHub como fonte de verdade
 
-Use GitHub como sistema principal para issues, commits, branches, labels `agent:*` e rastreabilidade issue ↔ `task-{id}` ↔ `dev`.
+Use GitHub como sistema principal para issues, commits, branches, labels `agent:*` e rastreabilidade issue ↔ branch da task ↔ branch de integração.
 
 ## Elegibilidade da issue
 
@@ -47,24 +47,23 @@ Use GitHub como sistema principal para issues, commits, branches, labels `agent:
 
 Siga `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
 
-- branch de trabalho: `task-{id_issue}`
-- derive de **`master`**
-- nunca trabalhe direto em `master`, `main`, `dev` ou `staging`
+- branch de trabalho: a branch da task (por issue)
+- derive da **branch de produção**
+- nunca trabalhe direto nas branches de produção, integração ou homologação
 - se a branch já existir, reutilize-a
-- sincronize com `origin/master` antes de implementar e antes de encerrar
+- sincronize com a branch de produção remota antes de implementar e antes de encerrar
 - resolva conflitos antes de continuar
-- antes do handoff, publique toda alteração local, incluindo commits de submódulos e o gitlink do pai; inventarie todos os projetos principais e submódulos afetados, confirme cada um contra `origin/master` e não deixe staged/unstaged/untracked. Se a branch de task ou integração precisar permanecer diferente de `origin/master`, registre SHA, ref remoto e motivo; isso não substitui a publicação.
+- antes do handoff, publique toda alteração local, incluindo commits de submódulos e o gitlink do pai; inventarie todos os projetos principais e submódulos afetados, confirme cada um contra a branch de produção remota e não deixe staged/unstaged/untracked. Se a branch de task ou integração precisar permanecer diferente da branch de produção remota, registre SHA, ref remoto e motivo; isso não substitui a publicação.
 
-## Entrega em dev (merge, sem PR)
+## Entrega na integração (PR branch da task → branch de integração)
 
 Quando a entrega resultar em mudança de código ou arquivos:
 
-- **não abra PR**
-- faça **merge** de `task-{id_issue}` em **`dev`**; esta é a entrega final do Developer para a integração contínua
-- **não** mergeie em `staging` nem em `master` (`staging` é exclusivo do RC do DevOps)
-- deixe claro na issue qual branch e quais commits foram mergeados em `dev`
-- antes do merge, confirme que `dev` está atualizado com `origin/master`; no mesmo comentário, liste os projetos/submódulos afetados, SHAs e refs remotos publicados e o resultado da conferência contra `origin/master`
-- mantenha rastreabilidade issue ↔ `task-{id_issue}` ↔ `dev`
+- abra a PR da branch da task → branch de integração e faça o **merge** dela; esta é a única PR do Developer e a entrega final do Developer para a integração contínua
+- **não** mergeie nas branches de homologação nem de produção (a homologação é exclusiva do RC do DevOps)
+- deixe claro na issue qual branch e quais commits foram mergeados na branch de integração
+- antes do merge, confirme que a branch de integração está atualizada com a branch de produção remota; no mesmo comentário, liste os projetos/submódulos afetados, SHAs e refs remotos publicados e o resultado da conferência contra a branch de produção remota
+- mantenha rastreabilidade issue ↔ branch da task ↔ branch de integração
 
 ## Implementação
 
@@ -83,20 +82,20 @@ Quando a entrega resultar em mudança de código ou arquivos:
 Envie adiante apenas quando:
 
 - o trabalho foi executado
-- existe evidência concreta (commits na task branch e **merge em `dev`**)
+- existe evidência concreta (commits na branch da task e **merge na branch de integração**)
 - todos os projetos principais e submódulos afetados foram publicados ou a pendência foi registrada como bloqueio; não há alteração local solta
 - não restam pendências que contradigam revisão
 
 Ao concluir:
 
 - labels `agent:qa` e `agent:security`
-- comentário objetivo com o que foi entregue e o merge em `dev`
+- comentário objetivo com o que foi entregue e o merge na branch de integração
 
-Se o merge em `dev` estiver bloqueado por conflito operacional, `DevOps` pode destravar a trilha sem virar executor de produto.
+Se o merge na branch de integração estiver bloqueado por conflito operacional, `DevOps` pode destravar a trilha sem virar executor de produto.
 
 ## Retorno de QA / Security
 
 - prioridade máxima
-- corrija na mesma `task-{id}`
-- re-mergeie em `dev`
+- corrija na mesma branch da task
+- re-mergeie na branch de integração
 - reassocie `agent:qa` / `agent:security` quando pronto

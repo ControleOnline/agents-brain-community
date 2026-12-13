@@ -66,6 +66,26 @@
     }
   },
 
+
+  "naming": {
+    "description": "Nomes concretos do ecossistema (empresa, orquestrador, provedores de IA, servicos). Os textos canonicos citam o papel ou a chave daqui; nomes de branch nao entram nos textos.",
+    "company": { "name": "", "github_org": "", "site_url": "", "developer_chat_url": "", "funding_github": "" },
+    "orchestrator": { "name": "", "fork_repository": "", "github_plugin": "", "mcp_url": "", "oauth_token_url": "", "upstream_repository": "", "company_prefix": "" },
+    "ai": { "primary_provider": "", "primary_cli": "", "primary_settings_file": "", "browser_extension": "", "external_mcp_connector": "", "clickable_artifact": "", "free_providers": [] },
+    "services": {
+      "credentials_vault": { "name": "", "url": "" },
+      "monitor": { "name": "", "host": "" },
+      "internal_wiki_host": "",
+      "shared_services_host": "",
+      "product_mcp": { "url": "", "composer_package": "" },
+      "staging_app_url": "",
+      "code_quality_base_url": "",
+      "all_staff_email": "",
+      "system_sender_email": ""
+    },
+    "packages": { "composer_vendor": "", "npm_scope": "" }
+  },
+
   "runners": {
     "defaults": {
       "QA_TARGET_STATUS": "",

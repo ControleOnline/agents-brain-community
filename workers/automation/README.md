@@ -1,6 +1,6 @@
 # Automation
 
-Esta pasta concentra a fonte canônica das regras-base usadas pelos custom agents do ecossistema `ControleOnline`.
+Esta pasta concentra a fonte canônica das regras-base usadas pelos custom agents do ecossistema.
 
 ## Objetivo
 
@@ -26,7 +26,7 @@ Esse arquivo central do tipo, por sua vez, usa esta pasta `workers/automation/` 
 
 ## Relação com `workers/automate/`
 
-`workers/automation/` centraliza prompts e regras-base para agents do GitHub Paperclip.
+`workers/automation/` centraliza prompts e regras-base para agents do orquestrador.
 
 `workers/automate/` continua sendo a base executável dos runners, workflows e políticas operacionais já usadas no GitHub Actions.
 

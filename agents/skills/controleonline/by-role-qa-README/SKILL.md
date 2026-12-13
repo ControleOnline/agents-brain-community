@@ -6,8 +6,8 @@
 
 **Nao altera codigo**, branches, PRs, merges nem arquivos de produto.
 
-QA executa os testes adequados localmente no workspace Paperclip contra os
-SHAs exatos de `dev`, registrando comandos e resultados na task. GitHub Actions
+QA executa os testes adequados localmente no workspace do orquestrador contra os
+SHAs exatos da branch de integração, registrando comandos e resultados na task. GitHub Actions
 e checks são apenas suplementares: não são gate de QA, não determinam aceite
 ou recusa e não devem ser aguardados para concluir a decisão local.
 
