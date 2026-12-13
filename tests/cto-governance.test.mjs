@@ -207,3 +207,29 @@ test('CTO keeps the board moving on its own and records permanent knowledge in a
   const baseline = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md', 'utf8');
   assert.match(baseline, /shared-operations-company-standards/);
 });
+
+test('cto paperclip governance checklist registers the six owner rules (#332)', () => {
+  const ops = fs.readFileSync(
+    'agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md',
+    'utf8',
+  );
+  const section = ops.split('## Autonomia: checklist de governanca do Paperclip')[1];
+  assert.ok(section, 'checklist section must exist');
+  const items = section.match(/^- \[ \] \*\*\d\./gm) ?? [];
+  assert.equal(items.length, 6);
+  assert.match(section, /nao cria task manual no Paperclip como rotina/i);
+  assert.match(section, /Unica excecao:\*\* task especifica que o dono aprovar/i);
+  assert.match(section, /todos os repositorios da org automaticamente/i);
+  assert.match(section, /`Backlog` e `Blocked` sao intocados/);
+  assert.match(section, /maxConcurrentRuns: 1/);
+  assert.match(section, /Documentadores nao sao prioridade/i);
+  assert.match(section, /primeiro para\s+`agents\/roles\/<papel>\/agent\.md`/);
+  assert.match(section, /so a chave, sem texto junto/i);
+  assert.doesNotMatch(ops, /@controleonline\.com/, 'no personal account address in public repo');
+  assert.match(ctoAgent, /Governanca do orquestrador:\*\* passe o checklist unico/);
+  assert.equal(
+    (ops.match(/nao cria task manual/gi) ?? []).length,
+    1,
+    'manual-task rule must appear only once',
+  );
+});

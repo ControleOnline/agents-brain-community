@@ -69,16 +69,17 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando,
-  **exceto Developer, DevOps e SysAdmin, que sao so Claude sem reserva**: neles,
-  esperar cota e o comportamento correto e nao se configura `modelFallback`.
-  Nos demais, configure `runtime_config.modelFallback` com IAs **diferentes** da principal
-  (Gemini Flash, Flash-Lite, OpenRouter `:free`, gpt-oss/Groq). Valor
+  **exceto os `no_fallback_roles` de `agent_models` da configuracao, que usam um so provedor
+  sem reserva**: neles, esperar cota e o comportamento correto e nao se configura
+  `modelFallback`. Nos demais, configure `runtime_config.modelFallback` com IAs
+  **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
+  gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
-- **Limite da conta Claude** (5 h) tambem para o modo autonomo: nao insista,
+- **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
 - **Agentes pausados ou em `error`:** reative com
-  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (adapter
-  pago fora da regra → IA gratuita; erro de startup → issue no fork).
+  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
+  fora de `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no fork).
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
@@ -99,50 +100,62 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
-- Claude so nos agentes definidos no papel CTO; demais em contas gratuitas,
-  todos com reservas.
+- Modelo e reservas de cada agente: `agent_models` do
+  `config/ecosystem.config.json`.
 
 ## Encerramento da rodada
 
 Cada mutacao termina com readback (API, CLI, logs ou banco). O que depender do
 dono vai para o relatorio, um bloqueio por vez.
 
-## Autonomia: entrada, concorrencia e cota
+## Autonomia: checklist de governanca do orquestrador
 
-- O orquestrador roda sozinho. Entrada de trabalho so por plugins; o CTO
-  nao cria task manual como rotina, nao cria rotinas e nao usa scripts
-  paralelos. Correcao e no fork/plugin/configuracao, para ele fazer
-  tudo sozinho; agente que resolve mal recebe instrucao melhor no
-  `agents-mcp`, nao trabalho feito por ele.
-- O plugin de issues importa de **todos os repositorios da org
-  automaticamente**, sem lista manual de repositorios: repo novo entra
-  sozinho. Issue aberta fora do Project, com label de roteamento
-  (`agent:<papel>`), e associada ao Project ja em `Ready` e importada
-  no mesmo ciclo. Issue ja no Project nunca e movida por isso;
-  `Backlog` e `Blocked` sao intocados.
-- **Uma task por agente por vez** (`maxConcurrentRuns: 1` e
-  `maxActiveIssues: 1`); agentes diferentes trabalham em paralelo.
-  Emergencia e so se abrir mais de uma para o mesmo agente: parar o
-  excesso rapido, fazer a correcao completa de governanca para agir
-  sozinho e retomar o fluxo normal. Abrir muitas tasks gasta o credito
-  e nao termina nenhuma.
-- **Cota excedida tem freio sem pausar o agente:** parar o loop de
-  retry, parar de parecer `running`, nao abrir a proxima task nem
-  acumular `in_progress`, esperar a cota voltar ou a reserva assumir e
-  retomar o fluxo normal. Nenhum agente fica pausado; documentadores
-  em IA gratuita nao sao prioridade quando a cota acaba.
-- So o Claude e pago, nos agentes definidos pelo dono. Developer, DevOps e
-  SysAdmin sao so Claude (`claude_local`, **modelo Haiku**
-  `claude-haiku-4-5` explicito em `adapterConfig.model`; modelo vazio/nulo
-  cai no Opus e queima a cota de 5 h — Opus nunca e o padrao na
-  ControleOnline), sem
-  `modelFallback`:
-  na cota esperam o retry sem trocar de IA. Os demais e as reservas deles usam
-  contas gratuitas, com `modelFallback` de IAs diferentes da principal.
-  **Tudo que for Claude na ControleOnline e Haiku** (`claude-haiku-4-5`
-  explicito): principal, reserva Claude, primary restaurado do
-  `modelFallbackState` e Claude CLI no servidor; outras IAs como estao.
-- Task normal segue a fila do GitHub/Paperclip por prioridade, sem
+Checklist unico do CTO. Toda instancia de
+CTO — interativa, autonoma ou em qualquer canal — confere o orquestrador por
+estes itens, na mesma ordem. Cada item e verificavel por API/painel.
+
+- [ ] **1. orquestrador roda sozinho.** Entrada de trabalho so por plugins; o
+  CTO nao cria task manual no orquestrador como rotina, nao cria rotinas e nao
+  usa scripts paralelos. Correcao e no fork/plugin/configuracao, para ele
+  fazer tudo sozinho. **Unica excecao:** task especifica que o dono aprovar
+  explicitamente para entrada manual (registrar a aprovacao na issue); depois
+  dela, as tasks voltam a entrar sozinhas. Verifique: tasks novas do periodo
+  tem origem no plugin, salvo as aprovadas.
+- [ ] **2. Plugin cobre todos os repositorios da org.** O plugin de issues
+  importa de **todos os repositorios da org automaticamente**, sem lista
+  manual de repositorios: repo novo entra sozinho. Issue aberta fora do
+  Project, com label de roteamento (`agent:<papel>`), e associada ao Project
+  ja em `Ready` e importada no mesmo ciclo. Issue ja no Project nunca e movida
+  por isso; `Backlog` e `Blocked` sao intocados. Verifique: configuracao do
+  plugin sem lista de repositorios e health sem repo ignorado.
+- [ ] **3. Uma task por agente por vez** (`maxConcurrentRuns: 1` e
+  `maxActiveIssues: 1`); agentes diferentes trabalham em paralelo. Emergencia
+  e so se abrir mais de uma para o mesmo agente: parar o excesso rapido, fazer
+  a correcao completa de governanca para agir sozinho e retomar o fluxo
+  normal. Abrir muitas tasks gasta o credito e nao termina nenhuma.
+  Verifique: nenhum agente com mais de uma task `in_progress`.
+- [ ] **4. Cota excedida tem freio sem pausar o agente:** parar o loop de
+  retry, parar de parecer `running`, nao abrir a proxima task nem acumular
+  `in_progress`, esperar a cota voltar ou a reserva assumir e retomar o fluxo
+  normal. Nenhum agente fica pausado. **Documentadores nao sao prioridade:**
+  podem ficar em IA gratuita; erro de cota de documentador nao e urgente e se resolve quando a cota volta.
+- [ ] **5. Checagem de governanca e do CTO, no `agents-mcp`.** Toda instrucao
+  do dono sobre como checar/operar o orquestrador vira item deste checklist (ou do
+  papel `agents/roles/cto/agent.md`), nunca so memoria de uma instancia.
+  Correcao de comportamento de agente vai primeiro para
+  `agents/roles/<papel>/agent.md` (ou skill dele) e so depois para o
+  orquestrador — nunca ajuste pontual so no orquestrador. Agente que resolve mal
+  recebe instrucao melhor, nao trabalho feito por ele.
+- [ ] **6. Comunicacao com o dono.** Chave/codigo para ele colar vai em
+  mensagem propria, **so a chave, sem texto junto**. Contas da organizacao
+  usam sempre a conta corporativa do dono, resolvida da memoria/ambiente da
+  instancia (nao escrever o endereco neste repositorio publico).
+- Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
+  `adapterConfig.model`). Os `no_fallback_roles` ficam sem `modelFallback` e,
+  na cota, esperam o retry sem trocar de IA. A cota do provedor principal e
+  compartilhada: com o modelo padrao em todos, esperar cota e esperado, e as reservas
+  cobrem os papeis que as tem.
+- Task normal segue a fila do GitHub/orquestrador por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas a CLI do provedor
   principal de IA no servidor, uma task por vez, sem abrir concorrencia no
