@@ -16,8 +16,8 @@ on:
           - 'false'
           - 'true'
 
-# PAUSA CTO ControleOnline/agents-mcp#201 (2026-08-29)
-# Reativacao pontual autorizada pelo mantenedor em ControleOnline/agents-mcp#201.
+# PAUSA CTO agents-mcp#201 (2026-08-29)
+# Reativacao pontual autorizada pelo mantenedor em agents-mcp#201.
 # O push abaixo executa somente a requisicao versionada do GitHub Manager e sera removido apos a verificacao.
   push:
     branches:
@@ -50,7 +50,7 @@ jobs:
           OPERATIONS_JSON: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.operations_json || '' }}
           OPERATIONS_FILE: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !github.event.inputs.operations_json)) && 'workers/automate/requests/github-manager.json' || '' }}
           GITHUB_MANAGER_ALLOWED_LOGINS: luizkim,github-copilot[bot],copilot-swe-agent,copilot
-          GITHUB_MANAGER_PROJECT_ORG: ControleOnline
+          GITHUB_MANAGER_PROJECT_ORG: ${{ github.repository_owner }}
           GITHUB_MANAGER_PROJECT_NUMBER: 1
           GITHUB_MANAGER_WORK_STATUSES: Ready,Working
           GITHUB_MANAGER_IN_REVIEW_STATUSES: In Review

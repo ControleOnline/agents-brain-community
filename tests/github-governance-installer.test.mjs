@@ -6,7 +6,8 @@ const source = fs.readFileSync('workers/automate/scripts/apply-github-governance
 const workflow = fs.readFileSync('.github/workflows/apply-github-governance.yml', 'utf8');
 
 test('governance installer is fail-closed and organization scoped', () => {
-  assert.match(source, /ControleOnline/);
+  assert.match(source, /GOVERNANCE_ORG \|\| defaultOwner\(\)/);
+  assert.match(source, /\^\$\{ORG_PATTERN\}/);
   assert.match(source, /WORKING_LIMIT = 5/);
   assert.match(source, /refs\/heads\/dev/);
   assert.match(source, /refs\/heads\/staging/);

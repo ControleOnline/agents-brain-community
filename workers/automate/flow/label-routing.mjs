@@ -1,4 +1,4 @@
-// Stage labels routed by the Paperclip GitHub plugin (ControleOnline/agents-mcp#307).
+// Stage labels routed by the orchestrator GitHub plugin (agents-mcp#307).
 // Canonical rules: agents/skills/controleonline/shared-github-label-routing/SKILL.md
 
 export const STAGE_LABELS = {
@@ -45,9 +45,9 @@ export const NEXT_STAGE = {
   // Single Design/UX agent (agents-mcp#355): post-publication rejection goes to the Developer.
   'design-ux': { rejected: STAGE_LABELS.developer },
   // Documentation finished: decision label only. The plugin wakes the Manager once the
-  // task is also in production (ControleOnline/paperclip#162), not this transition.
+  // task is also in production (orchestrator fork issue #162), not this transition.
   'technical-documenter': { done: null },
-  // Manager closure (ControleOnline/agents-mcp#369): both outcomes are terminal for the
+  // Manager closure (agents-mcp#369): both outcomes are terminal for the
   // intermediate flow. No rework → finished (issue closed); rework → improvement report.
   manager: { finished: null, 'improvement-suggested': null },
 };

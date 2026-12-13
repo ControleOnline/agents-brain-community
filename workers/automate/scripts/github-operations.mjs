@@ -6,6 +6,7 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
+import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const REST_URL = 'https://api.github.com';
@@ -71,7 +72,7 @@ async function githubGraphQL(query, variables = {}) {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${auth}`,
-            'User-Agent': 'controleonline-github-manager',
+            'User-Agent': userAgent('github-manager'),
           },
           body: JSON.stringify({ query, variables }),
         });
@@ -116,7 +117,7 @@ async function githubRest(path, options = {}) {
             Authorization: `Bearer ${auth}`,
             'X-GitHub-Api-Version': '2022-11-28',
             'Content-Type': 'application/json',
-            'User-Agent': 'controleonline-github-manager',
+            'User-Agent': userAgent('github-manager'),
             ...(options.headers || {}),
           },
         });
@@ -867,7 +868,7 @@ function serializeAuditIssue(item) {
 }
 
 async function runManagerAudit(explicitDryRun = null) {
-  const org = env('GITHUB_MANAGER_PROJECT_ORG', 'ControleOnline');
+  const org = env('GITHUB_MANAGER_PROJECT_ORG', defaultOwner());
   const projectNumber = Number(env('GITHUB_MANAGER_PROJECT_NUMBER', '1'));
   const dryRun =
     explicitDryRun === null

@@ -4,8 +4,8 @@
  * entrega completa (agents-mcp#318).
  *
  * Usage (or `npm run delivery-audit -- <options>`):
- *   node workers/automate/scripts/complete-delivery-audit.mjs --repo ControleOnline/agents-mcp
- *   node workers/automate/scripts/complete-delivery-audit.mjs --repo ControleOnline/app-community --format json
+ *   node workers/automate/scripts/complete-delivery-audit.mjs --repo <OWNER>/agents-mcp
+ *   node workers/automate/scripts/complete-delivery-audit.mjs --repo <OWNER>/app-community --format json
  *
  * Never mutates GitHub. Uses the authenticated `gh` CLI.
  */
