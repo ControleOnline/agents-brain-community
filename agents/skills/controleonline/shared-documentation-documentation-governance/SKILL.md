@@ -39,25 +39,27 @@ para comecar e nao dependem de task criada por terceiros.
    reutiliza a task aberta se ja existir para a mesma origem).
 3. **Documenta** seguindo a skill do papel e
    `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`.
-4. **Envia para revisao do CTO** ao concluir: publica, comenta na issue de
-   origem com os links, aplica `agent:<papel>:done`, remove `agent:<papel>` e
-   encaminha a task de execucao ao CTO para revisao, com o checklist de
-   entrega preenchido.
+4. **Conclui a documentacao** ao terminar: comenta na issue de origem com os links
+   e o checklist de entrega preenchido, e troca `agent:technical-documenter` por
+   `agent:technical-documenter:done` na mesma chamada. **Nao** envia a task ao CTO.
+   O plugin acorda o Manager para o fechamento quando a task também está em producao
+   (`agent:devops:production`).
 
-## Revisao do CTO
+## Fechamento pelo Manager
 
-O CTO **nao inicia** documentacao e nao cria tasks documentais; ele
-**revisa** as tasks que os documentadores encaminham.
+O CTO **nao** revisa documentacao no dia a dia e nao cria tasks documentais. O
+fechamento e do **Manager** (`agent:manager`), que lê os comentarios da issue e
+decide (ver `shared-github-label-routing`, secao **Fechamento**):
 
-- **Aprova:** checklist de `shared-documentation-rich-layout` atendido e
-  paginas conferidas no destino → registra a aprovacao na task e a encerra.
-- **Devolve:** comenta na task e na issue de origem o que corrigir (objetivo,
-  com pagina/secao), remove `agent:<papel>:done`, recoloca `agent:<papel>` e
-  devolve a task ao documentador. A devolucao tem precedencia na proxima
-  rodada do documentador.
-- A revisao nao reescreve a pagina no lugar do documentador, salvo dado
-  sensivel exposto, que o CTO remove na hora.
-- A revisao documental nao bloqueia `Done` nem publicacao de produto.
+- **Sem retrabalho relevante:** `agent:manager:finished` e a issue e fechada.
+- **Com retrabalho:** `agent:manager:improvement-suggested` com relatorio de melhoria
+  em ingles na propria issue; a issue fica aberta até a rotina mensal do CTO.
+
+- O Manager nao reescreve a pagina nem devolve a task ao documentador; a melhoria
+  entra no relatorio.
+- Dado sensivel exposto em pagina é removido pelo documentador ou pelo dono, nunca
+  por publicacao da melhoria.
+- O fechamento documental nao bloqueia `Done` nem publicacao de produto.
 
 ## Technical Documenter
 
@@ -104,4 +106,4 @@ Para **nao furar** a documentacao no caminho ate `Done`/`master`:
 1. **DevOps** (publish `staging`→`master`): ao mover filhas de produto para `Done`, se ainda nao houver `:done` documental, **aplica** `agent:technical-documenter` e/ou `agent:tutorial-assistant` (solicitacao). Nunca inventa `:done`. Ver `master-publication.md`.
 2. **CTO** (P7 higiene): `Done`/`closed` sem o par `agent:qa:accepted` + `agent:security:accepted` → reabre; com o par, aplica labels de solicitacao documental ausentes. Design/UX nao sao gate de `Done`. Ver `agents/roles/cto/agent.md` e checklist do README do CTO.
 3. Documentadores processam a fila por `agent:<papel>` (ou `closed` sem `:done`) conforme `issue-queue-discovery.md`, alem da varredura autonoma de producao (secao **Autonomia dos documentadores**), sempre com o pre-requisito `agent:design-ux:accepted`.
-4. Ao concluir, a task de execucao segue para a **Revisao do CTO**.
+4. Ao concluir, a task de execucao segue para o **fechamento pelo Manager** (`agent:manager`).

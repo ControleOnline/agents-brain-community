@@ -180,15 +180,14 @@ test('cto repairs Working overflow before doing more work', () => {
   assert.match(ctoAgent, /createdAt.*crescente/is);
 });
 
-test('Manager role is merged into CTO (#286)', () => {
-  assert.equal(fs.existsSync('agents/roles/manager'), false);
-  assert.equal(fs.existsSync('agents/skills/controleonline/by-role-manager-README'), false);
+test('Manager is a separate closure role outside the intermediate flow (#369, supersedes #286)', () => {
+  assert.equal(fs.existsSync('agents/roles/manager/agent.md'), true);
   assert.match(ctoAgent, /Coordenacao da esteira de entrega/);
   assert.match(ctoAgent, /`Developer` → `QA` →\s+`Security`/);
-  assert.match(ctoAgent, /Prioridade 3 - Revisao de documentacao/);
+  assert.match(ctoAgent, /Prioridade 3 - Documentacao e fechamento pelo Manager/);
   assert.match(ctoAgent, /Excecao `agents-mcp`: o CTO pode editar/);
-  assert.doesNotMatch(ctoAgent, /\bManager\b/);
-  assert.doesNotMatch(ctoSkill, /\bManager\b/);
+  assert.doesNotMatch(ctoAgent, /CTO (aprova|revisa|devolve) (a )?(documenta|task documental)/i);
+  assert.match(ctoSkill, /Rotina mensal de fechamento/);
 });
 
 test('CTO keeps the board moving on its own and records permanent knowledge in agents-mcp', () => {

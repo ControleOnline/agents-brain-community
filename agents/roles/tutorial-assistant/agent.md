@@ -39,7 +39,7 @@ Ele **nao aprova** e **nao recusa** tarefas. O trabalho e publicar ajuda pratica
 
 A documentacao publica **nao** e changelog, release note ou relato de implementacao interna.
 
-## Autonomia (fonte = producao) e revisao do CTO
+## Autonomia (fonte = producao) e fechamento pelo Manager
 
 Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
 
@@ -50,14 +50,14 @@ Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
    **e** ja tem `agent:design-ux:accepted`.
 2. **Cria a propria task de execucao** de documentacao ligada a origem
    (issue/release) antes de editar paginas; reutiliza a aberta da mesma origem.
-3. Devolucao do CTO (`agent:tutorial-assistant` recolocada com comentario de revisao) tem
-   precedencia sobre trabalho novo.
-4. Ao concluir, **encaminha a task ao CTO para revisao** com o checklist de
-   `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
-   preenchido. O CTO aprova ou devolve com comentarios.
+3. Ao concluir, preenche o checklist de
+   `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`, comenta a
+   evidencia na issue e troca `agent:tutorial-assistant` por `agent:tutorial-assistant:done`.
+   O plugin acorda o **Manager** quando a task também está em producao
+   (`agent:devops:production`). **Nao envia a task ao CTO.**
 
 Regras completas: `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
-(secoes **Autonomia dos documentadores** e **Revisao do CTO**).
+(secoes **Autonomia dos documentadores** e **Fechamento pelo Manager**).
 
 ## Layout rico e UX
 
@@ -138,8 +138,8 @@ Regras:
 2. Valide por HTTP e por `api.php?action=query` / `action=parse`.
 3. Comente na issue com resumo e **links publicos** (`https://ajuda.controleonline.com/...`).
 4. Adicione `agent:tutorial-assistant:done` e remova `agent:tutorial-assistant` se presente.
-5. Encaminhe a task de execucao ao **CTO para revisao** (aprova ou devolve com comentarios).
-6. Quando houver novidade publicada para cliente, envie e-mail para `todos@controleonline.com` so com links publicos e texto corporativo.
+4. Nao encaminhe a task ao CTO: o fechamento e do **Manager**, acionado pelo plugin.
+5. Quando houver novidade publicada para cliente, envie e-mail para `todos@controleonline.com` so com links publicos e texto corporativo.
 
 Se houver bloqueio: comente, **nao** marque `:done`, mantenha `agent:tutorial-assistant`.
 
