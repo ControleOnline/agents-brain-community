@@ -12,7 +12,7 @@ GitHub, via label**. O plugin de sincronia do Paperclip
 Paperclip ao agente certo, reabrindo-a e acordando-o.
 
 - O roteamento **não** passa pelo Manager/CTO.
-- O roteamento **não** usa a coluna Status do Project #1 nem assignee.
+- O roteamento **não** usa a coluna Status do Project #1 nem assignee, **exceto** as colunas de deploy: `Deploy HLG` aciona o DevOps para staging e `Deploy` aciona o DevOps para produção (abaixo).
 - Nenhum agente cria "task de entrega para o CTO" só para que alguém encaminhe.
 - Só o plugin troca o responsável da task no Paperclip.
 
@@ -58,6 +58,7 @@ url key do agente:
 | Security | aprovado | `agent:security` | `agent:security:accepted` + `agent:devops` | DevOps |
 | Security | recusado | `agent:security` | `agent:security:rejected` + `agent:developer` | Developer |
 | Developer | correção de recusa entregue | `agent:developer`, decisões da entrega anterior | `agent:qa` | QA |
+| humano/board | move task aprovada para `Deploy HLG` | — | — (a coluna é o gatilho) | DevOps (RC → `staging`) |
 | DevOps | RC congelada publicada em `staging` | `agent:devops` | — (task fica em `In Review` para o humano) | — |
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
 | DevOps | delta publicado em `master` | `agent:devops` | — (pré-publicação encerrada) | — |
@@ -115,5 +116,11 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
 - `routing.reviewerAgent`: **vazio**. Um reviewer (por exemplo `Manager`/`CTO`)
   vira estágio de revisão de toda task importada e faz a task voltar ao CTO ao
   final de cada etapa — exatamente o gargalo que este fluxo remove;
-- `routing.rules`: `project_column Deploy → DevOps` continua válida para a
-  autorização humana de publicação.
+- `routing.rules`: `project_column Deploy HLG → DevOps` (staging) e
+  `project_column Deploy → DevOps` (produção, autorização humana);
+- `reopenStatuses`: `Deploy HLG` e `Deploy`; `project.columns` inclui
+  `Deploy HLG`, para task ainda sem link importar direto para o DevOps;
+- regra de coluna de status reopen vence label de estágio antiga: mover para
+  `Deploy HLG`/`Deploy` ativa/reabre a task e acorda o DevOps mesmo se a label
+  ainda for de outro papel, e task já parada na coluna dispara quando a regra
+  entra na configuração, sem duplicar em sync repetido.

@@ -18,7 +18,7 @@ adiante, sem esperar ser acionado pelo CTO.
 | Momento | Gatilho | Acao do DevOps | Passa para |
 | --- | --- | --- | --- |
 | Merge em `dev` | task mergeada em `dev` | confere o alinhamento de `dev` e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
-| Staging | label `agent:devops` + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → `staging`; remove `agent:devops` | humano (`In Review`, homologacao) |
+| Staging | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → `staging`; remove `agent:devops` | humano (`In Review`, homologacao) |
 | RC para `master` | tasks da RC homologada em `Deploy` | mesma RC congelada → `master` | CTO (decide `Done`) |
 | Release | RC mergeada em `master` | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
@@ -28,7 +28,7 @@ Design/UX nao sao gate de nenhum desses momentos.
 
 No CTO, DevOps e **P1**. Hotfix e **P2**.
 
-1. **RC/staging primeiro:** com tasks que tenham `agent:devops` + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin a partir da label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce do master atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para staging ate `origin/staging` coincidir com o tip da RC**. Nao mergeie `dev` inteiro em staging. Nao declare RC concluida so com a branch `rc/*`.
+1. **RC/staging primeiro:** com tasks em `Deploy HLG` ou com `agent:devops`, sempre + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin pela coluna `Deploy HLG` ou pela label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce do master atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para staging ate `origin/staging` coincidir com o tip da RC**. Nao mergeie `dev` inteiro em staging. Nao declare RC concluida so com a branch `rc/*`.
 2. **Master depois da homologacao:** quando as tasks daquela RC forem autorizadas em Deploy, publique **a mesma RC congelada** em master. Nao recalcule pins, nao inclua task nova e nao use staging como origem. Se qualquer SHA mudar, gere nova RC e repita a homologacao.
 
 A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: `rc/X.Y.Z-rc.N`; manifesto obrigatorio: `.release/rc-manifest.json`. Maximo de 5 tasks por RC.
@@ -44,7 +44,7 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: `rc/X.Y.Z-rc.N
 ## Captura autonoma
 
 1. RC homologada cujas tasks estejam em `Deploy` → mesma RC congelada → `master`
-2. tasks com `agent:devops` + `agent:qa:accepted` + `agent:security:accepted` ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para `staging`** → CTO move para In Review
+2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para `staging`** → CTO move para In Review
 3. RC com branch `rc/*` publicada mas `staging` divergente → **P1 urgente:** alinhar staging ao tip da RC
 4. `agent:devops` residual com acao de merge
 
