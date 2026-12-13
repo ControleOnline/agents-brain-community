@@ -24,12 +24,35 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | `<HELP_CENTER_HOST>` | `documentation.help_center_host.value` |
 | `<TEAM_EMAIL>` | `documentation.team_email.value` |
 
-## Paperclip
+## Orquestrador (`paperclip`)
 
-Os endpoints, o ID da empresa, os caminhos do servidor e as referências de
-credenciais usadas pelo CTO ficam em `paperclip`. Este bloco é versionado sem
-valores secretos; tokens, senhas e chaves permanecem no runtime ou nas
-referências autorizadas de credenciais.
+Os endpoints do orquestrador, o ID da empresa, os caminhos do servidor e as
+referências de credenciais usadas pelo CTO ficam no bloco `paperclip`. Este
+bloco é versionado sem valores secretos; tokens, senhas e chaves permanecem no
+runtime ou nas referências autorizadas de credenciais.
+
+## Nomes concretos (`naming`)
+
+Os textos do repositório (`agents/`, `AGENTS.md`, READMEs, `workers/**/*.md`)
+são genéricos e open source: não citam nomes de provedor ou modelo de IA, do
+orquestrador, da empresa, de produtos, domínios ou pessoas. Eles citam o papel
+(o orquestrador, o provedor principal de IA, a empresa) ou a chave desta
+configuração. Os nomes concretos ficam somente aqui, no bloco `naming`:
+
+| Chave | Conteúdo |
+|-------|----------|
+| `naming.company` | Nome da empresa e org GitHub |
+| `naming.orchestrator` | Nome do orquestrador, fork, plugin GitHub e endpoints MCP |
+| `naming.ai` | Provedor principal de IA, CLI, extensão de navegador, conector MCP externo e provedores gratuitos |
+| `naming.services` | Cofre de credenciais, monitor, wikis, hosts e serviço de qualidade de código |
+| `naming.packages` | Vendor Composer e escopo npm da organização |
+
+O modelo de cada agente fica em `paperclip.agent_models`.
+
+Nomes de branch não entram nos textos nem nesta configuração: os textos citam
+somente o papel da branch (branch da empresa, de integração, de homologação, de
+produção, da task, de RC). Os nomes reais ficam apenas no código e nos
+workflows que executam as operações git.
 
 ## Limite operacional
 

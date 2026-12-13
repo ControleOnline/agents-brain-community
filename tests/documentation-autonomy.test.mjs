@@ -60,9 +60,9 @@ test('combined governance: autonomous documenters send to CTO review; one task p
   assert.doesNotMatch(handoff, /Paperclip encerra a task filha/);
 });
 
-test('task branches always start from master and reach dev by PR; master only via RC', () => {
+test('task branches always start from production and reach integration by PR; production only via RC', () => {
   const flow = fs.readFileSync('agents/skills/controleonline/shared-github-github-flow/SKILL.md', 'utf8');
-  assert.match(flow, /sempre\*\* criada a partir do `master` remoto, nunca a partir de `dev`/);
-  assert.match(flow, /PR `task-\{id_issue\}` → `dev`/);
-  assert.match(flow, /rc\/X\.Y\.Z-rc\.N` a partir do `master` com `\.release\/rc-manifest\.json`/);
+  assert.match(flow, /sempre\*\* criada a partir da branch de produção remota, nunca a partir da branch de integração/);
+  assert.match(flow, /PR da branch da task → branch de integração/);
+  assert.match(flow, /branch de RC \(versão `X\.Y\.Z-rc\.N`\) a partir da branch de produção com `\.release\/rc-manifest\.json`/);
 });

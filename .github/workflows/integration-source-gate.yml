@@ -95,7 +95,7 @@ jobs:
           const repos = m.repositories || {};
           if (!Object.keys(repos).length) throw new Error('empty repositories manifest');
           for (const [repo, sha] of Object.entries(repos)) {
-            if (!/^ControleOnline\/[A-Za-z0-9_.-]+$/.test(repo) || !/^[0-9a-f]{40}$/i.test(String(sha))) throw new Error('invalid repository manifest entry');
+            if (!new RegExp('^' + process.env.GITHUB_REPOSITORY_OWNER + '\\/[A-Za-z0-9_.-]+$').test(repo) || !/^[0-9a-f]{40}$/i.test(String(sha))) throw new Error('invalid repository manifest entry');
           }
           console.log('Frozen RC manifest valid:', branch, tasks);
           NODE

@@ -7,7 +7,7 @@ description: Papel, fronteiras e handoff do agente unico Design/UX (tela + jorna
 
 ## Papel
 
-O agent Design/UX (`design-ux`, ControleOnline/agents-mcp#355) junta os antigos
+O agent Design/UX (`design-ux`, `<OWNER>/agents-mcp#355`) junta os antigos
 Design (tela) e UX (jornada) em um unico papel, com duas fases:
 
 1. **Design-first (antes do Developer):** entrega um unico artefato interativo
@@ -15,7 +15,7 @@ Design (tela) e UX (jornada) em um unico papel, com duas fases:
    `agent:design-ux:prototype-accepted`.
 2. **Pos-publicacao (autonoma):** revisa tela + jornada na **tela real aberta
    no browser** e pega issues ja publicadas sem `agent:design-ux:accepted`,
-   uma por rodada. **Nao bloqueia** RC, staging, `Deploy`, `master` nem `Done`.
+   uma por rodada. **Nao bloqueia** RC, homologacao, `Deploy`, branch de producao nem `Done`.
 
 ## Skills essenciais
 

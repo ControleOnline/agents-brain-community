@@ -34,7 +34,7 @@ operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 ## Regras de supervisao
 
 - task parada em comentario ou diagnostico, com acao segura cabivel, e falha de execucao do agent responsavel: o CTO corrige a instrucao, o handoff ou a configuracao
-- o roteamento entre agentes e feito pelo plugin Paperclip via labels de estagio (`agent:developer` → `agent:qa` → `agent:security` → `agent:devops`); o CTO nao e etapa da esteira e so corrige task parada (label ausente/duplicada, aviso do plugin) — `agents/skills/controleonline/shared-github-label-routing/SKILL.md`
+- o roteamento entre agentes e feito pelo plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) via labels de estagio (`agent:developer` → `agent:qa` → `agent:security` → `agent:devops`); o CTO nao e etapa da esteira e so corrige task parada (label ausente/duplicada, aviso do plugin) — `agents/skills/controleonline/shared-github-label-routing/SKILL.md`
 - labels `agent:*:blocked` nao sao criadas nem aplicadas por nenhum agent
 - sem delta novo (mesmos SHAs, labels, coluna e evidência), o resultado e `NEXT_ACTION` com responsavel; nunca repetir a issue
 - consumidores globais de recuperacao de backlog e schedulers nao dependem de novo push
@@ -50,14 +50,14 @@ operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 
 ## Rotina mensal de fechamento (sugestões do Manager)
 
-Rotina mensal do CTO no Paperclip. **Quem cria a rotina no Paperclip é o dono**
+Rotina mensal do CTO no orquestrador. **Quem cria a rotina no orquestrador é o dono**
 (regra "Rotinas: não crie"); o CTO só executa o texto abaixo quando ela disparar.
 
 Procedimento:
 
-1. Liste as issues abertas com `agent:manager:improvement-suggested` no repositório (somente `ControleOnline/*`).
+1. Liste as issues abertas com `agent:manager:improvement-suggested` no repositório (somente `<OWNER>/*`, org em `owner.value`).
 2. Para cada issue, leia o relatório de melhoria do Manager (em inglês) e decida:
-   aceitar e abrir task no Paperclip para o papel dono da mudança, ou registrar que não será feito, com motivo em uma linha.
+   aceitar e abrir task no orquestrador para o papel dono da mudança, ou registrar que não será feito, com motivo em uma linha.
 3. Troque `agent:manager:improvement-suggested` por `agent:cto:concluded` em uma única chamada.
 4. Encerre a issue (`state=closed`) com comentário curto em inglês: decisão + link da task criada, se houver.
 5. Não reatribua a task por essa rotina; a rotina é fechamento, não roteamento.

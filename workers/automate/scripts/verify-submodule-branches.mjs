@@ -1,7 +1,9 @@
 import { parseGitmodules } from './reset-integration-branches.mjs';
+import { defaultOwner, escapeRegExp } from '../common/ecosystem-config.mjs';
 
 const API = 'https://api.github.com';
-const OWNER = 'ControleOnline';
+const OWNER = defaultOwner();
+const OWNER_PATTERN = escapeRegExp(OWNER);
 const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
 const repository = process.env.GITHUB_REPOSITORY;
 const commitSha = process.env.GITHUB_SHA;
@@ -20,7 +22,7 @@ async function request(path) {
 }
 
 function repoFromUrl(url) {
-  const match = String(url || '').match(/(?:github\.com[:/])ControleOnline\/([A-Za-z0-9_.-]+?)(?:\.git)?$/i);
+  const match = String(url || '').match(new RegExp(`(?:github\\.com[:/])${OWNER_PATTERN}\\/([A-Za-z0-9_.-]+?)(?:\\.git)?$`, 'i'));
   return match ? `${OWNER}/${match[1]}` : null;
 }
 
@@ -50,7 +52,7 @@ async function verifyTree(repo, branch, sha, visited = new Set()) {
       throw new Error(`${repo}:${branch} submodule ${entry.path} declares branch=${module.branch || '(unset)'}.`);
     }
     const child = repoFromUrl(module.url);
-    if (!child) throw new Error(`${repo}:${branch} submodule ${entry.path} is outside ControleOnline or has an unsupported URL.`);
+    if (!child) throw new Error(`${repo}:${branch} submodule ${entry.path} is outside ${OWNER} or has an unsupported URL.`);
     const ref = await request(`/repos/${child}/git/ref/heads/${branch}`);
     if (entry.sha !== ref.object.sha) {
       throw new Error(`${repo}:${branch} gitlink ${entry.path} points to ${entry.sha}; ${child}:${branch} is ${ref.object.sha}.`);

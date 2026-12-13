@@ -1,15 +1,21 @@
 ---
 name: shared-repository-repository-standard
-description: Criar ou padronizar um repositório ControleOnline com wiki própria, submódulo docs/wiki, AGENTS.md ponte, README, FUNDING, scrutinizer, LICENSE, .gitignore e workflows no padrão da organização.
+description: Criar ou padronizar um repositório da organização com wiki própria, submódulo docs/wiki, AGENTS.md ponte, README, FUNDING, scrutinizer, LICENSE, .gitignore e workflows no padrão da organização.
 ---
 
 # Padrão de repositório
 
 ## Objetivo
 
-Todo repositório da org `ControleOnline` nasce e permanece no mesmo padrão:
+Todo repositório da org (`owner.value` em `config/ecosystem.config.json`) nasce e permanece no mesmo padrão:
 público, open source, com documentação na **wiki do próprio repositório** e
 arquivos de projeto compatíveis com os demais.
+
+Nos templates abaixo, `<OWNER>` é `owner.value` e os demais nomes concretos
+(empresa, vendor/escopo de pacotes, serviço de qualidade de código, site,
+chat e financiamento) vêm do bloco `naming` do `config/ecosystem.config.json`.
+O nome concreto das branches não entra neste texto: cada branch é citada pelo
+papel (produção, integração, homologação, task, RC).
 
 Use esta skill sempre que:
 
@@ -23,9 +29,9 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 ## Regra de documentação (obrigatória)
 
 - Documentação técnica, funcional e de regras vive **sempre** na wiki do
-  próprio repositório: `https://github.com/ControleOnline/<repo>/wiki`.
+  próprio repositório: `https://github.com/<OWNER>/<repo>/wiki`.
 - A wiki entra no repositório como **submódulo em `docs/wiki`**
-  (`https://github.com/ControleOnline/<repo>.wiki.git`, branch `master`).
+  (`https://github.com/<OWNER>/<repo>.wiki.git`, branch padrão da wiki).
 - Esta regra substitui a orientação antiga "não usar submódulo `docs/wiki`".
 - Não crie páginas de documentação soltas no repositório principal. Exceções:
   `README.md` (apresentação curta) e `AGENTS.md` (ponte).
@@ -34,10 +40,10 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 
 ## Checklist do repositório novo
 
-1. Task de origem existe (`task-{id}`) e cita o repositório a criar.
-2. Repositório criado na org `ControleOnline`, **público**, branch padrão `master`,
+1. Task de origem existe (branch da task) e cita o repositório a criar.
+2. Repositório criado na org (`owner.value`), **público**, branch padrão = branch de produção,
    wiki habilitada, descrição preenchida.
-3. Branches `master`, `dev` e `staging` criadas a partir do commit inicial.
+3. Branches de produção, integração e homologação criadas a partir do commit inicial.
 4. Wiki inicializada com a página `Home` (o Git da wiki só existe depois da
    primeira página). Home mínima: objetivo, instalação, configuração, links
    para a wiki principal relacionada (`app-community` ou `api-community`).
@@ -47,15 +53,16 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
    - `AGENTS.md` ponte (template abaixo)
    - `FUNDING.yml`
    - `.scrutinizer.yml` do tipo do projeto
-   - `LICENSE` MIT, titular `Controle Online`
+   - `LICENSE` MIT, titular = nome da empresa (`naming.company.name`)
    - `.gitignore` do tipo do projeto (copiar do repo de referência)
-   - `composer.json` (`controleonline/<nome>`, `license: MIT`) ou
-     `package.json` (`@controleonline/<nome>`, `license: MIT`)
+   - `composer.json` (`<composer_vendor>/<nome>`, `license: MIT`) ou
+     `package.json` (`@<npm_scope>/<nome>`, `license: MIT`), com vendor e escopo
+     de `naming.packages`
    - `.release/` quando o repositório participar do fluxo de RC
 7. `.github/workflows/integration-source-gate.yml` copiado do repo de referência
-   (`dev` só aceita `task-<n>`; `staging`/`master` só aceitam `rc/X.Y.Z-rc.N`).
+   (a branch de integração só aceita branch de task; as de homologação e produção só aceitam branch de RC `X.Y.Z-rc.N`).
    Pacotes npm: `publish-npm.yml` (OIDC, sem token clássico) como em `ui-crm`.
-8. Projeto ativado no Scrutinizer (`scrutinizer-ci.com/g/controleonline/<repo>`).
+8. Projeto ativado no Scrutinizer (`<code_quality_base_url><repo>`, base em `naming.services.code_quality_base_url`).
 9. Nenhum segredo, `.env` real, chave ou credencial versionado.
 10. Verificação executada e registrada na task (seção "Como verificar").
 
@@ -63,7 +70,7 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 
 ```bash
 # depois que a Home existir na wiki
-git submodule add -b master https://github.com/ControleOnline/<repo>.wiki.git docs/wiki
+git submodule add -b <branch-da-wiki> https://github.com/<OWNER>/<repo>.wiki.git docs/wiki
 git add .gitmodules docs/wiki
 git commit -m "docs: wiki como submódulo docs/wiki (#<task>)"
 ```
@@ -73,14 +80,14 @@ git commit -m "docs: wiki como submódulo docs/wiki (#<task>)"
 ```ini
 [submodule "docs/wiki"]
 	path = docs/wiki
-	url = https://github.com/ControleOnline/<repo>.wiki.git
-	branch = master
+	url = https://github.com/<OWNER>/<repo>.wiki.git
+	branch = <branch-da-wiki>
 ```
 
 Atualizar a documentação:
 
 ```bash
-cd docs/wiki && git checkout master && git pull
+cd docs/wiki && git checkout <branch-da-wiki> && git pull
 # editar páginas .md, commit e push na wiki
 cd ../.. && git add docs/wiki && git commit -m "docs: atualiza wiki (#<task>)"
 ```
@@ -90,10 +97,10 @@ cd ../.. && git add docs/wiki && git commit -m "docs: atualiza wiki (#<task>)"
 ```markdown
 ## Ponto de entrada
 
-- A documentação técnica, funcional e de regras deste repositório vive **sempre** na wiki: https://github.com/ControleOnline/<repo>/wiki
+- A documentação técnica, funcional e de regras deste repositório vive **sempre** na wiki: https://github.com/<OWNER>/<repo>/wiki
 - A wiki está versionada aqui como submódulo em `docs/wiki`. Toda documentação nova ou alterada vai para a wiki (nunca para arquivos soltos neste repositório).
-- Regras transversais de qualidade: https://github.com/ControleOnline/agents-mcp/blob/master/agents/skills/controleonline/shared-quality-code-quality/SKILL.md
-- Padrão de repositório: https://github.com/ControleOnline/agents-mcp/blob/master/agents/skills/controleonline/shared-repository-repository-standard/SKILL.md
+- Regras transversais de qualidade: https://github.com/<OWNER>/agents-mcp/blob/<producao>/agents/skills/controleonline/shared-quality-code-quality/SKILL.md
+- Padrão de repositório: https://github.com/<OWNER>/agents-mcp/blob/<producao>/agents/skills/controleonline/shared-repository-repository-standard/SKILL.md
 - Quando houver detalhe específico de implementação, prefira comentar no código em inglês perto da regra.
 - Este arquivo deve ficar curto e servir apenas como ponte para as fontes oficiais.
 
@@ -101,14 +108,14 @@ cd ../.. && git add docs/wiki && git commit -m "docs: atualiza wiki (#<task>)"
 
 | Categoria | Destino |
 | --- | --- |
-| Home do módulo | https://github.com/ControleOnline/<repo>/wiki |
-| Wiki principal relacionada | https://github.com/ControleOnline/<app-community ou api-community>/wiki |
+| Home do módulo | https://github.com/<OWNER>/<repo>/wiki |
+| Wiki principal relacionada | https://github.com/<OWNER>/<app-community ou api-community>/wiki |
 ```
 
 ## Template `README.md`
 
 ```markdown
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/controleonline/<repo>/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/controleonline/<repo>/?branch=master)
+[![Scrutinizer Code Quality](<code_quality_base_url><repo>/badges/quality-score.png?b=<producao>)](<code_quality_base_url><repo>/?branch=<producao>)
 
 # <Nome do projeto>
 
@@ -120,34 +127,40 @@ cd ../.. && git add docs/wiki && git commit -m "docs: atualiza wiki (#<task>)"
 
 ## Instalacao
 
-[Instalacao na wiki](https://github.com/ControleOnline/<repo>/wiki/Instalacao)
+[Instalacao na wiki](https://github.com/<OWNER>/<repo>/wiki/Instalacao)
 
 ### Contact for Developers
 
-<a href="https://chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq" target="_blank">
+<a href="<DEVELOPER_CHAT_URL>" target="_blank">
   <img src="https://static.whatsapp.net/rsrc.php/yZ/r/JvsnINJ2CZv.svg" />
 </a>
 
 ### Top contributors
 
-<a href="https://github.com/ControleOnline/<repo>/graphs/contributors" target="_blank">
-  <img src="https://contrib.rocks/image?repo=ControleOnline/<repo>" />
+<a href="https://github.com/<OWNER>/<repo>/graphs/contributors" target="_blank">
+  <img src="https://contrib.rocks/image?repo=<OWNER>/<repo>" />
 </a>
 
 ## Links obrigatorios
 
-- [Documentacao para clientes](http://ajuda.controleonline.com/)
-- [Site institucional](http://controleonline.com/)
-- [Wiki tecnica](https://github.com/ControleOnline/<repo>/wiki)
+- [Documentacao para clientes](<HELP_CENTER_URL>)
+- [Site institucional](<COMPANY_SITE_URL>)
+- [Wiki tecnica](https://github.com/<OWNER>/<repo>/wiki)
 ```
 
-O README é curto: detalhes vão para a wiki.
+O README é curto: detalhes vão para a wiki. Placeholders: `<HELP_CENTER_URL>` =
+`documentation.help_center_url`; `<COMPANY_SITE_URL>` = `naming.company.site_url`;
+`<DEVELOPER_CHAT_URL>` = `naming.company.developer_chat_url`;
+`<code_quality_base_url>` = `naming.services.code_quality_base_url`;
+`<producao>` = branch de produção do repositório.
 
 ## Template `FUNDING.yml`
 
 ```yaml
-github: [controleonline]
+github: [<FUNDING_GITHUB>]
 ```
+
+`<FUNDING_GITHUB>` = `naming.company.funding_github`.
 
 ## Template `.scrutinizer.yml` — PHP/composer
 
@@ -219,29 +232,30 @@ Outras linguagens (Python, Java etc.): use `checks: <linguagem>: true` com
 
 ## Template `LICENSE`
 
-Licença MIT com `Copyright (c) <ano> Controle Online`.
+Licença MIT com `Copyright (c) <ano> <nome da empresa>` (`naming.company.name`).
 
 ## Como verificar
 
 ```bash
 R=<repo>
-gh repo view ControleOnline/$R --json visibility,hasWikiEnabled,defaultBranchRef
-git ls-remote https://github.com/ControleOnline/$R.wiki.git        # wiki com Home
-git ls-remote --heads https://github.com/ControleOnline/$R.git master dev staging
-git clone --recurse-submodules https://github.com/ControleOnline/$R.git && cd $R
+O=<OWNER>
+gh repo view $O/$R --json visibility,hasWikiEnabled,defaultBranchRef
+git ls-remote https://github.com/$O/$R.wiki.git        # wiki com Home
+git ls-remote --heads https://github.com/$O/$R.git <producao> <integracao> <homologacao>
+git clone --recurse-submodules https://github.com/$O/$R.git && cd $R
 grep -A3 'submodule "docs/wiki"' .gitmodules                        # path/url/branch
 test -f docs/wiki/Home.md
 ls README.md AGENTS.md FUNDING.yml .scrutinizer.yml LICENSE .gitignore
-grep -q 'chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq' README.md
-grep -q "github.com/ControleOnline/$R/wiki" README.md AGENTS.md
-grep -q "scrutinizer-ci.com/g/controleonline/$R/badges" README.md
-grep -q 'github: \[controleonline\]' FUNDING.yml
+grep -qF '<DEVELOPER_CHAT_URL>' README.md
+grep -q "github.com/$O/$R/wiki" README.md AGENTS.md
+grep -qF "<code_quality_base_url>$R/badges" README.md
+grep -qF 'github: [<FUNDING_GITHUB>]' FUNDING.yml
 ```
 
-Esperado: `PUBLIC`, wiki habilitada, `master`/`dev`/`staging` presentes, todos os
+Esperado: `PUBLIC`, wiki habilitada, branches de produção/integração/homologação presentes, todos os
 `grep`/`test` com sucesso. Registre a saída como evidência na task.
 
 ## Repositórios existentes fora do padrão
 
 Não corrija de passagem. Abra (ou atualize) a task de padronização listando o que
-falta em cada repositório e siga o fluxo normal de branch `task-{id}`.
+falta em cada repositório e siga o fluxo normal de branch da task.

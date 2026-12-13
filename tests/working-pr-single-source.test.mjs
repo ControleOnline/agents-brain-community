@@ -50,8 +50,8 @@ test('Working and PR rules have a single non-contradictory source', () => {
 test('canonical sources state the rule', () => {
   const dev = fs.readFileSync('agents/roles/developer/agent.md', 'utf8');
   const flow = fs.readFileSync('agents/skills/controleonline/shared-github-github-flow/SKILL.md', 'utf8');
-  assert.match(dev, /abre a PR `task-\{id_issue\}` → `dev` e a mergeia/);
+  assert.match(dev, /abre a PR branch da task → branch de integracao e a mergeia/);
   assert.match(dev, /a move para `Working`/);
-  assert.match(flow, /PR `task-\{id_issue\}` → `dev`/);
-  assert.match(flow, /Abrir e mergear PR `task-\{id\}` → `dev` \| \*\*sim\*\*/);
+  assert.match(flow, /PR da branch da task → branch de integração/);
+  assert.match(flow, /Abrir e mergear PR branch da task → branch de integracao \| \*\*sim\*\*/);
 });

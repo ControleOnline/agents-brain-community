@@ -12,18 +12,18 @@ Use esta skill quando um agent precisar executar uma trilha normal de produto, r
 
 ## Escopo operacional permitido (todos os agents)
 
-**Único escopo permitido:** `https://github.com/ControleOnline/` (org `ControleOnline`).
+**Único escopo permitido:** `https://github.com/<OWNER>/` (org `<OWNER>`, de `allowed_scope.orgs` / `owner.value` em `config/ecosystem.config.json`).
 
 Proibido em qualquer papel:
 - comentar, alterar, rotular, abrir/fechar issues ou PRs
 - criar solicitações, handoffs ou mutações de board
-- fora de repositórios `ControleOnline/*`
+- fora de repositórios `<OWNER>/*`
 
-Leitura ocasional fora do escopo só para contexto; **nunca** escrever fora de ControleOnline.
+Leitura ocasional fora do escopo só para contexto; **nunca** escrever fora da org `<OWNER>`.
 
-Exceção: correção estrutural de governança em `ControleOnline/agents-mcp`.
+Exceção: correção estrutural de governança em `<OWNER>/agents-mcp`.
 
-Ao encontrar fila/item fora de ControleOnline → ignorar e reportar `OUT_OF_SCOPE`.
+Ao encontrar fila/item fora da org `<OWNER>` → ignorar e reportar `OUT_OF_SCOPE`.
 
 ## Uma task por vez (todos os agents)
 
@@ -68,7 +68,7 @@ Ao concluir, deixe claro:
 
 ## Board / Project #1 (hands-on)
 
-Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo ControleOnline (ver `config/ecosystem.config.json`; nunca org fora de ControleOnline) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
+Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo `<OWNER>` (ver `config/ecosystem.config.json`; nunca org fora de `<OWNER>`) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
 
 ## Quality Bar
 

@@ -10,7 +10,7 @@ import {
   transitionLabels,
 } from '../workers/automate/flow/label-routing.mjs';
 
-// Manager closure: agents-mcp#369 (governance) and paperclip#162 (plugin wake). Supersedes #286.
+// Manager closure: agents-mcp#369 (governance) and orchestrator fork #162 (plugin wake). Supersedes #286.
 const read = (path) => fs.readFileSync(path, 'utf8');
 const routingSkill = read('agents/skills/controleonline/shared-github-label-routing/SKILL.md');
 const managerRole = read('agents/roles/manager/agent.md');
@@ -64,8 +64,8 @@ test('the routing skill documents the closure labels, the trigger and the monthl
   assert.match(routingSkill, /`agent:manager:finished`/);
   assert.match(routingSkill, /`agent:manager:improvement-suggested`/);
   assert.match(routingSkill, /`agent:cto:concluded`/);
-  assert.match(routingSkill, /ControleOnline\/paperclip#162/);
-  assert.match(routingSkill, /ControleOnline\/agents-mcp#369/);
+  assert.match(routingSkill, /issue #162 do fork do orquestrador/);
+  assert.match(routingSkill, /agents-mcp#369/);
 });
 
 test('the Manager role closes in English, keeps the issue open on rework and reads third-party skills as reference only', () => {
@@ -76,9 +76,9 @@ test('the Manager role closes in English, keeps the issue open on rework and rea
   assert.match(managerRole, /Nao reatribui a task/);
 });
 
-test('the CTO runs a monthly routine but does not create Paperclip routines or review documentation daily', () => {
+test('the CTO runs a monthly routine but does not create orchestrator routines or review documentation daily', () => {
   assert.match(ctoSkill, /## Rotina mensal de fechamento \(sugestões do Manager\)/);
-  assert.match(ctoSkill, /Quem cria a rotina no Paperclip é o dono/);
+  assert.match(ctoSkill, /Quem cria a rotina no orquestrador é o dono/);
   assert.match(ctoSkill, /Troque `agent:manager:improvement-suggested` por `agent:cto:concluded`/);
   assert.match(ctoRole, /Prioridade 3 - Documentacao e fechamento pelo Manager/);
   assert.doesNotMatch(ctoRole, /aprova ou devolve com comentarios/i);
