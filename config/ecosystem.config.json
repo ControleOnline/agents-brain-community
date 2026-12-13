@@ -28,16 +28,6 @@
         "ControleOnline/ui-tests"
       ],
       "description": "Repositorios no escopo permitido (org ControleOnline apenas)."
-    },
-    "manager_allowed_logins": {
-      "env": "GITHUB_MANAGER_ALLOWED_LOGINS",
-      "value": [
-        "luizkim",
-        "github-copilot[bot]",
-        "copilot-swe-agent",
-        "copilot"
-      ],
-      "description": "Logins do GitHub autorizados a disparar o GitHub Manager por comentario de issue (/github-manager, /github-ops). Lista vazia aceita qualquer autor."
     }
   },
   "project": {
