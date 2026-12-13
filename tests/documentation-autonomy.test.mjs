@@ -20,19 +20,21 @@ test('rich layout skill covers Mermaid, carousel, layout kit, PDF, accessibility
   assert.doesNotMatch(source, /paperclip/i);
 });
 
-test('documenters are autonomous, source production and send to CTO review', () => {
+test('documenters are autonomous, source production and close via Manager, not CTO review', () => {
   const gov = read(governance);
   assert.match(gov, /Autonomia dos documentadores/);
   assert.match(gov, /Fonte de trabalho = producao/);
   assert.match(gov, /Cria a propria task de execucao/);
-  assert.match(gov, /Revisao do CTO/);
-  assert.match(gov, /\*\*Devolve:\*\*/);
+  assert.match(gov, /Fechamento pelo Manager/);
+  assert.doesNotMatch(gov, /Revisao do CTO/);
   assert.doesNotMatch(gov, /paperclip/i);
 
   for (const path of documenters) {
     const source = read(path);
     assert.ok(source.includes(richLayout.replace(/^agents\/skills\/controleonline\//, '')), path);
-    assert.match(source, /CTO para revisao/i, path);
+    assert.doesNotMatch(source, /CTO para revisao/i, path);
+    assert.match(source, /agent:technical-documenter:done|agent:tutorial-assistant:done/, path);
+    assert.match(source, /Manager/, path);
     assert.match(source, /producao/i, path);
   }
 });
@@ -40,10 +42,9 @@ test('documenters are autonomous, source production and send to CTO review', () 
 test('CTO reviews documentation instead of creating documentation tasks', () => {
   const cto = read('agents/roles/cto/agent.md');
   const ctoSkill = read('agents/skills/controleonline/by-role-cto-README/SKILL.md');
-  assert.match(cto, /Prioridade 3 - Revisao de documentacao/);
+  assert.match(cto, /Prioridade 3 - Documentacao e fechamento pelo Manager/);
   assert.match(cto, /\*\*nao cria\*\* tasks\s+documentais/);
-  assert.match(cto, /\*\*aprova\*\*/);
-  assert.match(cto, /\*\*devolve\*\*/);
+  assert.match(cto, /\*\*nao revisa\*\* documentacao/);
   assert.doesNotMatch(ctoSkill, /cria no Paperclip as tasks filhas documentais/);
   assert.match(ctoSkill, /não cria tasks documentais/);
 });
@@ -52,10 +53,10 @@ test('combined governance: autonomous documenters send to CTO review; one task p
   const taskGov = fs.readFileSync('agents/skills/controleonline/shared-operations-task-governance/SKILL.md', 'utf8');
   const handoff = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md', 'utf8');
   assert.match(taskGov, /Documentadores são autônomos/);
-  assert.match(taskGov, /encaminha a task ao CTO para revisão/);
+  assert.match(taskGov, /adiciona `agent:manager`/);
   assert.match(taskGov, /Uma task por vez por executor/);
   assert.match(taskGov, /O CTO só cria e encaminha tasks/);
-  assert.match(handoff, /encaminham a task ao CTO para revisao/);
+  assert.match(handoff, /o plugin acorda o Manager/);
   assert.doesNotMatch(handoff, /Paperclip encerra a task filha/);
 });
 

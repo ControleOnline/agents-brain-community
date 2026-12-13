@@ -13,6 +13,8 @@ export const STAGE_LABELS = {
   technicalDocumenter: 'agent:technical-documenter',
   tutorialAssistant: 'agent:tutorial-assistant',
   sysadmin: 'agent:sysadmin',
+  // Post-publication closure stage (manager closure, after production + documentation).
+  manager: 'agent:manager',
 };
 
 export const ALL_STAGE_LABELS = Object.values(STAGE_LABELS);
@@ -31,13 +33,23 @@ const REQUIRED_DECISION = {
   [STAGE_LABELS.devops]: 'agent:security:accepted',
 };
 
-/** Completion transitions: role → { accepted|rejected|delivered: next stage label }. */
+/**
+ * Completion transitions: role → { outcome: next stage label }.
+ * `null` means a terminal outcome: the role drops its stage label and adds only its
+ * decision label (no next stage).
+ */
 export const NEXT_STAGE = {
   developer: { delivered: STAGE_LABELS.qa },
   qa: { accepted: STAGE_LABELS.security, rejected: STAGE_LABELS.developer },
   security: { accepted: STAGE_LABELS.devops, rejected: STAGE_LABELS.developer },
   // Single Design/UX agent (agents-mcp#355): post-publication rejection goes to the Developer.
   'design-ux': { rejected: STAGE_LABELS.developer },
+  // Documentation finished: decision label only. The plugin wakes the Manager once the
+  // task is also in production (ControleOnline/paperclip#162), not this transition.
+  'technical-documenter': { done: null },
+  // Manager closure (ControleOnline/agents-mcp#369): both outcomes are terminal for the
+  // intermediate flow. No rework → finished (issue closed); rework → improvement report.
+  manager: { finished: null, 'improvement-suggested': null },
 };
 
 // Legacy labels kept readable after the Design/UX merge (#355) and the marketing
@@ -95,9 +107,10 @@ export function collapsePipelineStages(labels) {
  * again. Returns null for an unknown transition.
  */
 export function transitionLabels(labels, role, outcome) {
-  const next = NEXT_STAGE[role]?.[outcome];
-  if (!next) return null;
-  const own = STAGE_LABELS[role];
+  const outcomes = NEXT_STAGE[role];
+  if (!outcomes || !(outcome in outcomes)) return null;
+  const next = outcomes[outcome];
+  const own = STAGE_LABELS[role] ?? `agent:${role}`;
   const stale = new Set([own]);
   if (role === 'developer') {
     for (const gate of ['qa', 'security']) {
@@ -108,6 +121,11 @@ export function transitionLabels(labels, role, outcome) {
     stale.add(`agent:${role}:accepted`);
     stale.add(`agent:${role}:rejected`);
   }
+  // The Manager closes with exactly one decision: drop the other closure decision too.
+  if (role === 'manager') {
+    for (const closure of Object.keys(outcomes)) stale.add(`agent:manager:${closure}`);
+  }
   const decision = role === 'developer' ? [] : [`agent:${role}:${outcome}`];
-  return [...new Set([...labels.filter((label) => !stale.has(label)), ...decision, next])];
+  const nextLabels = next ? [next] : [];
+  return [...new Set([...labels.filter((label) => !stale.has(label)), ...decision, ...nextLabels])];
 }
