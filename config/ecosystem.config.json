@@ -123,12 +123,12 @@
     },
     "description": "Endpoints e caminhos canônicos usados pela skill operacional do CTO.",
     "agent_models": {
-      "description": "Modelo de cada agente no Paperclip, definido pelo dono. O CTO aplica pela API (adapterType, adapterConfig.model, runtimeConfig.modelFallback) e corrige o que divergir; nao troca por conta propria.",
+      "description": "Modelo de cada agente no orquestrador, definido pelo dono. O CTO aplica pela API (adapterType, adapterConfig.model, runtimeConfig.modelFallback) e corrige o que divergir; nao troca por conta propria.",
       "default": {
         "adapterType": "claude_local",
         "model": "claude-opus-5-5"
       },
-      "claude_only_roles": [
+      "no_fallback_roles": [
         "developer",
         "devops",
         "sysadmin"
@@ -143,7 +143,7 @@
           "model": "claude-haiku-4-5"
         }
       },
-      "fallback_rule": "Fora de claude_only_roles, o agente mantem reservas de IAs diferentes da principal em runtimeConfig.modelFallback, cada opcao com adapterType explicito."
+      "fallback_rule": "Fora de no_fallback_roles, o agente mantem reservas de IAs diferentes da principal em runtimeConfig.modelFallback, cada opcao com adapterType explicito."
     }
   },
   "runners": {

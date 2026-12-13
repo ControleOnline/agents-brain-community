@@ -111,7 +111,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto os `claude_only_roles` de `agent_models` (so Claude, esperam o retry).
+4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto os `no_fallback_roles` de `agent_models` (um so provedor, esperam o retry).
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -124,7 +124,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 - **IA:** o modelo de cada agente vem de `agent_models` em
   `config/ecosystem.config.json`, definido pelo dono. O modelo fica sempre
   explicito em `adapterConfig.model` (vazio/nulo e defeito). Os papeis em
-  `claude_only_roles` sao so Claude, **sem reserva** (`modelFallback`): na cota
+  `no_fallback_roles` usam um so provedor, **sem reserva** (`modelFallback`): na cota
   esperam o retry, sem trocar de IA, sem pausar e com uma task por agente. Os
   papeis em `free_tier` usam IA gratuita e terminam a cadeia de reservas em
   `free_tier.last_fallback`. Os demais tem reservas com

@@ -66,7 +66,7 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando,
-  **exceto os `claude_only_roles` de `paperclip.agent_models`, que sao so Claude
+  **exceto os `no_fallback_roles` de `agent_models` da configuracao, que usam um so provedor
   sem reserva**: neles, esperar cota e o comportamento correto e nao se configura
   `modelFallback`. Nos demais, configure `runtime_config.modelFallback` com IAs
   **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
@@ -76,7 +76,7 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   a rodada seguinte retoma.
 - **Agentes pausados ou em `error`:** reative com
   `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
-  fora de `paperclip.agent_models` → alinhe ao JSON; erro de startup → issue no fork).
+  fora de `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no fork).
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
@@ -97,7 +97,7 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
-- Modelo e reservas de cada agente: `paperclip.agent_models` em
+- Modelo e reservas de cada agente: `agent_models` do
   `config/ecosystem.config.json`.
 
 ## Encerramento da rodada
@@ -129,10 +129,10 @@ dono vai para o relatorio, um bloqueio por vez.
   acumular `in_progress`, esperar a cota voltar ou a reserva assumir e
   retomar o fluxo normal. Nenhum agente fica pausado; documentadores
   em IA gratuita nao sao prioridade quando a cota acaba.
-- Modelos seguem `paperclip.agent_models` (modelo sempre explicito em
-  `adapterConfig.model`). Os `claude_only_roles` ficam sem `modelFallback` e,
-  na cota, esperam o retry sem trocar de IA. A cota de 5 h da conta Claude e
-  compartilhada: com Opus como padrao, esperar cota e esperado, e as reservas
+- Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
+  `adapterConfig.model`). Os `no_fallback_roles` ficam sem `modelFallback` e,
+  na cota, esperam o retry sem trocar de IA. A cota do provedor principal e
+  compartilhada: com o modelo padrao em todos, esperar cota e esperado, e as reservas
   cobrem os papeis que as tem.
 - Task normal segue a fila do GitHub/Paperclip por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
