@@ -2,43 +2,45 @@
 
 ## Objetivo
 
-Homologar a composicao real **no ambiente staging** antes de producao, sem voltar ao modelo de staging acumulativo.
+Homologar a composicao real **no ambiente de homologacao** antes de producao, sem voltar ao modelo de homologacao acumulativa.
 
-A RC existe para o **humano validar no staging**. Criar a branch `rc/*` sem promover o snapshot para `staging` **nao conclui** a criacao da RC.
+Os nomes concretos das branches nao entram neste texto: cada branch e citada pelo papel (branch da task, branch de integracao, branch de RC, branch de homologacao, branch de producao).
+
+A RC existe para o **humano validar na homologacao**. Criar a branch de RC sem promover o snapshot para a branch de homologacao **nao conclui** a criacao da RC.
 
 ## Contrato
 
 - `Working` continua limitado a no maximo 5 tasks.
-- `dev` integra somente branches individuais `task-{id}`.
+- A branch de integracao integra somente branches individuais de task.
 - Uma RC contem de **1 a 5** tasks ja integradas/aceitas para composicao.
-- A branch da RC usa `rc/X.Y.Z-rc.N`.
-- A RC nasce do `master` remoto atual e recebe somente os deltas das tasks listadas no manifesto.
+- A branch de RC identifica a versao no formato `X.Y.Z-rc.N`.
+- A RC nasce da branch de producao remota atual e recebe somente os deltas das tasks listadas no manifesto.
 - O manifesto `.release/rc-manifest.json` e obrigatorio e imutavel depois do freeze.
-- **`staging` DEVE representar exatamente o snapshot congelado da RC** (mesmo SHA de tip da branch `rc/X.Y.Z-rc.N` no repositorio pai e os mesmos gitlinks/pins do manifesto).
+- **A branch de homologacao DEVE representar exatamente o snapshot congelado da RC** (mesmo SHA de tip da branch de RC no repositorio pai e os mesmos gitlinks/pins do manifesto).
 - Qualquer mudanca de SHA, task, gitlink, versao ou arquivo depois do freeze invalida a homologacao e exige nova RC.
-- `master` recebe somente a **mesma RC homologada**, com os mesmos SHAs do manifesto aprovado.
-- Nunca publicar o branch agregado `staging` como origem de `master`.
+- A branch de producao recebe somente a **mesma RC homologada**, com os mesmos SHAs do manifesto aprovado.
+- Nunca publicar a branch agregada de homologacao como origem da branch de producao.
 - Nunca criar RC pai/issue agregadora. RC e artefato tecnico de release, nao task de produto.
 
 ## Criterio de conclusao de "criar RC"
 
 A criacao de RC so esta **concluida** quando **todas** as condicoes abaixo forem verdadeiras:
 
-1. Branch `rc/X.Y.Z-rc.N` publicada com manifesto `frozen: true`.
-2. **`origin/staging` (pai e modulos pinados no manifesto) aponta para o mesmo snapshot da RC** — HEAD de staging = tip da RC no app pai; submodulos/pins iguais ao manifesto.
-3. Pipeline de deploy/build de staging disparado ou em andamento a partir desse snapshot (quando o repo tiver workflow de deploy em push de `staging`).
-4. Label `rc/X.Y.Z-rc.N` aplicada em **cada** issue inventariada no manifesto (criada no repo se ainda nao existir).
+1. Branch de RC (`X.Y.Z-rc.N`) publicada com manifesto `frozen: true`.
+2. **A branch de homologacao remota (pai e modulos pinados no manifesto) aponta para o mesmo snapshot da RC** — HEAD da homologacao = tip da RC no app pai; submodulos/pins iguais ao manifesto.
+3. Pipeline de deploy/build da homologacao disparado ou em andamento a partir desse snapshot (quando o repo tiver workflow de deploy em push da branch de homologacao).
+4. Label com o nome exato da branch de RC aplicada em **cada** issue inventariada no manifesto (criada no repo se ainda nao existir).
 5. Tasks inventariadas movidas para **In Review** somente **depois** do item 2.
 
-Enquanto `staging` divergir da RC, o resultado e `NEXT_ACTION` de DevOps: **promover/resetar staging para o tip da RC**. Nao encerre a rodada como RC pronta so com a branch `rc/*`.
+Enquanto a branch de homologacao divergir da RC, o resultado e `NEXT_ACTION` de DevOps: **promover/resetar a homologacao para o tip da RC**. Nao encerre a rodada como RC pronta so com a branch de RC.
 
-## Promocao obrigatoria para staging
+## Promocao obrigatoria para homologacao
 
 - A promocao e **parte do rito de freeze**, nao um passo opcional pos-homologacao.
-- Preferir atualizar `staging` para o tip da RC (fast-forward ou **reset** para o SHA da RC).
-- Se o historico de `staging` divergir (RC anterior, commits extras), **resetar** `staging` para o tip da RC e o contrato. Staging acumulativo e proibido.
-- Quando regras do GitHub bloquearem force-push, usar o mecanismo autorizado do repo (PR de reset `automation/reset-rc-…-staging`, bypass de regras por identidade de automacao, ou workflow de reset). O objetivo e o mesmo: **HEAD de staging = tip da RC**.
-- Falha de promocao a staging = RC **nao entregue**; registrar evidencia e insistir no reset, nao no merge de historicos divergentes que misturem commits fora do manifesto.
+- Preferir atualizar a branch de homologacao para o tip da RC (fast-forward ou **reset** para o SHA da RC).
+- Se o historico da branch de homologacao divergir (RC anterior, commits extras), **resetar** a branch de homologacao para o tip da RC e o contrato. Homologacao acumulativa e proibida.
+- Quando regras do GitHub bloquearem force-push, usar o mecanismo autorizado do repo (PR de reset a partir de uma branch de automacao, bypass de regras por identidade de automacao, ou workflow de reset). O objetivo e o mesmo: **HEAD da homologacao = tip da RC**.
+- Falha de promocao a homologacao = RC **nao entregue**; registrar evidencia e insistir no reset, nao no merge de historicos divergentes que misturem commits fora do manifesto.
 
 ## Manifesto minimo
 
@@ -46,12 +48,12 @@ Enquanto `staging` divergir da RC, o resultado e `NEXT_ACTION` de DevOps: **prom
 {
   "version": "1.10.27",
   "rc": 1,
-  "branch": "rc/1.10.27-rc.1",
+  "branch": "<branch-de-rc>",
   "baseMaster": "<sha>",
   "tasks": [821, 826, 827],
   "repositories": {
-    "ControleOnline/app-community": "<sha>",
-    "ControleOnline/ui-common": "<sha>"
+    "<OWNER>/app-community": "<sha>",
+    "<OWNER>/ui-common": "<sha>"
   },
   "frozen": true
 }
@@ -60,43 +62,43 @@ Enquanto `staging` divergir da RC, o resultado e `NEXT_ACTION` de DevOps: **prom
 Regras:
 - `tasks`: 1..5 numeros unicos.
 - `branch` deve corresponder a `version` + `rc`.
-- `baseMaster` e todos os SHAs devem ser completos e registrados antes da homologacao.
+- `baseMaster` (SHA base da branch de producao) e todos os SHAs devem ser completos e registrados antes da homologacao.
 - Cada gitlink do pai deve apontar para commit ja integrado na branch de RC correspondente do submodulo.
-- O manifesto homologado e comparado byte-a-byte/semanticamente no gate de master.
+- O manifesto homologado e comparado byte-a-byte/semanticamente no gate de producao.
 
 ## Label de identificacao da RC nas issues
 
-Ao concluir o freeze (manifesto `frozen: true` + staging alinhado), **obrigatorio** aplicar em **cada** issue inventariada no manifesto a label GitHub cujo nome e exatamente o identificador da branch da RC:
+Ao concluir o freeze (manifesto `frozen: true` + homologacao alinhada), **obrigatorio** aplicar em **cada** issue inventariada no manifesto a label GitHub cujo nome e exatamente o identificador da branch da RC:
 
-- Formato: `rc/X.Y.Z-rc.N` (igual ao campo `branch` do manifesto, sem prefixo extra).
-- Exemplo: branch `rc/1.10.27-rc.1` → label `rc/1.10.27-rc.1` em todas as issues de `tasks`.
+- Formato: igual ao campo `branch` do manifesto, sem prefixo extra (o nome da branch de RC, que carrega a versao `X.Y.Z-rc.N`).
+- Exemplo: branch de RC da versao `1.10.27-rc.1` → label com esse mesmo nome de branch em todas as issues de `tasks`.
 - Criar a label no repositorio da issue se ainda nao existir (cor sugerida `#5319E7`, descricao `Release Candidate X.Y.Z-rc.N`).
 - A label e o marcador operacional para filtrar/identificar no board quais issues pertencem a qual RC; nao substitui manifesto, coluna `In Review` nem gate de Security.
 - Em `rc.N+1` (nova RC apos correcao): aplicar a label da **nova** RC; a label da RC anterior pode permanecer para historico ou ser removida a criterio do CTO — nao e bloqueio.
-- A ausencia da label **nao** invalida o manifesto nem o gate de master; e higiene de identificacao e deve ser corrigida na mesma rodada de criacao da RC (DevOps no freeze; CTO pode completar ao mover para `In Review`).
+- A ausencia da label **nao** invalida o manifesto nem o gate de producao; e higiene de identificacao e deve ser corrigida na mesma rodada de criacao da RC (DevOps no freeze; CTO pode completar ao mover para `In Review`).
 
 ## Freeze (ordem obrigatoria)
 
-1. Atualize `master`.
+1. Atualize a branch de producao.
 2. Selecione no maximo 5 tasks elegiveis.
-3. Crie a RC a partir desse `master`.
+3. Crie a RC a partir dessa branch de producao.
 4. Integre cada task separadamente, registrando a ordem e o SHA resultante.
 5. Gere o manifesto.
 6. Marque `frozen: true`.
-7. **Promova o snapshot para `staging` ate `origin/staging` coincidir com o tip da RC** (reset se necessario).
-8. Confirme runtime/deploy de staging (workflow ou evidencia de servidor) a partir desse SHA.
-9. **Aplique a label `rc/X.Y.Z-rc.N` em cada issue inventariada** (criar a label no repo se necessario).
-10. CTO move as tasks inventariadas para **In Review** (homologacao humana no staging).
-11. Se qualquer correcao for necessaria apos o freeze, **nao altere a RC homologada**: gere `rc.N+1` e repita a promocao a staging (e a label da nova RC).
-12. Quando o humano autorizar **Deploy**, promova a **mesma** RC congelada para `master`.
+7. **Promova o snapshot para a branch de homologacao ate a branch de homologacao remota coincidir com o tip da RC** (reset se necessario).
+8. Confirme runtime/deploy da homologacao (workflow ou evidencia de servidor) a partir desse SHA.
+9. **Aplique a label da branch de RC em cada issue inventariada** (criar a label no repo se necessario).
+10. CTO move as tasks inventariadas para **In Review** (homologacao humana no ambiente de homologacao).
+11. Se qualquer correcao for necessaria apos o freeze, **nao altere a RC homologada**: gere `rc.N+1` e repita a promocao a homologacao (e a label da nova RC).
+12. Quando o humano autorizar **Deploy**, promova a **mesma** RC congelada para a branch de producao.
 
 ## Gate de producao
 
-Antes de master:
+Antes da branch de producao:
 - manifesto existe e esta congelado;
 - RC contem de 1 a 5 tasks;
-- HEAD da RC e os SHAs por repositorio sao os mesmos homologados em staging;
-- staging nao recebeu commit posterior ao snapshot;
+- HEAD da RC e os SHAs por repositorio sao os mesmos homologados na homologacao;
+- a branch de homologacao nao recebeu commit posterior ao snapshot;
 - build/smokes da composicao passaram (ou `force_deploy` explicitamente registrado, se politica ativa);
 - nenhuma mudanca fora do manifesto entrou;
 - submodulos nao sofreram downgrade silencioso;

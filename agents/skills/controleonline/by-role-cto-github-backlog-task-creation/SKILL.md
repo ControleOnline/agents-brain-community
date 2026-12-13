@@ -31,7 +31,7 @@ A criacao da tarefa nao autoriza o CTO a implementar o produto no lugar do Devel
 10. nao invente API, entidade, campo, label ou comportamento que nao tenha sido confirmado; registre pontos que dependem de descoberta tecnica
 11. aplique uma unica label de tipo a cada issue nova: `bug`, `enhancement` ou `feature`
 12. **label de página (obrigatória quando identificável):** se o relato/solicitação informar URL ou tela, ou se for possível identificar a página, aplique na issue uma label com o slug da página
-    - extrair da URL o path principal (ex.: `https://staging.controleonline.com/client-details?clientId=15&...` → label `client-details`)
+    - extrair da URL o path principal (ex.: `<staging_app_url>/client-details?clientId=15&...` (`naming.services.staging_app_url`) → label `client-details`)
     - se não houver URL, inferir pelo texto (“tela de detalhes do cliente”, “My Companies”, rota conhecida)
     - formato: kebab-case; **sem** domínio, query string, hash ou IDs numéricos
     - uma label de página por issue (página principal do erro/escopo)

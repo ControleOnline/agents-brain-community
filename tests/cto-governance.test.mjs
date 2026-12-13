@@ -42,12 +42,12 @@ test('cto prioritizes rejected work before validators and new development', () =
 test('Deploy is explicit human publication authorization', () => {
   assert.match(ctoAgent, /coluna \*\*`Deploy`\*\*[\s\S]*autorizacao humana explicita[\s\S]*deve executar/i);
   assert.doesNotMatch(ctoAgent, /P1_SKIPPED_HUMAN_DEPLOY/);
-  assert.match(queueDiscovery, /coluna \*\*`Deploy`\*\*[\s\S]*autorizacao humana explicita[\s\S]*publicar em `master`/i);
+  assert.match(queueDiscovery, /coluna \*\*`Deploy`\*\*[\s\S]*autorizacao humana explicita[\s\S]*publicar na branch de producao/i);
   assert.doesNotMatch(queueDiscovery, /unico bloqueio for gate humano de Deploy/i);
 });
 
 test('Deploy publication uses the frozen RC and active Security gate', () => {
-  assert.match(ctoAgent, /todas as tasks[\s\S]*`Deploy`[\s\S]*DevOps[\s\S]*master/i);
+  assert.match(ctoAgent, /todas as tasks[\s\S]*`Deploy`[\s\S]*DevOps[\s\S]*branch de producao/i);
   assert.match(ctoAgent, /Security aceito[\s\S]*`Done`/i);
   assert.match(ctoAgent, /faltar Security[\s\S]*`Working`/i);
   assert.match(ctoAgent, /agent:security:accepted/);
@@ -73,10 +73,10 @@ test('rejection recovery includes GitHub workflow and publication repair', () =>
 
 test('confusing merges restart the task from remote master and reset Notion flow', () => {
   assert.match(conflictResolution, /em qualquer etapa.*confuso/is);
-  assert.match(conflictResolution, /apagar a branch.*recri[aá].*master.*passos iniciais/is);
+  assert.match(conflictResolution, /apagar a branch.*recri[aá].*branch de produ[cç][aã]o remota.*passos iniciais/is);
   assert.match(conflictResolution, /retroceda o item no Notion.*Working/is);
   assert.match(conflictResolution, /Nunca herde labels, accepts, screenshots.*execução apagada/is);
-  assert.match(ctoAgent, /descartar a branch.*recriar.*master.*passos iniciais/is);
+  assert.match(ctoAgent, /descartar a branch.*recriar.*branch de producao remota.*passos iniciais/is);
   assert.match(ctoAgent, /retroceder a task no Notion.*labels.*evidências/is);
 });
 
@@ -110,8 +110,8 @@ test('scheduled cto recover global backlog independently of push', () => {
   assert.match(ctoAgent, /Security[\s\S]*P6|Developer/is);
 });
 
-test('direct Paperclip execution is the active surface', () => {
-  assert.match(directExecutionSkill, /Paperclip executa os agents diretamente/);
+test('direct orchestrator execution is the active surface', () => {
+  assert.match(directExecutionSkill, /O orquestrador executa os agents diretamente/);
   assert.match(directExecutionSkill, /Nao existe delegacao para wrappers externos/);
   assert.equal(fs.existsSync('.github/workflows/manager-worker.yml'), false);
   assert.equal(fs.existsSync('.github/actions/workers'), false);
@@ -202,7 +202,8 @@ test('CTO keeps the board moving on its own and records permanent knowledge in a
   assert.doesNotMatch(ctoAgent, /paperclip(?![-a-z]*\/SKILL\.md)/i);
   const standards = fs.readFileSync('agents/skills/controleonline/shared-operations-company-standards/SKILL.md', 'utf8');
   assert.match(standards, /Guzzle/);
-  assert.match(standards, /report@controleonline\.com/);
+  assert.match(standards, /`naming\.services\.system_sender_email`/);
+  assert.match(JSON.parse(fs.readFileSync('config/ecosystem.config.json', 'utf8')).naming.services.system_sender_email, /^[^@\s]+@[^@\s]+$/);
   const baseline = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md', 'utf8');
   assert.match(baseline, /shared-operations-company-standards/);
 });

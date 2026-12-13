@@ -1,11 +1,12 @@
 ---
 name: by-role-cto-paperclip-operations
-description: Como o CTO opera, corrige e implanta o Paperclip (orquestrador em uso) — acesso, API, banco, fork, deploy, plugins, agentes, modelos e licoes recorrentes.
+description: Como o CTO opera, corrige e implanta o orquestrador em uso (`naming.orchestrator.name`) — acesso, API, banco, fork, deploy, plugins, agentes, modelos e licoes recorrentes.
 ---
 
-# CTO — Operacao do Paperclip
+# CTO — Operacao do orquestrador
 
-Esta skill traz so o que e especifico do Paperclip, o orquestrador em uso. As
+Esta skill traz so o que e especifico do orquestrador em uso
+(`naming.orchestrator.name` em `config/ecosystem.config.json`). As
 regras do papel ficam em `agents/roles/cto/agent.md`.
 
 ## Fonte de configuracao
@@ -16,41 +17,43 @@ comentario, log ou commit.
 
 ## Modo autonomo no servidor
 
-O modo autonomo do CTO e uma sessao Claude Code no usuario `paperclip` do
-servidor do Paperclip, disparada pelo cron desse usuario a cada 30 min, com
+O modo autonomo do CTO e uma sessao da CLI do provedor principal de IA
+(`naming.ai.primary_cli`) no usuario do servico do orquestrador, no servidor
+do orquestrador, disparada pelo cron desse usuario a cada 30 min, com
 timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
 instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
 como ele. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na
-`master` atual antes de cada execucao; o clone compartilhado dos agentes fica no
-workspace do projeto e costuma estar numa branch `task-N`, entao nao serve como
+branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
+workspace do projeto e costuma estar numa branch de task, entao nao serve como
 fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 
 ## Acesso
 
 - **Painel/API:** `<paperclip.base_url>`. A inbox de pendencias bloqueadas da
-  empresa e `/CON/inbox/blocked`. Use a API com a credencial de board (helper
-  local que nunca imprime o token) ou a CLI `paperclipai`.
-- **Banco:** Postgres do Paperclip (`DATABASE_URL` no env do servico). Prefira
+  empresa e `/<company_prefix>/inbox/blocked` (`naming.orchestrator.company_prefix`). Use a API com a credencial de board (helper
+  local que nunca imprime o token) ou a CLI do orquestrador (`paperclipai`, nome do pacote).
+- **Banco:** Postgres do orquestrador (`DATABASE_URL` no env do servico). Prefira
   API/CLI; use o banco para leitura e diagnostico, ou para corrigir dado que a
   API nao alcanca, com readback.
-- **Logs:** `journalctl -u paperclip` (o usuario esta no grupo `systemd-journal`).
+- **Logs:** `journalctl -u <servico>` (servico em `paperclip.server.service`; o usuario esta no grupo `systemd-journal`).
 - **Permissoes do usuario:** `sudo` para o deploy e para reiniciar o servico;
   `gh` autenticado; credencial de board na API; banco pelo env do servico.
 - **Clone do agents-mcp** que os agentes leem: dentro de
   `<paperclip.server.projects_dir>`, no workspace do projeto. Depois de cada
-  release do agents-mcp, `git pull --ff-only` como usuario `paperclip`, so
-  quando ele estiver na `master` e limpo; nunca troque a branch de um agente
+  release do agents-mcp, `git pull --ff-only` como o usuario do servico do orquestrador, so
+  quando ele estiver na branch de producao e limpo; nunca troque a branch de um agente
   em execucao.
 
 ## Correcoes e deploy
 
-- Fork `ControleOnline/paperclip`, branch `controleonline`. Defeito vira issue
+- Fork do orquestrador (`naming.orchestrator.fork_repository`), branch da empresa. Defeito vira issue
   no fork; correcao com PR, testes e CI como o da base. O CodeQL precisa passar:
   nunca dispense alerta e nunca use `--admin`. Correcao generica tambem vira PR
-  upstream em `paperclipai/paperclip`, em ingles, sem nada da empresa.
-- Nunca commite `**/.claude/settings.local.json` nem caminhos do servidor no
+  no repositorio upstream do orquestrador (`naming.orchestrator.upstream_repository`), em ingles, sem nada da empresa.
+- Nunca commite o arquivo de settings local da CLI do provedor principal
+  (`**/` + `naming.ai.primary_settings_file`) nem caminhos do servidor no
   fork publico.
-- Pacote: workflow "Controle Online payload" gera a release `payload-<sha12>`
+- Pacote: o workflow de payload da empresa ("`<naming.company.name>` payload") gera a release `payload-<sha12>`
   (normal ~12 min; se passar de 40 min, veja os logs e rode de novo).
 - Deploy: `sudo /usr/local/sbin/pc-deploy <sha completo> /usr/local/bin`, em
   lote, so sem nenhum agente em `running`. Depois, confira `/api/health`,
@@ -106,7 +109,7 @@ dono vai para o relatorio, um bloqueio por vez.
 
 ## Autonomia: entrada, concorrencia e cota
 
-- O Paperclip roda sozinho. Entrada de trabalho so por plugins; o CTO
+- O orquestrador roda sozinho. Entrada de trabalho so por plugins; o CTO
   nao cria task manual como rotina, nao cria rotinas e nao usa scripts
   paralelos. Correcao e no fork/plugin/configuracao, para ele fazer
   tudo sozinho; agente que resolve mal recebe instrucao melhor no
@@ -141,5 +144,6 @@ dono vai para o relatorio, um bloqueio por vez.
   `modelFallbackState` e Claude CLI no servidor; outras IAs como estao.
 - Task normal segue a fila do GitHub/Paperclip por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
-  plugin que precisam entrar na hora podem ser delegadas ao Claude no
-  servidor, uma task por vez, sem abrir concorrencia no Paperclip.
+  plugin que precisam entrar na hora podem ser delegadas a CLI do provedor
+  principal de IA no servidor, uma task por vez, sem abrir concorrencia no
+  orquestrador.

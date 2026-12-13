@@ -158,6 +158,9 @@
     "company": {
       "name": "Controle Online",
       "github_org": "ControleOnline",
+      "site_url": "http://controleonline.com/",
+      "developer_chat_url": "https://chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq",
+      "funding_github": "controleonline",
       "description": "Empresa dona do ecossistema. A org GitHub canonica fica em owner.value."
     },
     "orchestrator": {
@@ -166,6 +169,8 @@
       "github_plugin": "paperclip.github-issues",
       "mcp_url": "https://ia.controleonline.com/mcp/paperclip",
       "oauth_token_url": "https://ia.controleonline.com/mcp/oauth/token",
+      "upstream_repository": "paperclipai/paperclip",
+      "company_prefix": "CON",
       "description": "Orquestrador dos agentes. Endpoints, empresa e caminhos operacionais ficam no bloco paperclip."
     },
     "ai": {
@@ -200,6 +205,8 @@
       },
       "staging_app_url": "https://staging.controleonline.com",
       "code_quality_base_url": "https://scrutinizer-ci.com/g/controleonline/",
+      "all_staff_email": "todos@controleonline.com",
+      "system_sender_email": "report@controleonline.com",
       "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves."
     },
     "packages": {

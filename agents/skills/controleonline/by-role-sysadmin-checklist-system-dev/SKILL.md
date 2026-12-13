@@ -35,13 +35,13 @@ Checklist **incrementável** usado quando o `sysadmin` (ou a operação) detecta
 - [ ] Reproduzir ou confirmar pelo log/teste
 - [ ] Corrigir no repositório correto (multi-repo: listar módulos suspeitos)
 - [ ] Atualizar versão de biblioteca **no código** (manifest + lock) quando for o caso
-- [ ] Branch `task-{id}`, **merge em `dev`** conforme fluxo do `developer` (não em `staging`)
+- [ ] Branch da task, **merge na branch de integração** conforme fluxo do `developer` (não na branch de homologação)
 - [ ] Não commitar segredos; não logar PII
 
 ## 4. Critério de pronto (para o dev marcar na issue)
 
 - [ ] Causa raiz descrita em comentário (sem dados sensíveis)
-- [ ] Correção merged em **`dev`** (ou justificativa)
+- [ ] Correção merged na **branch de integração** (ou justificativa)
 - [ ] Como validar em um passo
 - [ ] Riscos residuais
 

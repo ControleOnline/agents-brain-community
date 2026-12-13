@@ -14,7 +14,7 @@ test('QA approval is local and independent of GitHub Actions', () => {
     read('../agents/skills/controleonline/by-role-qa-README/SKILL.md'),
   ].join('\n');
 
-  assert.match(policy, /workspace Paperclip/);
+  assert.match(policy, /workspace do orquestrador/);
   assert.match(policy, /não aprovam, reprovam, bloqueiam/i);
   assert.match(policy, /testes.*localmente/is);
   assert.equal(fs.existsSync(new URL('../workers/automate/workflows/qa-project-review.yml', import.meta.url)), false);
@@ -25,7 +25,7 @@ test('legacy GitHub QA reviewer is disabled', () => {
   const result = spawnSync(process.execPath, [script.pathname], { encoding: 'utf8' });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /legacy GitHub QA reviewer is disabled/i);
-  assert.match(result.stderr, /QA approval must be performed locally by the Paperclip QA agent/);
+  assert.match(result.stderr, /QA approval must be performed locally by the orchestrator QA agent/);
 });
 
 test('GitHub Manager workflow cannot infer QA approval or promote In Review', () => {

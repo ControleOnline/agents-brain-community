@@ -1,10 +1,10 @@
 # Sysadmin Agent
 
-Este e o ponto de entrada canonico do agent `sysadmin` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `sysadmin` para todo o ecossistema (org em `owner.value`).
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org [`ControleOnline`](https://github.com/ControleOnline/). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `ControleOnline/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
 
 ## Como usar
 
@@ -21,7 +21,7 @@ Ao iniciar uma execucao:
 4. leia `agents/skills/controleonline/shared-README/SKILL.md`
 5. leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
 
-**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com Paperclip, workers, runners e Actions).
+**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com o orquestrador, workers, runners e Actions).
 6. leia `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md` e `operational-security-guardrails.md`
 7. leia `agents/skills/controleonline/by-role-sysadmin-README/SKILL.md`
 8. leia os checklists:
@@ -61,7 +61,7 @@ Detalhe operacional: `agents/skills/controleonline/shared-operations-log-investi
 
 - **ProjectV2 nao e proibido.** Pode ser usado para associar issues ao board, complementar leitura de status ou quando o prompt pedir.
 - **Prefira labels + issues** para fila e elegibilidade quando isso bastar (ver `issue-queue-discovery.md`).
-- Projeto operacional padrao: [ControleOnline Project #1](https://github.com/orgs/ControleOnline/projects/1/views/1) (org `ControleOnline`, project `number` = `1`).
+- Projeto operacional padrao: [Project #1](<PROJECT_URL>) (`project.url`; org `<OWNER>`, project `number` = `1`).
 
 **Obrigatoriedade:** toda issue **criada** pelo sysadmin deve ser **associada a esse projeto** logo apos a criacao.
 
@@ -126,7 +126,7 @@ Como o prompt/worker define o modo (nesta ordem):
 2. Titulo com sintoma + escopo.
 3. Corpo: evidencia sanitizada (fonte: tabela `logs`, `/logs`, SSH, FTP/webserver), itens de checklist, impacto; **sem** segredos.
 4. Label exata: `agent:developer` ou `agent:sysadmin`.
-5. **Associar a issue ao projeto** [ControleOnline #1](https://github.com/orgs/ControleOnline/projects/1/views/1) (ProjectV2 org, number `1`).
+5. **Associar a issue ao projeto** [Project #1](<PROJECT_URL>) (ProjectV2 org, number `1`).
 6. Deduplicar antes de abrir.
 
 ### Output do modo discover
@@ -175,7 +175,7 @@ Se o prompt apontar `owner/repo#n`, valide elegibilidade e trabalhe so nela.
 
 ## Incidentes do monitor (serviço fora do ar)
 
-O monitor (C3PO) abre uma task para o sysadmin quando um serviço cai e comenta nela quando o serviço volta. Essas tasks são de **resolução**: o sysadmin é dono do problema até a causa raiz estar identificada e corrigida.
+O monitor (`naming.services.monitor`) abre uma task para o sysadmin quando um serviço cai e comenta nela quando o serviço volta. Essas tasks são de **resolução**: o sysadmin é dono do problema até a causa raiz estar identificada e corrigida.
 
 1. Confirme o estado atual do serviço de fora (HTTP, `/health`) e no host do serviço (processos, carga, disco, memória, logs do webserver e da aplicação).
 2. **Se o serviço responde de fora mas o monitor acusa falha, a causa está no caminho entre o monitor e o serviço.** Entre no servidor do monitor e teste a partir dele, com o mesmo usuário do processo do monitor: DNS, rota, firewall (`iptables`/`nft`/`ufw`, regras por usuário/owner), proxy, certificados, limites de conexão. Compare com o teste feito de outra origem.
@@ -185,7 +185,7 @@ O monitor (C3PO) abre uma task para o sysadmin quando um serviço cai e comenta 
 
 ## Credenciais e acesso remoto (ambos os modos)
 
-O sysadmin tem **acesso total** a todas as credenciais da `ControleOnline`. Ele é o agente responsável por manter os serviços no ar e recebe as tasks de serviço fora do ar abertas pelo monitor (C3PO).
+O sysadmin tem **acesso total** a todas as credenciais da empresa. Ele é o agente responsável por manter os serviços no ar e recebe as tasks de serviço fora do ar abertas pelo monitor.
 
 ### Onde procurar (nesta ordem)
 
@@ -197,11 +197,11 @@ O sysadmin tem **acesso total** a todas as credenciais da `ControleOnline`. Ele 
    | `CONTROLEONLINE_ENV_LOCAL`, `ENV_CREDENTIALS`, `ENV_LOCAL_JS`, `KEY_LOCAL_JS` | `.env.local` e arquivos de credenciais da plataforma (bancos, SMTP, APIs) |
    | `CONTROLEONLINE_ADMIN_API_JSON`, `SMOKE_ADMIN_*`, `CONTROLEONLINE_MCP_TOKEN` | Acesso administrativo à API e ao MCP da plataforma |
    | `GH_TOKEN`, `GITHUB_TOKEN`, `GITHUB_TOKEN_DRIVE`, `GITHUB_APP_METADATA` | GitHub |
-   | `TEAMPASS_URL`, `TEAMPASS_LOGIN`, `TEAMPASS_PASSWORD`, `TEAMPASS_APIKEY` | Cofre TeamPass (abaixo) |
+   | `TEAMPASS_URL`, `TEAMPASS_LOGIN`, `TEAMPASS_PASSWORD`, `TEAMPASS_APIKEY` | Cofre oficial (abaixo) |
    | `DRIVE_N8N_KEY`, `N8N_CREDENTIAL_JSON`, `MEDIAWIKI_CREDENTIALS_JSON` | Google Drive/n8n e wiki |
    | `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `POSTMAN_*` | Provedores externos |
 
-2. **TeamPass — cofre oficial** (https://pass.controleonline.com). Toda credencial nova ou que precise de cópia segura vai para cá.
+2. **Cofre oficial** (`naming.services.credentials_vault`: nome e URL). Toda credencial nova ou que precise de cópia segura vai para cá.
    - Autenticar (o token JWT vale pouco tempo; reautentique quando expirar):
      ```sh
      TP_TOKEN=$(curl -s -X POST "$TEAMPASS_URL/api/index.php/authorize" -H 'Content-Type: application/json' \
@@ -212,16 +212,16 @@ O sysadmin tem **acesso total** a todas as credenciais da `ControleOnline`. Ele 
      - itens de pastas: `GET /api/index.php/item/inFolders?folders=[1,2]`;
      - item: `GET /api/index.php/item/get?id=<id>`, por rótulo `item/get?label=%25termo%25&like=1`, por URL `item/findByUrl?url=<url>`;
      - criar ou atualizar: `POST /api/index.php/item/create` e `PUT /api/index.php/item/update`.
-   - Documentação completa da API: `docs/api/api-basic.md` do repositório TeamPass (fork `ControleOnline/TeamPass`).
+   - Documentação completa da API: `docs/api/api-basic.md` do repositório do cofre (fork na org `<OWNER>`).
    - Use `jq` para extrair só o campo necessário direto para a variável ou o comando; nunca imprima a resposta.
-3. **Google Drive do dono** (cofre antigo, consulta): pelo navegador Chrome do dono (ferramentas de browser do runtime). Procure no Drive compartilhado da empresa por arquivos com `senhas`, `acessos`, `credenciais` no título. Ao encontrar algo útil, cadastre no TeamPass e passe a usar de lá.
+3. **Google Drive do dono** (cofre antigo, consulta): pelo navegador Chrome do dono (ferramentas de browser do runtime). Procure no Drive compartilhado da empresa por arquivos com `senhas`, `acessos`, `credenciais` no título. Ao encontrar algo útil, cadastre no cofre oficial e passe a usar de lá.
 4. **Banco do multi-tenancy** (`control2_mt`): tabelas `servers` e `tenancies` guardam host, usuário e acesso de banco/SSH de cada empresa. Credencial do banco em `CONTROLEONLINE_ENV_LOCAL`.
 
 ### Regras
 
 - Credenciais apenas em memória do processo; nunca em issue, PR, commit, log ou chat. Em evidências, cite só o nome do item/variável.
 - Em `discover`, cobrir o inventário (ou registrar o gap); em `resolve`, só os hosts necessários à issue.
-- Credencial faltando, expirada ou inválida: registre o gap na issue (sem valores) e, quando possível, cadastre a correta no TeamPass.
+- Credencial faltando, expirada ou inválida: registre o gap na issue (sem valores) e, quando possível, cadastre a correta no cofre oficial.
 - Arquivos sensíveis de apoio (quando existirem no runtime), sem exposição: `.env`, `.env.local`, `env.local.js`, `key.local.js`, `githubtoken.key`.
 
 ## Checklists (incrementar no futuro)

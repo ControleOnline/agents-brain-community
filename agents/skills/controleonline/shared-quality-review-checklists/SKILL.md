@@ -4,8 +4,8 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 
 ## QA
 
-- base da implementação confirmada em `master` remoto atualizado; em cada
-  correção/retomada, a nova rodada foi sincronizada novamente com `master`
+- base da implementação confirmada na branch de produção remota atualizada; em cada
+  correção/retomada, a nova rodada foi sincronizada novamente com a branch de produção
 - limite de linhas e tamanho do componente estao coerentes com o escopo
 - componentes, hooks, services e helpers existentes foram reaproveitados quando possivel
 - subchecklist de reaproveitamento de componentes em `agents/skills/controleonline/shared-quality-review-checklists/component-reuse-checklist.md` foi executado quando a entrega afetar frontend
@@ -43,7 +43,7 @@ altera o GitHub:
 
 ```bash
 # itens auditados, um a um
-node workers/automate/scripts/project-board-audit.mjs --issue ControleOnline/<repo>#<n> [--issue ...]
+node workers/automate/scripts/project-board-audit.mjs --issue <OWNER>/<repo>#<n> [--issue ...]
 # tudo que mudou no board desde o inicio da janela auditada
 node workers/automate/scripts/project-board-audit.mjs --updated-since <ISO> --since <ISO> [--until <ISO>] --format json
 # retrato de uma coluna (repetivel)
@@ -54,7 +54,7 @@ Checklist, item a item:
 
 - **Working antes do trabalho:** `PASS` quando a issue entrou em `Working`
   antes da primeira evidencia de trabalho (commit que referencia a issue, PR
-  ligada a ela ou PR/commit da branch `task-{n}`); `FAIL` quando a evidencia
+  ligada a ela ou PR/commit da branch da task); `FAIL` quando a evidencia
   veio antes ou a issue nunca passou por `Working`; `NOT_APPLICABLE` sem
   evidencia de trabalho na janela.
 - **Backlog/Blocked intocados:** `UNTOUCHED` quando nao ha movimento de
@@ -63,5 +63,5 @@ Checklist, item a item:
   Project (`github-project-automation`) nao conta.
 - Agents e humanos podem operar com o mesmo login do GitHub; para atribuir um
   movimento `TOUCHED` a um agent, cruze o horario com as execucoes registradas
-  no Paperclip. Use `--since`/`--until` com a janela da execucao auditada.
+  no orquestrador. Use `--since`/`--until` com a janela da execucao auditada.
 - Registre na auditoria a tabela gerada (ou o JSON) como evidencia.
