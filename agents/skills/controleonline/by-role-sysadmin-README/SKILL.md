@@ -28,6 +28,7 @@ Se o modo nao estiver claro no prompt ou no nome do job → **nao execute**.
 - `agents/skills/controleonline/shared-operations-autonomous-operations/SKILL.md`
 - `agents/skills/controleonline/shared-security-operational-security-guardrails/SKILL.md`
 - `agents/skills/controleonline/shared-operations-operational-source-of-truth/SKILL.md`
+- `agents/skills/controleonline/by-role-sysadmin-server-provisioning/SKILL.md` (instalação de servidores novos: só SSH, SSH só via gateway)
 - `agents/skills/controleonline/shared-operations-log-investigation-evidence/SKILL.md`
 - `agents/skills/controleonline/shared-operations-email-reading-fallback/SKILL.md`
 - `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md` (modo `resolve` + vinculo ao projeto)

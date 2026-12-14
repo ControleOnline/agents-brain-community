@@ -110,6 +110,12 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 2. **Servidor:** disco, memoria, carga e logs do servico. Disco cheio e a causa
    mais comum de queda: limpe artefatos regeneraveis (caches, builds, logs
    antigos, workspaces orfaos) e corrija a origem do crescimento.
+   Queda ou reinicio do servico do orquestrador, ou host lento (swap ativo,
+   iowait alto, carga acima do numero de CPUs), vira task para o SysAdmin
+   com as evidencias (horarios, logs, memoria), sem duplicar a task aberta.
+   O C3PO nao cobre o host do proprio orquestrador. Registrar o defeito no
+   repositorio do orquestrador ou pedir recurso ao dono nao substitui essa
+   task; acompanhe a causa raiz como no item Monitor.
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.

@@ -6,26 +6,17 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
-import { defaultOwner, ecosystemConfig, userAgent } from '../common/ecosystem-config.mjs';
+import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const REST_URL = 'https://api.github.com';
 const RETRY = githubRetryConfig('GITHUB_MANAGER');
 const DEFAULT_AGENT_LABELS = 'agent:developer,agent:security,agent:qa,agent:devops,agent:sysadmin';
-const COMMAND_PREFIXES = ['/github-manager', '/github-ops'];
 const PROTECTED_PROJECT_STATUSES = new Set(['blocked', 'backlog']);
 const MASTER_BRANCHES = new Set(['master', 'main']);
 
 function env(name, fallback = '') {
   return (process.env[name] || fallback).trim();
-}
-
-// Logins autorizados: env sobrescreve; padrao em config github.manager_allowed_logins.
-function allowedLogins() {
-  const override = env('GITHUB_MANAGER_ALLOWED_LOGINS');
-  if (override) return parseCsv(override);
-  const configured = ecosystemConfig()?.github?.manager_allowed_logins?.value;
-  return Array.isArray(configured) ? configured.map((login) => String(login).trim()).filter(Boolean) : [];
 }
 
 function parseCsv(value) {
@@ -154,67 +145,10 @@ async function githubRest(path, options = {}) {
   );
 }
 
-function extractJsonBlock(text) {
-  const fenced = text.match(/```json\s*([\s\S]*?)```/i);
-  if (fenced) return fenced[1].trim();
-
-  let raw = text.trim();
-  for (const prefix of COMMAND_PREFIXES) {
-    if (raw.toLowerCase().startsWith(prefix)) {
-      raw = raw.slice(prefix.length).trim();
-      break;
-    }
-  }
-  return raw;
-}
-
-function readIssueCommentCommand() {
-  const eventName = env('GITHUB_EVENT_NAME');
-  const eventPath = env('GITHUB_EVENT_PATH');
-  if (eventName !== 'issue_comment' || !eventPath || !fs.existsSync(eventPath)) {
-    return { ignored: false, payload: null, source: 'env' };
-  }
-
-  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
-  const body = event.comment?.body || '';
-  const normalizedBody = body.trim().toLowerCase();
-  const matchesPrefix = COMMAND_PREFIXES.some((prefix) => normalizedBody.startsWith(prefix));
-  if (!matchesPrefix) {
-    return { ignored: true, payload: null, source: 'issue_comment' };
-  }
-
-  const allowed = new Set(
-    allowedLogins().map((login) => login.toLowerCase())
-  );
-  const actor = (event.comment?.user?.login || '').toLowerCase();
-  if (allowed.size > 0 && !allowed.has(actor)) {
-    throw new Error(`Actor not allowed to run manager command: ${actor || 'unknown'}`);
-  }
-
-  const jsonText = extractJsonBlock(body);
-  if (!jsonText) {
-    return {
-      ignored: false,
-      payload: null,
-      source: `issue_comment:${event.repository?.full_name || 'unknown'}#${event.issue?.number || 'unknown'}`,
-      actor,
-      commandOnly: true,
-    };
-  }
-
-  return {
-    ignored: false,
-    payload: JSON.parse(jsonText),
-    source: `issue_comment:${event.repository?.full_name || 'unknown'}#${event.issue?.number || 'unknown'}`,
-    actor,
-    commandOnly: false,
-  };
-}
-
 function readOperationsPayload() {
   const inline = env('OPERATIONS_JSON');
   if (inline) {
-    return { payload: JSON.parse(inline), source: 'OPERATIONS_JSON', commandOnly: false };
+    return { payload: JSON.parse(inline), source: 'OPERATIONS_JSON' };
   }
 
   const operationsFile = env('OPERATIONS_FILE');
@@ -222,19 +156,10 @@ function readOperationsPayload() {
     return {
       payload: JSON.parse(fs.readFileSync(operationsFile, 'utf8')),
       source: `OPERATIONS_FILE:${operationsFile}`,
-      commandOnly: false,
     };
   }
 
-  const fromComment = readIssueCommentCommand();
-  if (fromComment.ignored) {
-    return { payload: null, source: fromComment.source, ignored: true, commandOnly: false };
-  }
-  if (fromComment.payload || fromComment.commandOnly) {
-    return fromComment;
-  }
-
-  return { payload: null, source: 'none', commandOnly: false };
+  return { payload: null, source: 'none' };
 }
 
 function splitRepo(fullName) {
@@ -985,21 +910,15 @@ function writeOutput(payload) {
 
 async function main() {
   const loaded = readOperationsPayload();
-  if (loaded.ignored) {
-    console.log(JSON.stringify({ ok: true, ignored: true, source: loaded.source }, null, 2));
-    return;
-  }
-
   const payload = loaded.payload || {};
   const hasOperations = Array.isArray(payload.operations) && payload.operations.length > 0;
   const shouldRunAuditByDefault =
     !hasOperations &&
-    (loaded.commandOnly ||
-      ['schedule', 'workflow_dispatch'].includes(env('GITHUB_EVENT_NAME')) ||
+    (['schedule', 'workflow_dispatch'].includes(env('GITHUB_EVENT_NAME')) ||
       loaded.source === 'none');
 
   if (shouldRunAuditByDefault) {
-    const summary = await runManagerAudit(loaded.commandOnly ? true : null);
+    const summary = await runManagerAudit(null);
     const outPath = writeOutput(summary);
     console.log(
       JSON.stringify(
@@ -1056,12 +975,7 @@ async function main() {
     results,
   };
   const outPath = writeOutput(summary);
-  const sourceMatch = loaded.source.match(/^issue_comment:(.+)#(\d+)$/);
-  const reportTo = payload.report_to || (
-    sourceMatch
-      ? { repo_full_name: sourceMatch[1], issue_number: Number(sourceMatch[2]) }
-      : null
-  );
+  const reportTo = payload.report_to || null;
   if (reportTo?.repo_full_name && reportTo?.issue_number) {
     const failedRefs = results
       .filter((entry) => entry.ok === false)
