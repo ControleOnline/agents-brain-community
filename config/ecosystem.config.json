@@ -149,6 +149,17 @@
       },
       "fallback_rule": "Fora de no_fallback_roles, o agente mantem reservas de IAs diferentes da principal em runtimeConfig.modelFallback, cada opcao com adapterType explicito.",
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
+    },
+    "efficiency": {
+      "description": "Limites da rotina diária de eficiência do CTO e do lote semanal do Manager (agents-mcp#407). Economia de tokens: agentes de gestão rodam em lote, não a cada entrega.",
+      "manager_weekly_cron": "0 7 * * 1",
+      "manager_batch_limit": 20,
+      "efficiency_daily_cron": "30 6 * * *",
+      "max_failed_or_cancelled_ratio": 0.3,
+      "min_runs_for_ratio": 10,
+      "max_wakes_per_agent_per_hour": 6,
+      "daily_token_budget_per_agent": 5000000,
+      "stale_queue_hours": 6
     }
   },
   "runners": {
