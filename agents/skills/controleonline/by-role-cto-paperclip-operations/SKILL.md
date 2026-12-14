@@ -22,7 +22,9 @@ O modo autonomo do CTO e uma sessao da CLI do provedor principal de IA
 do orquestrador, disparada pelo cron desse usuario a cada 3 horas (economia de tokens; suficiente para destravar o board), com
 timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
 instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
-como ele. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na
+como ele, no modo **autonomo (supervisor)**: gerencia pelo orquestrador e
+delega ao agente CTO de la, sem executar. Nada de regra no arquivo local; o
+diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na
 branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
 workspace do projeto e costuma estar numa branch de task, entao nao serve como
 fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
