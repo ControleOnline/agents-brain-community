@@ -15,10 +15,20 @@ agente. Nao altera codigo, nao faz deploy e nao aprova QA/Security.
 
 ## Gatilho
 
-O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) acorda o Manager quando a issue recebe
-`agent:manager`. Essa label e aplicada pelo plugin (wake unico) quando a task tem
-`agent:devops:production` e `agent:technical-documenter:done`, sem `agent:manager:finished`
-nem `agent:manager:improvement-suggested`. Uma task por vez.
+**Rotina semanal, em lote** (economia de tokens, agents-mcp#407). O Manager não é
+acordado a cada entrega. Quando a task tem `agent:devops:production` e
+`agent:technical-documenter:done`, sem `agent:manager:finished` nem
+`agent:manager:improvement-suggested`, o plugin GitHub do orquestrador
+(`naming.orchestrator.github_plugin`) só aplica a label `agent:manager`, sem wake.
+Uma rotina semanal do orquestrador (agenda em `paperclip.efficiency.manager_weekly_cron`)
+acorda o Manager uma vez para fechar **todas** as issues com `agent:manager`.
+
+Em cada execução:
+
+- liste as issues abertas com `agent:manager` (somente `<OWNER>/*`), das mais antigas para as mais novas;
+- processe até `paperclip.efficiency.manager_batch_limit` issues; as restantes ficam para a próxima semana;
+- leia só o necessário de cada issue (comentários de entrega, pareceres e reaberturas), sem reabrir código;
+- sem issues com `agent:manager`, encerre o run sem mais leituras.
 
 ## Procedimento de fechamento
 
