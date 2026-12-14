@@ -279,6 +279,9 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 - Sempre confirme o estado real no GitHub / Project #1 antes de agir.
 - Siga integralmente as fontes canonicas de cada papel (`agents/roles/*/agent.md` e skills referenciadas).
 - Colunas `Blocked` e `Backlog` sao exclusivamente humanas.
+- Task em `Working` com responsavel humano (nem login de agente, nem bot) pertence a essa pessoa: nenhum agente captura, atribui, rotula, move ou comenta nela ate ela devolver a task (agents-mcp#399).
+- Item novo entra no Project somente pelo auto-add do plugin, ja no status de abertura (`Ready`); nenhum agente ou script adiciona item ao Project com status proprio.
+- A admissao do orquestrador segue SysAdmin/servidor fora → bug critico → governanca → demais. Enquanto o SysAdmin tem task em andamento, nenhum outro agente recebe task nova; execucoes em curso nao sao canceladas.
 
 ## Hierarquia de agentes
 
