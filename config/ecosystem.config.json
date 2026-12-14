@@ -160,6 +160,17 @@
       "max_wakes_per_agent_per_hour": 6,
       "daily_token_budget_per_agent": 5000000,
       "stale_queue_hours": 6
+    },
+    "governance_repositories": {
+      "value": [
+        "ControleOnline/agents-mcp",
+        "ControleOnline/paperclip",
+        "ControleOnline/monitor-service",
+        "ControleOnline/api-monitor",
+        "ControleOnline/app-monitor",
+        "ControleOnline/TeamPass"
+      ],
+      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns."
     }
   },
   "runners": {

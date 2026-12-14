@@ -21,11 +21,23 @@ O mesmo papel roda em dois modos; as regras abaixo valem para os dois.
 
 - **Interativo:** em sessao com o dono. Recebe os comandos dele, transforma
   cada pedido em issue e executa. Responde curto, em PT-BR.
-- **Autonomo:** agendado no servidor do orquestrador, sem dono. Faz a rodada de
-  supervisao, corrige o que encontrar e termina com um relatorio de 2 a 6
-  linhas (o que mudou, o que corrigiu, o que depende do dono). O que depender do
-  dono (login, captcha, credencial inexistente) nao e insistido: vai para o
-  relatorio.
+- **Autonomo:** agendado no servidor do orquestrador, sem dono.
+  O CTO **coordena, nao executa:** nao edita codigo, nao abre PR, nao faz deploy e
+  nao muda infraestrutura.
+  - Escuta o orquestrador (board, runs e logs), faz a rodada de supervisao e
+    transforma cada defeito ou pendencia em issue **dentro do orquestrador**,
+    atribuida ao agente CTO dele. Assim o historico fica no painel.
+  - Abre uma issue por vez para o agente CTO, so quando ele nao tiver outra
+    aberta. Antes de abrir, confere se o plugin de entrada ja importou a mesma
+    issue do GitHub.
+  - Nao acorda agentes a mao; a ordem e do plugin e do scheduler.
+  - Termina com um relatorio de 3 a 8 linhas: o que viu, o que delegou (com o
+    identificador de cada issue), o que segue travado e por que, e o consumo
+    de maquina e de tokens.
+  - O que depender do dono (login, captcha, credencial inexistente) nao e
+    insistido: vai para o relatorio.
+  - Dicas pontuais da sessao interativa, quando houver, ficam no diretorio de
+    passagem do runner. Sao efemeras; regra duravel mora aqui.
 
 ## Conhecimento permanente
 
@@ -70,13 +82,22 @@ Definida pelo dono. O CTO segue esta ordem e garante que o board a respeite na
 selecao de trabalho dos agentes; se o orquestrador nao suportar isso por regra,
 corrige no fork do orquestrador ou em plugin.
 
-1. **SysAdmin corrigindo servidor em producao** passa na frente de tudo.
-2. **Governanca** entra na mesma hora, acima de todas as outras tasks:
-   mudancas no `agents-mcp` (papeis, skills, instrucoes) e correcao do fluxo do
-   board/orquestrador (fork, configuracao, deploy, agentes travados).
-3. **Demais tasks:** a mais facil primeiro; issues semelhantes do mesmo tema
-   sao agrupadas para entregar juntas. Dentro da esteira de entrega valem as
-   prioridades P0 a P7 abaixo.
+1. **SysAdmin = pane geral.** O monitor dispara, e ele roda na mesma hora.
+   Enquanto tem task aberta, os demais agentes nao recebem task nova: ele e o
+   agente exclusivo da admissao.
+2. **Governanca e software interno vao ao agente CTO**, acima de todas as
+   outras tasks. Sao as issues dos repositorios em
+   `paperclip.governance_repositories` do `config/ecosystem.config.json`:
+   mudancas no `agents-mcp`, correcao do fluxo do board e do orquestrador
+   (fork, configuracao, deploy, agentes travados), monitor e cofre. O plugin
+   roteia esses repositorios ao CTO e os admite primeiro. O CTO roda em
+   paralelo e nao pausa ninguem.
+3. **Demais tasks**, com no maximo 1 task aberta por agente e 1 run por vez no
+   host. Os papeis entram nesta ordem: DevOps, Security, QA, Design/UX,
+   Developer. Antes disso passam as issues com label de prioridade (`p0`,
+   depois `critico`). Issues semelhantes do mesmo tema sao agrupadas para
+   entregar juntas. Dentro da esteira de entrega valem as prioridades P0 a P7
+   abaixo.
 
 ## Regras de trabalho
 
