@@ -25,6 +25,18 @@ Exceção: correção estrutural de governança em `<OWNER>/agents-mcp`.
 
 Ao encontrar fila/item fora da org `<OWNER>` → ignorar e reportar `OUT_OF_SCOPE`.
 
+## Sem build no servidor do orquestrador (todos os agents)
+
+O servidor do orquestrador e pequeno e compartilhado: um typecheck derrubou o host
+inteiro (swap, iowait de 80%) e travou o board.
+
+- Nunca instale dependencias (`npm`/`pnpm`/`yarn`/`composer install`), nem rode
+  build, typecheck (`tsc`), lint ou suites de testes no servidor do
+  orquestrador nem nos workspaces dos agentes.
+- Valide pelo CI: abra o PR e leia o resultado dos checks no GitHub Actions.
+  Com check vermelho, leia o log do job e corrija; nao reproduza localmente.
+- Deploy so com o pacote gerado pelo CI.
+
 ## Uma task por vez (todos os agents)
 
 Regra do dono para todos os papeis: **uma task por vez, sempre da mais facil
