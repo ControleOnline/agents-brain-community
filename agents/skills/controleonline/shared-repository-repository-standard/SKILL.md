@@ -1,6 +1,6 @@
 ---
 name: shared-repository-repository-standard
-description: Criar ou padronizar um repositório da organização com wiki própria, submódulo docs/wiki, AGENTS.md ponte, README, FUNDING, scrutinizer, LICENSE, .gitignore e workflows no padrão da organização.
+description: Criar, padronizar ou auditar um repositório da organização (inclusive forks) com wiki e issues habilitadas, wiki própria, submódulo docs/wiki, AGENTS.md ponte, README, FUNDING, scrutinizer, LICENSE, .gitignore e workflows no padrão da organização.
 ---
 
 # Padrão de repositório
@@ -21,7 +21,8 @@ Use esta skill sempre que:
 
 - criar um repositório novo na org;
 - transformar uma pasta/módulo em repositório próprio;
-- encontrar repositório fora do padrão (abra task; não corrija fora da task).
+- encontrar repositório fora do padrão (abra task; não corrija fora da task);
+- fazer fork de um projeto para a org (ver "Forks").
 
 Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 `ui-crm` (JS/npm), `api-community` (aplicação PHP com wiki em submódulo).
@@ -42,7 +43,7 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 
 1. Task de origem existe (branch da task) e cita o repositório a criar.
 2. Repositório criado na org (`owner.value`), **público**, branch padrão = branch de produção,
-   wiki habilitada, descrição preenchida.
+   **wiki e issues habilitadas**, descrição preenchida.
 3. Branches de produção, integração e homologação criadas a partir do commit inicial.
 4. Wiki inicializada com a página `Home` (o Git da wiki só existe depois da
    primeira página). Home mínima: objetivo, instalação, configuração, links
@@ -65,6 +66,57 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
 8. Projeto ativado no Scrutinizer (`<code_quality_base_url><repo>`, base em `naming.services.code_quality_base_url`).
 9. Nenhum segredo, `.env` real, chave ou credencial versionado.
 10. Verificação executada e registrada na task (seção "Como verificar").
+
+## Wiki e issues em todo repositório (obrigatório)
+
+Todo repositório ativo da org, inclusive forks, tem **wiki e issues
+habilitadas**. O GitHub cria forks com issues desligadas, então habilite
+logo após o fork:
+
+```bash
+gh repo edit <OWNER>/<repo> --enable-wiki --enable-issues
+```
+
+### Forks
+
+Um fork na org (para corrigir ou contribuir com um projeto de terceiros)
+segue **o padrão completo** desta skill: wiki e issues habilitadas,
+`README.md` no template da org, `AGENTS.md` ponte, `FUNDING.yml`,
+`.scrutinizer.yml`, `LICENSE`, submódulo `docs/wiki`, workflows e
+Scrutinizer ativado. As tasks do fork são abertas no próprio fork.
+
+Para a contribuição upstream ser aceita, o PR para o projeto principal sai
+de uma branch criada a partir do projeto principal, só com a mudança
+proposta, sem os arquivos de padrão da org. A licença original do projeto
+é mantida. O `LICENSE` da org só entra quando o projeto principal não tem
+licença ou permite licença própria.
+
+### Auditoria da org
+
+```bash
+O=<OWNER>
+gh repo list $O --limit 1000 --no-archived --json nameWithOwner,hasWikiEnabled,hasIssuesEnabled \
+  -q '.[] | select((.hasWikiEnabled and .hasIssuesEnabled) | not) | .nameWithOwner'
+```
+
+Saída esperada: vazia. Habilitar wiki e issues é configuração do
+repositório, sem código nem branch. Corrija na hora com o comando acima e
+registre os repositórios corrigidos na task em andamento.
+
+Arquivos de padrão faltando (repositórios e forks):
+
+```bash
+O=<OWNER>
+for r in $(gh repo list $O --limit 1000 --no-archived --json name -q '.[].name'); do
+  f=" $(gh api repos/$O/$r/contents --jq '[.[].name]|join(" ")') "
+  m=""; for x in README.md AGENTS.md FUNDING.yml .scrutinizer.yml LICENSE .gitmodules; do
+    case "$f" in *" $x "*) ;; *) m="$m $x";; esac; done
+  [ -n "$m" ] && echo "$r:$m"
+done
+```
+
+Cada repositório listado ganha (ou atualiza) uma task de padronização,
+seguindo o fluxo normal de branch da task.
 
 ## Submódulo da wiki
 
@@ -239,7 +291,7 @@ Licença MIT com `Copyright (c) <ano> <nome da empresa>` (`naming.company.name`)
 ```bash
 R=<repo>
 O=<OWNER>
-gh repo view $O/$R --json visibility,hasWikiEnabled,defaultBranchRef
+gh repo view $O/$R --json visibility,hasWikiEnabled,hasIssuesEnabled,defaultBranchRef
 git ls-remote https://github.com/$O/$R.wiki.git        # wiki com Home
 git ls-remote --heads https://github.com/$O/$R.git <producao> <integracao> <homologacao>
 git clone --recurse-submodules https://github.com/$O/$R.git && cd $R
@@ -252,10 +304,10 @@ grep -qF "<code_quality_base_url>$R/badges" README.md
 grep -qF 'github: [<FUNDING_GITHUB>]' FUNDING.yml
 ```
 
-Esperado: `PUBLIC`, wiki habilitada, branches de produção/integração/homologação presentes, todos os
+Esperado: `PUBLIC`, wiki e issues habilitadas, branches de produção/integração/homologação presentes, todos os
 `grep`/`test` com sucesso. Registre a saída como evidência na task.
 
 ## Repositórios existentes fora do padrão
 
-Não corrija de passagem. Abra (ou atualize) a task de padronização listando o que
+Não corrija de passagem, exceto wiki e issues desligadas (ver "Auditoria da org"). Abra (ou atualize) a task de padronização listando o que
 falta em cada repositório e siga o fluxo normal de branch da task.
