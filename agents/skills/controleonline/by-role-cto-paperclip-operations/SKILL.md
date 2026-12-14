@@ -19,7 +19,7 @@ comentario, log ou commit.
 
 O modo autonomo do CTO e uma sessao da CLI do provedor principal de IA
 (`naming.ai.primary_cli`) no usuario do servico do orquestrador, no servidor
-do orquestrador, disparada pelo cron desse usuario a cada 30 min, com
+do orquestrador, disparada pelo cron desse usuario a cada 3 horas (economia de tokens; suficiente para destravar o board), com
 timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
 instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
 como ele. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na

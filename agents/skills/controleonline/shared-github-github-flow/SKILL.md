@@ -325,7 +325,7 @@ freeze da RC sem pedido humano explicito para gerar `rc.N+1`.
    aceito, move para **`Working`** e reativa `agent:security`; com rejeição,
    aciona o Developer para corrigir e depois reencaminha a Security.
 
-Nunca direto à branch de produção sem coluna `Deploy`, salvo correção estrutural de governança em `agents-mcp`.
+Nunca direto à branch de produção sem coluna `Deploy`. Exceção: no repositório de governança (`agents-mcp`) não há aprovação humana; o CTO promove a RC à branch de produção (ver `shared-github-master-publication`).
 
 Detalhes: `agents/skills/controleonline/shared-github-master-publication/SKILL.md`.
 

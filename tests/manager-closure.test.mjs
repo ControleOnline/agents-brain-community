@@ -87,3 +87,16 @@ test('the CTO runs a monthly routine but does not create orchestrator routines o
 test('DevOps applies the production label that triggers the Manager closure', () => {
   assert.match(devopsRole, /agent:devops:production/);
 });
+
+test('the Manager runs weekly in batch and the CTO runs a daily efficiency routine (#407)', () => {
+  const config = JSON.parse(read('config/ecosystem.config.json'));
+  const efficiency = config.paperclip.efficiency;
+  assert.match(efficiency.manager_weekly_cron, /^\S+ \S+ \S+ \S+ \S+$/);
+  assert.ok(efficiency.manager_batch_limit > 0);
+  assert.ok(efficiency.max_failed_or_cancelled_ratio > 0 && efficiency.max_failed_or_cancelled_ratio < 1);
+  assert.match(managerRole, /Rotina semanal, em lote/);
+  assert.match(managerRole, /sem wake/);
+  assert.match(routingSkill, /uma vez por semana, em lote/);
+  assert.match(ctoSkill, /## Rotina diária de eficiência \(tokens e fila\)/);
+  assert.match(ctoSkill, /Sem credenciais, dados pessoais, dados de clientes/);
+});

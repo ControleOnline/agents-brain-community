@@ -11,9 +11,17 @@ Leia antes: `shared-github-github-flow/SKILL.md`, `shared-github-release-candida
 1. Branch de RC (versão `X.Y.Z-rc.N`) existente.
 2. `.release/rc-manifest.json` válido, `frozen: true`, com 1..5 tasks e SHAs completos.
 3. A mesma RC foi homologada na branch de homologação com build/smokes aplicáveis.
-4. Todas as tasks da RC foram autorizadas pelo humano em `Deploy`.
+4. Todas as tasks da RC foram autorizadas pelo humano em `Deploy` (exceção: repositório de governança, abaixo).
 5. HEAD, SHAs e gitlinks continuam idênticos aos homologados.
 6. Nenhum commit entrou na RC depois do snapshot homologado.
+
+### Exceção: repositório de governança (`agents-mcp`)
+
+No repositório de governança não existe PR aguardando aprovação humana. Depois de
+aceito na branch de integração, o CTO monta a RC congelada e a promove à branch
+de produção pelo rito normal (RC → PR → merge → tag), sem coluna `Deploy` e sem
+homologação separada. O pré-requisito 4 não se aplica; os demais continuam valendo.
+Os outros repositórios não mudam: produção continua exigindo humano.
 
 ## Publicação
 
