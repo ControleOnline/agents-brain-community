@@ -88,8 +88,10 @@ task ao CTO. A recusa de Design/UX usa o roteamento: `agent:design-ux:rejected` 
 ## Fechamento (Manager e rotina mensal do CTO)
 
 Gatilho: a task está **em produção** (`agent:devops:production`) **e** documentada
-(`agent:technical-documenter:done`). O plugin acorda o Manager **uma vez**, sem
-repetir, e nunca mexe em `Backlog` nem `Blocked`. Implementação do gatilho:
+(`agent:technical-documenter:done`). O plugin só aplica `agent:manager` (sem wake) e
+nunca mexe em `Backlog` nem `Blocked`. O Manager roda **uma vez por semana, em lote**
+(rotina do orquestrador, `paperclip.efficiency.manager_weekly_cron`) e fecha todas as
+issues com `agent:manager` (agents-mcp#407). Implementação do gatilho:
 issue #162 do fork do orquestrador (CON-1162); governança: `<OWNER>/agents-mcp#369` (CON-1161).
 
 O Manager faz o fechamento. Ele
