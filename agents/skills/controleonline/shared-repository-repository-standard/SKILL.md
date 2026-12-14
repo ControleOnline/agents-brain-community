@@ -80,10 +80,16 @@ gh repo edit <OWNER>/<repo> --enable-wiki --enable-issues
 ### Forks
 
 Um fork na org (para corrigir ou contribuir com um projeto de terceiros)
-segue esse mínimo: wiki e issues habilitadas, e as tasks da contribuição
-abertas no próprio fork. O restante do padrão (submódulo `docs/wiki`,
-templates de raiz, workflows) não se aplica ao fork. O código e os arquivos
-seguem o projeto principal, para que a contribuição upstream seja aceita.
+segue **o padrão completo** desta skill: wiki e issues habilitadas,
+`README.md` no template da org, `AGENTS.md` ponte, `FUNDING.yml`,
+`.scrutinizer.yml`, `LICENSE`, submódulo `docs/wiki`, workflows e
+Scrutinizer ativado. As tasks do fork são abertas no próprio fork.
+
+Para a contribuição upstream ser aceita, o PR para o projeto principal sai
+de uma branch criada a partir do projeto principal, só com a mudança
+proposta, sem os arquivos de padrão da org. A licença original do projeto
+é mantida. O `LICENSE` da org só entra quando o projeto principal não tem
+licença ou permite licença própria.
 
 ### Auditoria da org
 
@@ -96,6 +102,21 @@ gh repo list $O --limit 1000 --no-archived --json nameWithOwner,hasWikiEnabled,h
 Saída esperada: vazia. Habilitar wiki e issues é configuração do
 repositório, sem código nem branch. Corrija na hora com o comando acima e
 registre os repositórios corrigidos na task em andamento.
+
+Arquivos de padrão faltando (repositórios e forks):
+
+```bash
+O=<OWNER>
+for r in $(gh repo list $O --limit 1000 --no-archived --json name -q '.[].name'); do
+  f=" $(gh api repos/$O/$r/contents --jq '[.[].name]|join(" ")') "
+  m=""; for x in README.md AGENTS.md FUNDING.yml .scrutinizer.yml LICENSE .gitmodules; do
+    case "$f" in *" $x "*) ;; *) m="$m $x";; esac; done
+  [ -n "$m" ] && echo "$r:$m"
+done
+```
+
+Cada repositório listado ganha (ou atualiza) uma task de padronização,
+seguindo o fluxo normal de branch da task.
 
 ## Submódulo da wiki
 
