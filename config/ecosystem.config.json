@@ -258,32 +258,53 @@
     "description": "Servidores do ecossistema. A skill by-role-sysadmin-server-provisioning cita estas chaves. Todo servidor abre so SSH e aceita SSH so do gateway.",
     "provider": "Oracle Cloud Infrastructure (Free Tier)",
     "ssh_gateway": {
-      "tenancy": null,
+      "tenancy": "luizkim",
       "region": "sa-saopaulo-1",
       "shape": "VM.Standard.E2.1.Micro",
-      "host": null,
+      "host": "ssh.controleonline.com",
       "allowed_sources": [
         "0.0.0.0/0"
       ],
       "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir.",
-      "account": "conta Free Tier dedicada da empresa para o gateway (nome do tenancy entra aqui quando o acesso de API existir)"
+      "account": "conta Free Tier pessoal do dono (bastião pessoal, acessa as empresas dele)"
     },
     "targets": {
       "orchestrator": {
-        "tenancy": null,
+        "tenancy": "controleonline",
         "region": "sa-saopaulo-1",
         "shape": "VM.Standard.A1.Flex",
         "ocpus": 2,
         "memory_gb": 12,
         "database": "externo (Locaweb DBaaS)",
         "description": "Servidor do orquestrador. Banco continua externo.",
-        "account": "conta Free Tier corporativa do dono (nome do tenancy entra aqui quando o acesso de API existir)"
+        "account": "conta Free Tier da empresa (PJ)"
       }
     },
     "budget": {
       "monthly_usd": 0,
       "alert": true,
       "description": "So recursos Always Free; alerta de orcamento antes da primeira VM."
+    },
+    "tenancies": {
+      "description": "Uma conta Free Tier por pessoa: empresa (PJ) e dono (PF), sem misturar uso. Cada conta: 2 VCN, 2 E2.1.Micro, A1 4 OCPU/24 GB, 200 GB de disco.",
+      "controleonline": {
+        "type": "PJ",
+        "hosts": [
+          "c3po (Micro)",
+          "api-dev: d e s (Micro)",
+          "paperclip (A1 2/12)",
+          "whisper (A1 2/12)"
+        ]
+      },
+      "luizkim": {
+        "type": "PF",
+        "hosts": [
+          "gateway ssh (Micro)",
+          "reserva-micro (Micro)",
+          "agentes (A1 2/12)",
+          "reserva (A1 2/12)"
+        ]
+      }
     }
   }
 }
