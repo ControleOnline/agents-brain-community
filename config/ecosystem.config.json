@@ -90,7 +90,7 @@
       "description": "URL base da API e interface do Paperclip."
     },
     "server": {
-      "host": "s.controleonline.com",
+      "host": "vps66769.publiccloud.com.br",
       "data_dir": "/home/paperclip/.paperclip",
       "service": "paperclip.service",
       "projects_dir": "/home/paperclip/.paperclip/instances/default/projects/3fed493c-bd7b-487c-99f8-0bd5e2908faf",
@@ -316,6 +316,20 @@
           "reserva (A1 2/12)"
         ]
       }
+    }
+  },
+  "environments_api": {
+    "description": "Ambientes de staging e dev da API: rodam completos (nginx, php-fpm, cron, consumers e websocket) na VM do gateway SSH.",
+    "host": "ssh.controleonline.com",
+    "staging": {
+      "domain": "s.controleonline.com",
+      "app_dir": "/home/staging/api-community",
+      "websocket_port": 8080
+    },
+    "dev": {
+      "domain": "d.controleonline.com",
+      "app_dir": "/home/dev/api-community",
+      "websocket_port": 8081
     }
   }
 }
