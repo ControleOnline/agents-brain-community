@@ -63,6 +63,13 @@ com esse objetivo explícito. Verifique autoria, escopo e link conforme
 Uma tarefa criada por agente não satisfaz essa condição, mesmo usando conta humana.
 e seus critérios explícitos; não estenda essa exigência a outras tarefas.
 
+### Textos traduzidos (obrigatorio em entrega com tela)
+
+- Abrir a tela num tenant pt-BR com o cache de traducoes limpo (`localStorage.translates` apagado) e conferir que nenhum texto visivel aparece em ingles ou como chave crua: menu lateral, cabecalhos, botoes, estados vazios, toasts e modais.
+- Toda chave nova usada no codigo (`global.t?.t(store, type, key)`) precisa ter traducao pt-BR revisada no tenant de validacao; se faltar, a task volta para o Developer com a lista de chaves.
+- Rotulos vindos da API (menus, categorias, status) passam pelo tradutor e re-renderizam quando as traducoes carregam.
+- Falha aqui reprova a entrega (`agent:qa:rejected`).
+
 ## Handoff
 
 - **Aceitar:** `agent:qa:accepted`, remover `agent:qa`, checklist na issue
