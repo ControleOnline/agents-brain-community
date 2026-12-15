@@ -45,6 +45,11 @@
 - O worker precisa consumir a fila de todos os tenants (inclusive os de banco proprio), com tempo limite e sem prender a trava do `app:cron:run`.
 - Integracoes seguem o mesmo padrao entre si (iFood, Mercado Livre, Amazon, Shopee, Food99, Keeta): mesmo painel de sincronizacao e mesmo contrato de API.
 
+### app-community: build web verde antes de taggear master
+
+- Bump de pacote `@controleonline/ui-*` aciona travas de versao nos scripts `scripts/apply-*-patch.cjs` (overlays do Manager). Ao subir a versao de um pacote, revisar os overlays afetados e atualizar a versao esperada em TODOS os scripts que travam nesse pacote, alem de `patches/*.json`.
+- Antes de abrir o RC para master, o Deploy de dev ou staging precisa ter o job "2 · Web admin" verde para o mesmo codigo, e o app tem que abrir sem erro de console. Sem isso, nao taggear master. (1.10.258 e 1.10.260 foram taggeadas com o build quebrado.)
+
 ## Fontes principais
 
 - `agents/roles/developer/agent.md`
