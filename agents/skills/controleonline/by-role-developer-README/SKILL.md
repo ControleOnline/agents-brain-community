@@ -37,6 +37,14 @@
 - recusa: corrigir na mesma branch da task sobre a branch de produção remota, limpar as decisões da entrega anterior e trocar `agent:developer` por `agent:qa` de novo
 - a task recebida (aberta pelo plugin a partir de `Ready`) e movida pelo Developer para `Working`; ele nao captura `Ready` por conta propria
 
+### Processamento pesado sempre em fila (regra do dono, 2026-12-15)
+
+- Sincronizacoes, importacoes, backfills, lancamentos em lote e qualquer operacao com muitos dados NUNCA rodam dentro da requisicao HTTP.
+- A requisicao so grava o pedido de execucao e enfileira (Messenger / fila de integracao ou de importacao do projeto); um worker processa.
+- A tela mostra o status (na fila, processando, concluido, erro), o resultado e o historico de execucoes; o usuario pode disparar de novo.
+- O worker precisa consumir a fila de todos os tenants (inclusive os de banco proprio), com tempo limite e sem prender a trava do `app:cron:run`.
+- Integracoes seguem o mesmo padrao entre si (iFood, Mercado Livre, Amazon, Shopee, Food99, Keeta): mesmo painel de sincronizacao e mesmo contrato de API.
+
 ## Fontes principais
 
 - `agents/roles/developer/agent.md`

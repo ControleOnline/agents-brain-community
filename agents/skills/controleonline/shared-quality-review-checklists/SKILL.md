@@ -16,6 +16,8 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 - helpers da pasta `ui-common` / `ui-commun` foram usados quando aplicavel
 - a issue e o `AGENTS.md` mais especifico do escopo foram consultados
 
+- Operacao com muitos dados (sincronizacao, importacao, backfill, lote) roda em fila com worker e status na tela; se rodar dentro da requisicao HTTP, reprovar.
+
 ## Gate de primeira passagem do Developer
 
 O Developer deve ler este checklist no início da primeira passagem, registrar
