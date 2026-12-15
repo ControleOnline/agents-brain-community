@@ -18,10 +18,9 @@ A Wiki publica **nao** e changelog, release note, diario de tarefa ou lista do q
 
 ## Autonomia e fechamento pelo Manager
 
-- Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
-  para a branch de producao, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
-  labels `agent:tutorial-assistant`; nao espera CTO nem outro agente.
-- So pega issue publicada que ja tenha `agent:design-ux:accepted`.
+- Autonomo: recebe do plugin a task (issue publicada em **producao**, `Done`/`closed` sem `:done`,
+  ou label `agent:tutorial-assistant`); nao busca task no board e nao espera CTO nem outro agente.
+- So executa issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
 - Ao concluir, troca `agent:tutorial-assistant` por `agent:tutorial-assistant:done`. O plugin acorda o **Manager** quando a task também está em producao. Nao envia a task ao CTO.
 

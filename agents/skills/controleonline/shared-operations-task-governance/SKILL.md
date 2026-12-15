@@ -56,21 +56,21 @@ revisor; não invente um aprovador quando a regra de aprovação não se aplicar
   SysAdmin), leem no GitHub apenas a issue referenciada por ela e, ao concluir,
   trocam a própria label de estágio pela próxima — sem devolver a task ao CTO
   (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
-- **Developer é autônomo**: pega sozinho a próxima task dele (rejeições antes de
+- **Developer executa a task que o plugin lhe entrega** (rejeições antes de
   novos desenvolvimentos; `Working` antes de `Ready`, respeitando o limite de
-  `Working`), uma por vez. Ao terminar, troca `agent:developer` por
+  `Working`), uma por vez; não busca task por conta própria. Ao terminar, troca `agent:developer` por
   `agent:qa`; o plugin de roteamento entrega ao QA, QA aprovado passa a Security e Security
   aprovado passa ao DevOps, sempre por label, sem passar pelo CTO.
 - **DevOps é autônomo**: age sozinho nos momentos já definidos (merge na branch de integração,
   homologação, RC para a branch de produção, release) e passa adiante ao CTO, sem esperar
   ser acionado.
-- **Design/UX é autônomo e pós-publicação**: pega por labels issues
+- **Design/UX é autônomo e pós-publicação**: recebe do plugin, por labels, issues
   publicadas sem `agent:design-ux:accepted`. Não bloqueiam
   a publicação. Aprovado: aplicam a label `:accepted`. Ajuste: comentam e
   voltam a task para `todo` (issue reaberta em `Ready`, com `:rejected`).
 - **Documentadores são autônomos**: `Technical Documenter` e `Tutorial
-  Assistant` não dependem do CTO. Cada execução própria (rodada) captura no
-  GitHub **exatamente uma** issue elegível pelas regras do papel: publicada,
+  Assistant` não dependem do CTO. Cada execução recebe do plugin **exatamente
+  uma** issue elegível pelas regras do papel: publicada,
   com `agent:design-ux:accepted` e sem a label
   `agent:<papel>:done`. Produz a documentação, aplica `agent:<papel>:done`,
   remove a label de solicitação e adiciona `agent:manager` na mesma chamada;
@@ -79,8 +79,12 @@ revisor; não invente um aprovador quando a regra de aprovação não se aplicar
 - O CTO só cria e encaminha tasks e corrige task parada; não executa a etapa de outro papel e não revisa documentação no dia a dia.
 - **Uma task por vez por executor**: cada agente executor tem no máximo uma
   task de execução ativa por vez. O CTO só encaminha nova task a um
-  executor quando a anterior dele tiver sido devolvida; os papéis autônomos só
-  capturam a próxima depois de entregar a atual.
+  executor quando a anterior dele tiver sido devolvida; o plugin só entrega a
+  próxima depois da entrega atual.
+- **Entrada só pelo plugin:** nenhum agente busca task no GitHub, no Jira ou em
+  board. Os plugins de entrada abrem a task (status que abrem) e a reabrem
+  (status que reabrem), por regra fixa e sem IA; a governança descreve o fluxo,
+  a captura é do plugin.
 - Como esses conceitos se mapeiam no sistema de execução em uso está na skill
   de operação desse sistema, não nesta governança.
 
