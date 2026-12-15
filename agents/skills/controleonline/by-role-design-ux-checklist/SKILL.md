@@ -24,6 +24,10 @@ Use as duas partes no **prototipo** (fase design-first, layouts mobile e desktop
 - [ ] Contraste de texto sobre fundo suficiente para leitura do cliente
 - [ ] Cor nao e o unico sinal (acompanha icone ou texto)
 
+- [ ] Navegacao (sidebar/menus): fundo neutro do tema, texto na cor de texto do tema, cor da rota/modulo so como acento (icone ou marcador); item ativo na cor primaria do tenant; nunca um bloco de cor saturada diferente por item
+- [ ] Identidade do tenant (cor primaria, logo) prevalece sobre as cores dos modulos; em tenant com banco proprio as cores de menu/rota/modulo sao dados dele e o ajuste e feito nos dados dele
+- [ ] Revisao visual com captura de tela de um tenant real antes do aceite
+
 ### A2. Hierarquia visual
 
 - [ ] Um foco primario por tela (titulo + acao principal)
