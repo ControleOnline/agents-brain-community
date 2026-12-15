@@ -37,6 +37,21 @@ inteiro (swap, iowait de 80%) e travou o board.
   Com check vermelho, leia o log do job e corrija; nao reproduza localmente.
 - Deploy so com o pacote gerado pelo CI.
 
+## Credenciais sempre no cofre (todos os agents)
+
+Regra do dono: **todo agente que criar, trocar ou descobrir uma credencial
+grava no cofre oficial** (`naming.services.credentials_vault`) na mesma task,
+antes de concluir. Vale para senha, chave SSH, token, segredo de CI, acesso de
+banco, conta de servico e usuario de deploy.
+
+- Gere o valor direto para o destino (servidor, segredo do GitHub, cofre) sem
+  imprimir; nunca deixe uma credencial existir so no servidor ou so no GitHub.
+- Se o agente nao tem acesso ao cofre, gera a credencial so quando puder
+  grava-la; senao abre task para o SysAdmin com o nome do item (sem valor).
+- Ao rotacionar, atualize o item existente em vez de criar outro; ao remover um
+  acesso, marque o item como desativado.
+- Na issue, registre so o nome/rotulo do item no cofre, nunca o valor.
+
 ## Uma task por vez (todos os agents)
 
 Regra do dono para todos os papeis: **uma task por vez, sempre da mais facil
