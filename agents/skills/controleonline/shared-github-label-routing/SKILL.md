@@ -78,9 +78,9 @@ ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task co
 `agent:qa:accepted` + `agent:security:accepted` na issue. Hotfix segue a
 exceção já definida em `shared-github-github-flow/SKILL.md`.
 
-Depois da publicação, Design/UX e documentadores continuam **autônomos** na
-captura: pegam sozinhos as issues publicadas (`shared-operations-issue-queue-discovery`,
-template pós-publicação). Ao concluir a documentação, o documentador troca
+Depois da publicação, Design/UX e documentadores recebem do plugin as issues
+publicadas (regra em `shared-operations-issue-queue-discovery`, template
+pós-publicação); nenhum deles busca task por conta própria. Ao concluir a documentação, o documentador troca
 `agent:technical-documenter` por `agent:technical-documenter:done` e **não** envia a
 task ao CTO. A recusa de Design/UX usa o roteamento: `agent:design-ux:rejected` +
 `agent:developer` devolve a task ao Developer.

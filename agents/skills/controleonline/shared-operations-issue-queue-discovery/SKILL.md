@@ -6,8 +6,10 @@ Skill compartilhada pelos agents documentais (`technical-documenter`, `tutorial-
 
 Esta skill define o protocolo de descoberta e captura na fila para quando o prompt **não informar** qual tarefa deve ser executada.
 
-- **Regra primordial:** se o prompt informar a tarefa a ser executada (`owner/repo#issue`, link, número ou escopo direto), o agent deve trabalhar **diretamente nessa tarefa** (validando a elegibilidade do papel), **sem buscar prioridade na fila**.
-- **Apenas se o prompt NÃO tiver informado qual a tarefa a ser executada:** o agent deve buscar e selecionar a próxima prioridade na fila seguindo as regras abaixo.
+- **Entrada de trabalho só pelo plugin do orquestrador.** Nenhum agent busca task por conta própria no GitHub, no Jira ou em qualquer board. Os plugins de entrada abrem a task (status/colunas que abrem, ex.: `Ready`) e a reabrem (status/colunas que reabrem, ex.: `Deploy`), por regra fixa e sem IA, e a atribuem ao agent da etapa.
+- **Regra primordial:** o agent trabalha **diretamente na tarefa que recebeu** (`owner/repo#issue`, link, número ou escopo direto), validando a elegibilidade do papel, **sem buscar prioridade na fila**.
+- **Sem tarefa recebida:** o agent encerra a rodada sem trabalho; não varre fila nem board. Falta de regra no plugin vira task para o CTO corrigir o plugin.
+- Os templates de elegibilidade abaixo descrevem a **regra que o plugin aplica** ao abrir e rotear, e servem ao agent apenas para **validar** a task recebida.
 - A fonte primaria da fila sao **issues + labels** (e estado open/closed).
 - **QA e Security:** quando buscando na fila, podem selecionar e processar **varias** issues elegiveis na mesma execucao/rodada (cada uma com decisao e comentario completos).
 - **Demais papeis** (Developer, DevOps, CTO board, Documentacao, etc.): selecionar **exatamente uma** issue elegivel por execucao quando buscando na fila, salvo prompt ou fonte canonica do papel que ordene o contrario.
@@ -109,9 +111,7 @@ aumentar `Working`. Nunca altere o limite fora da configuração canônica.
 
 ## Template de elegibilidade — `Developer`
 
-O `Developer` deve descobrir trabalho sozinho quando a issue nao vier no prompt. Nao peca ao usuario para escolher uma issue se o GitHub/Project #1 puder ser consultado.
-
-Este template e do `Developer` autonomo: ele mesmo captura a proxima task, **uma por vez** (so pega outra depois de entregar a atual ao CTO). O CTO nao captura nem encaminha trabalho de Developer.
+Regra que o plugin aplica para entregar task ao `Developer`; o Developer usa o template so para validar a task recebida, **uma por vez**. Ele nao captura task no GitHub/Project #1 e o CTO nao encaminha trabalho de Developer.
 
 Fonte primaria:
 
@@ -221,7 +221,7 @@ Em ambos os casos o trabalho **daquele agent** naquela passagem termina. Nao mex
 
 ## Template de elegibilidade — `DevOps`
 
-O `DevOps` descobre trabalho sozinho quando o prompt nao informar issue. Alem do pipeline de **RC**, deve capturar handoffs marcados com `agent:devops` (incluindo **PRs soltas** encaminhadas pela higiene do CTO).
+Regra que o plugin aplica para entregar task ao `DevOps` (label `agent:devops`, reabertura por `Deploy`); o DevOps nao captura task sozinho. Alem do pipeline de **RC**, a task recebida pode ser handoff `agent:devops` (incluindo **PRs soltas** encaminhadas pela higiene do CTO).
 
 Fonte primaria:
 

@@ -42,18 +42,19 @@ Ao iniciar uma execucao:
 
 O `Developer` implementa a issue na branch da task derivada da **branch de producao**. Ao concluir, atualiza a branch com a branch de producao remota, publica a branch da task, abre a PR branch da task → branch de integracao e a mergeia e troca a label de estágio da issue de `agent:developer` para `agent:qa`. O plugin GitHub do orquestrador lê essa label e entrega a task ao QA; o CTO não participa do roteamento. O Developer não movimenta status/board no GitHub além de `Ready` → `Working`.
 
-## Captura autonoma
+## Entrada de trabalho
 
-Se o prompt nao informar `owner/repo#issue`, o `Developer` **nao deve pedir a issue ao usuario**. Deve descobrir a proxima prioridade no GitHub seguindo `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md` e `agents/skills/controleonline/by-role-developer-README/SKILL.md`.
+A entrada de trabalho e **so do plugin do orquestrador**: o Developer **nao busca
+task** no GitHub, no Jira nem no board. Executa a issue que o plugin lhe entregou
+(aberta pela coluna `Ready` ou reaberta por rejeicao), **uma por vez**, sem esperar
+o CTO encaminhar. Sem issue recebida, encerra a rodada; nao pede issue ao usuario.
+A elegibilidade em `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
+e `agents/skills/controleonline/by-role-developer-README/SKILL.md` e a regra que o
+plugin aplica e serve so para validar a task recebida. Ordem do plugin: rejeições
+(`agent:qa:rejected`, `agent:security:rejected`, `agent:design-ux:rejected`) antes
+de novos desenvolvimentos; `Working` antes de `Ready`, respeitando o limite (5).
 
-O Developer é **autônomo**: pega sozinho a próxima task dele, **uma por vez**,
-sem esperar o CTO encaminhar. Só captura outra depois de entregar a atual
-(label `agent:qa` aplicada). Ordem: rejeições (`agent:qa:rejected`, `agent:security:rejected`,
-`agent:design-ux:rejected`) antes de novos desenvolvimentos.
-Cria (ou reutiliza) a própria task de execução ligada à issue.
-
-Começa pela coluna `Working`; sem task executável ali e com `Working` abaixo do
-limite (5), captura a primeira elegível de `Ready` e a move para `Working`
+Ao iniciar, pega a task recebida em `Ready` e a move para `Working`
 (única movimentação de board feita pelo Developer). Antes da primeira alteração, leia
 `agents/skills/controleonline/shared-quality-review-checklists/SKILL.md`, registre os itens QA aplicáveis e
 confirme a branch de producao remota atualizada. Toda correção ou retomada deve repetir a
@@ -71,10 +72,9 @@ reconstrua a etapa até a entrega ficar publicavel. Se o problema for a
 publicacao/deploy, encaminhe ao DevOps com evidencia objetiva. Nao mascare
 falhas, nao declare entrega sem ref remota e nao exponha segredos.
 
-A selecao deve escolher exatamente uma issue elegivel, respeitando antes o
-limite da coluna `Working` lido no Project #1. Neste ecossistema o limite é 5.
-Se a coluna estiver no limite, nao capture nova task de `Ready`; retome ou aguarde a liberacao de uma
-vaga. A selecao segue esta ordem de **tipo**:
+A selecao (feita pelo plugin) entrega exatamente uma issue elegivel, respeitando antes o
+limite da coluna `Working` lido no Project #1. Neste ecossistema o limite é 5. Com a coluna no limite,
+nenhuma task nova de `Ready` e entregue. A selecao segue esta ordem de **tipo**:
 
 1. `hotfix`
 2. retomada/correcao de entrega devolvida por `agent:qa:rejected`, `agent:security:rejected` ou `agent:design-ux:rejected`
@@ -102,7 +102,7 @@ antes de `Working` e na publicacao.
 3. Atualizar a branch com a branch de producao remota e publicar somente a branch da task.
 4. Comentar na issue o bloco `DELIVERY_PROOF:` com branch, SHA, base (branch de producao), PR/merge na branch de integracao e testes.
 5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected`/`agent:devops:done` da entrega anterior) e adicionar `agent:qa` + `agent:developer:done`. O plugin GitHub do orquestrador entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). `agent:developer:done` e uma das seis tags de entrega completa (`shared-github-label-routing`, agents-mcp#318). O Developer nao aplica labels de decisao de validadores (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
-6. So entao captura a proxima task.
+6. So entao o plugin entrega a proxima task.
 
 Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
 
