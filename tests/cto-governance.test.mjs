@@ -102,7 +102,7 @@ test('agents-mcp governance is published directly without validator approval', (
 });
 
 test('scheduled cto recover global backlog independently of push', () => {
-  assert.match(ctoAgent, /Agendamento do CTO.*estado global/is);
+  assert.match(ctoAgent, /Agendamento do CTO.*nao varre.*so dos plugins/is);
   assert.doesNotMatch(ctoAgent, /\bCodex\b|\bGrok\b/i);
   assert.doesNotMatch(directExecutionSkill, /\bCodex\b|\bGrok\b/i);
   assert.match(ctoAgent, /nao depende de novo push/i);

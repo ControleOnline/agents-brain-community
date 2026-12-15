@@ -78,7 +78,7 @@ O quartet pos-publicacao e **QA + Security + Design/UX**: Design/UX da **um
 unico aceite** (tela + jornada) na tela real. Nao ha mais aceite separado de
 Design e de UX.
 
-O agent `design-ux` e **autonomo** nesta fase: trabalha sozinho, por labels,
+O agent `design-ux` e **autonomo** nesta fase: executa a task que o plugin lhe entrega por labels (nao busca task no board),
 como os documentadores, sem esperar o CTO nem outro agente. Atua **depois da
 publicacao** e **nunca bloqueia** RC, homologacao, `Deploy`, branch de producao, release ou
 `Done`.

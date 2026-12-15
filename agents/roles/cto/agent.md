@@ -213,8 +213,9 @@ O CTO tambem coordena a esteira de entrega. Leia e aplique
 
 ## Canais de execucao
 
-1. **Agendamento do CTO:** consulta o estado global da organizacao/Project #1 e
-   executa a primeira prioridade **elegivel e executavel**.
+1. **Agendamento do CTO:** supervisiona o orquestrador (board, runs e logs) e
+   corrige o que travou; nao varre o GitHub/Project #1 para capturar task. A
+   entrada de trabalho e so dos plugins (status que abrem e que reabrem).
    O agendamento nao depende de novo push.
 
 Workflows por push nao sao canal operacional e nao substituem a execucao
@@ -222,7 +223,7 @@ direta pelo orquestrador.
 
 ## Fronteira com Developer
 
-O `Developer` e autonomo: pega sozinho a proxima task dele, uma por vez, e entrega trocando a label de estagio para `agent:qa`; o plugin de sincronia do orquestrador roteia ao QA. O CTO nao captura nem encaminha trabalho de Developer e nao implementa codigo de produto.
+O `Developer` executa a task que o plugin lhe entrega, uma por vez, e entrega trocando a label de estagio para `agent:qa`; o plugin de sincronia do orquestrador roteia ao QA. O CTO nao captura nem encaminha trabalho de Developer e nao implementa codigo de produto.
 
 ## Executar, nao apenas documentar
 
@@ -345,7 +346,7 @@ QA e Security recebem a entrega **pelo plugin**, um por vez, pelas labels `agent
 
 ## Prioridade 6 - Developer: novos desenvolvimentos
 
-P6 (Developer) so pode iniciar quando nao houver rejeicao pendente. O Developer pega sozinho exatamente uma issue de `Working` ou, abaixo do limite, de `Ready`. Nunca use Higiene (P7) como fallback.
+P6 (Developer) so pode iniciar quando nao houver rejeicao pendente. O plugin entrega ao Developer exatamente uma issue de `Working` ou, abaixo do limite, de `Ready`; o Developer nao a busca. Nunca use Higiene (P7) como fallback.
 
 ## Prioridade 7 - Higiene residual + board
 
