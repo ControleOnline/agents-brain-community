@@ -71,3 +71,26 @@ alterar esse limite sem mudar a configuração versionada.
 2. Preencher `documentation.*` se houver central de ajuda
 3. Exportar env no CI ou carregar o JSON no entrypoint dos workers
 4. Nao gravar `GITHUB_TOKEN` neste arquivo
+
+## Board declarativo (`board.json`)
+
+`config/board.json` e a fonte unica do board: colunas e semantica, quem move
+cada coluna, limites, repositorios e admissao. Os plugins do orquestrador leem
+este arquivo do repositorio de governanca e derivam dele o mapeamento de
+colunas; a configuracao manual do painel vira so override visivel, com aviso
+quando diverge.
+
+| Semantica | Significado | Efeito no plugin |
+|-----------|-------------|------------------|
+| `backlog` | Ideia ainda nao liberada | nao abre task |
+| `queue` | Fila operacional (`Ready`) | abre task para o agente de entrega |
+| `in_progress` | Em execucao (`Working`, teto `limit`) | abre task; com responsavel humano, fica com ele |
+| `review` | Em homologacao (`In Review`) | nao abre task |
+| `deploy` | Autorizacao humana de publicar (`Deploy`) | reabre a task para a publicacao |
+| `blocked` | Controle humano | nao abre task |
+| `done` | Concluido | nao abre task |
+
+`repositories: "owner"` cobre todos os repositorios de `owner.value`; uma lista
+restringe. `admission` segue a ordem de prioridade do board (uma task aberta
+por agente, labels de prioridade e agente exclusivo de pane geral).
+Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.
