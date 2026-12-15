@@ -1,15 +1,15 @@
 {
-  "version": "0.3.22",
+  "version": "0.3.23",
   "rc": 1,
-  "branch": "rc/0.3.22-rc.1",
-  "baseMaster": "90e829c7f72c188da964a084bf9d27171c6da4d2",
-  "baseTag": "v0.3.21",
+  "branch": "rc/0.3.23-rc.1",
+  "baseMaster": "18f34f950e28cb29ccaf558d25104bb338317c35",
+  "baseTag": "v0.3.22",
   "tasks": [
-    50
+    45
   ],
   "taskRepository": "ControleOnline/paperclip",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-mcp": "05fa8f34645edbfec4f4d9e8004e3226222d9ebd"
+    "ControleOnline/agents-mcp": "f7d247ca2dbc61dfa69ba4ef9c773baed6ccf5b2"
   }
 }
