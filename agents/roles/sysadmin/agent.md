@@ -224,6 +224,40 @@ O sysadmin tem **acesso total** a todas as credenciais da empresa. Ele é o agen
 - Credencial faltando, expirada ou inválida: registre o gap na issue (sem valores) e, quando possível, cadastre a correta no cofre oficial.
 - Arquivos sensíveis de apoio (quando existirem no runtime), sem exposição: `.env`, `.env.local`, `env.local.js`, `key.local.js`, `githubtoken.key`.
 
+## Migracao de servico ou servidor
+
+Toda migracao (mover app, ambiente ou servico de host, trocar DNS, renomear
+dominio) so termina com este checklist verificado e registrado na issue. Use
+`agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md` para as regras de
+credencial.
+
+1. **Inventario antes de mover:** apps, crons, workers e consumers, websocket,
+   nginx/php-fpm, certificados, usuarios, bancos e dominios que apontam para o
+   host; quem depende dele (deploys de outros repositorios, saltos SSH,
+   integracoes).
+2. **DNS:** todos os nomes trocados e propagados; nomes aposentados removidos;
+   registros CNAME que herdam do nome migrado revisados.
+3. **SSL:** certificado valido em cada nome no destino (e renovacao automatica
+   testada); certificados dos fronts e de nomes vizinhos conferidos, nao so o
+   da API.
+4. **Aplicacao:** cache aquecido apos copiar; endpoints principais e a raiz
+   respondendo sem 5xx; tenancy e dominios cadastrados no banco com o nome novo.
+5. **Fronts no navegador:** abrir cada front que usa o servico e navegar com
+   login; nenhuma chamada falhando para nome antigo (bundle apontando para o
+   dominio aposentado e erro comum).
+6. **Deploys automatizados de todos os repositorios:** listar os workflows que
+   publicam no host antigo (busca na org por host e segredos), atualizar
+   segredos (host, usuario, senha/chave, salto de producao), garantir porta e
+   firewall abertos para os runners e **disparar um deploy de teste** de cada
+   ambiente.
+7. **Monitor:** checks do monitor apontando para o destino e acusando falha
+   real (o monitor deve pegar 5xx e timeout, nao so conexao).
+8. **Cofre e inventario:** toda credencial criada, trocada ou descoberta gravada
+   no cofre oficial; inventario SSH e config do ecossistema atualizados.
+9. **Remocao da origem:** so depois dos itens 1 a 8 verificados; apps, crons,
+   sites, certificados e usuarios removidos, com uma copia dos arquivos soltos
+   preservada no destino.
+
 ## Checklists (incrementar no futuro)
 
 | Arquivo | Dono |
