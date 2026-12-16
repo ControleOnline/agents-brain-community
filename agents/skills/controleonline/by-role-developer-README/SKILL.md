@@ -50,6 +50,14 @@
 - Bump de pacote `@controleonline/ui-*` aciona travas de versao nos scripts `scripts/apply-*-patch.cjs` (overlays do Manager). Ao subir a versao de um pacote, revisar os overlays afetados e atualizar a versao esperada em TODOS os scripts que travam nesse pacote, alem de `patches/*.json`.
 - Antes de abrir o RC para master, o Deploy de dev ou staging precisa ter o job "2 · Web admin" verde para o mesmo codigo, e o app tem que abrir sem erro de console. Sem isso, nao taggear master. (1.10.258 e 1.10.260 foram taggeadas com o build quebrado.)
 
+### Numeracao de RC: acima da ultima tag e das RCs abertas (incidente de 2026-12-16)
+
+- Antes de numerar uma RC nova, consultar a **ultima tag** do repositorio (`gh api repos/<org>/<repo>/tags`) e as branches/PRs `rc/*` **abertas** (`gh api repos/<org>/<repo>/branches`, `gh pr list --state open`).
+- A versao da RC e a **proxima acima de ambas**: maior que a ultima tag e maior que qualquer `X.Y.Z` ja usada por RC aberta.
+- **Nunca reutilizar numero**: versao que ja tem tag, ou que ja esta em outra RC, nao serve para RC nova, mesmo que a RC anterior tenha sido abandonada.
+- Se duas RCs colidirem na mesma versao, registrar a colisao no manifesto `.release/rc-manifest.json` (versao em conflito e RC envolvida) e publicar com a tag seguinte livre.
+- Origem: a versao 1.10.242 do api-community foi usada por duas RCs ao mesmo tempo; foi preciso criar a tag v1.10.243 para corrigir.
+
 ### Classe nova em `src/` de pacote com autowire (incidente de 2026-12-16)
 
 - Os pacotes PHP registram toda classe de `src/` como servico (resource scan com autowire). Classe nova ali **nao pode ter argumento escalar obrigatorio** no construtor (`string`, `int`, `array` sem default): o autowire falha no `cache:clear`, o deploy quebra o container e a API e o cron caem.
