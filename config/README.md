@@ -24,6 +24,7 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | `<HELP_CENTER_HOST>` | `documentation.help_center_host.value` |
 | `<TEAM_EMAIL>` | `documentation.team_email.value` |
 | `<BRAND_MANUAL_PAGE>` | `documentation.brand_manual_page.value` (página na wiki de ajuda) |
+| `<DOC_EXTRA_CONTEXT>` | `documentation.extra_context_sources.value` (opcional: fontes extras de contexto do Documentador, como listas de tarefas de clientes; fica vazio no repositório público) |
 
 ## Ambientes e smoke de tela
 
