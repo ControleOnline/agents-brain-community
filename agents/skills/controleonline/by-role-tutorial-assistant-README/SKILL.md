@@ -122,6 +122,24 @@ Apps/visoes de referencia: `MANAGER`, `ADMIN`, `CRM`, `POS`, `PPC`, `SHOP`, `DEL
 
 Exemplo: `Home -> CRM -> Clientes -> Como editar o endereco de um cliente`.
 
+## Captura atual de cada tela (referencia do Design/UX)
+
+O Design/UX usa a wiki de ajuda como **primeira fonte para ver uma tela que ja
+existe**. Por isso:
+
+- cada tela do produto tem pagina na wiki de ajuda com **captura atual** (desktop
+  e, quando a tela muda no celular, tambem celular), na hierarquia app → menu →
+  tela;
+- ao publicar uma entrega com tela, atualize a captura da pagina da tela;
+- pedido do Design/UX (issue nova ou `agent:tutorial-assistant` na issue da tela)
+  dizendo que a tela falta ou esta desatualizada tem prioridade na fila deste
+  papel;
+- gere a captura voce mesmo, de preferencia pelo smoke de tela contra o ambiente
+  publicado de dev ou staging (`naming.services.screen_smoke`, usuario de teste
+  do cofre de credenciais, nunca producao), com dados de teste sanitizados; nunca
+  reutilize print de issue, PR ou chat;
+- na pagina, informe a data da captura, para o Design/UX saber se esta atual.
+
 ## Publicacao MediaWiki (API)
 
 1. Publique paginas e arquivos diretamente em `<HELP_CENTER_URL>/api.php`.
