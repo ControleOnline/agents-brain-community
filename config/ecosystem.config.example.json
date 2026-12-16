@@ -63,6 +63,11 @@
       "env": "TEAM_EMAIL",
       "value": "",
       "description": "Lista/caixa de e-mail para avisos de documentacao publicada ao cliente."
+    },
+    "extra_context_sources": {
+      "placeholder": "<DOC_EXTRA_CONTEXT>",
+      "value": [],
+      "description": "Fontes extras de contexto do Documentador na varredura proativa (lista de caminhos ou nomes logicos, ex.: lista de tarefas de um cliente). Opcional."
     }
   },
 

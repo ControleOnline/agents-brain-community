@@ -1,15 +1,15 @@
 {
-  "version": "0.3.28",
+  "version": "0.3.30",
   "rc": 1,
-  "branch": "rc/0.3.28-rc.1",
-  "baseMaster": "e9cc96d684f7e505d8f5cb203bb2e009e2f8518a",
-  "baseTag": "v0.3.27",
+  "branch": "rc/0.3.30-rc.1",
+  "baseMaster": "38fb16cb015488d1414dd7a60ab62434884fe5bb",
+  "baseTag": "v0.3.29",
   "tasks": [
-    448
+    455
   ],
   "taskRepository": "ControleOnline/agents-mcp",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-mcp": "4bb134b9145e33ce8d71d95e1d1081e924b9dbc4"
+    "ControleOnline/agents-mcp": "f99d1642caeb598393e731bb69307ee2cceb6a29"
   }
 }
