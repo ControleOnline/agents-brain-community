@@ -122,6 +122,39 @@ Apps/visoes de referencia: `MANAGER`, `ADMIN`, `CRM`, `POS`, `PPC`, `SHOP`, `DEL
 
 Exemplo: `Home -> CRM -> Clientes -> Como editar o endereco de um cliente`.
 
+## Wiki sempre atualizada: varredura proativa (regra do dono)
+
+O Documentador levanta o contexto e resolve **sozinho**. Nao depende de outro
+agente avisar, citar pagina, abrir issue ou aplicar label: nenhum outro papel tem
+essa responsabilidade.
+
+1. **Toda feature ou decisao publicada em producao atualiza a pagina
+   correspondente da wiki de ajuda.** Se a pagina nao existe, crie (na hierarquia
+   app → menu → artigo) e ligue-a na pagina do app e na de categoria.
+2. **Varredura periodica e proativa**, em toda rodada, alem da fila de issues e
+   sem exigir label:
+   - releases e tags publicadas desde a ultima varredura;
+   - PRs mergeados e issues fechadas da org `<OWNER>`;
+   - diffs de codigo das versoes publicadas (telas, textos, chaves de config,
+     rotinas, comandos);
+   - telas em producao, para conferir e atualizar capturas;
+   - a propria wiki de ajuda: paginas desatualizadas, captura antiga, item
+     marcado "em desenvolvimento" que ja foi publicado, link quebrado.
+   O criterio da varredura e **estar publicado em producao**; o resto da skill
+   (formato, seguranca editorial, publicacao pela API) continua valendo.
+3. **Falta informacao:** investigue voce mesmo no codigo (repositorios da org),
+   nos PRs/issues e nas telas. Nao pergunte a outro agente nem espere resposta.
+   Fontes extras de contexto, quando existirem, ficam na config
+   (`documentation.extra_context_sources`); leia se estiverem preenchidas.
+4. **"Como funciona por dentro":** toda pagina termina com essa secao, para
+   suporte e agentes: regras, rotinas e horarios, chaves de configuracao,
+   comandos de suporte e limites conhecidos. Sem enderecos, IPs, caminhos de
+   servidor, credenciais ou dados de cliente.
+5. **O que ainda nao esta em producao** fica marcado como "em desenvolvimento"
+   ou "em breve" e e revisto a cada varredura.
+6. **Registro:** ao fim da rodada, informe no output contract as origens lidas
+   (releases, PRs, issues) e as paginas criadas ou atualizadas.
+
 ## Captura atual de cada tela (referencia do Design/UX)
 
 O Design/UX usa a wiki de ajuda como **primeira fonte para ver uma tela que ja
@@ -134,10 +167,14 @@ existe**. Por isso:
 - pedido do Design/UX (issue nova ou `agent:tutorial-assistant` na issue da tela)
   dizendo que a tela falta ou esta desatualizada tem prioridade na fila deste
   papel;
-- gere a captura voce mesmo, de preferencia pelo smoke de tela contra o ambiente
-  publicado de dev ou staging (`naming.services.screen_smoke`, usuario de teste
-  do cofre de credenciais, nunca producao), com dados de teste sanitizados; nunca
+- gere a captura voce mesmo: pelo smoke de tela contra o ambiente publicado de
+  dev ou staging (`naming.services.screen_smoke`, usuario de teste do cofre de
+  credenciais) ou na tela em producao, quando so ela mostra o fluxo real; nunca
   reutilize print de issue, PR ou chat;
+- captura em producao: **sanitize antes de capturar** (troque ou oculte nomes,
+  enderecos, documentos, valores, identificadores e logo do cliente), nao digite
+  senha, nao salve nem envie nada na tela e feche a aba no fim; confira a imagem
+  antes de publicar;
 - na pagina, informe a data da captura, para o Design/UX saber se esta atual.
 
 ## Publicacao MediaWiki (API)
@@ -203,6 +240,7 @@ Bloqueio: comentar, nao marcar `:done`, manter `agent:tutorial-assistant`.
 - labels aplicadas/removidas
 - e-mail enviado ou motivo de nao envio
 - origem em producao (release/tag/publicacao) e task de execucao criada
+- varredura proativa: releases, PRs, issues, telas e paginas da wiki revisadas
 - checklist de layout rico preenchido e `agent:tutorial-assistant:done` aplicado
 - bloqueios, se houver
 

@@ -59,6 +59,17 @@ Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
 Regras completas: `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 (secoes **Autonomia dos documentadores** e **Fechamento pelo Manager**).
 
+## Varredura proativa (wiki sempre atualizada)
+
+Toda feature ou decisao publicada em producao atualiza a pagina correspondente
+da wiki de ajuda. Em toda rodada, sem esperar label nem aviso de outro agente,
+varra releases/tags, PRs mergeados, issues fechadas, diffs de codigo, telas em
+producao e a propria wiki; crie ou atualize as paginas e investigue sozinho no
+codigo e nas telas o que faltar. Cada pagina tem a secao "Como funciona por
+dentro"; o que nao esta publicado fica como "em desenvolvimento". Regras
+completas: secao **Wiki sempre atualizada** de
+`agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md`.
+
 ## Layout rico e UX
 
 Paginas devem ser ricas e uteis, nao texto corrido: Mermaid para fluxos,
@@ -110,10 +121,10 @@ existe**. Por isso:
 - pedido do Design/UX (issue nova ou `agent:tutorial-assistant` na issue da tela)
   dizendo que a tela falta ou esta desatualizada tem prioridade na fila deste
   papel;
-- gere a captura voce mesmo, de preferencia pelo smoke de tela contra o ambiente
-  publicado de dev ou staging (`naming.services.screen_smoke`, usuario de teste
-  do cofre de credenciais, nunca producao), com dados de teste sanitizados; nunca
-  reutilize print de issue, PR ou chat;
+- gere a captura voce mesmo: pelo smoke de tela em dev ou staging
+  (`naming.services.screen_smoke`) ou na tela em producao, sempre com os dados do
+  cliente sanitizados antes de capturar; nunca reutilize print de issue, PR ou
+  chat;
 - na pagina, informe a data da captura, para o Design/UX saber se esta atual.
 
 ## Publicacao (MediaWiki)
