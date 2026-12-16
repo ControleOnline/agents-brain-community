@@ -82,6 +82,11 @@
       "env": "BRAND_MANUAL_PAGE",
       "value": "Manual de marca",
       "description": "Titulo da pagina do Manual de marca na wiki de ajuda (<HELP_CENTER_URL>). Subpaginas: Componentes, Textos e tom de voz, Padroes de tela do ERP, Marca do cliente (tenant)."
+    },
+    "extra_context_sources": {
+      "placeholder": "<DOC_EXTRA_CONTEXT>",
+      "value": [],
+      "description": "Fontes extras de contexto que o Documentador le na varredura proativa (ex.: listas de tarefas de clientes). Lista de caminhos ou nomes logicos; vazia = so GitHub, codigo, telas e wiki."
     }
   },
   "paperclip": {
