@@ -23,6 +23,16 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | `<HELP_CENTER_URL>` | `documentation.help_center_url.value` |
 | `<HELP_CENTER_HOST>` | `documentation.help_center_host.value` |
 | `<TEAM_EMAIL>` | `documentation.team_email.value` |
+| `<BRAND_MANUAL_PAGE>` | `documentation.brand_manual_page.value` (página na wiki de ajuda) |
+
+## Ambientes e smoke de tela
+
+Os textos citam "o ambiente de dev", "o ambiente de staging", "a wiki de ajuda" e "o site
+institucional". Os endereços ficam aqui: `naming.services.dev_app_url`,
+`naming.services.staging_app_url`, `documentation.help_center_url` e
+`naming.company.site_url`. O smoke de tela usa `naming.services.screen_smoke`
+(runner, pasta dos specs, item do usuário de teste no cofre de credenciais e nomes das
+variáveis). Usuário e senha de teste nunca entram nos textos nem nesta configuração.
 
 ## Orquestrador (`paperclip`)
 
@@ -71,3 +81,26 @@ alterar esse limite sem mudar a configuração versionada.
 2. Preencher `documentation.*` se houver central de ajuda
 3. Exportar env no CI ou carregar o JSON no entrypoint dos workers
 4. Nao gravar `GITHUB_TOKEN` neste arquivo
+
+## Board declarativo (`board.json`)
+
+`config/board.json` e a fonte unica do board: colunas e semantica, quem move
+cada coluna, limites, repositorios e admissao. Os plugins do orquestrador leem
+este arquivo do repositorio de governanca e derivam dele o mapeamento de
+colunas; a configuracao manual do painel vira so override visivel, com aviso
+quando diverge.
+
+| Semantica | Significado | Efeito no plugin |
+|-----------|-------------|------------------|
+| `backlog` | Ideia ainda nao liberada | nao abre task |
+| `queue` | Fila operacional (`Ready`) | abre task para o agente de entrega |
+| `in_progress` | Em execucao (`Working`, teto `limit`) | abre task; com responsavel humano, fica com ele |
+| `review` | Em homologacao (`In Review`) | nao abre task |
+| `deploy` | Autorizacao humana de publicar (`Deploy`) | reabre a task para a publicacao |
+| `blocked` | Controle humano | nao abre task |
+| `done` | Concluido | nao abre task |
+
+`repositories: "owner"` cobre todos os repositorios de `owner.value`; uma lista
+restringe. `admission` segue a ordem de prioridade do board (uma task aberta
+por agente, labels de prioridade e agente exclusivo de pane geral).
+Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.

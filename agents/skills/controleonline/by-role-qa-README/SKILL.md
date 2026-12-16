@@ -56,12 +56,40 @@ da issue, com código versionado, descoberta pelo runner e resultado de execuç�
 válido para os commits revisados. Testes ausentes, falhando ou sem evidência de
 execução justificam recusa. Checks estáticos não substituem testes funcionais.
 
-browser ou acesso a staging como condição geral de aceite, inclusive em UI.
+QA não exige smokes de fluxo, prints por etapa, manifesto nem wiki de smoke
+como condição geral de aceite. A exceção é a **entrega com tela**, abaixo.
+Nenhum agente adiciona smoke de **fluxo** sem tarefa específica criada por humano
+com esse objetivo explícito (autoria, escopo e link conforme
+`agents/skills/controleonline/shared-quality-code-quality/SKILL.md`; tarefa
+criada por agente não satisfaz essa condição, mesmo usando conta humana). O
+**smoke de tela** (um spec por tela, sem mocks) é parte da entrega com tela, por
+decisão do dono, e não depende dessa tarefa.
 
-com esse objetivo explícito. Verifique autoria, escopo e link conforme
-`agents/skills/controleonline/shared-quality-code-quality/SKILL.md`.
-Uma tarefa criada por agente não satisfaz essa condição, mesmo usando conta humana.
-e seus critérios explícitos; não estenda essa exigência a outras tarefas.
+### Smoke da tela em dev (obrigatorio em entrega com tela)
+
+1. Espere o merge da task na branch de integração e o deploy automático do
+   ambiente de dev.
+2. Rode só o smoke daquela tela contra o ambiente publicado de dev
+   (`naming.services.screen_smoke`): `node smoke/run.cjs <tela>`, com `BASE_URL`
+   = `naming.services.dev_app_url` e as variáveis do usuário de teste lidas do
+   cofre de credenciais (item `naming.services.screen_smoke.test_user_vault_item`),
+   sem exibi-las. Playwright headless, um navegador por vez, fechado ao terminar;
+   nunca contra produção.
+3. Tela sem spec: a entrega volta ao Developer para criar
+   `smoke/screens/<tela>.smoke.cjs` no repositório do app.
+4. Anexe na issue as capturas desktop e celular (`smoke-results/screens/`) e o
+   resumo `smoke-results/summary.md` (textos suspeitos, erros de console e de API).
+5. Compare com o **prototipo aceito** do Design/UX e com o Manual de marca
+   (`<BRAND_MANUAL_PAGE>`). Reprova (`agent:qa:rejected`): divergência visual em
+   relação ao protótipo, texto em inglês, chave crua ou sem acento, cor fora do
+   Manual de marca ou ação rara em destaque.
+
+### Textos traduzidos (obrigatorio em entrega com tela)
+
+- Abrir a tela num tenant pt-BR com o cache de traducoes limpo (`localStorage.translates` apagado; o smoke de tela ja faz isso) e conferir que nenhum texto visivel aparece em ingles ou como chave crua: menu lateral, cabecalhos, botoes, estados vazios, toasts e modais.
+- Toda chave nova usada no codigo (`global.t?.t(store, type, key)`) precisa ter traducao pt-BR revisada no tenant de validacao; se faltar, a task volta para o Developer com a lista de chaves.
+- Rotulos vindos da API (menus, categorias, status) passam pelo tradutor e re-renderizam quando as traducoes carregam.
+- Falha aqui reprova a entrega (`agent:qa:rejected`).
 
 ## Handoff
 

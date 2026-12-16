@@ -18,10 +18,9 @@ A Wiki publica **nao** e changelog, release note, diario de tarefa ou lista do q
 
 ## Autonomia e fechamento pelo Manager
 
-- Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
-  para a branch de producao, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
-  labels `agent:tutorial-assistant`; nao espera CTO nem outro agente.
-- So pega issue publicada que ja tenha `agent:design-ux:accepted`.
+- Autonomo: recebe do plugin a task (issue publicada em **producao**, `Done`/`closed` sem `:done`,
+  ou label `agent:tutorial-assistant`); nao busca task no board e nao espera CTO nem outro agente.
+- So executa issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
 - Ao concluir, troca `agent:tutorial-assistant` por `agent:tutorial-assistant:done`. O plugin acorda o **Manager** quando a task também está em producao. Nao envia a task ao CTO.
 
@@ -122,6 +121,24 @@ Artigos usam o kit de layout da wiki (hero, passos com print, callouts, carrosse
 Apps/visoes de referencia: `MANAGER`, `ADMIN`, `CRM`, `POS`, `PPC`, `SHOP`, `DELIVERY`, `SERVICE`.
 
 Exemplo: `Home -> CRM -> Clientes -> Como editar o endereco de um cliente`.
+
+## Captura atual de cada tela (referencia do Design/UX)
+
+O Design/UX usa a wiki de ajuda como **primeira fonte para ver uma tela que ja
+existe**. Por isso:
+
+- cada tela do produto tem pagina na wiki de ajuda com **captura atual** (desktop
+  e, quando a tela muda no celular, tambem celular), na hierarquia app → menu →
+  tela;
+- ao publicar uma entrega com tela, atualize a captura da pagina da tela;
+- pedido do Design/UX (issue nova ou `agent:tutorial-assistant` na issue da tela)
+  dizendo que a tela falta ou esta desatualizada tem prioridade na fila deste
+  papel;
+- gere a captura voce mesmo, de preferencia pelo smoke de tela contra o ambiente
+  publicado de dev ou staging (`naming.services.screen_smoke`, usuario de teste
+  do cofre de credenciais, nunca producao), com dados de teste sanitizados; nunca
+  reutilize print de issue, PR ou chat;
+- na pagina, informe a data da captura, para o Design/UX saber se esta atual.
 
 ## Publicacao MediaWiki (API)
 

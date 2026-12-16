@@ -18,9 +18,18 @@ fluxo afetado e erros relevantes de serviço, e devolve um handoff ao CTO.
 DevOps não decide a coluna final, não move para `Done`/`Working` e não cria
 filhas documentais.
 
-Todos os agents devem priorizar tasks em `Working` antes de capturar `Ready`,
+O plugin entrega tasks em `Working` antes de `Ready` (nenhum agent captura do board),
 respeitando o limite atual da coluna lido no Project #1. Para o DevOps, a
 ordem e `Deploy` primeiro e depois `Working`; `Ready` so entra quando houver
 capacidade. `In Review` só ocorre para tasks inventariadas na RC congelada **e somente apos branch de homologacao == tip da RC**. `Done` ou `Working`
 após uma publicação são decisões do CTO,
 com base no aceite de Security e na evidencia local da entrega.
+
+## Sistema funciona sozinho, sem scripts externos
+
+Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
+
+- **Proibido** criar script avulso no servidor (PHP que sobe o Kernel ou usa reflection, Python, shell em diretorio temporario) para operar dados, enfileirar jobs ou fazer patch em `vendor`.
+- Toda operacao recorrente ou de suporte vira **comando `bin/console` versionado**, endpoint ou tela, no repositorio do modulo, pelo fluxo normal (issue, PR, release). Quando mexe em dados, tem `--dry-run` e e idempotente (rodar duas vezes nao duplica nem estraga).
+- Diagnostico se faz por logs, endpoints de status e comandos oficiais. Backup com `mysqldump` continua permitido.
+- Script avulso achado no servidor vai para quarentena e vira issue para o comando/endpoint equivalente.

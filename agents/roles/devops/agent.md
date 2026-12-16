@@ -63,6 +63,15 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 
 Hotfix → homologacao e P2 do CTO.
 
+## Sistema funciona sozinho, sem scripts externos
+
+Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
+
+- **Proibido** criar script avulso no servidor (PHP que sobe o Kernel ou usa reflection, Python, shell em diretorio temporario) para operar dados, enfileirar jobs ou fazer patch em `vendor`.
+- Toda operacao recorrente ou de suporte vira **comando `bin/console` versionado**, endpoint ou tela, no repositorio do modulo, pelo fluxo normal (issue, PR, release). Quando mexe em dados, tem `--dry-run` e e idempotente (rodar duas vezes nao duplica nem estraga).
+- Diagnostico se faz por logs, endpoints de status e comandos oficiais. Backup com `mysqldump` continua permitido.
+- Script avulso achado no servidor vai para quarentena e vira issue para o comando/endpoint equivalente.
+
 ## Publicacao
 
 Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC congelada homologada, sem recompor o delta. Artefato de producao nao dispara no push da branch de producao.

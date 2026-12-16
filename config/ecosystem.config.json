@@ -76,6 +76,12 @@
       "env": "TEAM_EMAIL",
       "value": "report@controleonline.com",
       "description": "E-mail para avisos de documentacao publicada."
+    },
+    "brand_manual_page": {
+      "placeholder": "<BRAND_MANUAL_PAGE>",
+      "env": "BRAND_MANUAL_PAGE",
+      "value": "Manual de marca",
+      "description": "Titulo da pagina do Manual de marca na wiki de ajuda (<HELP_CENTER_URL>). Subpaginas: Componentes, Textos e tom de voz, Padroes de tela do ERP, Marca do cliente (tenant)."
     }
   },
   "paperclip": {
@@ -254,10 +260,28 @@
         "composer_package": "controleonline/mcp"
       },
       "staging_app_url": "https://staging.controleonline.com",
+      "dev_app_url": "https://dev.controleonline.com",
       "code_quality_base_url": "https://scrutinizer-ci.com/g/controleonline/",
       "all_staff_email": "todos@controleonline.com",
       "system_sender_email": "report@controleonline.com",
-      "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves."
+      "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves.",
+      "screen_smoke": {
+        "runner": "node smoke/run.cjs <tela> [--project=desktop|mobile]",
+        "specs_dir": "smoke/screens",
+        "repository": "ControleOnline/app-community",
+        "base_url_keys": [
+          "naming.services.dev_app_url",
+          "naming.services.staging_app_url"
+        ],
+        "test_user_vault_item": 56,
+        "credential_envs": [
+          "SMOKE_ADMIN_USERNAME",
+          "SMOKE_ADMIN_PASSWORD"
+        ],
+        "tools_dir": "~/.local/share/co-smoke-tools",
+        "results_dir": "smoke-results",
+        "description": "Smoke de tela (um spec por tela, sem mocks) contra o ambiente publicado de dev ou staging. O usuario de teste fica no cofre de credenciais (item test_user_vault_item) e nos secrets do repositorio; nunca no texto. Producao e recusada pelo proprio runner."
+      }
     },
     "packages": {
       "composer_vendor": "controleonline",

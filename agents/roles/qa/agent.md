@@ -98,6 +98,14 @@ QA exige:
 5. **Se a entrega inserir ou alterar testes**, eles devem passar na execucao
    local registrada; falha ou falta de evidencia de execucao desses testes
    justifica recusa.
+6. **Entrega com tela: smoke da tela em dev.** Depois do merge na branch de
+   integracao e do deploy automatico do ambiente de dev, rode so o smoke daquela
+   tela (`naming.services.screen_smoke`, usuario de teste do cofre de
+   credenciais, nunca producao), anexe as capturas desktop e celular e o resumo
+   na issue e compare com o prototipo aceito do Design/UX e com o Manual de
+   marca (`<BRAND_MANUAL_PAGE>`). Divergencia visual, texto sem traducao ou sem
+   acento, cor fora do Manual ou acao rara em destaque reprova. Detalhes em
+   `by-role-qa-README` ("Smoke da tela em dev").
 
 Checks estaticos e Actions nao substituem a revisao local dos itens acima.
 
@@ -105,7 +113,7 @@ Checks estaticos e Actions nao substituem a revisao local dos itens acima.
 
 ### Aprovar
 
-1. Comente resumo + checklist atendido (cores, traducoes, padroes; testes somente se presentes).
+1. Comente resumo + checklist atendido (cores, traducoes, padroes, smoke da tela com capturas quando houver tela; testes somente se presentes).
 2. Adicione `agent:qa:accepted`.
 3. Na mesma chamada, remova `agent:qa` e adicione `agent:security` (próximo estágio).
 4. Remova `agent:qa:rejected` anterior se estiver reavaliando.

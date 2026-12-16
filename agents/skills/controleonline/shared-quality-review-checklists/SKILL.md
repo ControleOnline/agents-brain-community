@@ -16,6 +16,9 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 - helpers da pasta `ui-common` / `ui-commun` foram usados quando aplicavel
 - a issue e o `AGENTS.md` mais especifico do escopo foram consultados
 
+- Operacao com muitos dados (sincronizacao, importacao, backfill, lote) roda em fila com worker e status na tela; se rodar dentro da requisicao HTTP, reprovar.
+- **Sem scripts externos:** a entrega nao depende de script avulso fora do sistema (PHP com Kernel/reflection, Python, shell em diretorio temporario, patch em `vendor`). Operacao recorrente ou de suporte e comando `bin/console` versionado, endpoint ou tela, com `--dry-run` e idempotencia quando mexe em dados. Se depender de script externo, reprovar.
+
 ## Gate de primeira passagem do Developer
 
 O Developer deve ler este checklist no início da primeira passagem, registrar

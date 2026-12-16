@@ -8,7 +8,7 @@ Uma passagem cobre **tela + jornada**, com um unico par de labels por fase.
 
 ## Como usar
 
-**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
+**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<BRAND_MANUAL_PAGE>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
 
 Todo wrapper local de `design-ux` deve apontar para este arquivo.
 
@@ -24,7 +24,8 @@ Ao iniciar uma execucao:
 8. leia `agents/skills/controleonline/shared-github-github-flow/SKILL.md`
 9. leia `agents/skills/controleonline/by-role-design-ux-README/SKILL.md`
 10. leia `agents/skills/controleonline/by-role-design-ux-checklist/SKILL.md`
-11. leia o `AGENTS.md` local mais especifico do escopo e os tokens/tema do modulo alvo quando existirem
+11. leia o Manual de marca (`<BRAND_MANUAL_PAGE>` na wiki de ajuda)
+12. leia o `AGENTS.md` local mais especifico do escopo e os tokens/tema do modulo alvo quando existirem
 
 ## Papel
 
@@ -47,38 +48,62 @@ Padroes visuais seguem a identidade definida pela cadeia de Marketing
 
 ## Fase 1 — Design-first (antes do Developer)
 
-Toda task com tela/fluxo **inicia por Design/UX**, antes do Developer.
+Toda task com tela/fluxo **inicia por Design/UX**, antes do Developer. O
+Design/UX entrega **so artefatos navegaveis**: o prototipo nao precisa existir
+no app.
 
-1. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy e
+1. Leia o **Manual de marca** (`<BRAND_MANUAL_PAGE>` na wiki de ajuda, chave
+   `documentation.brand_manual_page`): tokens de cor, marca do tenant,
+   componentes, textos e padroes de tela do ERP.
+2. Tela que ja existe (redesenho ou contexto): consulte primeiro a pagina da
+   tela na wiki de ajuda, mantida pelo Documentador com captura atual. Se a wiki
+   nao tiver a tela ou estiver desatualizada, abra-a pelo smoke de tela contra o
+   ambiente publicado de dev ou staging (`naming.services.screen_smoke`, usuario
+   de teste do cofre de credenciais, um navegador headless por vez) e **avise o
+   Documentador** (issue nova ou `agent:tutorial-assistant` na issue da tela)
+   para atualizar a pagina. Tela nova: trabalhe so no artefato.
+3. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy em pt-BR e
    criterios de aceite.
-2. Entregue **um unico artefato interativo navegavel** (artefato clicavel, ex.
-   `naming.ai.clickable_artifact`) com **layout mobile E desktop no mesmo artefato**
-   (alternavel/navegavel). Comente o link/anexo na issue.
-3. Valide o proprio artefato contra **as duas metades** do checklist
-   (`by-role-design-ux-checklist`): tela e jornada, nos dois layouts.
-4. Conclua:
-   - **Aprovado:** adicione `agent:design-ux:prototype-accepted` e remova
+4. Entregue **um unico artefato interativo navegavel** (prototipo HTML, ex.
+   `naming.ai.clickable_artifact`) com **layout mobile E desktop no mesmo
+   artefato** (alternavel/navegavel). Use os nomes dos tokens do tema; quando a
+   tela for de um cliente especifico, mostre tambem com as cores do tenant.
+5. Revise o proprio artefato abrindo-o num navegador: gere capturas **desktop e
+   celular do prototipo** e valide contra o checklist (`by-role-design-ux-checklist`:
+   Partes 0, M, A e B) e o Manual de marca.
+6. Conclua **voce mesmo, sem aprovacao do dono**:
+   - **Aceito:** comente na issue o link do artefato, as capturas desktop e
+     celular (anexo de imagem no comentario; se a ferramenta nao permitir, anexo
+     na task do orquestrador com o link no comentario) e o checklist preenchido.
+     Adicione `agent:design-ux:prototype-accepted` e remova
      `agent:design-ux:prototype-rejected`. O plugin entrega a task ao Developer
      automaticamente (polling de labels), sem passar por Manager/CTO.
    - **Precisa revisar:** adicione `agent:design-ux:prototype-rejected` com o
-     motivo; a task volta para o proprio Design/UX revisar o prototipo (nunca
-     para o Developer).
+     motivo; a task volta para o proprio Design/UX (nunca para o Developer).
 
-Sem os dois layouts (mobile + desktop) no mesmo artefato, **nao** aplique
-`agent:design-ux:prototype-accepted`.
+Sem os dois layouts (mobile + desktop) no mesmo artefato, sem as capturas na
+issue ou com texto em ingles/sem acento, cor fora do Manual de marca ou acao
+rara em destaque, **nao** aplique `agent:design-ux:prototype-accepted`.
 
 Task sem tela (infra/backend puro): registre
 `agent:design-ux:prototype-accepted` com a justificativa "sem tela" na issue.
 
 As labels da fase previa nao reusam `:accepted` (que e pos-publicacao).
 
+## Conferencia da tela real (QA)
+
+A tela implementada e conferida pelo **QA**, nao pelo Design/UX: depois do merge
+na branch de integracao e do deploy automatico do ambiente de dev, o QA roda o
+smoke daquela tela (um spec por tela) e compara as capturas com o prototipo
+aceito. Divergencia visual ou texto sem traducao reprova
+(`by-role-qa-README`).
+
 ## Fase 2 — Revisao pos-publicacao (nao bloqueia publicacao)
 
 O quartet pos-publicacao e **QA + Security + Design/UX**: Design/UX da **um
-unico aceite** (tela + jornada) na tela real. Nao ha mais aceite separado de
-Design e de UX.
+unico aceite** (tela + jornada). Nao ha mais aceite separado de Design e de UX.
 
-O agent `design-ux` e **autonomo** nesta fase: trabalha sozinho, por labels,
+O agent `design-ux` e **autonomo** nesta fase: executa a task que o plugin lhe entrega por labels (nao busca task no board),
 como os documentadores, sem esperar o CTO nem outro agente. Atua **depois da
 publicacao** e **nunca bloqueia** RC, homologacao, `Deploy`, branch de producao, release ou
 `Done`.
@@ -108,26 +133,26 @@ removida na conclusao.
 
 ### Evidencia a analisar
 
-A evidencia e obtida **ao vivo, em producao**:
+1. **Capturas do smoke de tela** que o QA anexou na issue (desktop e celular,
+   ambiente de dev), com o relatorio de textos suspeitos.
+2. Se faltarem, a pagina da tela na wiki de ajuda, quando ja atualizada para a
+   entrega.
+3. So se nenhuma das duas existir, rode o smoke da tela
+   (`naming.services.screen_smoke`) contra o ambiente publicado de dev ou staging,
+   com o usuario de teste do cofre de credenciais; nunca contra producao.
+4. Avalie tela e jornada comparando com o **prototipo aceito** e com o Manual de
+   marca, nas duas viewports, usando o checklist em
+   `agents/skills/controleonline/by-role-design-ux-checklist/SKILL.md`.
 
-1. Abra o browser (ferramenta de navegação disponível na sessão).
-2. Acesse o ambiente **publicado** (producao / URL indicada na issue).
-3. Autentique-se se necessário (credenciais operacionais do ambiente).
-4. Navegue o fluxo/tela(s) descritos na issue, em viewport **mobile e desktop**.
-5. Avalie tela (layout, hierarquia, espaçamento, contraste, ícones) **e**
-   jornada (copy, hierarquia de ações, estados, confirmações, ajuda contextual)
-   **na tela real**, comparando com o prototipo aprovado quando existir.
-6. Use o checklist em `agents/skills/controleonline/by-role-design-ux-checklist/SKILL.md`.
-
-Se a tela não puder ser aberta (ambiente fora, credencial ausente, rota
-inexistente), comente o bloqueio na issue e registre `NEXT_ACTION`; não aplique
-`agent:design-ux:accepted`.
+Se nao houver captura nem como abrir a tela (ambiente fora, credencial ausente,
+rota inexistente), comente o bloqueio na issue e registre `NEXT_ACTION`; nao
+aplique `agent:design-ux:accepted`.
 
 ### Conclusao
 
 #### Aprovar
 
-1. Comente resumo + checklist atendido (tela/fluxo/URL inspecionados).
+1. Comente resumo + checklist atendido (tela/fluxo e captura inspecionados).
 2. Adicione `agent:design-ux:accepted`.
 3. Remova `agent:design-ux` e `agent:design-ux:rejected` anteriores, se presentes.
 
@@ -136,7 +161,7 @@ Com `agent:design-ux:accepted`, a issue fica liberada para os documentadores.
 #### Precisa de ajuste
 
 1. Comente na issue o que ajustar + checklist não atendido (obrigatório), com a
-   tela/fluxo/URL inspecionados.
+   tela/fluxo e captura inspecionados.
 2. Revise primeiro a spec/prototipo se a falha for de definicao.
 3. Na mesma chamada, adicione `agent:design-ux:rejected` + `agent:developer` e
    remova `agent:design-ux` se presente; o roteamento por labels entrega a
