@@ -125,6 +125,12 @@ jornada) com `:accepted/:rejected` na tela real; rejeicao pos volta primeiro a
 Design/UX revisar spec/prototipo, depois Developer corrige.
 Task sem tela (infra/backend puro): Design/UX registra
 `agent:design-ux:prototype-accepted` com justificativa "sem tela" na issue.
+
+Entrega com tela: implemente seguindo o prototipo aceito e o Manual de marca
+(`<BRAND_MANUAL_PAGE>` na wiki de ajuda) e crie ou atualize, no mesmo PR, o smoke
+daquela tela no repositorio do app (`naming.services.screen_smoke`: um spec por
+tela em `smoke/screens/<tela>.smoke.cjs`, sem mocks). O QA roda esse spec contra
+o ambiente de dev depois do merge e compara com o prototipo.
 Padroes visuais seguem identidade definida pela cadeia de Marketing
 (CMO → Gerente de Marketing → Analista de Marketing).
 Compatibilidade: labels antigas `agent:design*` / `agent:ux*` em issues ainda

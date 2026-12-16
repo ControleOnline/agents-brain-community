@@ -23,6 +23,16 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | `<HELP_CENTER_URL>` | `documentation.help_center_url.value` |
 | `<HELP_CENTER_HOST>` | `documentation.help_center_host.value` |
 | `<TEAM_EMAIL>` | `documentation.team_email.value` |
+| `<BRAND_MANUAL_PAGE>` | `documentation.brand_manual_page.value` (página na wiki de ajuda) |
+
+## Ambientes e smoke de tela
+
+Os textos citam "o ambiente de dev", "o ambiente de staging", "a wiki de ajuda" e "o site
+institucional". Os endereços ficam aqui: `naming.services.dev_app_url`,
+`naming.services.staging_app_url`, `documentation.help_center_url` e
+`naming.company.site_url`. O smoke de tela usa `naming.services.screen_smoke`
+(runner, pasta dos specs, item do usuário de teste no cofre de credenciais e nomes das
+variáveis). Usuário e senha de teste nunca entram nos textos nem nesta configuração.
 
 ## Orquestrador (`paperclip`)
 
