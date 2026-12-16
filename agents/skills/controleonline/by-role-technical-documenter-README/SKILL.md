@@ -23,17 +23,15 @@ O foco e registrar informacoes que ajudem o time a entender:
 - `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
 - `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
 
-## Autonomia e revisao do CTO
+## Autonomia e fechamento pelo Manager
 
-- Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
-  para `master`, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
-  labels `agent:technical-documenter`; nao espera CTO nem outro agente.
-- So pega issue publicada que ja tenha `agent:ux:accepted` **e**
-  `agent:design:accepted`.
+- Autonomo: recebe do plugin a task (issue publicada em **producao**, `Done`/`closed` sem `:done`,
+  ou label `agent:technical-documenter`); nao busca task no board e nao espera CTO nem outro agente.
+- So executa issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
-- Devolucao do CTO tem precedencia sobre trabalho novo.
-- Ao concluir, encaminha a task ao **CTO para revisao**; ele aprova ou
-  devolve com comentarios (remove `:done` e recoloca `agent:technical-documenter`).
+- Ao concluir, troca `agent:technical-documenter` por `agent:technical-documenter:done`.
+  O plugin acorda o **Manager** quando a task também está em producao, para o fechamento.
+  Nao envia a task ao CTO.
 
 ## Layout rico
 
@@ -44,7 +42,7 @@ mobile, com fallback quando o destino nao tiver o componente.
 ## Independencia operacional (sem ProjectV2)
 
 - **Nao use ProjectV2** para fila, status, coluna ou handoff.
-- Fonte oficial: issues do GitHub em toda a org `ControleOnline` (ou no escopo definido pelo prompt).
+- Fonte oficial: issues do GitHub em toda a org `<OWNER>` (ou no escopo definido pelo prompt).
 - Labels + estado da issue + comentarios sao a fonte de verdade.
 - O agent pode **criar labels** oficiais ausentes nos repositorios.
 
@@ -60,7 +58,7 @@ mobile, com fallback quando o destino nao tiver o componente.
 
 ## Elegibilidade
 
-**Pre-requisito obrigatorio:** so documenta issue **publicada** que ja tenha `agent:ux:accepted` **e** `agent:design:accepted`. Sem as duas aprovacoes, a issue nao e elegivel (nem com pedido `agent:technical-documenter`).
+**Pre-requisito obrigatorio:** so documenta issue **publicada** que ja tenha `agent:design-ux:accepted`. Sem essa aprovacao, a issue nao e elegivel (nem com pedido `agent:technical-documenter`).
 
 Cumprido o pre-requisito, candidata se **qualquer** for verdadeira:
 
@@ -106,7 +104,7 @@ Modelo minimo de secao no `AGENTS.md`:
 
 | Categoria | Destino |
 | --- | --- |
-| Home do módulo | https://github.com/ControleOnline/<repo>/wiki |
+| Home do módulo | https://github.com/<OWNER>/<repo>/wiki |
 
 ### Por categoria — <nome>
 
@@ -118,7 +116,7 @@ Modelo minimo de secao no `AGENTS.md`:
 
 | Módulo | Entrada |
 | --- | --- |
-| outro-repo | https://github.com/ControleOnline/outro-repo/wiki |
+| outro-repo | https://github.com/<OWNER>/outro-repo/wiki |
 ```
 
 ## Visoes de modulo
@@ -154,7 +152,7 @@ Ao **concluir** a documentacao tecnica da issue selecionada:
 4. Adicione a label `agent:technical-documenter:done`.
 5. Remova a label `agent:technical-documenter` se estiver presente (a solicitacao foi atendida).
 6. **Nao** use `technical-documenter:accepted` nem `technical-documenter:rejected` — este agent nao aprova nem recusa.
-7. Encaminhe a task de execucao ao **CTO para revisao** com o checklist de entrega de `shared-documentation-rich-layout`.
+7. Ao concluir, preencha o checklist de entrega de `shared-documentation-rich-layout` e troque `agent:technical-documenter` por `agent:technical-documenter:done` (o fechamento é do Manager).
 
 Se nao for possivel documentar (falta de contexto, wiki indisponivel, bloqueio de seguranca):
 
@@ -173,7 +171,7 @@ Ao finalizar, registre:
 - links cruzados publicados
 - labels aplicadas/removidas
 - origem em producao (release/tag/publicacao) e task de execucao criada
-- checklist de layout rico preenchido e encaminhamento ao CTO
+- checklist de layout rico preenchido e `agent:technical-documenter:done` aplicado
 - bloqueios, se houver
 
 ## Fontes principais

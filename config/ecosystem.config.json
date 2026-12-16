@@ -76,6 +76,12 @@
       "env": "TEAM_EMAIL",
       "value": "report@controleonline.com",
       "description": "E-mail para avisos de documentacao publicada."
+    },
+    "brand_manual_page": {
+      "placeholder": "<BRAND_MANUAL_PAGE>",
+      "env": "BRAND_MANUAL_PAGE",
+      "value": "Manual de marca",
+      "description": "Titulo da pagina do Manual de marca na wiki de ajuda (<HELP_CENTER_URL>). Subpaginas: Componentes, Textos e tom de voz, Padroes de tela do ERP, Marca do cliente (tenant)."
     }
   },
   "paperclip": {
@@ -90,7 +96,7 @@
       "description": "URL base da API e interface do Paperclip."
     },
     "server": {
-      "host": "s.controleonline.com",
+      "host": "vps66769.publiccloud.com.br",
       "data_dir": "/home/paperclip/.paperclip",
       "service": "paperclip.service",
       "projects_dir": "/home/paperclip/.paperclip/instances/default/projects/3fed493c-bd7b-487c-99f8-0bd5e2908faf",
@@ -121,7 +127,57 @@
       "temporary_use_only": true,
       "description": "Referencias de credenciais; os valores secretos nunca entram neste JSON."
     },
-    "description": "Endpoints e caminhos canônicos usados pela skill operacional do CTO."
+    "description": "Endpoints e caminhos canônicos usados pela skill operacional do CTO.",
+    "agent_models": {
+      "description": "Modelo de cada agente no orquestrador, definido pelo dono. O CTO aplica pela API (adapterType, adapterConfig.model, runtimeConfig.modelFallback) e corrige o que divergir; nao troca por conta propria.",
+      "default": {
+        "adapterType": "claude_local",
+        "model": "claude-opus-5-5",
+        "env": {
+          "CLAUDE_CODE_EXECUTABLE": "/home/paperclip/.local/bin/claude"
+        },
+        "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
+      },
+      "no_fallback_roles": [
+        "developer",
+        "devops",
+        "sysadmin"
+      ],
+      "free_tier": {
+        "roles": [
+          "technical-documenter",
+          "tutorial-assistant"
+        ],
+        "last_fallback": {
+          "adapterType": "claude_local",
+          "model": "claude-haiku-4-5"
+        }
+      },
+      "fallback_rule": "Fora de no_fallback_roles, o agente mantem reservas de IAs diferentes da principal em runtimeConfig.modelFallback, cada opcao com adapterType explicito.",
+      "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
+    },
+    "efficiency": {
+      "description": "Limites da rotina diária de eficiência do CTO e do lote semanal do Manager (agents-mcp#407). Economia de tokens: agentes de gestão rodam em lote, não a cada entrega.",
+      "manager_weekly_cron": "0 7 * * 1",
+      "manager_batch_limit": 20,
+      "efficiency_daily_cron": "30 6 * * *",
+      "max_failed_or_cancelled_ratio": 0.3,
+      "min_runs_for_ratio": 10,
+      "max_wakes_per_agent_per_hour": 6,
+      "daily_token_budget_per_agent": 5000000,
+      "stale_queue_hours": 6
+    },
+    "governance_repositories": {
+      "value": [
+        "ControleOnline/agents-mcp",
+        "ControleOnline/paperclip",
+        "ControleOnline/monitor-service",
+        "ControleOnline/api-monitor",
+        "ControleOnline/app-monitor",
+        "ControleOnline/TeamPass"
+      ],
+      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns."
+    }
   },
   "runners": {
     "defaults": {
@@ -152,5 +208,152 @@
     ],
     "rule": "Único escopo permitido para comentar, alterar, rotular, abrir issues/PRs ou solicitações. Fora de ControleOnline/* = OUT_OF_SCOPE.",
     "exception": "Governança estrutural em agents-mcp."
+  },
+  "naming": {
+    "description": "Nomes concretos do ecossistema. Os textos (agents/, AGENTS.md, READMEs, workers/**/*.md) sao genericos: citam o papel (ex.: o orquestrador, o provedor principal de IA, a empresa) ou a chave daqui. Nomes de branch nao entram nos textos nem neste arquivo; os textos citam o papel da branch (integracao, homologacao, producao, task, RC).",
+    "company": {
+      "name": "Controle Online",
+      "github_org": "ControleOnline",
+      "site_url": "http://controleonline.com/",
+      "developer_chat_url": "https://chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq",
+      "funding_github": "controleonline",
+      "description": "Empresa dona do ecossistema. A org GitHub canonica fica em owner.value."
+    },
+    "orchestrator": {
+      "name": "Paperclip",
+      "fork_repository": "ControleOnline/paperclip",
+      "github_plugin": "paperclip.github-issues",
+      "mcp_url": "https://ia.controleonline.com/mcp/paperclip",
+      "oauth_token_url": "https://ia.controleonline.com/mcp/oauth/token",
+      "upstream_repository": "paperclipai/paperclip",
+      "company_prefix": "CON",
+      "description": "Orquestrador dos agentes. Endpoints, empresa e caminhos operacionais ficam no bloco paperclip."
+    },
+    "ai": {
+      "primary_provider": "Claude",
+      "primary_cli": "Claude Code / Claude CLI",
+      "primary_settings_file": ".claude/settings.local.json",
+      "browser_extension": "Claude in Chrome",
+      "external_mcp_connector": "claude.ai",
+      "clickable_artifact": "artefato Claude",
+      "free_providers": [
+        "Gemini",
+        "OpenRouter :free",
+        "Groq",
+        "Nemotron"
+      ],
+      "description": "Provedores de IA. O modelo de cada agente fica em paperclip.agent_models."
+    },
+    "services": {
+      "credentials_vault": {
+        "name": "TeamPass",
+        "url": "https://pass.controleonline.com"
+      },
+      "monitor": {
+        "name": "C3PO",
+        "host": "c3po.controleonline.com"
+      },
+      "internal_wiki_host": "wiki.controleonline.com",
+      "shared_services_host": "w.controleonline.com",
+      "product_mcp": {
+        "url": "api.controleonline.com/mcp",
+        "composer_package": "controleonline/mcp"
+      },
+      "staging_app_url": "https://staging.controleonline.com",
+      "dev_app_url": "https://dev.controleonline.com",
+      "code_quality_base_url": "https://scrutinizer-ci.com/g/controleonline/",
+      "all_staff_email": "todos@controleonline.com",
+      "system_sender_email": "report@controleonline.com",
+      "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves.",
+      "screen_smoke": {
+        "runner": "node smoke/run.cjs <tela> [--project=desktop|mobile]",
+        "specs_dir": "smoke/screens",
+        "repository": "ControleOnline/app-community",
+        "base_url_keys": [
+          "naming.services.dev_app_url",
+          "naming.services.staging_app_url"
+        ],
+        "test_user_vault_item": 56,
+        "credential_envs": [
+          "SMOKE_ADMIN_USERNAME",
+          "SMOKE_ADMIN_PASSWORD"
+        ],
+        "tools_dir": "~/.local/share/co-smoke-tools",
+        "results_dir": "smoke-results",
+        "description": "Smoke de tela (um spec por tela, sem mocks) contra o ambiente publicado de dev ou staging. O usuario de teste fica no cofre de credenciais (item test_user_vault_item) e nos secrets do repositorio; nunca no texto. Producao e recusada pelo proprio runner."
+      }
+    },
+    "packages": {
+      "composer_vendor": "controleonline",
+      "npm_scope": "@controleonline",
+      "description": "Vendor Composer e escopo npm dos pacotes da organizacao."
+    }
+  },
+  "infrastructure": {
+    "description": "Servidores do ecossistema. A skill by-role-sysadmin-server-provisioning cita estas chaves. Todo servidor abre so SSH e aceita SSH so do gateway.",
+    "provider": "Oracle Cloud Infrastructure (Free Tier)",
+    "ssh_gateway": {
+      "tenancy": "luizkim",
+      "region": "sa-saopaulo-1",
+      "shape": "VM.Standard.E2.1.Micro",
+      "host": "ssh.controleonline.com",
+      "allowed_sources": [
+        "0.0.0.0/0"
+      ],
+      "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir.",
+      "account": "conta Free Tier pessoal do dono (bastião pessoal, acessa as empresas dele)"
+    },
+    "targets": {
+      "orchestrator": {
+        "tenancy": "controleonline",
+        "region": "sa-saopaulo-1",
+        "shape": "VM.Standard.A1.Flex",
+        "ocpus": 2,
+        "memory_gb": 12,
+        "database": "externo (Locaweb DBaaS)",
+        "description": "Servidor do orquestrador. Banco continua externo.",
+        "account": "conta Free Tier da empresa (PJ)"
+      }
+    },
+    "budget": {
+      "monthly_usd": 0,
+      "alert": true,
+      "description": "So recursos Always Free; alerta de orcamento antes da primeira VM."
+    },
+    "tenancies": {
+      "description": "Uma conta Free Tier por pessoa: empresa (PJ) e dono (PF), sem misturar uso. Cada conta: 2 VCN, 2 E2.1.Micro, A1 4 OCPU/24 GB, 200 GB de disco.",
+      "controleonline": {
+        "type": "PJ",
+        "hosts": [
+          "c3po (Micro)",
+          "api-dev: d e s (Micro)",
+          "paperclip (A1 2/12)",
+          "whisper (A1 2/12)"
+        ]
+      },
+      "luizkim": {
+        "type": "PF",
+        "hosts": [
+          "gateway ssh (Micro)",
+          "reserva-micro (Micro)",
+          "agentes (A1 2/12)",
+          "reserva (A1 2/12)"
+        ]
+      }
+    }
+  },
+  "environments_api": {
+    "description": "Ambientes de staging e dev da API: rodam completos (nginx, php-fpm, cron, consumers e websocket) na VM do gateway SSH.",
+    "host": "ssh.controleonline.com",
+    "staging": {
+      "domain": "s.controleonline.com",
+      "app_dir": "/home/staging/api-community",
+      "websocket_port": 8080
+    },
+    "dev": {
+      "domain": "d.controleonline.com",
+      "app_dir": "/home/dev/api-community",
+      "websocket_port": 8081
+    }
   }
 }

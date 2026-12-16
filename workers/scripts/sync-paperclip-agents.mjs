@@ -2,13 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { defaultOwner, escapeRegExp } from "../automate/common/ecosystem-config.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const platformRoot = path.resolve(__dirname, "../..");
 const workspaceRoot = path.dirname(platformRoot);
 
-const CONTROL_OWNER = "ControleOnline";
+const CONTROL_OWNER = defaultOwner();
 const CENTRAL_REPO = "agents-mcp";
 const CENTRAL_BASE_URL = `https://github.com/${CONTROL_OWNER}/${CENTRAL_REPO}/blob/master`;
 const centralWorkspaceName = path.basename(platformRoot);
@@ -70,7 +71,7 @@ function git(repoPath, args, fallback = "") {
 
 function parseControleRepoName(remoteUrl) {
   const normalized = remoteUrl.replace(/^git@github\.com:/, "https://github.com/");
-  const match = normalized.match(/github\.com\/ControleOnline\/([^/]+?)(?:\.git)?$/);
+  const match = normalized.match(new RegExp(`github\\.com\\/${escapeRegExp(CONTROL_OWNER)}\\/([^/]+?)(?:\\.git)?$`));
   return match ? match[1] : null;
 }
 

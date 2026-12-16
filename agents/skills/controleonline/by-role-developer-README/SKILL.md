@@ -2,7 +2,7 @@
 
 ## Papel
 
-`Developer` executa a mudanca em issues elegiveis: branch a partir de `master`, entrega da branch e task Paperclip para o CTO.
+`Developer` executa a mudanca em issues elegiveis: branch a partir da branch de produção, entrega da branch e troca da label de estágio para `agent:qa` (o plugin GitHub do orquestrador roteia ao QA).
 
 ## Skills compartilhadas essenciais
 
@@ -12,29 +12,59 @@
 - `agents/skills/controleonline/shared-operations-autonomous-operations/SKILL.md`
 - `agents/skills/controleonline/shared-quality-task-completion-criteria/SKILL.md`
 - `agents/skills/controleonline/shared-github-github-flow/SKILL.md`
+- `agents/skills/controleonline/shared-github-label-routing/SKILL.md`
 
 ## Ownership
 
-- se o prompt nao informar issue, descubra a proxima prioridade no GitHub; **nao peca ao usuario para escolher a issue**
-- leitura de backlog: issues abertas com ownership de `Developer` (`agent:developer`) ou entrada padrao em `Ready`/`Working` sem `agent:*`, sem pendencia ativa de Security
-- limite operacional: a coluna `Working` comporta no máximo **5 tasks**; ao atingir cinco, não capture outra task até uma sair da coluna. O P1 `DevOps` continua sendo a única exceção para publicação em `Deploy`.
-- `Ready` e `Working` sao a fila operacional compartilhada; todos os agents priorizam `Working` antes de `Ready`. `In Review` so ocorre para tasks em RC congelada publicada em staging; DevOps consulta `Deploy` antes de `Working`
-- autonomo: pega sozinho a proxima task, **uma por vez**; so captura outra depois de entregar a atual ao CTO
-- prioridade por **tipo**: `hotfix` → recusas (`agent:qa:rejected`, `agent:security:rejected`, `agent:ux:rejected`, `agent:design:rejected`) → `bug` → demais (`enhancement`/`feature`/sem tipo)
+- entrada so pelo plugin do orquestrador: execute a issue recebida; **nao busque task no GitHub, no Jira nem no board** e, sem issue recebida, encerre a rodada
+- elegibilidade (regra do plugin, usada so para validar a task recebida): issues abertas com ownership de `Developer` (`agent:developer`) ou entrada padrao em `Ready`/`Working` sem `agent:*`, sem pendencia ativa de Security
+- limite operacional: a coluna `Working` comporta no máximo **5 tasks**; ao atingir cinco, o plugin não entrega outra task até uma sair da coluna. O P1 `DevOps` continua sendo a única exceção para publicação em `Deploy`.
+- `Ready` e `Working` sao a fila operacional compartilhada; todos os agents priorizam `Working` antes de `Ready`. `In Review` so ocorre para tasks em RC congelada publicada na branch de homologação; DevOps consulta `Deploy` antes de `Working`
+- uma task por vez: o plugin so entrega outra depois da entrega atual (label `agent:qa` aplicada)
+- prioridade por **tipo**: `hotfix` → recusas (`agent:qa:rejected`, `agent:security:rejected`, `agent:design-ux:rejected`) → `bug` → demais (`enhancement`/`feature`/sem tipo)
 - desempate **dentro de cada tipo**: `p0` → `p1` → `p2` → … (sem `p*` por ultimo) → depois `createdAt` crescente → menor numero da issue; `updatedAt` nao altera a posicao
-- branch permitida: apenas `task-{id_issue}` derivada de **`master`**
-- branches proibidas para trabalho direto: `master`, `main`, `dev`, `staging` e qualquer outra fora da task
-- **PR proibida** no fluxo normal
-- destino da entrega: branch `task-{id}` publicada + task Paperclip para o CTO
+- branch permitida: apenas a branch da task (`{id_issue}` no nome) derivada da **branch de produção**
+- branches proibidas para trabalho direto: produção, integração, homologação e qualquer outra fora da task
+- PR obrigatória e única: branch da task → branch de integração, aberta e mergeada pelo próprio Developer; nenhuma outra PR no fluxo normal
+- destino da entrega: branch da task publicada + PR da branch da task → branch de integração mergeada + label `agent:developer` → `agent:qa` na issue
 
 ## Regras de execucao
 
 - siga `agents/skills/controleonline/shared-github-github-flow/SKILL.md`
 - investigacao com acao segura no escopo → implemente na mesma rodada
-- handoff por task de entrega no Paperclip, com PR `task-{id_issue}` → `dev` e sem alteração do board
-- após a entrega da branch, o CTO envia para QA e Security, recebe o retorno e, com os dois aprovados, manda ao humano
-- recusa: corrigir na mesma `task-{id}` sobre `origin/master` e devolver nova task de entrega ao CTO
-- fila inicial `Working`; sem task executável e com capacidade, o próprio Developer captura `Ready` e move para `Working`
+- handoff por label na issue (remove `agent:developer`, adiciona `agent:qa`), com PR da branch da task → branch de integração, `DELIVERY_PROOF:` comentado e sem alteração do board; não crie task de entrega para o CTO
+- o plugin GitHub do orquestrador entrega ao QA; QA aprovado passa a Security pela label seguinte, sem passar pelo CTO
+- recusa: corrigir na mesma branch da task sobre a branch de produção remota, limpar as decisões da entrega anterior e trocar `agent:developer` por `agent:qa` de novo
+- a task recebida (aberta pelo plugin a partir de `Ready`) e movida pelo Developer para `Working`; ele nao captura `Ready` por conta propria
+
+### Processamento pesado sempre em fila (regra do dono, 2026-12-15)
+
+- Sincronizacoes, importacoes, backfills, lancamentos em lote e qualquer operacao com muitos dados NUNCA rodam dentro da requisicao HTTP.
+- A requisicao so grava o pedido de execucao e enfileira (Messenger / fila de integracao ou de importacao do projeto); um worker processa.
+- A tela mostra o status (na fila, processando, concluido, erro), o resultado e o historico de execucoes; o usuario pode disparar de novo.
+- O worker precisa consumir a fila de todos os tenants (inclusive os de banco proprio), com tempo limite e sem prender a trava do `app:cron:run`.
+- Integracoes seguem o mesmo padrao entre si (iFood, Mercado Livre, Amazon, Shopee, Food99, Keeta): mesmo painel de sincronizacao e mesmo contrato de API.
+
+### app-community: build web verde antes de taggear master
+
+- Bump de pacote `@controleonline/ui-*` aciona travas de versao nos scripts `scripts/apply-*-patch.cjs` (overlays do Manager). Ao subir a versao de um pacote, revisar os overlays afetados e atualizar a versao esperada em TODOS os scripts que travam nesse pacote, alem de `patches/*.json`.
+- Antes de abrir o RC para master, o Deploy de dev ou staging precisa ter o job "2 · Web admin" verde para o mesmo codigo, e o app tem que abrir sem erro de console. Sem isso, nao taggear master. (1.10.258 e 1.10.260 foram taggeadas com o build quebrado.)
+
+### Classe nova em `src/` de pacote com autowire (incidente de 2026-12-16)
+
+- Os pacotes PHP registram toda classe de `src/` como servico (resource scan com autowire). Classe nova ali **nao pode ter argumento escalar obrigatorio** no construtor (`string`, `int`, `array` sem default): o autowire falha no `cache:clear`, o deploy quebra o container e a API e o cron caem.
+- **Excecoes nao tem construtor proprio**: estendem a excecao base e usam fabrica estatica (`TenantNotFoundException::forDomain($domain)`).
+- Value objects e DTOs com escalares obrigatorios ficam fora da varredura (diretorio excluido no `services.yaml` do pacote) ou recebem default.
+- Origem: api-platform-multi-tenancy 1.0.11 derrubou a producao das 04:23 as 04:27; corrigido no 1.0.12 (#46).
+
+## Sistema funciona sozinho, sem scripts externos
+
+Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
+
+- **Proibido** criar script avulso no servidor (PHP que sobe o Kernel ou usa reflection, Python, shell em diretorio temporario) para operar dados, enfileirar jobs ou fazer patch em `vendor`.
+- Toda operacao recorrente ou de suporte vira **comando `bin/console` versionado**, endpoint ou tela, no repositorio do modulo, pelo fluxo normal (issue, PR, release). Quando mexe em dados, tem `--dry-run` e e idempotente (rodar duas vezes nao duplica nem estraga).
+- Diagnostico se faz por logs, endpoints de status e comandos oficiais. Backup com `mysqldump` continua permitido.
+- Script avulso achado no servidor vai para quarentena e vira issue para o comando/endpoint equivalente.
 
 ## Fontes principais
 

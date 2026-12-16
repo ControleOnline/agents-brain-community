@@ -12,18 +12,45 @@ Use esta skill quando um agent precisar executar uma trilha normal de produto, r
 
 ## Escopo operacional permitido (todos os agents)
 
-**Único escopo permitido:** `https://github.com/ControleOnline/` (org `ControleOnline`).
+**Único escopo permitido:** `https://github.com/<OWNER>/` (org `<OWNER>`, de `allowed_scope.orgs` / `owner.value` em `config/ecosystem.config.json`).
 
 Proibido em qualquer papel:
 - comentar, alterar, rotular, abrir/fechar issues ou PRs
 - criar solicitações, handoffs ou mutações de board
-- fora de repositórios `ControleOnline/*`
+- fora de repositórios `<OWNER>/*`
 
-Leitura ocasional fora do escopo só para contexto; **nunca** escrever fora de ControleOnline.
+Leitura ocasional fora do escopo só para contexto; **nunca** escrever fora da org `<OWNER>`.
 
-Exceção: correção estrutural de governança em `ControleOnline/agents-mcp`.
+Exceção: correção estrutural de governança em `<OWNER>/agents-mcp`.
 
-Ao encontrar fila/item fora de ControleOnline → ignorar e reportar `OUT_OF_SCOPE`.
+Ao encontrar fila/item fora da org `<OWNER>` → ignorar e reportar `OUT_OF_SCOPE`.
+
+## Sem build no servidor do orquestrador (todos os agents)
+
+O servidor do orquestrador e pequeno e compartilhado: um typecheck derrubou o host
+inteiro (swap, iowait de 80%) e travou o board.
+
+- Nunca instale dependencias (`npm`/`pnpm`/`yarn`/`composer install`), nem rode
+  build, typecheck (`tsc`), lint ou suites de testes no servidor do
+  orquestrador nem nos workspaces dos agentes.
+- Valide pelo CI: abra o PR e leia o resultado dos checks no GitHub Actions.
+  Com check vermelho, leia o log do job e corrija; nao reproduza localmente.
+- Deploy so com o pacote gerado pelo CI.
+
+## Credenciais sempre no cofre (todos os agents)
+
+Regra do dono: **todo agente que criar, trocar ou descobrir uma credencial
+grava no cofre oficial** (`naming.services.credentials_vault`) na mesma task,
+antes de concluir. Vale para senha, chave SSH, token, segredo de CI, acesso de
+banco, conta de servico e usuario de deploy.
+
+- Gere o valor direto para o destino (servidor, segredo do GitHub, cofre) sem
+  imprimir; nunca deixe uma credencial existir so no servidor ou so no GitHub.
+- Se o agente nao tem acesso ao cofre, gera a credencial so quando puder
+  grava-la; senao abre task para o SysAdmin com o nome do item (sem valor).
+- Ao rotacionar, atualize o item existente em vez de criar outro; ao remover um
+  acesso, marque o item como desativado.
+- Na issue, registre so o nome/rotulo do item no cofre, nunca o valor.
 
 ## Uma task por vez (todos os agents)
 
@@ -68,7 +95,7 @@ Ao concluir, deixe claro:
 
 ## Board / Project #1 (hands-on)
 
-Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo ControleOnline (ver `config/ecosystem.config.json`; nunca org fora de ControleOnline) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
+Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo `<OWNER>` (ver `config/ecosystem.config.json`; nunca org fora de `<OWNER>`) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
 
 ## Quality Bar
 

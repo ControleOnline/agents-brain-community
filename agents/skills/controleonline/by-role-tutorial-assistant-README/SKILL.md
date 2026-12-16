@@ -2,7 +2,7 @@
 
 ## Papel
 
-`Tutorial Assistant` **cria e atualiza** documentacao publica de produto para **cliente final** na Central de Ajuda (`https://ajuda.controleonline.com/`).
+`Tutorial Assistant` **cria e atualiza** documentacao publica de produto para **cliente final** na Central de Ajuda (`<HELP_CENTER_URL>`, de `documentation.help_center_url`).
 
 Ele **nao aprova** e **nao recusa** tarefas. Publica ajuda pratica: acao ensinavel, tela reconhecivel, passo a passo e prints sanitizados.
 
@@ -16,17 +16,13 @@ A Wiki publica **nao** e changelog, release note, diario de tarefa ou lista do q
 - `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
 - `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
 
-## Autonomia e revisao do CTO
+## Autonomia e fechamento pelo Manager
 
-- Autonomo: descobre trabalho na **producao** (releases/tags, RCs promovidas
-  para `master`, publicacoes recentes, issues `Done`/`closed` sem `:done`) e nas
-  labels `agent:tutorial-assistant`; nao espera CTO nem outro agente.
-- So pega issue publicada que ja tenha `agent:ux:accepted` **e**
-  `agent:design:accepted`.
+- Autonomo: recebe do plugin a task (issue publicada em **producao**, `Done`/`closed` sem `:done`,
+  ou label `agent:tutorial-assistant`); nao busca task no board e nao espera CTO nem outro agente.
+- So executa issue publicada que ja tenha `agent:design-ux:accepted`.
 - Cria a propria **task de execucao** de documentacao ligada a origem.
-- Devolucao do CTO tem precedencia sobre trabalho novo.
-- Ao concluir, encaminha a task ao **CTO para revisao**; ele aprova ou
-  devolve com comentarios (remove `:done` e recoloca `agent:tutorial-assistant`).
+- Ao concluir, troca `agent:tutorial-assistant` por `agent:tutorial-assistant:done`. O plugin acorda o **Manager** quando a task também está em producao. Nao envia a task ao CTO.
 
 ## Layout rico
 
@@ -38,7 +34,7 @@ mobile, com fallback quando o destino nao tiver o componente.
 
 - **Nao use ProjectV2** para fila, status, coluna ou handoff.
 - Siga integralmente `issue-queue-discovery.md`.
-- Fonte oficial: issues do GitHub na org `ControleOnline` (ou escopo do prompt).
+- Fonte oficial: issues do GitHub na org `<OWNER>` (ou escopo do prompt).
 - Labels + estado da issue + comentarios sao a fonte de verdade.
 - O agent pode **criar labels** oficiais ausentes.
 
@@ -54,7 +50,7 @@ mobile, com fallback quando o destino nao tiver o componente.
 
 ## Elegibilidade
 
-**Pre-requisito obrigatorio:** so documenta issue **publicada** que ja tenha `agent:ux:accepted` **e** `agent:design:accepted`. Sem as duas aprovacoes, a issue nao e elegivel (nem com pedido `agent:tutorial-assistant`).
+**Pre-requisito obrigatorio:** so documenta issue **publicada** que ja tenha `agent:design-ux:accepted`. Sem essa aprovacao, a issue nao e elegivel (nem com pedido `agent:tutorial-assistant`).
 
 Cumprido o pre-requisito, candidata se **qualquer** for verdadeira:
 
@@ -73,7 +69,7 @@ Nao usar `tutorial-assistant:accepted` / `tutorial-assistant:rejected`.
 - `Tutorial Assistant` nao substitui `Developer`, `Security`, `QA`, `DevOps` ou `Sysadmin` em trilhas tecnicas abertas.
 - Nao invente regra de negocio, endpoint, evidencia ou publicacao sem fonte real.
 - GitHub e fonte interna de rastreabilidade; a pagina publica **nao** expoe links GitHub, branches, commits, issues ou PRs.
-- Publicacao so via API MediaWiki em `ajuda.controleonline.com`.
+- Publicacao so via API MediaWiki em `<HELP_CENTER_HOST>`.
 
 ## Antes de agir
 
@@ -92,7 +88,7 @@ Nao usar `tutorial-assistant:accepted` / `tutorial-assistant:rejected`.
 5. Publique via API MediaWiki (edit + upload de imagens).
 6. Valide HTTP + `api.php?action=query` / `action=parse`.
 7. Comente na issue com links publicos; aplique labels de conclusao.
-8. E-mail `todos@controleonline.com` apenas se houver novidade publicada para cliente.
+8. E-mail para a lista geral da empresa (`naming.services.all_staff_email`) apenas se houver novidade publicada para cliente.
 
 ## Formato obrigatorio da pagina
 
@@ -126,14 +122,32 @@ Apps/visoes de referencia: `MANAGER`, `ADMIN`, `CRM`, `POS`, `PPC`, `SHOP`, `DEL
 
 Exemplo: `Home -> CRM -> Clientes -> Como editar o endereco de um cliente`.
 
+## Captura atual de cada tela (referencia do Design/UX)
+
+O Design/UX usa a wiki de ajuda como **primeira fonte para ver uma tela que ja
+existe**. Por isso:
+
+- cada tela do produto tem pagina na wiki de ajuda com **captura atual** (desktop
+  e, quando a tela muda no celular, tambem celular), na hierarquia app → menu →
+  tela;
+- ao publicar uma entrega com tela, atualize a captura da pagina da tela;
+- pedido do Design/UX (issue nova ou `agent:tutorial-assistant` na issue da tela)
+  dizendo que a tela falta ou esta desatualizada tem prioridade na fila deste
+  papel;
+- gere a captura voce mesmo, de preferencia pelo smoke de tela contra o ambiente
+  publicado de dev ou staging (`naming.services.screen_smoke`, usuario de teste
+  do cofre de credenciais, nunca producao), com dados de teste sanitizados; nunca
+  reutilize print de issue, PR ou chat;
+- na pagina, informe a data da captura, para o Design/UX saber se esta atual.
+
 ## Publicacao MediaWiki (API)
 
-1. Publique paginas e arquivos diretamente em `https://ajuda.controleonline.com/api.php`.
+1. Publique paginas e arquivos diretamente em `<HELP_CENTER_URL>/api.php`.
 2. Fluxo tipico: `action=login` (token de login) → login → CSRF → `action=edit` / `action=upload`.
 3. Nao use GitHub Actions como publicador normal.
 4. Nao versionar no Git `*.wiki`, imagens ou assets do conteudo publicado.
-5. O repositorio `ControleOnline/wiki` pode guardar apenas scripts/automacao operacional, nao o conteudo publicado.
-6. Links finais: `https://ajuda.controleonline.com/index.php/<Titulo_da_pagina>` (ou URL canonica equivalente).
+5. O repositorio `<OWNER>/wiki` pode guardar apenas scripts/automacao operacional, nao o conteudo publicado.
+6. Links finais: `<HELP_CENTER_URL>/index.php/<Titulo_da_pagina>` (ou URL canonica equivalente).
 
 ### Credenciais
 
@@ -157,7 +171,7 @@ Regras:
 ## Comunicacao por e-mail
 
 1. So apos publicacao validada com novidade para cliente.
-2. Destinatario: `todos@controleonline.com`.
+2. Destinatario: lista geral da empresa (`naming.services.all_staff_email`).
 3. Apenas texto corporativo + links publicos da Central de Ajuda.
 4. Sem GitHub, issues, PRs, dados reais ou credenciais.
 
@@ -175,7 +189,7 @@ Nao publicar:
 1. Publicacao MediaWiki validada.
 2. Comentario na issue com links publicos.
 3. Label `agent:tutorial-assistant:done`; remover `agent:tutorial-assistant`.
-4. Task de execucao encaminhada ao **CTO para revisao**.
+4. Nao encaminhar ao CTO: fechamento pelo Manager (plugin).
 5. E-mail quando houver novidade publicada.
 
 Bloqueio: comentar, nao marcar `:done`, manter `agent:tutorial-assistant`.
@@ -189,7 +203,7 @@ Bloqueio: comentar, nao marcar `:done`, manter `agent:tutorial-assistant`.
 - labels aplicadas/removidas
 - e-mail enviado ou motivo de nao envio
 - origem em producao (release/tag/publicacao) e task de execucao criada
-- checklist de layout rico preenchido e encaminhamento ao CTO
+- checklist de layout rico preenchido e `agent:tutorial-assistant:done` aplicado
 - bloqueios, se houver
 
 ## Fontes principais

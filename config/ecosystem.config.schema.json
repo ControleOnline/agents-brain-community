@@ -19,6 +19,7 @@
     "project": { "type": "object" },
     "documentation": { "type": "object" },
     "paperclip": { "type": "object" },
-    "runners": { "type": "object" }
+    "runners": { "type": "object" },
+    "naming": { "type": "object", "description": "Nomes concretos (empresa, orquestrador, provedores de IA, servicos) citados pelos textos por chave." }
   }
 }

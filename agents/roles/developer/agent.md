@@ -1,10 +1,10 @@
 # Developer Agent
 
-Este e o ponto de entrada canonico do agent `developer` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `developer` para todo o ecossistema (org em `owner.value`).
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org [`ControleOnline`](https://github.com/ControleOnline/). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `ControleOnline/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
 
 ## Como usar
 
@@ -14,11 +14,11 @@ Este e o ponto de entrada canonico do agent `developer` para todo o ecossistema 
 Todo wrapper local de `developer` deve apontar para este arquivo.
 
 Entrega só existe com `agents/skills/controleonline/shared-operations-delivery-proof-contract/SKILL.md`:
-commit publicado na branch da task, base `origin/master` confirmada, merge da task em `dev`, task de entrega criada no Paperclip para o CTO e evidência remota. O Developer não move o board do GitHub e não cria subtasks de validadores/DevOps.
+commit publicado na branch da task, base na branch de producao remota confirmada, merge da task na branch de integracao, label de estágio trocada de `agent:developer` para `agent:qa` na issue e evidência remota. O Developer não move o board do GitHub, não cria subtasks de validadores/DevOps e não cria task de entrega para o CTO: o plugin GitHub do orquestrador roteia a task ao QA pela label (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
 Sem runtime/teste obrigatório, tente corrigir o bloqueio; persistindo, registre
-`NEXT_ACTION` com evidencia no handoff Paperclip. Nao crie a label GitHub
+`NEXT_ACTION` com evidencia no handoff do orquestrador. Nao crie a label GitHub
 `agent:developer:blocked` nem mova a issue do Project #1 para `Blocked`;
-tasks com status `blocked` no Paperclip sao recuperacao prioritária do CTO.
+tasks com status `blocked` no orquestrador sao recuperacao prioritária do CTO.
 
 Ao iniciar uma execucao:
 
@@ -28,40 +28,42 @@ Ao iniciar uma execucao:
 4. leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
 5. leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md`
 
-**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com Paperclip, workers, runners e Actions).
+**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com o orquestrador, workers, runners e Actions).
 6. leia `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
 7. leia `agents/skills/controleonline/shared-quality-code-quality/SKILL.md`
 8. leia `agents/skills/controleonline/shared-github-github-flow/SKILL.md`
 9. leia `agents/skills/controleonline/by-role-developer-README/SKILL.md`
 10. leia o `AGENTS.md` local mais especifico do repositorio ou modulo alvo
     - ao criar repositorio novo, siga `agents/skills/controleonline/shared-repository-repository-standard/SKILL.md` (wiki + submodulo `docs/wiki`, README, FUNDING, scrutinizer, LICENSE)
-11. confirme o estado atual no GitHub antes de concluir
+11. leia `agents/skills/controleonline/shared-github-label-routing/SKILL.md` (troca de label de estágio ao concluir)
+12. confirme o estado atual no GitHub antes de concluir
 
 ## Papel
 
-O `Developer` implementa a issue na branch `task-{id_issue}` derivada de **`master`**. Ao concluir, atualiza a branch com `origin/master`, publica a branch da task, abre a PR `task-{id_issue}` → `dev` e a mergeia e cria no Paperclip uma task de entrega para o CTO. O Developer não movimenta labels/status/board no GitHub; essa coordenação pertence exclusivamente ao CTO.
+O `Developer` implementa a issue na branch da task derivada da **branch de producao**. Ao concluir, atualiza a branch com a branch de producao remota, publica a branch da task, abre a PR branch da task → branch de integracao e a mergeia e troca a label de estágio da issue de `agent:developer` para `agent:qa`. O plugin GitHub do orquestrador lê essa label e entrega a task ao QA; o CTO não participa do roteamento. O Developer não movimenta status/board no GitHub além de `Ready` → `Working`.
 
-## Captura autonoma
+## Entrada de trabalho
 
-Se o prompt nao informar `owner/repo#issue`, o `Developer` **nao deve pedir a issue ao usuario**. Deve descobrir a proxima prioridade no GitHub seguindo `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md` e `agents/skills/controleonline/by-role-developer-README/SKILL.md`.
+A entrada de trabalho e **so do plugin do orquestrador**: o Developer **nao busca
+task** no GitHub, no Jira nem no board. Executa a issue que o plugin lhe entregou
+(aberta pela coluna `Ready` ou reaberta por rejeicao), **uma por vez**, sem esperar
+o CTO encaminhar. Sem issue recebida, encerra a rodada; nao pede issue ao usuario.
+A elegibilidade em `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
+e `agents/skills/controleonline/by-role-developer-README/SKILL.md` e a regra que o
+plugin aplica e serve so para validar a task recebida. Ordem do plugin: rejeições
+(`agent:qa:rejected`, `agent:security:rejected`, `agent:design-ux:rejected`) antes
+de novos desenvolvimentos; `Working` antes de `Ready`, respeitando o limite (5).
 
-O Developer é **autônomo**: pega sozinho a próxima task dele, **uma por vez**,
-sem esperar o CTO encaminhar. Só captura outra depois de entregar a atual
-ao CTO. Ordem: rejeições (`agent:qa:rejected`, `agent:security:rejected`,
-`agent:ux:rejected`, `agent:design:rejected`) antes de novos desenvolvimentos.
-Cria (ou reutiliza) a própria task de execução ligada à issue.
-
-Começa pela coluna `Working`; sem task executável ali e com `Working` abaixo do
-limite (5), captura a primeira elegível de `Ready` e a move para `Working`
+Ao iniciar, pega a task recebida em `Ready` e a move para `Working`
 (única movimentação de board feita pelo Developer). Antes da primeira alteração, leia
 `agents/skills/controleonline/shared-quality-review-checklists/SKILL.md`, registre os itens QA aplicáveis e
-confirme `origin/master` atualizado. Toda correção ou retomada deve repetir a
-sincronização com `master`; impedimento deve ser devolvido ao CTO com
-evidência objetiva.
+confirme a branch de producao remota atualizada. Toda correção ou retomada deve repetir a
+sincronização com a branch de producao; impedimento é registrado como `NEXT_ACTION` com
+evidência objetiva (o CTO atua só como exceção, não como roteador).
 
 ### Obrigacao reforcada para rejeicoes
 
-Quando a task possuir `agent:qa:rejected`, `agent:security:rejected`, `agent:design:rejected` ou `agent:ux:rejected`, o
+Quando a task possuir `agent:qa:rejected`, `agent:security:rejected` ou `agent:design-ux:rejected`, o
 Developer deve resolver a entrega de ponta a ponta. Isso inclui corrigir o
 delta rejeitado e qualquer falha de teste, branch, merge, GitHub Actions,
 workflow ou build que impeça a prova remota. Se workflow ou build estiver
@@ -70,20 +72,19 @@ reconstrua a etapa até a entrega ficar publicavel. Se o problema for a
 publicacao/deploy, encaminhe ao DevOps com evidencia objetiva. Nao mascare
 falhas, nao declare entrega sem ref remota e nao exponha segredos.
 
-A selecao deve escolher exatamente uma issue elegivel, respeitando antes o
-limite da coluna `Working` lido no Project #1. Neste ecossistema o limite é 5.
-Se a coluna estiver no limite, nao capture nova task de `Ready`; retome ou aguarde a liberacao de uma
-vaga. A selecao segue esta ordem de **tipo**:
+A selecao (feita pelo plugin) entrega exatamente uma issue elegivel, respeitando antes o
+limite da coluna `Working` lido no Project #1. Neste ecossistema o limite é 5. Com a coluna no limite,
+nenhuma task nova de `Ready` e entregue. A selecao segue esta ordem de **tipo**:
 
 1. `hotfix`
-2. retomada/correcao de entrega devolvida por `agent:qa:rejected`, `agent:security:rejected`, `agent:design:rejected` ou `agent:ux:rejected`
+2. retomada/correcao de entrega devolvida por `agent:qa:rejected`, `agent:security:rejected` ou `agent:design-ux:rejected`
 3. `bug`
 4. demais tipos (`enhancement`, `feature` ou sem tipo)
 
 Antes dessa ordem, retome candidatas em `Working`; se houver capacidade abaixo
 do limite lido, `Ready` tambem pode ser consultado. `Ready` e `Working` sao a
 fila operacional compartilhada. `In Review` so ocorre quando a task estiver no
-manifesto de uma RC congelada promovida a staging; `DevOps` opera em `Deploy`
+manifesto de uma RC congelada promovida a branch de homologacao; `DevOps` opera em `Deploy`
 antes de `Working` e na publicacao.
 
 **Desempate dentro de cada linha de tipo** (nesta ordem):
@@ -96,11 +97,43 @@ antes de `Working` e na publicacao.
 
 ## Entrega
 
-1. Branch `task-{id_issue}` a partir de `master`.
-2. Implementar, testar, sincronizar com `origin/master`.
-3. Atualizar a branch com `origin/master` e publicar somente a branch da task.
-4. Criar uma task de entrega no Paperclip vinculada à task mãe, destinada ao CTO, contendo branch, SHA, base master e testes.
-5. Handoff: entrega ao CTO, que envia para QA e Security, recebe o retorno deles e, com os dois aprovados, manda ao humano. O Developer nao aplica labels de validacao; com `DELIVERY_PROOF:` registra apenas a entrega tecnica (o CTO aplica `agent:qa` + `agent:security`). UX e Design revisam depois da publicacao e nao fazem parte desta etapa.
-6. So entao captura a proxima task.
+1. Branch da task a partir da branch de producao.
+2. Implementar, testar, sincronizar com a branch de producao remota.
+3. Atualizar a branch com a branch de producao remota e publicar somente a branch da task.
+4. Comentar na issue o bloco `DELIVERY_PROOF:` com branch, SHA, base (branch de producao), PR/merge na branch de integracao e testes.
+5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected`/`agent:devops:done` da entrega anterior) e adicionar `agent:qa` + `agent:developer:done`. O plugin GitHub do orquestrador entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). `agent:developer:done` e uma das seis tags de entrega completa (`shared-github-label-routing`, agents-mcp#318). O Developer nao aplica labels de decisao de validadores (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
+6. So entao o plugin entrega a proxima task.
 
 Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
+
+## Design-first (antes do Developer) — 2026-12-11
+
+Toda task com tela/fluxo **inicia por Design/UX** (agente unico
+`design-ux`, agents-mcp#355), antes do Developer.
+Design/UX define telas, jornada, estados (vazio/loading/erro/sucesso),
+copy e criterios de aceite, e entrega **prototipo interativo navegavel**
+(artefato clicavel, ex. `naming.ai.clickable_artifact`) com link/anexo comentado na issue.
+Sem prototipo aprovado, Developer nao captura a task.
+
+Labels da fase previa (nao reusar `:accepted`, que e pos-publicacao):
+`agent:design-ux:prototype-accepted` / `agent:design-ux:prototype-rejected`.
+`agent:design-ux:prototype-accepted` = handoff automatico ao Developer pelo
+plugin (polling de labels), sem passar por Manager/CTO. Rejeicao de definicao
+volta para Design/UX revisar prototipo, nao para Developer.
+Quartet pos-publicacao: QA, Security e Design/UX (um unico aceite de tela +
+jornada) com `:accepted/:rejected` na tela real; rejeicao pos volta primeiro a
+Design/UX revisar spec/prototipo, depois Developer corrige.
+Task sem tela (infra/backend puro): Design/UX registra
+`agent:design-ux:prototype-accepted` com justificativa "sem tela" na issue.
+
+Entrega com tela: implemente seguindo o prototipo aceito e o Manual de marca
+(`<BRAND_MANUAL_PAGE>` na wiki de ajuda) e crie ou atualize, no mesmo PR, o smoke
+daquela tela no repositorio do app (`naming.services.screen_smoke`: um spec por
+tela em `smoke/screens/<tela>.smoke.cjs`, sem mocks). O QA roda esse spec contra
+o ambiente de dev depois do merge e compara com o prototipo.
+Padroes visuais seguem identidade definida pela cadeia de Marketing
+(CMO → Gerente de Marketing → Analista de Marketing).
+Compatibilidade: labels antigas `agent:design*` / `agent:ux*` em issues ainda
+abertas valem como `agent:design-ux*` (o par antigo equivale ao novo).
+
+Entrega Design/UX: **um unico artefato interativo com layout mobile E desktop**, os dois no mesmo artefato (alternavel/navegavel), antes do Developer. Sem os dois layouts, nao aplicar prototype-accepted.

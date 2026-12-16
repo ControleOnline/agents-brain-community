@@ -19,7 +19,14 @@ Os componentes dependem do que esta instalado no destino. Nunca presuma.
   `api.php?action=query&meta=siteinfo&siprop=extensions` e confira as
   predefinicoes do kit (`Predefinição:Hero`, `Cards`, `Callout`, `Passos`,
   `Abas`, `Ficha`, `Carrossel`, `Galeria`, `Botao`). A fonte viva de exemplos e
-  a pagina de guia de estilo da propria wiki; quando ela existir, siga-a.
+  o **guia de estilo** da propria wiki:
+  `<HELP_CENTER_URL>/wiki/Ajuda:Guia_de_estilo` (codigo + resultado
+  de cada componente, regras de UX e o checklist de revisao). Em caso de
+  divergencia entre esta skill e o guia, o guia vale para a Central de Ajuda e a
+  divergencia e registrada na task.
+- **Pagina nova na Central de Ajuda:** comece pelo modelo
+  `Predefinição:Modelo de artigo` (preload; a caixa "Criar pagina com o modelo"
+  fica no guia). Pela API, use o conteudo do modelo como ponto de partida.
 - **Wiki tecnica de repositorio (GitHub Wiki / `docs/technical/`):** Markdown do
   GitHub. Mermaid em bloco ` ```mermaid ` renderiza nativamente; use tabelas,
   `<details>` e imagens relativas.
@@ -96,7 +103,10 @@ Regras de uso:
   nitidos, carrossel impresso como grade, nada cortado entre paginas;
 - links importantes com texto autoexplicativo, porque no papel nao ha clique.
 
-## Checklist de entrega (usado tambem pela revisao do CTO)
+## Checklist de entrega (usado tambem pelo fechamento do Manager)
+
+O mesmo checklist esta publicado no guia de estilo da wiki
+(`Ajuda:Guia de estilo#Checklist de revisão`); mantenha os dois iguais.
 
 - [ ] fonte em producao confirmada (release/tag/publicacao) e citada na task
 - [ ] estrutura do tipo de pagina respeitada
@@ -110,6 +120,8 @@ Regras de uso:
 - [ ] seguranca editorial conforme `shared-security-security-guardrails`
 
 ## Fontes
+
+- Guia de estilo da Central de Ajuda: `<HELP_CENTER_URL>/wiki/Ajuda:Guia_de_estilo`
 
 - `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 - `agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md`

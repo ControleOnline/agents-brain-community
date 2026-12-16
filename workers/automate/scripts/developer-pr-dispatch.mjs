@@ -6,6 +6,7 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
+import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const RETRY = githubRetryConfig('DEVELOPER_PR_DISPATCH');
@@ -55,7 +56,7 @@ async function githubGraphQL(query, variables = {}) {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
-            'User-Agent': 'controleonline-developer-pr-dispatch',
+            'User-Agent': userAgent('developer-pr-dispatch'),
           },
           body: JSON.stringify({ query, variables }),
         });
@@ -331,7 +332,7 @@ function writeOutputFile(payload) {
 }
 
 async function main() {
-  const org = env('AGENT_PROJECT_ORG', 'ControleOnline');
+  const org = env('AGENT_PROJECT_ORG', defaultOwner());
   const projectNumber = Number(env('AGENT_PROJECT_NUMBER', '1'));
   const dryRun = env('DEVELOPER_DRY_RUN', env('AGENT_DRY_RUN', 'true')).toLowerCase() !== 'false';
   const allowedAssociations = new Set(

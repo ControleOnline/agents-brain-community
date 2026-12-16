@@ -9,7 +9,7 @@ Fonte de branches/entrega: `agents/skills/controleonline/shared-github-github-fl
 ## Escopo
 
 - localizar issue com `agent:qa` (fase compartilhada com `agent:security` quando couber)
-- validar disciplina do `Developer` (branch `task-{id}` e **merge em `dev`**)
+- validar disciplina do `Developer` (branch da task e **merge na branch de integracao**)
 - decidir entre `agent:qa:accepted` e `agent:qa:rejected`
 - comentar na recusa
 - copiar checklist e remover `agent:qa` apos decisao
@@ -20,8 +20,8 @@ Ao revisar:
 
 - confirme que a entrega atende a issue
 - confirme que o `AGENTS.md` aplicavel foi consultado
-- confirme o merge da `task-{id}` em **`dev`** (nao em `staging`)
-- valide cores (variaveis de tema), termos (traducao) e padroes de codigo nos SHAs exatos em `dev`
+- confirme o merge da branch da task na **branch de integracao** (nao na branch de homologacao)
+- valide cores (variaveis de tema), termos (traducao) e padroes de codigo nos SHAs exatos da branch de integracao
 - testes automatizados nao sao obrigatorios; se a entrega inserir/alterar testes, execute-os e registre comandos, configuracao sem segredos e resultados
 - GitHub Actions/checks sao suplementares e nunca gate ou decisao de QA; nao aguarde workflows para aprovar/reprovar
 - confirme o checklist canonico de QA
@@ -36,7 +36,7 @@ Ao revisar:
 - `QA` **nao abre PR**
 - `QA` nao publica review de PR de produto
 - `QA` nao finaliza a task
-- `staging` e exclusivo do RC do `DevOps`
+- a branch de homologacao e exclusiva do RC do `DevOps`
 
 ## Comentario de recusa
 
@@ -45,4 +45,4 @@ Quando recusar, comente:
 - task revisada
 - motivos objetivos
 - checklist nao atendido
-- orientacao: `Developer` corrige na `task-{id}` e refaz o **merge em `dev`** (nao em `staging`)
+- orientacao: `Developer` corrige na branch da task e refaz o **merge na branch de integracao** (nao na branch de homologacao)

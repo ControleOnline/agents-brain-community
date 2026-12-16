@@ -4,8 +4,8 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 
 ## QA
 
-- base da implementação confirmada em `master` remoto atualizado; em cada
-  correção/retomada, a nova rodada foi sincronizada novamente com `master`
+- base da implementação confirmada na branch de produção remota atualizada; em cada
+  correção/retomada, a nova rodada foi sincronizada novamente com a branch de produção
 - limite de linhas e tamanho do componente estao coerentes com o escopo
 - componentes, hooks, services e helpers existentes foram reaproveitados quando possivel
 - subchecklist de reaproveitamento de componentes em `agents/skills/controleonline/shared-quality-review-checklists/component-reuse-checklist.md` foi executado quando a entrega afetar frontend
@@ -15,6 +15,9 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 - **testes automatizados nao sao obrigatorios**; se a entrega inserir ou alterar testes, eles devem passar na execucao local registrada
 - helpers da pasta `ui-common` / `ui-commun` foram usados quando aplicavel
 - a issue e o `AGENTS.md` mais especifico do escopo foram consultados
+
+- Operacao com muitos dados (sincronizacao, importacao, backfill, lote) roda em fila com worker e status na tela; se rodar dentro da requisicao HTTP, reprovar.
+- **Sem scripts externos:** a entrega nao depende de script avulso fora do sistema (PHP com Kernel/reflection, Python, shell em diretorio temporario, patch em `vendor`). Operacao recorrente ou de suporte e comando `bin/console` versionado, endpoint ou tela, com `--dry-run` e idempotencia quando mexe em dados. Se depender de script externo, reprovar.
 
 ## Gate de primeira passagem do Developer
 
@@ -32,3 +35,36 @@ incluidos, devem passar.
 - IDOR, mass assignment e alteracao indevida de status foram considerados
 - o `securityFilter` do service equivalente foi localizado e validado para proteger leitura e escrita quando aplicavel
 - as regras sensiveis do dominio e o `AGENTS.md` do escopo foram conferidos
+
+## Auditoria do Project #1
+
+O historico de colunas do **GitHub Project #1** e legivel por maquina: cada
+movimento fica na timeline da issue (`ProjectV2ItemStatusChangedEvent`, com
+coluna anterior, nova coluna, ator e horario). A conferencia usa a ferramenta
+somente leitura `workers/automate/scripts/project-board-audit.mjs`, que nunca
+altera o GitHub:
+
+```bash
+# itens auditados, um a um
+node workers/automate/scripts/project-board-audit.mjs --issue <OWNER>/<repo>#<n> [--issue ...]
+# tudo que mudou no board desde o inicio da janela auditada
+node workers/automate/scripts/project-board-audit.mjs --updated-since <ISO> --since <ISO> [--until <ISO>] --format json
+# retrato de uma coluna (repetivel)
+node workers/automate/scripts/project-board-audit.mjs --column Working --column Blocked
+```
+
+Checklist, item a item:
+
+- **Working antes do trabalho:** `PASS` quando a issue entrou em `Working`
+  antes da primeira evidencia de trabalho (commit que referencia a issue, PR
+  ligada a ela ou PR/commit da branch da task); `FAIL` quando a evidencia
+  veio antes ou a issue nunca passou por `Working`; `NOT_APPLICABLE` sem
+  evidencia de trabalho na janela.
+- **Backlog/Blocked intocados:** `UNTOUCHED` quando nao ha movimento de
+  entrada ou saida de `Backlog` ou `Blocked` na janela; `TOUCHED` lista cada
+  movimento com horario e ator. A colocacao inicial automatica do proprio
+  Project (`github-project-automation`) nao conta.
+- Agents e humanos podem operar com o mesmo login do GitHub; para atribuir um
+  movimento `TOUCHED` a um agent, cruze o horario com as execucoes registradas
+  no orquestrador. Use `--since`/`--until` com a janela da execucao auditada.
+- Registre na auditoria a tabela gerada (ou o JSON) como evidencia.

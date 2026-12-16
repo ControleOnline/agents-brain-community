@@ -8,7 +8,7 @@ Use esta skill quando a tarefa so puder ser feita por interface web, por exemplo
 - console de servico sem API;
 - tela que precisa ser conferida visualmente.
 
-O navegador usado e o do dono, pela extensao Claude in Chrome. Ele ja tem as sessoes abertas nos paineis. Nao instale nem suba navegador proprio no servidor.
+O navegador usado e o do dono, pela extensao de navegador do dono (`naming.ai.browser_extension`). Ele ja tem as sessoes abertas nos paineis. Nao instale nem suba navegador proprio no servidor.
 
 ## Quando usar
 

@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: controleonline-github-governance
+  group: agents-mcp-github-governance
   cancel-in-progress: false
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - name: Apply organization governance
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_ADMIN_TOKEN || secrets.GITHUB_TOKEN }}
-          GOVERNANCE_ORG: ControleOnline
+          GOVERNANCE_ORG: ${{ github.repository_owner }}
           GOVERNANCE_PROJECT_NUMBER: "1"
           GOVERNANCE_DRY_RUN: ${{ inputs.dry_run }}
         run: node workers/automate/scripts/apply-github-governance.mjs

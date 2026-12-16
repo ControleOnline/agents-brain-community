@@ -13,23 +13,23 @@ handoff textual ou commit apenas local não são entrega.
 2. nunca atribua a task a pessoas, bots ou fallbacks tecnicos; assignee nao faz parte do fluxo
 3. agentes nao fecham tasks fora do rito de colunas; humanos controlam `closed` quando aplicavel
 4. se a task estiver em `Ready` ou `Working` sem `agent:*`, a entrada padrao e `Developer`
-5. fluxo tecnico padrao (sequencial, sempre via CTO):
-   - toda etapa de validacao devolve a task ao `CTO`, que confere a entrega e encaminha a proxima etapa; nenhuma etapa encaminha direto para outra e nenhuma roda em paralelo
-   - `Developer` e autonomo: pega sozinho a proxima task dele, uma por vez, implementa em `task-{id}` (de `master`), **merge em `dev`**, task em `Working`, e entrega ao CTO
-   - CTO confere e encaminha ao `QA`, que registra `agent:qa:accepted` ou `agent:qa:rejected` e devolve ao CTO
-   - CTO encaminha ao `Security`, que registra `agent:security:accepted` ou `agent:security:rejected` e devolve ao CTO
-   - rejeicao de QA ou Security: volta ao `Developer` e a esteira recomeca pela etapa que rejeitou
-   - com o par `agent:qa:accepted` + `agent:security:accepted` e revalidacao do CTO, o CTO manda ao humano
-   - `DevOps` e autonomo nos momentos definidos (merge em `dev`, staging, RC para `master`, release): cria/congela RC de 1 a 5 tasks com o par aceito, promove exatamente o manifesto para `staging` e devolve ao CTO, que move somente as tasks inventariadas para **`In Review`**
+5. fluxo tecnico padrao (sequencial, roteado por labels pelo plugin GitHub do orquestrador; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`):
+   - o CTO **nao** e etapa de roteamento: nenhuma etapa devolve a task ao CTO para que ele encaminhe a proxima; cada agente grava o proximo estagio na issue e o plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) entrega a mesma task ao agente da label
+   - a issue tem no maximo **uma** label de estagio (`agent:<papel>`) por vez; labels `agent:<papel>:accepted|rejected|done` sao decisoes e nao roteiam
+   - `Developer` e autonomo: pega sozinho a proxima task dele, uma por vez, implementa na branch da task (criada da branch de producao), **merge na branch de integracao**, task em `Working`, e troca `agent:developer` por `agent:qa`
+   - `QA` registra `agent:qa:accepted` e troca `agent:qa` por `agent:security`, ou registra `agent:qa:rejected` e troca por `agent:developer`
+   - `Security` registra `agent:security:accepted` e troca `agent:security` por `agent:devops`, ou registra `agent:security:rejected` e troca por `agent:developer`
+   - rejeicao de QA ou Security: o plugin entrega ao `Developer`, que corrige e reinicia a esteira por `agent:qa`
+   - `DevOps` e autonomo nos momentos definidos (merge na branch de integracao, homologacao, RC para a branch de producao, release): com `agent:devops` + o par aceito — ou com a task aprovada movida para a coluna **`Deploy HLG`**, gatilho equivalente que acorda o DevOps pelo plugin — cria/congela RC de 1 a 5 tasks, promove exatamente o manifesto para a branch de homologacao, remove `agent:devops` e registra o handoff; somente as tasks inventariadas vao para **`In Review`**
    - humano move a task/RC homologada para **`Deploy`**; a mudança é a autorização explícita de publicação
-   - item em **`Deploy`** publica a **mesma RC congelada** em `master`; com Security aceito move para **`Done`**, sem Security/evidencia move para **`Working`** para segunda rodada de validação
-   - `UX` e `Design`: fora da esteira e **sem bloquear a publicacao**. Autonomos, por labels, pegam issues publicadas sem `agent:ux:accepted` / `agent:design:accepted`; aprovam com a label `:accepted` ou, se precisar de ajuste, comentam, aplicam `:rejected` e voltam a task para `todo` (issue reaberta em `Ready`) para o Developer
-   - documentacao: fora da esteira do CTO. O `technical-documenter` e o `tutorial-assistant` capturam sozinhos, a cada rodada, **uma** issue publicada que ja tenha `agent:ux:accepted` + `agent:design:accepted` (sem o `:done` do proprio papel), documentam, aplicam `agent:<papel>:done` e encaminham a task ao CTO para revisao (aprova e encerra, ou devolve removendo `:done` e recolocando `agent:<papel>`); so os documentadores marcam `:done`
+   - item em **`Deploy`** publica a **mesma RC congelada** na branch de producao; com Security aceito move para **`Done`**, sem Security/evidencia move para **`Working`** para segunda rodada de validação
+   - `Design/UX`: fora da esteira e **sem bloquear a publicacao**. Autonomos, por labels, pegam issues publicadas sem `agent:design-ux:accepted`; aprovam com a label `:accepted` ou, se precisar de ajuste, comentam, aplicam `:rejected` e voltam a task para `todo` (issue reaberta em `Ready`) para o Developer
+   - documentacao: fora da esteira do CTO. O `technical-documenter` e o `tutorial-assistant` capturam sozinhos, a cada rodada, **uma** issue publicada que ja tenha `agent:design-ux:accepted` (sem o `:done` do proprio papel), documentam, aplicam `agent:<papel>:done`; o plugin acorda o Manager quando a task também está em producao (`agent:devops:production`) e o Manager faz o fechamento (`agent:manager:finished` ou `agent:manager:improvement-suggested`), sem devolver a task ao documentador e sem passar pelo CTO; so os documentadores marcam `:done`
 6. **Pulo de etapa ja concluida:** se o passo ja estiver feito (evidencia no GitHub), pule, avance e comente a justificativa. Security ainda registra aceite/recusa da propria etapa.
 7. qualquer etapa pode abrir task paralela de infraestrutura com `agent:sysadmin`; nunca substitui a tarefa-mae
 8. quando o `Sysadmin` concluir a paralela, comenta na mae e aplica o handoff cabivel
 9. cada agent so troca a tag da propria proxima etapa quando sua etapa estiver concluida (ou pulada com evidencia)
-10. RC e artefato tecnico obrigatorio para staging/In Review. Nao criar task pai `RC X.Y.Z-rc.N`; congele manifesto `rc/X.Y.Z-rc.N` e nunca inclua task depois do freeze sem `rc.N+1`.
+10. RC e artefato tecnico obrigatorio para homologacao/In Review. Nao criar task pai `RC X.Y.Z-rc.N`; congele o manifesto da branch de RC e nunca inclua task depois do freeze sem `rc.N+1`.
 11. nao faca handoff sem evidencia concreta
 12. o handoff só é válido com mutação verificável: commit/ref remoto e merge
     para entrega de código, decisão de label para validação, ou merge + coluna
@@ -38,8 +38,8 @@ handoff textual ou commit apenas local não são entrega.
     `agent:<papel>:blocked` nem mova a issue no GitHub Project #1 para `Blocked`;
     ambos sao estados humanos e a issue/board ficam somente-leitura para agents.
     Registre `NEXT_ACTION` com responsavel, tentativa e evidencia. Se a task de
-    execucao Paperclip receber `status=blocked` pelo fluxo operacional, ela
-    passa para a inbox Paperclip de recuperacao e deve ser priorizada pelo
+    execucao do orquestrador receber `status=blocked` pelo fluxo operacional, ela
+    passa para a inbox de recuperacao do orquestrador e deve ser priorizada pelo
     CTO; esse status nao bloqueia nem altera o item no GitHub.
 14. não repita a mesma issue sem SHA/label/coluna/evidência novos.
 
@@ -100,12 +100,12 @@ Se o agent alterou qualquer arquivo, submodulo, gitlink ou configuracao local, o
 Antes do handoff, o agent deve:
 
 1. inventariar todos os projetos principais e submodulos afetados;
-2. publicar cada mudanca no branch remoto previsto pelo fluxo (`task-{id}`, `dev`, `staging` ou `master` conforme o papel), incluindo primeiro o commit do submodulo e depois o gitlink do projeto pai;
-3. confirmar, para cada projeto principal e submodulo afetado, o estado de `origin/master` com `git fetch` direcionado, `git rev-list --count origin/master..HEAD` e `git rev-list --count HEAD..origin/master`, alem de confirmar ausencia de alteracoes staged, unstaged ou untracked;
-4. quando o checkout precisar permanecer em uma branch de task ou integracao para a proxima etapa, registrar branch, SHA, remote ref e motivo no handoff, sem tratar isso como alinhamento a `origin/master`;
+2. publicar cada mudanca no branch remoto previsto pelo fluxo (branch da task, de integracao, de homologacao ou de producao, conforme o papel), incluindo primeiro o commit do submodulo e depois o gitlink do projeto pai;
+3. confirmar, para cada projeto principal e submodulo afetado, o estado da branch de producao remota com `git fetch` direcionado, `git rev-list --count origin/<producao>..HEAD` e `git rev-list --count HEAD..origin/<producao>`, alem de confirmar ausencia de alteracoes staged, unstaged ou untracked;
+4. quando o checkout precisar permanecer em uma branch de task ou integracao para a proxima etapa, registrar branch, SHA, remote ref e motivo no handoff, sem tratar isso como alinhamento a branch de producao remota;
 5. bloquear o handoff e registrar a pendencia se qualquer alteracao local nao puder ser publicada ou se algum projeto/submodulo afetado nao puder ser comprovadamente verificado.
 
-O handoff deve declarar separadamente: (a) o que foi publicado, (b) o estado de cada projeto principal e submodulo em relacao a `origin/master`, e (c) qualquer excecao de branch exigida pelo fluxo. `git status` isolado, commit local ou branch local nao sao evidencia de entrega.
+O handoff deve declarar separadamente: (a) o que foi publicado, (b) o estado de cada projeto principal e submodulo em relacao a branch de producao remota, e (c) qualquer excecao de branch exigida pelo fluxo. `git status` isolado, commit local ou branch local nao sao evidencia de entrega.
 
 ## Output Contract
 

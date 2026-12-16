@@ -1,7 +1,9 @@
 import { pathToFileURL } from 'node:url';
+import { defaultOwner, escapeRegExp } from '../common/ecosystem-config.mjs';
 
 const API_ROOT = 'https://api.github.com';
-const ORG = 'ControleOnline';
+const ORG = defaultOwner();
+const ORG_PATTERN = escapeRegExp(ORG);
 const BRANCHES = ['dev', 'staging'];
 
 async function githubRequest(path, options = {}, fetchImpl = fetch) {
@@ -34,7 +36,7 @@ async function getAll(path, fetchImpl) {
 }
 
 function repositoryFromUrl(url) {
-  const match = String(url || '').match(/(?:github\.com[:/])ControleOnline\/([A-Za-z0-9_.-]+?)(?:\.git)?$/i);
+  const match = String(url || '').match(new RegExp(`(?:github\\.com[:/])${ORG_PATTERN}\\/([A-Za-z0-9_.-]+?)(?:\\.git)?$`, 'i'));
   return match ? `${ORG}/${match[1]}` : null;
 }
 
@@ -98,7 +100,7 @@ async function alignedTree({ repository, branch, sourceSha, apply, fetchImpl, lo
     const module = parseGitmodules(modulesText).find((item) => item.path === entry.path);
     if (!module) throw new Error(`${repository}: gitlink ${entry.path} has no matching .gitmodules entry.`);
     const child = repositoryFromUrl(module.url);
-    if (!child) throw new Error(`${repository}: cannot resolve ControleOnline repository for submodule ${entry.path}.`);
+    if (!child) throw new Error(`${repository}: cannot resolve ${ORG} repository for submodule ${entry.path}.`);
     let childRef;
     try {
       childRef = await getBranchRef(child, branch, fetchImpl);
@@ -237,7 +239,7 @@ export async function resetIntegrationBranches({
   log = console.log,
 } = {}) {
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
-  if (!token) throw new Error('Set GH_TOKEN (or GITHUB_TOKEN) with write access to the ControleOnline organization.');
+  if (!token) throw new Error(`Set GH_TOKEN (or GITHUB_TOKEN) with write access to the ${ORG} organization.`);
 
   const repos = await getAll(`/orgs/${ORG}/repos?type=all`, fetchImpl);
   const active = repos.filter((repo) => !repo.archived);

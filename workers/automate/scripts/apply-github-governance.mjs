@@ -1,13 +1,15 @@
 import fs from 'node:fs';
+import { defaultOwner, escapeRegExp, userAgent } from '../common/ecosystem-config.mjs';
 
 const API = 'https://api.github.com';
 const GRAPHQL = 'https://api.github.com/graphql';
-const ORG = process.env.GOVERNANCE_ORG || 'ControleOnline';
+const ORG = process.env.GOVERNANCE_ORG || defaultOwner();
 const PROJECT_NUMBER = Number(process.env.GOVERNANCE_PROJECT_NUMBER || '1');
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const DRY_RUN = String(process.env.GOVERNANCE_DRY_RUN || 'false').toLowerCase() === 'true';
 const WORKING_LIMIT = 5;
-const RULESET_NAME = 'ControleOnline protected integration flow';
+const ORG_PATTERN = escapeRegExp(ORG);
+const RULESET_NAME = `${ORG} protected integration flow`;
 const CHECK_CONTEXT = 'source-policy';
 const WORKFLOW_PATH = '.github/workflows/integration-source-gate.yml';
 
@@ -77,7 +79,7 @@ jobs:
           const repos = m.repositories || {};
           if (!Object.keys(repos).length) throw new Error('empty repositories manifest');
           for (const [repo, sha] of Object.entries(repos)) {
-            if (!/^ControleOnline\\/[A-Za-z0-9_.-]+$/.test(repo) || !/^[0-9a-f]{40}$/i.test(String(sha))) throw new Error('invalid repository manifest entry');
+            if (!/^${ORG_PATTERN}\\/[A-Za-z0-9_.-]+$/.test(repo) || !/^[0-9a-f]{40}$/i.test(String(sha))) throw new Error('invalid repository manifest entry');
           }
           console.log('Frozen RC manifest valid:', branch, tasks);
           NODE
@@ -91,7 +93,7 @@ async function request(url, options = {}) {
       Authorization: `Bearer ${TOKEN}`,
       'X-GitHub-Api-Version': '2022-11-28',
       'Content-Type': 'application/json',
-      'User-Agent': 'controleonline-governance-installer',
+      'User-Agent': userAgent('governance-installer'),
       ...(options.headers || {}),
     },
   });
@@ -149,7 +151,7 @@ async function installWorkflow(repo) {
   if (DRY_RUN) return 'would-create';
 
   const payload = {
-    message: 'ci: enforce ControleOnline integration governance',
+    message: `ci: enforce ${ORG} integration governance`,
     content: Buffer.from(workflow).toString('base64'),
     branch: 'master',
   };

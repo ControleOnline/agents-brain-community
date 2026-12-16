@@ -13,7 +13,7 @@ Se o modo nao estiver claro no prompt ou no nome do job → **nao execute**.
 
 ## Projeto GitHub
 
-- Ao **criar** qualquer issue: associar ao [Project #1](https://github.com/orgs/ControleOnline/projects/1/views/1) (org `ControleOnline`, number `1`).
+- Ao **criar** qualquer issue: associar ao Project #1 (`<PROJECT_URL>`; org `owner.value`, number `project.number`).
 - ProjectV2 **pode** ser usado; preferir labels/issues para fila quando bastar.
 
 ## Anti-conflito
@@ -28,6 +28,7 @@ Se o modo nao estiver claro no prompt ou no nome do job → **nao execute**.
 - `agents/skills/controleonline/shared-operations-autonomous-operations/SKILL.md`
 - `agents/skills/controleonline/shared-security-operational-security-guardrails/SKILL.md`
 - `agents/skills/controleonline/shared-operations-operational-source-of-truth/SKILL.md`
+- `agents/skills/controleonline/by-role-sysadmin-server-provisioning/SKILL.md` (instalação de servidores novos: só SSH, SSH só via gateway)
 - `agents/skills/controleonline/shared-operations-log-investigation-evidence/SKILL.md`
 - `agents/skills/controleonline/shared-operations-email-reading-fallback/SKILL.md`
 - `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md` (modo `resolve` + vinculo ao projeto)

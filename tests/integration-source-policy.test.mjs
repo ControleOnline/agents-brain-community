@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseRcBranch, validateGovernanceSource, validateIntegrationSource, validateRcManifest } from '../workers/automate/devops/integration-source-policy.mjs';
+import { defaultOwner } from '../workers/automate/common/ecosystem-config.mjs';
+
+const OWNER = defaultOwner();
 
 const manifest = {
   version: '1.10.27',
@@ -9,8 +12,8 @@ const manifest = {
   baseMaster: 'a'.repeat(40),
   tasks: [821, 826, 827],
   repositories: {
-    'ControleOnline/app-community': 'b'.repeat(40),
-    'ControleOnline/ui-common': 'c'.repeat(40),
+    [`${OWNER}/app-community`]: 'b'.repeat(40),
+    [`${OWNER}/ui-common`]: 'c'.repeat(40),
   },
   frozen: true,
 };
@@ -48,7 +51,7 @@ test('aggregate/manual sources remain forbidden', () => {
 
 test('only the exact reset-automation governance branch and file set may target master', () => {
   const allowed = validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'automation/reset-integration-branches',
     targetBranch: 'master',
     changedFiles: [
@@ -59,13 +62,13 @@ test('only the exact reset-automation governance branch and file set may target 
   });
   assert.equal(allowed.allowed, true);
   assert.equal(validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'automation/reset-integration-branches',
     targetBranch: 'master',
     changedFiles: ['agents/roles/cto/agent.md'],
   }).allowed, false);
   assert.equal(validateGovernanceSource({
-    repository: 'ControleOnline/app-community',
+    repository: `${OWNER}/app-community`,
     sourceBranch: 'automation/reset-integration-branches',
     targetBranch: 'master',
     changedFiles: ['.github/workflows/reset-aggregate-branches.yml'],
@@ -81,7 +84,7 @@ test('only the reviewed agents-mcp governance PR can bypass RC source on master'
   ];
   assert.deepEqual(
     validateGovernanceSource({
-      repository: 'ControleOnline/agents-mcp',
+      repository: `${OWNER}/agents-mcp`,
       sourceBranch: 'task-paperclip-status-distinction',
       targetBranch: 'master',
       changedFiles,
@@ -89,14 +92,14 @@ test('only the reviewed agents-mcp governance PR can bypass RC source on master'
     { allowed: true, protectedTarget: true, type: 'governance' },
   );
   for (const override of [
-    { repository: 'ControleOnline/app-community' },
+    { repository: `${OWNER}/app-community` },
     { sourceBranch: 'task-837' },
     { changedFiles: [...changedFiles, 'app/src/product.js'] },
     { changedFiles: [] },
   ]) {
     assert.equal(
       validateGovernanceSource({
-        repository: 'ControleOnline/agents-mcp',
+        repository: `${OWNER}/agents-mcp`,
         sourceBranch: 'task-paperclip-status-distinction',
         targetBranch: 'master',
         changedFiles,
@@ -115,22 +118,22 @@ test('task-197 package version policy is an exact governance source', () => {
     'workers/automate/devops/integration-source-policy.mjs',
   ];
   assert.deepEqual(validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'task-197',
     targetBranch: 'master',
     changedFiles,
   }), { allowed: true, protectedTarget: true, type: 'governance' });
   assert.equal(validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'task-197',
     targetBranch: 'master',
     changedFiles: [...changedFiles, 'workers/src/product.js'],
   }).allowed, false);
 });
 
-test('CON-552 Paperclip and submodule governance PR is limited to its reviewed file set', () => {
+test('CON-552 orchestrator and submodule governance PR is limited to its reviewed file set', () => {
   assert.deepEqual(validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'fix/con-552-paperclip-direct-governance',
     targetBranch: 'master',
     changedFiles: [
@@ -141,7 +144,7 @@ test('CON-552 Paperclip and submodule governance PR is limited to its reviewed f
     ],
   }).allowed, true);
   assert.equal(validateGovernanceSource({
-    repository: 'ControleOnline/agents-mcp',
+    repository: `${OWNER}/agents-mcp`,
     sourceBranch: 'fix/con-552-paperclip-direct-governance',
     targetBranch: 'master',
     changedFiles: ['workers/src/product-feature.js'],
