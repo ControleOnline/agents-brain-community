@@ -50,6 +50,13 @@
 - Bump de pacote `@controleonline/ui-*` aciona travas de versao nos scripts `scripts/apply-*-patch.cjs` (overlays do Manager). Ao subir a versao de um pacote, revisar os overlays afetados e atualizar a versao esperada em TODOS os scripts que travam nesse pacote, alem de `patches/*.json`.
 - Antes de abrir o RC para master, o Deploy de dev ou staging precisa ter o job "2 · Web admin" verde para o mesmo codigo, e o app tem que abrir sem erro de console. Sem isso, nao taggear master. (1.10.258 e 1.10.260 foram taggeadas com o build quebrado.)
 
+### Classe nova em `src/` de pacote com autowire (incidente de 2026-12-16)
+
+- Os pacotes PHP registram toda classe de `src/` como servico (resource scan com autowire). Classe nova ali **nao pode ter argumento escalar obrigatorio** no construtor (`string`, `int`, `array` sem default): o autowire falha no `cache:clear`, o deploy quebra o container e a API e o cron caem.
+- **Excecoes nao tem construtor proprio**: estendem a excecao base e usam fabrica estatica (`TenantNotFoundException::forDomain($domain)`).
+- Value objects e DTOs com escalares obrigatorios ficam fora da varredura (diretorio excluido no `services.yaml` do pacote) ou recebem default.
+- Origem: api-platform-multi-tenancy 1.0.11 derrubou a producao das 04:23 as 04:27; corrigido no 1.0.12 (#46).
+
 ## Sistema funciona sozinho, sem scripts externos
 
 Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
