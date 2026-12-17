@@ -70,11 +70,10 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   build/npm, logs antigos, workspaces orfaos. Backups do banco e dados das
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
-- **Cota de IA:** agente parado esperando cota e sinal de reserva faltando,
-  **exceto os `no_fallback_roles` de `agent_models` da configuracao, que usam um so provedor
-  sem reserva**: neles, esperar cota e o comportamento correto e nao se configura
-  `modelFallback`. Nos demais, configure `runtime_config.modelFallback` com IAs
-  **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
+- **Cota de IA:** agente parado esperando cota e sinal de reserva faltando.
+  **Todo agente tem `agent_models.primary_fallback` da configuracao como primeira
+  opcao** de `runtime_config.modelFallback` (exceto `no_fallback_roles`, hoje
+  vazio). Depois dela podem vir outras IAs **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
   gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
@@ -153,10 +152,9 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   usam sempre a conta corporativa do dono, resolvida da memoria/ambiente da
   instancia (nao escrever o endereco neste repositorio publico).
 - Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
-  `adapterConfig.model`). Os `no_fallback_roles` ficam sem `modelFallback` e,
-  na cota, esperam o retry sem trocar de IA. A cota do provedor principal e
-  compartilhada: com o modelo padrao em todos, esperar cota e esperado, e as reservas
-  cobrem os papeis que as tem.
+  `adapterConfig.model`). Todos tem `agent_models.primary_fallback` como primeira
+  reserva em `modelFallback`; nao a remova. A cota do provedor principal e
+  compartilhada: quando ela acaba, as reservas mantem o trabalho andando.
 - Task normal segue a fila do GitHub/orquestrador por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas a CLI do provedor
