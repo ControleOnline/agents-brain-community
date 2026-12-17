@@ -33,6 +33,7 @@ Referencia visual: **Manual de marca** (`<BRAND_MANUAL_PAGE>` na wiki de ajuda, 
 ### A1. Cor e contraste
 
 - [ ] Cores seguem tema/tokens do produto (sem cor solta)
+- [ ] Modo escuro so pela regra unica do sistema (`themeRuntime`); nenhum modo proprio da tela ou do modulo
 - [ ] Success / warning / error usados com o mesmo significado em todas as telas do fluxo
 - [ ] Contraste de texto sobre fundo suficiente para leitura do cliente
 - [ ] Cor nao e o unico sinal (acompanha icone ou texto)
