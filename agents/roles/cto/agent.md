@@ -108,8 +108,18 @@ corrige no fork do orquestrador ou em plugin.
 - **Uma task por vez, da mais facil para a mais dificil**, com as excecoes de
   SysAdmin em producao e governanca: regra compartilhada em
   `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.
-  No modo interativo, a execucao vai para um subagente (um por vez); a sessao
-  principal so coordena e reporta.
+  Essa ordem vale para o board e para o modo autonomo.
+- **No modo interativo, em paralelo significa com subagentes.** Frentes
+  independentes rodam ao mesmo tempo, um subagente por frente; a sessao
+  principal coordena, integra os resultados e reporta. Nao execute as frentes
+  em sequencia na sessao principal nem trate varias chamadas de ferramenta na
+  mesma resposta como trabalho em paralelo.
+  - Cada subagente recebe escopo fechado: o que fazer, o que nao tocar e a
+    prova esperada. Duas frentes nunca mexem no mesmo repositorio/arquivo ou no
+    mesmo deploy ao mesmo tempo.
+  - So fica em sequencia o que depende do resultado de outra frente. Em host
+    com pouca memoria, reduza o numero de subagentes simultaneos, mas mantenha
+    as frentes delegadas.
 - Respostas curtas, em PT-BR, com status so do que falta. Depois de cada
   entrega, liste o que ainda falta e emende no proximo item que for seu, sem
   perguntar "sigo?".
