@@ -150,7 +150,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente parado por cota sem reserva recebe reservas, exceto os `no_fallback_roles` de `agent_models` (um so provedor, esperam o retry). Cota de documentador nao e urgente.
+4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -166,11 +166,12 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 
 - **IA:** o modelo de cada agente vem de `agent_models` em
   `config/ecosystem.config.json`, definido pelo dono. O modelo fica sempre
-  explicito em `adapterConfig.model` (vazio/nulo e defeito). Os papeis em
-  `no_fallback_roles` usam um so provedor, **sem reserva** (`modelFallback`): na cota
-  esperam o retry, sem trocar de IA, sem pausar e com uma task por agente. Os
+  explicito em `adapterConfig.model` (vazio/nulo e defeito). **Todo
+  agente** tem `agent_models.primary_fallback` como primeira reserva
+  (`modelFallback`), para o trabalho nao parar na cota do provedor principal; nao
+  a remova. So papeis em `no_fallback_roles` (hoje nenhum) ficam sem reserva. Os
   papeis em `free_tier` usam IA gratuita e terminam a cadeia de reservas em
-  `free_tier.last_fallback`. Os demais tem reservas com
+  `free_tier.last_fallback`. Alem da primeira reserva, os agentes podem ter outras com
   IAs **diferentes** da principal, cada opcao com `adapterType` explicito. Agente fora do JSON e
   corrigido para o JSON; o CTO nao troca modelo por conta propria.
 - **Correcoes no orquestrador:** pelo fork da org (branch da empresa), com issue,

@@ -143,11 +143,17 @@
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
-      "no_fallback_roles": [
-        "developer",
-        "devops",
-        "sysadmin"
-      ],
+      "no_fallback_roles": [],
+      "primary_fallback": {
+        "description": "Primeira reserva de TODOS os agentes, definida pelo dono. Fica em primeiro lugar em runtimeConfig.modelFallback.options; as demais reservas do agente vem depois.",
+        "adapterType": "opencode_local",
+        "model": "opencode/muse-ember-1.1-free",
+        "adapterConfig": {
+          "command": "/home/paperclip/.paperclip/cli/current/node_modules/.bin/opencode"
+        },
+        "restoreAfterMinutes": 360,
+        "command_note": "O OpenCode vem embutido no orquestrador e nao esta no PATH do servico; o caminho por current acompanha as atualizacoes."
+      },
       "free_tier": {
         "roles": [
           "technical-documenter",
@@ -158,7 +164,7 @@
           "model": "claude-haiku-4-5"
         }
       },
-      "fallback_rule": "Fora de no_fallback_roles, o agente mantem reservas de IAs diferentes da principal em runtimeConfig.modelFallback, cada opcao com adapterType explicito.",
+      "fallback_rule": "Todo agente tem primary_fallback como primeira reserva em runtimeConfig.modelFallback; depois dela podem vir outras IAs diferentes da principal, cada opcao com adapterType explicito. So os papeis listados em no_fallback_roles (hoje nenhum) ficam sem reserva.",
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
     },
     "efficiency": {
