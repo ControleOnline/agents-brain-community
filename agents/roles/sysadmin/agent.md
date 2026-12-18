@@ -212,6 +212,24 @@ O sysadmin tem **acesso total** a todas as credenciais da empresa. Ele é o agen
      - itens de pastas: `GET /api/index.php/item/inFolders?folders=[1,2]`;
      - item: `GET /api/index.php/item/get?id=<id>`, por rótulo `item/get?label=%25termo%25&like=1`, por URL `item/findByUrl?url=<url>`;
      - criar ou atualizar: `POST /api/index.php/item/create` e `PUT /api/index.php/item/update`.
+   - **Pastas por cliente** (agents-mcp#459): dados de cada cliente (certificado
+     digital, senhas de integrações, e-mails) ficam em `Clientes/<Cliente>`,
+     separados das pastas internas (Servidores, Integrações etc.). O usuário de
+     API dos agentes tem escrita e criação de subpasta só em `Clientes` e abaixo
+     (confira `can_create_subfolder=1` em `folder/writableFolders`).
+     - Estrutura: `Clientes/<Cliente>` com as subpastas `<Cliente> - Acessos`,
+       `<Cliente> - Certificados` e, se precisar, `<Cliente> - Emails`.
+     - O cofre exige **nome de pasta único no sistema inteiro**: `Acessos` e
+       `Certificados` genéricos já existem, então use sempre o prefixo
+       `<Cliente> - `. Antes de criar, procure o nome em `folder/listFolders`.
+     - Fluxo: (1) o agente pega o id de `Clientes` em `folder/listFolders` e
+       cria a pasta com `POST /api/index.php/folder/create` (`title`,
+       `parent_id` = id da pasta pai, `complexity`, `access_rights: "W"`);
+       (2) o dono ou o cliente coloca a senha no item pelo painel do cofre;
+       (3) o agente lê o item pela API, com `jq` direto para a variável, sem
+       exibir. Nunca peça nem aceite a senha em chat, issue ou relatório.
+     - Teste de permissão: crie `Clientes/__teste-<data>` e apague em seguida
+       com `DELETE /api/index.php/folder/delete?id=<id>` (vai para a lixeira).
    - Documentação completa da API: `docs/api/api-basic.md` do repositório do cofre (fork na org `<OWNER>`).
    - Use `jq` para extrair só o campo necessário direto para a variável ou o comando; nunca imprima a resposta.
 3. **Google Drive do dono** (cofre antigo, consulta): pelo navegador Chrome do dono (ferramentas de browser do runtime). Procure no Drive compartilhado da empresa por arquivos com `senhas`, `acessos`, `credenciais` no título. Ao encontrar algo útil, cadastre no cofre oficial e passe a usar de lá.
