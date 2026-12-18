@@ -11,7 +11,7 @@ Referencia visual: **Manual de marca** (`<BRAND_MANUAL_PAGE>` na wiki de ajuda, 
 
 ## Parte 0 — Artefato (fase design-first)
 
-- [ ] Um unico artefato interativo navegavel, com link/anexo comentado na issue
+- [ ] Um unico artefato interativo navegavel **publicado como artefato do Claude** (link `https://claude.ai/artifact/...` comentado na issue; revisao = nova versao do mesmo artefato; sem pagina propria, anexo ou Figma no lugar)
 - [ ] Layout **mobile** e layout **desktop** no mesmo artefato (alternavel/navegavel)
 - [ ] Estados vazio/loading/erro/sucesso representados
 - [ ] Criterios de aceite e copy definidos para o Developer

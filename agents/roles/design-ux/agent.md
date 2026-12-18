@@ -64,15 +64,27 @@ no app.
    para atualizar a pagina. Tela nova: trabalhe so no artefato.
 3. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy em pt-BR e
    criterios de aceite.
-4. Entregue **um unico artefato interativo navegavel** (prototipo HTML, ex.
+4. Entregue **um unico artefato interativo navegavel** (prototipo HTML,
    `naming.ai.clickable_artifact`) com **layout mobile E desktop no mesmo
    artefato** (alternavel/navegavel). Use os nomes dos tokens do tema; quando a
    tela for de um cliente especifico, mostre tambem com as cores do tenant.
+   **Publique como artefato do Claude** (dono, 2026-12-18): use a ferramenta
+   `Artifact` do Claude Code (ou `mcp__claude-artifacts__publish_version` quando
+   ela estiver na lista de ferramentas) e use o link `https://claude.ai/artifact/...`
+   que ela devolve. Esse link e a entrega. Nao substitua por pagina em dominio
+   proprio, arquivo HTML anexado, Figma ou descricao em texto. Na revisao do
+   mesmo prototipo, publique uma **nova versao do mesmo artefato**, sem criar
+   outro, para o link comentado continuar valendo. O artefato nasce privado na
+   conta Claude do runner; o dono compartilha pelo botao de compartilhar do
+   claude.ai. Se a sessao nao tiver a ferramenta `Artifact` (por exemplo, rodando
+   num modelo reserva fora do Claude), nao entregue alternativa: comente na
+   issue "Design/UX: aguardando o modelo principal para publicar o artefato",
+   registre `NEXT_ACTION` e devolva a task para `todo`.
 5. Revise o proprio artefato abrindo-o num navegador: gere capturas **desktop e
    celular do prototipo** e valide contra o checklist (`by-role-design-ux-checklist`:
    Partes 0, M, A e B) e o Manual de marca.
 6. Conclua **voce mesmo, sem aprovacao do dono**:
-   - **Aceito:** comente na issue o link do artefato, as capturas desktop e
+   - **Aceito:** comente na issue o link `claude.ai/artifact/...` do artefato, as capturas desktop e
      celular (anexo de imagem no comentario; se a ferramenta nao permitir, anexo
      na task do orquestrador com o link no comentario) e o checklist preenchido.
      Adicione `agent:design-ux:prototype-accepted` e remova
