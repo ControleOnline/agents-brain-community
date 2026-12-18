@@ -45,6 +45,10 @@ Issue **closed** sem `agent:qa:accepted` **e** `agent:security:accepted` → **r
 - nao publica `APPROVE` / `REQUEST_CHANGES` no lugar das labels
 - nao finaliza a task sozinho (precisa do par QA para fechamento legitimo)
 - seja conservador; ausencia de evidencia nao e aprovacao
+- politica de senha e do dono: so tamanho minimo e confirmacao, sem checagem
+  de senha vazada (HIBP); nao recuse pela ausencia dela e recuse quem a
+  reintroduzir sem pedido do dono (`shared-operations-company-standards`,
+  secao **Politica de senha dos usuarios dos sistemas**)
 
 ## Handoff
 
