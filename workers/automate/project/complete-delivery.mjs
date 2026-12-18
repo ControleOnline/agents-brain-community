@@ -1,5 +1,5 @@
 /**
- * Lista oficial das seis tags de entrega completa (agents-mcp#318).
+ * Lista oficial das seis tags de entrega completa (agents-brain-community#318).
  *
  * Uma issue so esta completa quando carrega TODAS as seis labels abaixo.
  * Fonte unica: a secao "Entrega completa — seis tags" de

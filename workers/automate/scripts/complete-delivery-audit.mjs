@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Read-only: classifica as issues abertas de um repo pelas seis tags de
- * entrega completa (agents-mcp#318).
+ * entrega completa (agents-brain-community#318).
  *
  * Usage (or `npm run delivery-audit -- <options>`):
- *   node workers/automate/scripts/complete-delivery-audit.mjs --repo <OWNER>/agents-mcp
+ *   node workers/automate/scripts/complete-delivery-audit.mjs --repo <OWNER>/agents-brain-community
  *   node workers/automate/scripts/complete-delivery-audit.mjs --repo <OWNER>/app-community --format json
  *
  * Never mutates GitHub. Uses the authenticated `gh` CLI.

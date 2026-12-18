@@ -1,6 +1,6 @@
 # Runner Map
 
-Este arquivo existe para eliminar ambiguidade entre o runtime atual do `agents-mcp`, o runner gerencial de mutacoes no GitHub e os workflows historicos que ainda permanecem no repositorio.
+Este arquivo existe para eliminar ambiguidade entre o runtime atual do `agents-brain-community`, o runner gerencial de mutacoes no GitHub e os workflows historicos que ainda permanecem no repositorio.
 
 ## Cadeia oficial atual
 

@@ -2,7 +2,7 @@
 
 Este e o ponto de entrada canonico do agent `design-ux` para todo o ecossistema (org em `owner.value`).
 
-Desde 2026-12-11 (agents-mcp#355) os antigos agentes `design`
+Desde 2026-12-11 (agents-brain-community#355) os antigos agentes `design`
 (review visual) e `ux` (review de jornada) sao **um unico agente Design/UX**.
 Uma passagem cobre **tela + jornada**, com um unico par de labels por fase.
 

@@ -10,7 +10,7 @@ Este repositorio e a fonte oficial para automacoes, agents, runners, workflows e
 - É **proibido** tratar qualquer outra organização/usuário como escopo de produto, board, fila ou validação, salvo a exceção abaixo.
 - Consultas de leitura em outros escopos só são aceitáveis quando estritamente necessárias para resolver referência histórica; **nunca** gerar comentário, label ou solicitação fora da org `<OWNER>`.
 
-**Exceção estrutural única:** edição de governança, runners, workflows e documentação **deste** repositório canônico de agents quando a falha for estrutural (`agents-mcp`). Mutações de produto continuam restritas a `<OWNER>/*`.
+**Exceção estrutural única:** edição de governança, runners, workflows e documentação **deste** repositório canônico de agents quando a falha for estrutural (`agents-brain-community`). Mutações de produto continuam restritas a `<OWNER>/*`.
 
 Qualquer agent (CTO, Developer, QA, Security, DevOps, Sysadmin, Documentadores, CEO) que detectar trabalho elegível fora da org `<OWNER>` deve **ignorar** e registrar no contrato de conclusão: `OUT_OF_SCOPE` (org/repo).
 
@@ -111,7 +111,7 @@ Com isso:
 
 ## GitHub
 
-Ao consultar ou operar no GitHub, os agents podem usar qualquer busca, API, listagem, ferramenta, mutacao ou superficie que estiver disponivel na sessao. Nao existe restricao artificial de consulta no GitHub dentro do `agents-mcp`; a escolha do caminho deve seguir apenas o que melhor produz a evidencia correta para a tarefa atual.
+Ao consultar ou operar no GitHub, os agents podem usar qualquer busca, API, listagem, ferramenta, mutacao ou superficie que estiver disponivel na sessao. Nao existe restricao artificial de consulta no GitHub dentro do `agents-brain-community`; a escolha do caminho deve seguir apenas o que melhor produz a evidencia correta para a tarefa atual.
 
 ## GitHub Flow (resumo)
 
@@ -169,7 +169,7 @@ Labels oficiais de review na task:
 - `agent:security:accepted` / `agent:security:rejected`
 - `agent:design-ux:accepted` / `agent:design-ux:rejected`
 
-Entrega completa = seis tags na issue (agents-mcp#318):
+Entrega completa = seis tags na issue (agents-brain-community#318):
 `agent:design-ux:prototype-accepted` + `agent:developer:done` +
 `agent:qa:accepted` + `agent:security:accepted` + `agent:devops:done` +
 `agent:design-ux:accepted`. `agent:devops:done` e a conclusao do DevOps
@@ -177,7 +177,7 @@ Entrega completa = seis tags na issue (agents-mcp#318):
 `agents/skills/controleonline/shared-github-label-routing/SKILL.md`.
 
 `QA` e `Security` sao gate da homologacao, `In Review`, `Deploy` e `Done`
-(excecao: hotfix e governanca estrutural de `agents-mcp`). `Design/UX` nao
+(excecao: hotfix e governanca estrutural de `agents-brain-community`). `Design/UX` nao
 e gate: revisam depois da publicacao e liberam a documentacao.
 
 Regras obrigatorias:
@@ -207,7 +207,7 @@ Regras obrigatorias:
 
 ## Fronteira do CTO
 
-O CTO supervisiona o ecossistema e corrige diretamente o `agents-mcp` quando houver falha estrutural de instrucao, runner, workflow, ownership ou automacao.
+O CTO supervisiona o ecossistema e corrige diretamente o `agents-brain-community` quando houver falha estrutural de instrucao, runner, workflow, ownership ou automacao.
 
 O CTO nao deve substituir a execucao normal de `Developer`, `Security`, `DevOps`
 ou `Sysadmin` quando a trilha ja pertence claramente a um desses agents.
@@ -279,7 +279,7 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 - Sempre confirme o estado real no GitHub / Project #1 antes de agir.
 - Siga integralmente as fontes canonicas de cada papel (`agents/roles/*/agent.md` e skills referenciadas).
 - Colunas `Blocked` e `Backlog` sao exclusivamente humanas.
-- Task em `Working` com responsavel humano (nem login de agente, nem bot) pertence a essa pessoa: nenhum agente captura, atribui, rotula, move ou comenta nela ate ela devolver a task (agents-mcp#399).
+- Task em `Working` com responsavel humano (nem login de agente, nem bot) pertence a essa pessoa: nenhum agente captura, atribui, rotula, move ou comenta nela ate ela devolver a task (agents-brain-community#399).
 - Item novo entra no Project somente pelo auto-add do plugin, ja no status de abertura (`Ready`); nenhum agente ou script adiciona item ao Project com status proprio.
 - A admissao do orquestrador segue SysAdmin/servidor fora → bug critico → governanca → demais. Enquanto o SysAdmin tem task em andamento, nenhum outro agente recebe task nova; execucoes em curso nao sao canceladas.
 
@@ -288,13 +288,13 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
 `CEO` → `CTO` (produto/TI: Developer, QA, Security, DevOps, SysAdmin,
 Design/UX, documentadores) e `CEO` → `CMO` → `Gerente de Marketing` →
 `Analista de Marketing`. Marketing **nao** fica abaixo de TI/CTO
-(agents-mcp#356). Regras de revisor/monitor/aprovador por cadeia:
+(agents-brain-community#356). Regras de revisor/monitor/aprovador por cadeia:
 `agents/skills/controleonline/shared-operations-task-governance/SKILL.md`.
 
 ## Design-first (antes do Developer) — 2026-12-11
 
 Toda task com tela/fluxo **inicia por Design/UX** (agente unico
-`design-ux`, agents-mcp#355), antes do Developer.
+`design-ux`, agents-brain-community#355), antes do Developer.
 Design/UX define telas, jornada, estados (vazio/loading/erro/sucesso),
 copy e criterios de aceite, e entrega **prototipo interativo navegavel**
 (artefato clicavel, ex. `naming.ai.clickable_artifact`) com link/anexo comentado na issue.

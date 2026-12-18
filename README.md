@@ -1,4 +1,4 @@
-# agents-mcp
+# agents-brain-community
 
 Repositório de orquestração dos agents, skills e workers do ecossistema (org em `owner.value` de `config/ecosystem.config.json`).
 
