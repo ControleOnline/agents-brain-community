@@ -7,9 +7,9 @@
   "tasks": [
     485
   ],
-  "taskRepository": "ControleOnline/agents-mcp",
+  "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-mcp": "4254e3c522f95ac560a8aaf9612adf9426b19de0"
+    "ControleOnline/agents-brain-community": "4254e3c522f95ac560a8aaf9612adf9426b19de0"
   }
 }

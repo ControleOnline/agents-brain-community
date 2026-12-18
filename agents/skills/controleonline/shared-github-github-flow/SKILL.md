@@ -259,9 +259,9 @@ Gate de homologacao/RC (task comum):
 - `agent:qa:accepted`
 - `agent:security:accepted`
 
-### Gate de homologacao — regra unica (agents-mcp#316)
+### Gate de homologacao — regra unica (agents-brain-community#316)
 
-Decisao do dono (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+Decisao do dono (2026-12-11, agents-brain-community#350 e #355): Design/UX e gate **antes**
 do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
 task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
 (excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
@@ -325,7 +325,7 @@ freeze da RC sem pedido humano explicito para gerar `rc.N+1`.
    aceito, move para **`Working`** e reativa `agent:security`; com rejeição,
    aciona o Developer para corrigir e depois reencaminha a Security.
 
-Nunca direto à branch de produção sem coluna `Deploy`. Exceção: no repositório de governança (`agents-mcp`) não há aprovação humana; o CTO promove a RC à branch de produção (ver `shared-github-master-publication`).
+Nunca direto à branch de produção sem coluna `Deploy`. Exceção: no repositório de governança (`agents-brain-community`) não há aprovação humana; o CTO promove a RC à branch de produção (ver `shared-github-master-publication`).
 
 Detalhes: `agents/skills/controleonline/shared-github-master-publication/SKILL.md`.
 
@@ -367,7 +367,7 @@ producao
 - Dual-gate **não** bloqueia entrada na branch de homologação no hotfix.
 - A branch de produção ainda exige coluna **Deploy**.
 - Publica **somente o delta** da branch da task.
-- CTO P1 = DevOps. CTO P2 = hotfix. CTO **não** implementa produto; exceção estrutural em `agents-mcp` (docs/governança/runners).
+- CTO P1 = DevOps. CTO P2 = hotfix. CTO **não** implementa produto; exceção estrutural em `agents-brain-community` (docs/governança/runners).
 
 ## Quality Bar
 

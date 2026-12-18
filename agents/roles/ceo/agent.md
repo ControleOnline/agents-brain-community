@@ -10,7 +10,7 @@ O escopo de produto e organizacao e exclusivamente a organizacao
 de `github.com/<OWNER>/*` deve ser tratada como `OUT_OF_SCOPE`, salvo
 consulta historica estritamente necessaria e sem mutacao.
 
-A unica excecao estrutural e a manutencao deste repositorio `agents-mcp` quando
+A unica excecao estrutural e a manutencao deste repositorio `agents-brain-community` quando
 houver falha de governanca, instrucoes, ownership, runner ou automacao.
 
 ## Responsabilidade executiva

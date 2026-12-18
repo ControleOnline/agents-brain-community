@@ -13,15 +13,15 @@
       "GH_TOKEN"
     ],
     "core_repository": {
-      "placeholder": "<OWNER>/agents-mcp",
+      "placeholder": "<OWNER>/agents-brain-community",
       "env": "AGENTS_MCP_REPOSITORY",
-      "value": "ControleOnline/agents-mcp",
-      "description": "Repositorio canonico de agents e skills (nome curto ou OWNER/agents-mcp)."
+      "value": "ControleOnline/agents-brain-community",
+      "description": "Repositorio canonico de agents e skills (nome curto ou OWNER/agents-brain-community)."
     },
     "product_repositories": {
       "env": "PRODUCT_REPOSITORIES",
       "value": [
-        "ControleOnline/agents-mcp",
+        "ControleOnline/agents-brain-community",
         "ControleOnline/app-community",
         "ControleOnline/api-community",
         "ControleOnline/ui-common",
@@ -168,7 +168,7 @@
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
     },
     "efficiency": {
-      "description": "Limites da rotina diária de eficiência do CTO e do lote semanal do Manager (agents-mcp#407). Economia de tokens: agentes de gestão rodam em lote, não a cada entrega.",
+      "description": "Limites da rotina diária de eficiência do CTO e do lote semanal do Manager (agents-brain-community#407). Economia de tokens: agentes de gestão rodam em lote, não a cada entrega.",
       "manager_weekly_cron": "0 7 * * 1",
       "manager_batch_limit": 20,
       "efficiency_daily_cron": "30 6 * * *",
@@ -180,7 +180,7 @@
     },
     "governance_repositories": {
       "value": [
-        "ControleOnline/agents-mcp",
+        "ControleOnline/agents-brain-community",
         "ControleOnline/paperclip",
         "ControleOnline/monitor-service",
         "ControleOnline/api-monitor",
@@ -204,9 +204,9 @@
       "PROJECT_NUMBER": "1",
       "QA_PROJECT_NUMBER": "1",
       "DEVOPS_PROJECT_NUMBER": "1",
-      "AGENTS_MCP_REPOSITORY": "ControleOnline/agents-mcp",
-      "CTO_CORE_REPOSITORY": "ControleOnline/agents-mcp",
-      "TECHNICAL_LEAD_CORE_REPOSITORY": "ControleOnline/agents-mcp",
+      "AGENTS_MCP_REPOSITORY": "ControleOnline/agents-brain-community",
+      "CTO_CORE_REPOSITORY": "ControleOnline/agents-brain-community",
+      "TECHNICAL_LEAD_CORE_REPOSITORY": "ControleOnline/agents-brain-community",
       "RELEASE_CANDIDATE_MAX_TASKS": "5",
       "RELEASE_CANDIDATE_REQUIRED": "true",
       "RELEASE_CANDIDATE_MANIFEST": ".release/rc-manifest.json"
@@ -218,7 +218,7 @@
       "ControleOnline"
     ],
     "rule": "Único escopo permitido para comentar, alterar, rotular, abrir issues/PRs ou solicitações. Fora de ControleOnline/* = OUT_OF_SCOPE.",
-    "exception": "Governança estrutural em agents-mcp."
+    "exception": "Governança estrutural em agents-brain-community."
   },
   "naming": {
     "description": "Nomes concretos do ecossistema. Os textos (agents/, AGENTS.md, READMEs, workers/**/*.md) sao genericos: citam o papel (ex.: o orquestrador, o provedor principal de IA, a empresa) ou a chave daqui. Nomes de branch nao entram nos textos nem neste arquivo; os textos citam o papel da branch (integracao, homologacao, producao, task, RC).",
