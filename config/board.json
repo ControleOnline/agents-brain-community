@@ -15,6 +15,6 @@
     "maxOpenPerAgent": 1,
     "priority": ["p0", "critico"],
     "exclusiveAgent": "SysAdmin",
-    "stages": ["SysAdmin", "CTO", "DevOps", "Security", "QA", "Developer", "Design/UX"]
+    "stages": ["SysAdmin", "CTO", "Technical Documenter", "DevOps", "Security", "QA", "Developer", "Design/UX"]
   }
 }
