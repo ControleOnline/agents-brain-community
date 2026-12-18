@@ -15,7 +15,7 @@ Leia antes: `shared-github-github-flow/SKILL.md`, `shared-github-release-candida
 5. HEAD, SHAs e gitlinks continuam idênticos aos homologados.
 6. Nenhum commit entrou na RC depois do snapshot homologado.
 
-### Exceção: repositório de governança (`agents-mcp`)
+### Exceção: repositório de governança (`agents-brain-community`)
 
 No repositório de governança não existe PR aguardando aprovação humana. Depois de
 aceito na branch de integração, o CTO monta a RC congelada e a promove à branch

@@ -106,8 +106,8 @@ test('timeline extraction keeps only Project #1 transitions and collects work ev
 });
 
 test('CLI arguments require a selection and validate refs', () => {
-  assert.deepEqual(parseIssueRef('example-org/agents-mcp#324'), { owner: 'example-org', repo: 'agents-mcp', number: 324 });
-  assert.throws(() => parseIssueRef('agents-mcp#324'), /Invalid issue ref/);
+  assert.deepEqual(parseIssueRef('example-org/agents-brain-community#324'), { owner: 'example-org', repo: 'agents-brain-community', number: 324 });
+  assert.throws(() => parseIssueRef('agents-brain-community#324'), /Invalid issue ref/);
   assert.throws(() => parseArgs([]), /--issue, --column or --updated-since/);
   const options = parseArgs(['--column', 'Working', '--since', '2026-12-10T00:00:00Z', '--format', 'json']);
   assert.deepEqual(options.columns, ['Working']);

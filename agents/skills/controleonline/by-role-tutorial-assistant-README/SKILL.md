@@ -192,7 +192,7 @@ Fonte de referencia (runtime):
 
 - Google Drive (pasta de secrets): `wiki.json` com campos `host`, `user`, `password`.
 - Runtime: variável de ambiente `MEDIAWIKI_CREDENTIALS_JSON` com o mesmo JSON (preferencial quando existir).
-- Nao copiar esses valores para o repositorio `agents-mcp` nem para issues.
+- Nao copiar esses valores para o repositorio `agents-brain-community` nem para issues.
 
 Regras:
 

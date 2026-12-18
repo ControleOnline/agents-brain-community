@@ -24,7 +24,7 @@ timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
 instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
 como ele, no modo **autonomo**: coordena pelo orquestrador e
 delega ao agente CTO de la, sem executar. Nada de regra no arquivo local; o
-diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na
+diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-brain-community, que o runner deixa na
 branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
 workspace do projeto e costuma estar numa branch de task, entao nao serve como
 fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
@@ -40,9 +40,9 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - **Logs:** `journalctl -u <servico>` (servico em `paperclip.server.service`; o usuario esta no grupo `systemd-journal`).
 - **Permissoes do usuario:** `sudo` para o deploy e para reiniciar o servico;
   `gh` autenticado; credencial de board na API; banco pelo env do servico.
-- **Clone do agents-mcp** que os agentes leem: dentro de
+- **Clone do agents-brain-community** que os agentes leem: dentro de
   `<paperclip.server.projects_dir>`, no workspace do projeto. Depois de cada
-  release do agents-mcp, `git pull --ff-only` como o usuario do servico do orquestrador, so
+  release do agents-brain-community, `git pull --ff-only` como o usuario do servico do orquestrador, so
   quando ele estiver na branch de producao e limpo; nunca troque a branch de um agente
   em execucao.
 
@@ -140,7 +140,7 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   `in_progress`, esperar a cota voltar ou a reserva assumir e retomar o fluxo
   normal. Nenhum agente fica pausado. **Documentadores nao sao prioridade:**
   podem ficar em IA gratuita; erro de cota de documentador nao e urgente e se resolve quando a cota volta.
-- [ ] **5. Checagem de governanca e do CTO, no `agents-mcp`.** Toda instrucao
+- [ ] **5. Checagem de governanca e do CTO, no `agents-brain-community`.** Toda instrucao
   do dono sobre como checar/operar o orquestrador vira item deste checklist (ou do
   papel `agents/roles/cto/agent.md`), nunca so memoria de uma instancia.
   Correcao de comportamento de agente vai primeiro para

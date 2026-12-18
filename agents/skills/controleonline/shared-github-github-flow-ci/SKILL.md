@@ -10,5 +10,5 @@ rito de Release Candidate definido em `shared-github-github-flow/SKILL.md` e
 - A branch de homologacao recebe somente RC congelada (branch de RC, versao `X.Y.Z-rc.N`).
 - A branch de producao recebe somente a mesma RC homologada em `Deploy`.
 - `Security` e o gate ativo antes da revalidacao do CTO.
-- RC exige o par `agent:qa:accepted` + `agent:security:accepted`. `Design/UX` revisam depois da publicacao, de forma autonoma, e nao bloqueiam a publicacao. Regra unica do gate de homologacao: secao "Gate de homologacao — regra unica (agents-mcp#316)" em `shared-github-github-flow/SKILL.md` e `agents/roles/devops/agent.md`.
+- RC exige o par `agent:qa:accepted` + `agent:security:accepted`. `Design/UX` revisam depois da publicacao, de forma autonoma, e nao bloqueiam a publicacao. Regra unica do gate de homologacao: secao "Gate de homologacao — regra unica (agents-brain-community#316)" em `shared-github-github-flow/SKILL.md` e `agents/roles/devops/agent.md`.
 - Hotfix tambem precisa de RC congelada antes da branch de producao.

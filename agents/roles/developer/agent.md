@@ -4,7 +4,7 @@ Este e o ponto de entrada canonico do agent `developer` para todo o ecossistema 
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-brain-community`.
 
 ## Como usar
 
@@ -101,7 +101,7 @@ antes de `Working` e na publicacao.
 2. Implementar, testar, sincronizar com a branch de producao remota.
 3. Atualizar a branch com a branch de producao remota e publicar somente a branch da task.
 4. Comentar na issue o bloco `DELIVERY_PROOF:` com branch, SHA, base (branch de producao), PR/merge na branch de integracao e testes.
-5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected`/`agent:devops:done` da entrega anterior) e adicionar `agent:qa` + `agent:developer:done`. O plugin GitHub do orquestrador entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). `agent:developer:done` e uma das seis tags de entrega completa (`shared-github-label-routing`, agents-mcp#318). O Developer nao aplica labels de decisao de validadores (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
+5. Handoff por label, numa única chamada: remover `agent:developer` (e, em correção, as decisões `:accepted`/`:rejected`/`agent:devops:done` da entrega anterior) e adicionar `agent:qa` + `agent:developer:done`. O plugin GitHub do orquestrador entrega a task ao QA; QA aprovado passa a Security pela label seguinte, e assim por diante (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`). `agent:developer:done` e uma das seis tags de entrega completa (`shared-github-label-routing`, agents-brain-community#318). O Developer nao aplica labels de decisao de validadores (`:accepted`/`:rejected`) e nao cria task de entrega para o CTO. Design/UX revisam depois da publicacao.
 6. So entao o plugin entrega a proxima task.
 
 Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`.
@@ -109,7 +109,7 @@ Fonte completa: `agents/skills/controleonline/shared-github-github-flow/SKILL.md
 ## Design-first (antes do Developer) — 2026-12-11
 
 Toda task com tela/fluxo **inicia por Design/UX** (agente unico
-`design-ux`, agents-mcp#355), antes do Developer.
+`design-ux`, agents-brain-community#355), antes do Developer.
 Design/UX define telas, jornada, estados (vazio/loading/erro/sucesso),
 copy e criterios de aceite, e entrega **prototipo interativo navegavel**
 (artefato clicavel, ex. `naming.ai.clickable_artifact`) com link/anexo comentado na issue.

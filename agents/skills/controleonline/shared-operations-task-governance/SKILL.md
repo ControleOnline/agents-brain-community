@@ -32,7 +32,7 @@ CEO
 
 Marketing **não** fica abaixo de TI/CTO: o CMO reporta ao CEO e é par do CTO.
 Design/UX segue no fluxo de produto/TI (abaixo do CTO) e consome os padrões
-de marca da cadeia de Marketing (`<OWNER>/agents-mcp#355`, #356).
+de marca da cadeia de Marketing (`<OWNER>/agents-brain-community#355`, #356).
 
 Task de Developer é a task criada ou encaminhada para o agente cujo papel é
 `Developer`; quando houver dúvida, use o agente responsável como critério

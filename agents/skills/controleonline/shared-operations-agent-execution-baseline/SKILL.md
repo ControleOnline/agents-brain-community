@@ -21,7 +21,7 @@ Proibido em qualquer papel:
 
 Leitura ocasional fora do escopo só para contexto; **nunca** escrever fora da org `<OWNER>`.
 
-Exceção: correção estrutural de governança em `<OWNER>/agents-mcp`.
+Exceção: correção estrutural de governança em `<OWNER>/agents-brain-community`.
 
 Ao encontrar fila/item fora da org `<OWNER>` → ignorar e reportar `OUT_OF_SCOPE`.
 
@@ -62,7 +62,7 @@ unica task.
 Excecoes de prioridade:
 
 - **SysAdmin corrigindo servidor em producao** passa na frente de tudo;
-- **governanca** (papeis, skills e instrucoes no `agents-mcp`, correcao do
+- **governanca** (papeis, skills e instrucoes no `agents-brain-community`, correcao do
   fluxo do board/orquestrador) entra na hora, interrompendo a task atual se
   preciso; depois a task interrompida e retomada.
 
@@ -75,7 +75,7 @@ Excecoes de prioridade:
 4. leia o `AGENTS.md` local mais proximo quando houver codigo, modulo ou repositorio afetado
 5. trate o repositorio local como ponto principal de execucao, nao como limite de entendimento do ecossistema
 6. quando a etapa depender de mutacao real no GitHub, prefira o `GitHub Manager Runner`
-7. se o runtime local nao conseguir concluir mutacoes necessarias no GitHub, use a trilha oficial do `GitHub Manager Runner` no proprio `agents-mcp`
+7. se o runtime local nao conseguir concluir mutacoes necessarias no GitHub, use a trilha oficial do `GitHub Manager Runner` no proprio `agents-brain-community`
 8. se o prompt informar qual tarefa/issue/escopo deve ser executado, execute diretamente essa tarefa (validando elegibilidade do papel); apenas se o prompt nao tiver informado qual a tarefa a ser executada, realize a busca/descoberta da proxima prioridade na fila
 9. confirme o estado atual no GitHub antes de concluir
 10. use GitHub como fonte de verdade operacional quando houver issue, PR, workflow, review, label, ownership, coluna ou historico envolvidos

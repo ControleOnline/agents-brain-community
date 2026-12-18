@@ -44,5 +44,5 @@ export function escapeRegExp(value) {
 }
 
 export function userAgent(name) {
-  return `agents-mcp-${name}`;
+  return `agents-brain-community-${name}`;
 }
