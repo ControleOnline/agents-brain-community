@@ -85,8 +85,13 @@ Sem os dois layouts (mobile + desktop) no mesmo artefato, sem as capturas na
 issue ou com texto em ingles/sem acento, cor fora do Manual de marca ou acao
 rara em destaque, **nao** aplique `agent:design-ux:prototype-accepted`.
 
-Task sem tela (infra/backend puro): registre
-`agent:design-ux:prototype-accepted` com a justificativa "sem tela" na issue.
+Task sem tela/fluxo (API, modulo de backend, infra, governanca): **nunca**
+coloque em impedimento/Blocked nem pare a fila por isso (dono, 2026-12-18).
+Na mesma passagem: comente na issue "Design/UX: nada a fazer, task sem
+tela/fluxo", adicione `agent:design-ux:prototype-accepted` e `agent:developer`,
+remova `agent:design-ux` e conclua a sua task no orquestrador. O plugin entrega
+ao Developer, a proxima fase da fila. Repositorios `api-*` nem passam por aqui:
+o plugin os envia direto ao Developer (regra de repositorio com curinga).
 
 As labels da fase previa nao reusam `:accepted` (que e pos-publicacao).
 
