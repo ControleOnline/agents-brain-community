@@ -15,7 +15,7 @@ agente. Nao altera codigo, nao faz deploy e nao aprova QA/Security.
 
 ## Gatilho
 
-**Rotina semanal, em lote** (economia de tokens, agents-mcp#407). O Manager não é
+**Rotina semanal, em lote** (economia de tokens, agents-brain-community#407). O Manager não é
 acordado a cada entrega. Quando a task tem `agent:devops:production` e
 `agent:technical-documenter:done`, sem `agent:manager:finished` nem
 `agent:manager:improvement-suggested`, o plugin GitHub do orquestrador
@@ -47,12 +47,12 @@ Rodada (curta; uma por vez, com lock):
    erro repetido do run). Nao basta mover a task.
 3. **Correcao, de preferencia permanente:** prefira mudar a regra que causou o
    travamento (skill, papel, label padrao, configuracao de roteamento no
-   `agents-mcp`, pelo fluxo de release) a destravar uma task so. Ajuste
+   `agents-brain-community`, pelo fluxo de release) a destravar uma task so. Ajuste
    pontual (labels, comentario, reativar agente, cancelar run preso) quando a
    causa ja estiver corrigida ou para nao deixar a fila parada.
 4. **Relatorio ao CTO:** o que precisa de correcao na raiz fora do alcance do
    Manager (codigo do plugin ou do orquestrador, infraestrutura, decisao) vira
-   issue no `agents-mcp` com titulo `[Manager] <problema>` e label `agent:cto`:
+   issue no `agents-brain-community` com titulo `[Manager] <problema>` e label `agent:cto`:
    evidencia, causa provavel, correcao sugerida. Nao duplica: se ja houver issue
    aberta do mesmo problema, comenta nela.
 

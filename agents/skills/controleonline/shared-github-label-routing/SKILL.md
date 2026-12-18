@@ -3,7 +3,7 @@
 ## Overview
 
 Fonte canônica de **como uma task passa de um agente para o próximo**
-(`<OWNER>/agents-mcp#307`).
+(`<OWNER>/agents-brain-community#307`).
 
 O próprio agente que termina a etapa grava o próximo estágio **na issue do
 GitHub, via label**. O plugin GitHub de sincronia do orquestrador
@@ -91,8 +91,8 @@ Gatilho: a task está **em produção** (`agent:devops:production`) **e** docume
 (`agent:technical-documenter:done`). O plugin só aplica `agent:manager` (sem wake) e
 nunca mexe em `Backlog` nem `Blocked`. O Manager roda **uma vez por semana, em lote**
 (rotina do orquestrador, `paperclip.efficiency.manager_weekly_cron`) e fecha todas as
-issues com `agent:manager` (agents-mcp#407). Implementação do gatilho:
-issue #162 do fork do orquestrador (CON-1162); governança: `<OWNER>/agents-mcp#369` (CON-1161).
+issues com `agent:manager` (agents-brain-community#407). Implementação do gatilho:
+issue #162 do fork do orquestrador (CON-1162); governança: `<OWNER>/agents-brain-community#369` (CON-1161).
 
 O Manager faz o fechamento. Ele
 lê os comentários da issue (entrega, pareceres de QA/Security/DevOps, Design/UX
@@ -113,7 +113,7 @@ Regras:
 - Nenhum agente pede retrabalho ao Developer por meio do Manager; retrabalho vira
   relatório de melhoria. Recusa de QA/Security/Design-UX continua no roteamento acima.
 
-## Entrega completa — seis tags (agents-mcp#318)
+## Entrega completa — seis tags (agents-brain-community#318)
 
 Uma issue só está **completa** quando carrega as seis labels abaixo, todas
 exatas (sem equivalência, sem label legada no lugar):
@@ -171,7 +171,7 @@ Depois da troca:
 ## Mecanismo único de roteamento
 
 O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) é o **único** mecanismo de roteamento
-(`<OWNER>/agents-mcp#319`). A entrada também é dele: a issue em `Ready`
+(`<OWNER>/agents-brain-community#319`). A entrada também é dele: a issue em `Ready`
 vira task do orquestrador com o agente default (Developer), sem label semeada por
 script. O antigo `agent-flow-sync.mjs` (one-shot, `FLOW_DRY_RUN=true` por
 padrão, sem agendamento) foi aposentado. Não recrie script, workflow ou rotina
@@ -201,7 +201,7 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
 - `routing.rules` de repositório (vêm antes do design-first; label de estágio
   sem sufixo, como `agent:qa`, continua movendo a task): `<OWNER>/api-* →
   Developer` (API e todos os módulos de backend pulam o Design/UX, dono
-  2026-12-18) e as regras exatas dos repositórios do CTO (`agents-mcp`, fork do
+  2026-12-18) e as regras exatas dos repositórios do CTO (`agents-brain-community`, fork do
   orquestrador, C3PO, TeamPass). `*` é curinga no nome do repositório (não
   cruza `/`), então repositório novo `api-*` já entra sem configurar; regra
   exata vence a com curinga. `ui-*` e `app-*` seguem o design-first (Design/UX

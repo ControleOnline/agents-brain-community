@@ -4,7 +4,7 @@ Esta biblioteca cobre as skills compartilhadas do ecossistema.
 
 ## Ecosystem Centrality
 
-Trate `<OWNER>/agents-mcp` (`github.core_repository` em `config/ecosystem.config.json`) como a fonte primaria para agents, runners, ownership, handoffs e regras estruturais do fluxo.
+Trate `<OWNER>/agents-brain-community` (`github.core_repository` em `config/ecosystem.config.json`) como a fonte primaria para agents, runners, ownership, handoffs e regras estruturais do fluxo.
 
 ## Escopo operacional permitido
 
@@ -24,11 +24,11 @@ Toda solicitacao precisa estar vinculada a pelo menos uma task ou issue valida n
 ## Priority Projects Policy
 
 Somente org `<OWNER>`: os repositorios listados em `github.product_repositories`
-de `config/ecosystem.config.json` (inclui `<OWNER>/agents-mcp`).
+de `config/ecosystem.config.json` (inclui `<OWNER>/agents-brain-community`).
 
 ## Agent Delegation Policy
 
-Delegue quando a trilha for de `Developer`, `Security`, `QA`, `DevOps` ou `Sysadmin`. Intervenha no `agents-mcp` quando a falha for estrutural.
+Delegue quando a trilha for de `Developer`, `Security`, `QA`, `DevOps` ou `Sysadmin`. Intervenha no `agents-brain-community` quando a falha for estrutural.
 
 
 ## Execucao direta pelo orquestrador (obrigatoria)

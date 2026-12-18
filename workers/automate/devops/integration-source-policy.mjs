@@ -178,13 +178,13 @@ export function parseRcBranch(branch) {
 }
 
 /**
- * Exact per-PR allowlists for structural agents-mcp governance changes.
+ * Exact per-PR allowlists for structural agents-brain-community governance changes.
  * No exception applies to product repositories or unlisted file paths.
  */
 export function validateGovernanceSource({ repository, sourceBranch, targetBranch, changedFiles = [] }) {
   const allowlist = GOVERNANCE_PR_ALLOWLISTS.get(sourceBranch);
   if (repository !== defaultCoreRepository() || targetBranch !== 'master' || !allowlist) {
-    return { allowed: false, reason: 'governance exception is limited to an exact allowlisted agents-mcp PR.' };
+    return { allowed: false, reason: 'governance exception is limited to an exact allowlisted agents-brain-community PR.' };
   }
   if (!Array.isArray(changedFiles) || changedFiles.length === 0 || changedFiles.some((file) => !allowlist.has(file))) {
     return { allowed: false, reason: 'governance PR contains files outside its exact allowlist.' };

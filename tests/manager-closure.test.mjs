@@ -10,7 +10,7 @@ import {
   transitionLabels,
 } from '../workers/automate/flow/label-routing.mjs';
 
-// Manager closure: agents-mcp#369 (governance) and orchestrator fork #162 (plugin wake). Supersedes #286.
+// Manager closure: agents-brain-community#369 (governance) and orchestrator fork #162 (plugin wake). Supersedes #286.
 const read = (path) => fs.readFileSync(path, 'utf8');
 const routingSkill = read('agents/skills/controleonline/shared-github-label-routing/SKILL.md');
 const managerRole = read('agents/roles/manager/agent.md');
@@ -65,7 +65,7 @@ test('the routing skill documents the closure labels, the trigger and the monthl
   assert.match(routingSkill, /`agent:manager:improvement-suggested`/);
   assert.match(routingSkill, /`agent:cto:concluded`/);
   assert.match(routingSkill, /issue #162 do fork do orquestrador/);
-  assert.match(routingSkill, /agents-mcp#369/);
+  assert.match(routingSkill, /agents-brain-community#369/);
 });
 
 test('the Manager role closes in English, keeps the issue open on rework and reads third-party skills as reference only', () => {

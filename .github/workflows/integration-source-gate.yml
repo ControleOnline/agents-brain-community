@@ -40,7 +40,7 @@ jobs:
             changedFiles,
           });
           if (governance.allowed) {
-            console.log('Accepted the allowlisted agents-mcp governance-only source.');
+            console.log('Accepted the allowlisted agents-brain-community governance-only source.');
             process.exit(0);
           }
           if (BASE_REF === 'dev') {

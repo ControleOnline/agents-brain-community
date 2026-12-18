@@ -51,7 +51,7 @@ test('aggregate/manual sources remain forbidden', () => {
 
 test('only the exact reset-automation governance branch and file set may target master', () => {
   const allowed = validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'automation/reset-integration-branches',
     targetBranch: 'master',
     changedFiles: [
@@ -62,7 +62,7 @@ test('only the exact reset-automation governance branch and file set may target 
   });
   assert.equal(allowed.allowed, true);
   assert.equal(validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'automation/reset-integration-branches',
     targetBranch: 'master',
     changedFiles: ['agents/roles/cto/agent.md'],
@@ -75,7 +75,7 @@ test('only the exact reset-automation governance branch and file set may target 
   }).allowed, false);
 });
 
-test('only the reviewed agents-mcp governance PR can bypass RC source on master', () => {
+test('only the reviewed agents-brain-community governance PR can bypass RC source on master', () => {
   const changedFiles = [
     'AGENTS.md',
     '.github/workflows/github-operations.yml',
@@ -84,7 +84,7 @@ test('only the reviewed agents-mcp governance PR can bypass RC source on master'
   ];
   assert.deepEqual(
     validateGovernanceSource({
-      repository: `${OWNER}/agents-mcp`,
+      repository: `${OWNER}/agents-brain-community`,
       sourceBranch: 'task-paperclip-status-distinction',
       targetBranch: 'master',
       changedFiles,
@@ -99,7 +99,7 @@ test('only the reviewed agents-mcp governance PR can bypass RC source on master'
   ]) {
     assert.equal(
       validateGovernanceSource({
-        repository: `${OWNER}/agents-mcp`,
+        repository: `${OWNER}/agents-brain-community`,
         sourceBranch: 'task-paperclip-status-distinction',
         targetBranch: 'master',
         changedFiles,
@@ -118,13 +118,13 @@ test('task-197 package version policy is an exact governance source', () => {
     'workers/automate/devops/integration-source-policy.mjs',
   ];
   assert.deepEqual(validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'task-197',
     targetBranch: 'master',
     changedFiles,
   }), { allowed: true, protectedTarget: true, type: 'governance' });
   assert.equal(validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'task-197',
     targetBranch: 'master',
     changedFiles: [...changedFiles, 'workers/src/product.js'],
@@ -133,7 +133,7 @@ test('task-197 package version policy is an exact governance source', () => {
 
 test('CON-552 orchestrator and submodule governance PR is limited to its reviewed file set', () => {
   assert.deepEqual(validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'fix/con-552-paperclip-direct-governance',
     targetBranch: 'master',
     changedFiles: [
@@ -144,7 +144,7 @@ test('CON-552 orchestrator and submodule governance PR is limited to its reviewe
     ],
   }).allowed, true);
   assert.equal(validateGovernanceSource({
-    repository: `${OWNER}/agents-mcp`,
+    repository: `${OWNER}/agents-brain-community`,
     sourceBranch: 'fix/con-552-paperclip-direct-governance',
     targetBranch: 'master',
     changedFiles: ['workers/src/product-feature.js'],

@@ -24,9 +24,9 @@ adiante, sem esperar ser acionado pelo CTO.
 
 Design/UX nao sao gate de nenhum desses momentos (ver "Gate de homologacao — regra unica").
 
-### Gate de homologacao — regra unica (agents-mcp#316)
+### Gate de homologacao — regra unica (agents-brain-community#316)
 
-Decisao do dono (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+Decisao do dono (2026-12-11, agents-brain-community#350 e #355): Design/UX e gate **antes**
 do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
 task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
 (excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
@@ -83,7 +83,7 @@ Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (lab
 `agent:devops:done` é a conclusão do DevOps: aplicada em cada issue da RC
 quando o delta chega a branch de producao, e só então. É uma das seis tags de entrega
 completa (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
-agents-mcp#318).
+agents-brain-community#318).
 
 ### Política temporária de força
 

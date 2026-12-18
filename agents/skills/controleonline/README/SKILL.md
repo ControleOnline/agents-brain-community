@@ -1,6 +1,6 @@
 # Skills Library
 
-Esta pasta concentra as instruções reutilizáveis do `agents-mcp`.
+Esta pasta concentra as instruções reutilizáveis do `agents-brain-community`.
 
 ## Camadas
 

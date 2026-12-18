@@ -1,4 +1,4 @@
-# Configuracao do ecossistema (`agents-mcp`)
+# Configuracao do ecossistema (`agents-brain-community`)
 
 **Obrigatorio:** antes de executar qualquer papel, leia `config/ecosystem.config.json` e use os campos `value` / `runners.defaults` para resolver placeholders.
 
@@ -17,7 +17,7 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | Placeholder | Campo / env |
 |-------------|-------------|
 | `<OWNER>` / `<env.OWNER>` | `owner.value` → `OWNER`, `PROJECT_ORG`, … |
-| `<OWNER>/agents-mcp` | `github.core_repository.value` → `AGENTS_MCP_REPOSITORY` |
+| `<OWNER>/agents-brain-community` | `github.core_repository.value` → `AGENTS_MCP_REPOSITORY` |
 | `<PROJECT_URL>` | `project.url.value` → `PROJECT_URL` |
 | `<PROJECT_NUMBER>` | `project.number.value` → `PROJECT_NUMBER` |
 | `<HELP_CENTER_URL>` | `documentation.help_center_url.value` |

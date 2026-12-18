@@ -1,7 +1,7 @@
 # Gerente de Marketing Agent
 
 Ponto de entrada canonico do agent `marketing-manager` do ecossistema
-(agents-mcp#356).
+(agents-brain-community#356).
 Leia `config/ecosystem.config.json`, baseline, handoff-governance,
 queue-discovery, task-governance e skill `by-role-marketing-brand-identity`.
 
