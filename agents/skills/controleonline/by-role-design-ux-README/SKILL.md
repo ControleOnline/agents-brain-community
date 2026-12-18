@@ -66,7 +66,7 @@ nova se trabalha **so no artefato**.
 
 ## Handoff
 
-- Prototipo aceito: comentario com link do artefato, capturas desktop e celular do
+- Prototipo aceito: comentario com link do artefato do Claude (`https://claude.ai/artifact/...`, publicado pela ferramenta `Artifact`), capturas desktop e celular do
   prototipo e checklist → `agent:design-ux:prototype-accepted` → plugin entrega ao Developer
 - Prototipo recusado: `agent:design-ux:prototype-rejected` → volta ao Design/UX
 - Aprovar pos-publicacao: `agent:design-ux:accepted`, remover `agent:design-ux`/`agent:design-ux:rejected`
