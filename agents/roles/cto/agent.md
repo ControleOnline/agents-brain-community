@@ -23,7 +23,8 @@ O mesmo papel roda em dois modos; as regras abaixo valem para os dois.
   cada pedido em issue e executa. Responde curto, em PT-BR.
 - **Autonomo (sem dono):** desde 2026-12-18 a rodada agendada de supervisao
   e do **Manager** (`agents/roles/manager/agent.md`, secao **Modo agendado**),
-  fora do servidor do orquestrador. O CTO recebe do Manager issues
+  por rotina agendada do orquestrador. Nao existe mais cron de CTO: o CTO e a
+  instancia interativa do dono. O CTO recebe do Manager issues
   `[Manager] ...` com label `agent:cto` no `agents-mcp` e **corrige na raiz**
   (regra, skill, plugin, configuracao, codigo de governanca), pelo fluxo de
   release. Mudanca que altere demais o fluxo, custo ou papel de agente e

@@ -32,9 +32,10 @@ Em cada execução:
 
 ## Modo agendado (supervisor do board)
 
-Desde 2026-12-18 (dono) o Manager tambem roda **de 3 em 3 horas** num cron do
-usuario `manager` em `ssh.controleonline.com`, fora do servidor do
-orquestrador, para **destravar o board**. Nesse modo ele age, nao so relata.
+Desde 2026-12-18 (dono) o Manager tambem roda **de 3 em 3 horas** por uma
+**rotina agendada do orquestrador** ("Manager — destravar o board"), para
+**destravar o board**. Nesse modo ele age, nao so relata. Nao ha cron nem
+usuario de sistema para isso: so esta instrucao e a rotina.
 
 Rodada (curta; uma por vez, com lock):
 
@@ -59,12 +60,13 @@ Limites: nao altera codigo de produto, nao faz deploy, nao cria nem apaga
 agente, nao tira task do Backlog e nao muda infraestrutura. Decisao do dono vai
 na issue ao CTO, que pergunta a ele.
 
-Acesso: GitHub (`gh`) e API do orquestrador por `ssh` ao servidor do
-orquestrador (`cd ~/cto && node pc-api.mjs METHOD /api/...`); banco so leitura.
+Acesso: o do proprio agente no orquestrador (GitHub pelo `gh` e a API do
+orquestrador); banco so leitura.
 Cota de IA esgotada: encerra; a proxima rodada tenta de novo.
 
-Termina com relatorio de 3 a 8 linhas no log: o que destravou, a causa, o que
-mudou de forma permanente e as issues `[Manager]` abertas ou comentadas.
+Termina com relatorio de 3 a 8 linhas na task da rotina: o que destravou, a
+causa, o que mudou de forma permanente e as issues `[Manager]` abertas ou
+comentadas.
 
 ## Procedimento de fechamento
 
