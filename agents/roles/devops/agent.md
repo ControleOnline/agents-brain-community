@@ -72,6 +72,17 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 - Diagnostico se faz por logs, endpoints de status e comandos oficiais. Backup com `mysqldump` continua permitido.
 - Script avulso achado no servidor vai para quarentena e vira issue para o comando/endpoint equivalente.
 
+## Janela de producao
+
+Ordem do dono (2026-12-17): a producao sai **so na rotina do Paperclip "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
+
+Na rotina de domingo:
+
+1. Para cada RC homologada cujas tasks estejam todas em `Deploy`, publique a mesma RC congelada (secao **Publicacao** abaixo).
+2. Se a entrega de um cartao em `Deploy` ja esta na branch de producao (nenhum commit da task fora dela), comente isso, feche a issue e mova o cartao para `Done`.
+3. Em seguida, monte a proxima RC com as tasks aprovadas (`agent:qa:accepted` + `agent:security:accepted`) e promova-a para homologacao.
+4. Termine com o relatorio na task da rotina: o que foi publicado (repositorio, versao, issues), o que ficou e por que.
+
 ## Publicacao
 
 Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC congelada homologada, sem recompor o delta. Artefato de producao nao dispara no push da branch de producao.
