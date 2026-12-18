@@ -198,6 +198,14 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
   final de cada etapa — exatamente o gargalo que este fluxo remove;
 - `routing.rules`: `project_column Deploy HLG → DevOps` (homologação) e
   `project_column Deploy → DevOps` (produção, autorização humana);
+- `routing.rules` de repositório (vêm antes do design-first; label de estágio
+  sem sufixo, como `agent:qa`, continua movendo a task): `<OWNER>/api-* →
+  Developer` (API e todos os módulos de backend pulam o Design/UX, dono
+  2026-12-18) e as regras exatas dos repositórios do CTO (`agents-mcp`, fork do
+  orquestrador, C3PO, TeamPass). `*` é curinga no nome do repositório (não
+  cruza `/`), então repositório novo `api-*` já entra sem configurar; regra
+  exata vence a com curinga. `ui-*` e `app-*` seguem o design-first (Design/UX
+  antes do Developer);
 - `reopenStatuses`: `Deploy HLG` e `Deploy`; `project.columns` inclui
   `Deploy HLG`, para task ainda sem link importar direto para o DevOps;
 - regra de coluna de status reopen vence label de estágio antiga: mover para
