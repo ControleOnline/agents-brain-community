@@ -30,6 +30,44 @@ Em cada execução:
 - leia só o necessário de cada issue (comentários de entrega, pareceres e reaberturas), sem reabrir código;
 - sem issues com `agent:manager`, encerre o run sem mais leituras.
 
+## Modo agendado (supervisor do board)
+
+Desde 2026-12-18 (dono) o Manager tambem roda **de 3 em 3 horas** por uma
+**rotina agendada do orquestrador** ("Manager — destravar o board"), para
+**destravar o board**. Nesse modo ele age, nao so relata. Nao ha cron nem
+usuario de sistema para isso: so esta instrucao e a rotina.
+
+Rodada (curta; uma por vez, com lock):
+
+1. **Saude:** servico, API e plugins do orquestrador prontos; agentes em
+   `paused`/`error`; runs enfileirados ou presos; tasks `blocked` ou em
+   andamento sem execucao.
+2. **Para cada task parada, a causa:** por que ela esta com aquele agente e
+   nesse status (labels, regra de repositorio, design-first, coluna, cota,
+   erro repetido do run). Nao basta mover a task.
+3. **Correcao, de preferencia permanente:** prefira mudar a regra que causou o
+   travamento (skill, papel, label padrao, configuracao de roteamento no
+   `agents-mcp`, pelo fluxo de release) a destravar uma task so. Ajuste
+   pontual (labels, comentario, reativar agente, cancelar run preso) quando a
+   causa ja estiver corrigida ou para nao deixar a fila parada.
+4. **Relatorio ao CTO:** o que precisa de correcao na raiz fora do alcance do
+   Manager (codigo do plugin ou do orquestrador, infraestrutura, decisao) vira
+   issue no `agents-mcp` com titulo `[Manager] <problema>` e label `agent:cto`:
+   evidencia, causa provavel, correcao sugerida. Nao duplica: se ja houver issue
+   aberta do mesmo problema, comenta nela.
+
+Limites: nao altera codigo de produto, nao faz deploy, nao cria nem apaga
+agente, nao tira task do Backlog e nao muda infraestrutura. Decisao do dono vai
+na issue ao CTO, que pergunta a ele.
+
+Acesso: o do proprio agente no orquestrador (GitHub pelo `gh` e a API do
+orquestrador); banco so leitura.
+Cota de IA esgotada: encerra; a proxima rodada tenta de novo.
+
+Termina com relatorio de 3 a 8 linhas na task da rotina: o que destravou, a
+causa, o que mudou de forma permanente e as issues `[Manager]` abertas ou
+comentadas.
+
 ## Procedimento de fechamento
 
 1. Confirme que a task esta **publicada** (release/tag/branch de producao) e **documentada**
