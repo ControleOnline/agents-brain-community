@@ -309,7 +309,7 @@ congelada conforme `shared-github-release-candidate/SKILL.md`.
 Gate para compor RC: `agent:devops` + par `agent:qa:accepted` + `agent:security:accepted`,
 branch da task publicada e mergeada na branch de integracao. O DevOps
 cria a RC (1 a 5 tasks) a partir da branch de producao, congela o manifesto e promove
-a branch de homologacao ao tip da RC; so entao o CTO move as tasks para `In Review` e confirma
+a branch de homologacao ao tip da RC; so entao o DevOps move as tasks para `In Review` (agents-brain-community#527) e o CTO confirma
 a label com o nome exato da branch de RC em cada issue do manifesto. Quando todas as tasks da RC
 estao em `Deploy`, o DevOps promove **a mesma RC congelada** para a branch de producao;
 qualquer mudanca exige `rc.N+1`. Depois: RC publicada e Security aceito →
