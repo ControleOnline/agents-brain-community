@@ -17,11 +17,13 @@ export const COMPLETE_DELIVERY_TAGS = Object.freeze([
 
 /**
  * Task sem UI (agents-brain-community#520): o plugin do orquestrador aplica
- * `agent:design-ux:not-applicable` na admissao. Para essa task a label cumpre as
+ * `agent:design-ux:design-nao-aplicavel` na admissao. Para essa task a label cumpre as
  * duas tags de Design/UX (prototype-accepted e accepted); as outras quatro
  * continuam exigidas. Prototipo recusado anula a dispensa.
  */
-export const DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:not-applicable';
+export const DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:design-nao-aplicavel';
+/** Label anterior (#522): aceita na transicao, nunca reaplicada. */
+export const LEGACY_DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:not-applicable';
 export const DESIGN_TAGS = Object.freeze(['agent:design-ux:prototype-accepted', 'agent:design-ux:accepted']);
 
 function labelName(label) {
@@ -31,7 +33,7 @@ function labelName(label) {
 /** Classifica uma issue pelas seis tags. Sem equivalencias: a label exata e exigida. */
 export function classifyDelivery(labels = []) {
   const present = new Set(labels.map(labelName).filter(Boolean));
-  const designWaived = present.has(DESIGN_NOT_APPLICABLE_TAG) && !present.has('agent:design-ux:prototype-rejected');
+  const designWaived = (present.has(DESIGN_NOT_APPLICABLE_TAG) || present.has(LEGACY_DESIGN_NOT_APPLICABLE_TAG)) && !present.has('agent:design-ux:prototype-rejected');
   const missing = COMPLETE_DELIVERY_TAGS.filter((tag) => !present.has(tag) && !(designWaived && DESIGN_TAGS.includes(tag)));
   return { complete: missing.length === 0, missing };
 }
