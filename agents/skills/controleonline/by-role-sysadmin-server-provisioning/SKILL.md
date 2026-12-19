@@ -43,6 +43,10 @@ Padrão canônico para criar e instalar qualquer servidor novo do ecossistema. Q
 - [ ] Anexar à task o inventário sanitizado: provedor, região, shape, IP, portas abertas (lista do provedor e do host), resultado dos testes de acesso e alerta de orçamento.
 - [ ] Atualizar o checklist de servidores (`by-role-sysadmin-checklist-server`) com o host novo.
 
+### 6. Confirmação no monitor
+- [ ] Cada nome criado ou alterado (host, API, fronts, WebSocket) é alvo do monitor (`naming.services.monitor`) e está respondendo nele; nome ausente é cadastrado na fonte que o monitor lê e conferido no ciclo seguinte.
+- [ ] Registrar na task os nomes, o estado no monitor e o horário da checagem. Sem isso a instalação não está concluída (regra completa em `agents/roles/sysadmin/agent.md`, seção **Confirmacao no monitor depois de cada instalacao**).
+
 ## Relacionado
 
 - `agents/skills/controleonline/by-role-sysadmin-checklist-server/SKILL.md`
