@@ -1,15 +1,18 @@
 {
-  "version": "0.3.49",
+  "version": "0.3.50",
   "rc": 1,
-  "branch": "rc/0.3.49-rc.1",
-  "baseMaster": "22114febdeb1b4f0e714a664f6a4b8099911ed6b",
-  "baseTag": "v0.3.48",
+  "branch": "rc/0.3.50-rc.1",
+  "baseMaster": "0e0d1acd88cc442c5f8c613e1340d429a398cbe6",
+  "baseTag": "v0.3.49",
   "tasks": [
-    522
+    394
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "7ff21e1fd1751172191df7ae05a6b42f0b7ef8fe"
+    "ControleOnline/agents-brain-community": "e58546e5d46f554799bbd35078e077217ad5eff6"
+  },
+  "validation": {
+    "rc1": "Skill perene C3PO monitora (incl. webhooks iFood/99), SysAdmin corrige: task deduplicada Paperclip, escalacao sem spam, relatorio recuperacao e fechamento (#394, integration#390). PR #524 mergeado em dev, source-policy verde."
   }
 }
