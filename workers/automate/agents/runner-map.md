@@ -1,6 +1,6 @@
 # Runner Map
 
-Este arquivo existe para eliminar ambiguidade entre o runtime atual do `agents-mcp`, o runner gerencial de mutacoes no GitHub e os workflows historicos que ainda permanecem no repositorio.
+Este arquivo existe para eliminar ambiguidade entre o runtime atual do `agents-brain-community`, o runner gerencial de mutacoes no GitHub e os workflows historicos que ainda permanecem no repositorio.
 
 ## Cadeia oficial atual
 
@@ -21,7 +21,7 @@ Hoje a execucao operacional oficial do ecossistema combina duas trilhas compleme
 ### Quality Assurance
 
 - workflow desativado: `.github/workflows/qa-runner.yml`
-- aprovação oficial: agent QA local no workspace Paperclip, executando os testes nos SHAs revisados e decidindo por labels/comentário na issue
+- aprovação oficial: agent QA local no workspace do orquestrador, executando os testes nos SHAs revisados e decidindo por labels/comentário na issue
 - runners GitHub de QA e `qa-project-review.mjs` são legados, não são fonte de decisão e não podem aprovar/reprovar; o preview legado falha fechado para qualquer modo de escrita
 - GitHub Actions/checks são suplementares e nunca bloqueiam nem substituem a aprovação local
 
@@ -38,7 +38,7 @@ Hoje a execucao operacional oficial do ecossistema combina duas trilhas compleme
 - entry point de runtime: `workers/src/cto-runner.js`
 - logica final de supervisao: `workers/automate/scripts/cto-project-supervisor.mjs`
 - logica final de aprovacao exclusiva: `workers/automate/scripts/cto-pr-finalizer.mjs`
-- papel atual: aprovar PR pronta para `staging` e mover a task para `In Review`
+- papel atual: aprovar PR pronta para a branch de homologacao e mover a task para `In Review`
 
 ### DevOps
 

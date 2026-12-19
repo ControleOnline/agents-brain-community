@@ -32,35 +32,27 @@ Nesse modo ele:
 
 - `schedule`
 - `workflow_dispatch`
-- `issue_comment` no proprio repositorio `agents-mcp`, usando `/github-manager` ou `/github-ops`
-- `push` em `workers/automate/requests/github-manager.json`, para requisicoes versionadas quando a integracao de origem nao dispara eventos de comentario
+- `push` em `workers/automate/requests/github-manager.json`, para requisicoes versionadas
 
-## Formato do comando por comentario
+## Formato do pedido
 
-Exemplo:
-
-```text
-/github-manager
 ```json
 {
   "dry_run": false,
   "operations": [
     {
       "type": "project_status",
-      "org": "ControleOnline",
+      "org": "<OWNER>",
       "project_number": 1,
-      "repo_full_name": "ControleOnline/app-community",
+      "repo_full_name": "<OWNER>/app-community",
       "issue_number": 74,
       "target_status": "In Review"
     }
   ]
 }
 ```
-```
 
-Sem JSON, o comentario-comando apenas dispara a auditoria gerencial.
-
-O arquivo `workers/automate/requests/github-manager.json` aceita o mesmo payload. Ele pode incluir `report_to` com `repo_full_name` e `issue_number` para publicar o resumo verificavel da execucao.
+O arquivo `workers/automate/requests/github-manager.json` e o input `operations_json` aceitam esse payload. Ele pode incluir `report_to` com `repo_full_name` e `issue_number` para publicar o resumo verificavel da execucao.
 
 ## Operacoes suportadas
 

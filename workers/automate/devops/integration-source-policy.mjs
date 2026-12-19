@@ -1,3 +1,5 @@
+import { defaultCoreRepository, ownerRepositoryPattern } from '../common/ecosystem-config.mjs';
+
 const TASK_BRANCH = /^task-([1-9][0-9]*)$/;
 const RC_BRANCH = /^rc\/(\d+)\.(\d+)\.(\d+)-rc\.([1-9][0-9]*)$/;
 const SHA = /^[0-9a-f]{40}$/i;
@@ -176,13 +178,13 @@ export function parseRcBranch(branch) {
 }
 
 /**
- * Exact per-PR allowlists for structural agents-mcp governance changes.
+ * Exact per-PR allowlists for structural agents-brain-community governance changes.
  * No exception applies to product repositories or unlisted file paths.
  */
 export function validateGovernanceSource({ repository, sourceBranch, targetBranch, changedFiles = [] }) {
   const allowlist = GOVERNANCE_PR_ALLOWLISTS.get(sourceBranch);
-  if (repository !== 'ControleOnline/agents-mcp' || targetBranch !== 'master' || !allowlist) {
-    return { allowed: false, reason: 'governance exception is limited to an exact allowlisted agents-mcp PR.' };
+  if (repository !== defaultCoreRepository() || targetBranch !== 'master' || !allowlist) {
+    return { allowed: false, reason: 'governance exception is limited to an exact allowlisted agents-brain-community PR.' };
   }
   if (!Array.isArray(changedFiles) || changedFiles.length === 0 || changedFiles.some((file) => !allowlist.has(file))) {
     return { allowed: false, reason: 'governance PR contains files outside its exact allowlist.' };
@@ -213,7 +215,7 @@ export function validateRcManifest(manifest, sourceBranch) {
   const repos = manifest.repositories || {};
   if (!Object.keys(repos).length) throw new Error('RC repositories manifest cannot be empty.');
   for (const [repo, sha] of Object.entries(repos)) {
-    if (!/^ControleOnline\/[A-Za-z0-9_.-]+$/.test(repo) || !SHA.test(String(sha))) {
+    if (!ownerRepositoryPattern().test(repo) || !SHA.test(String(sha))) {
       throw new Error(`Invalid RC repository entry: ${repo}`);
     }
   }

@@ -1,6 +1,6 @@
 {
   "$schema": "./ecosystem.config.schema.json",
-  "description": "Configuracao do ecossistema agents-mcp. Copie para ecosystem.config.json e preencha. Nenhum valor de marca/produto deve ir para a documentacao canonica — so neste arquivo.",
+  "description": "Configuracao do ecossistema agents-brain-community. Copie para ecosystem.config.json e preencha. Nenhum valor de marca/produto deve ir para a documentacao canonica — so neste arquivo.",
 
   "owner": {
     "placeholder": "<OWNER>",
@@ -12,10 +12,10 @@
   "github": {
     "token_env": ["GITHUB_TOKEN", "GH_TOKEN"],
     "core_repository": {
-      "placeholder": "<OWNER>/agents-mcp",
+      "placeholder": "<OWNER>/agents-brain-community",
       "env": "AGENTS_MCP_REPOSITORY",
-      "value": "agents-mcp",
-      "description": "Repositorio canonico de agents/skills (nome curto ou full name OWNER/agents-mcp)."
+      "value": "agents-brain-community",
+      "description": "Repositorio canonico de agents/skills (nome curto ou full name OWNER/agents-brain-community)."
     },
     "product_repositories": {
       "env": "PRODUCT_REPOSITORIES",
@@ -63,7 +63,32 @@
       "env": "TEAM_EMAIL",
       "value": "",
       "description": "Lista/caixa de e-mail para avisos de documentacao publicada ao cliente."
+    },
+    "extra_context_sources": {
+      "placeholder": "<DOC_EXTRA_CONTEXT>",
+      "value": [],
+      "description": "Fontes extras de contexto do Documentador na varredura proativa (lista de caminhos ou nomes logicos, ex.: lista de tarefas de um cliente). Opcional."
     }
+  },
+
+
+  "naming": {
+    "description": "Nomes concretos do ecossistema (empresa, orquestrador, provedores de IA, servicos). Os textos canonicos citam o papel ou a chave daqui; nomes de branch nao entram nos textos.",
+    "company": { "name": "", "github_org": "", "site_url": "", "developer_chat_url": "", "funding_github": "" },
+    "orchestrator": { "name": "", "fork_repository": "", "github_plugin": "", "mcp_url": "", "oauth_token_url": "", "upstream_repository": "", "company_prefix": "" },
+    "ai": { "primary_provider": "", "primary_cli": "", "primary_settings_file": "", "browser_extension": "", "external_mcp_connector": "", "clickable_artifact": "", "free_providers": [] },
+    "services": {
+      "credentials_vault": { "name": "", "url": "" },
+      "monitor": { "name": "", "host": "" },
+      "internal_wiki_host": "",
+      "shared_services_host": "",
+      "product_mcp": { "url": "", "composer_package": "" },
+      "staging_app_url": "",
+      "code_quality_base_url": "",
+      "all_staff_email": "",
+      "system_sender_email": ""
+    },
+    "packages": { "composer_vendor": "", "npm_scope": "" }
   },
 
   "runners": {

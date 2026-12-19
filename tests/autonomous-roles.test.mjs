@@ -47,9 +47,11 @@ test('documenters only take published issues already approved by Design/UX', () 
   }
 });
 
-test('Developer captures its own next task, one at a time, and hands off by label (#307)', () => {
+test('Developer executes the task the plugin delivers, one at a time, and hands off by label (#307, paperclip#50)', () => {
   const developer = role('developer');
-  assert.match(developer, /\*\*autônomo\*\*: pega sozinho a próxima task dele, \*\*uma por vez\*\*/);
+  assert.match(developer, /\*\*so do plugin do orquestrador\*\*/);
+  assert.match(developer, /\*\*nao busca\s+task\*\*/);
+  assert.match(developer, /\*\*uma por vez\*\*/);
   assert.match(developer, /remover `agent:developer`[\s\S]*adicionar `agent:qa`/);
   assert.match(developer, /shared-github-label-routing\/SKILL\.md/);
   assert.doesNotMatch(developer, /entrega ao CTO, que envia para QA e Security/);
@@ -64,7 +66,8 @@ test('the plugin routes Developer → QA → Security → DevOps by labels, not 
   assert.doesNotMatch(cto, /sempre via CTO/);
   assert.match(cto, /Design\/UX` \*\*nao faz(em)? parte da esteira\*\*/);
   const taskGov = skill('shared-operations-task-governance');
-  assert.match(taskGov, /Developer é autônomo/);
+  assert.match(taskGov, /Developer executa a task que o plugin lhe entrega/);
+  assert.match(taskGov, /Entrada só pelo plugin/);
   assert.match(taskGov, /DevOps é autônomo/);
   assert.match(taskGov, /Design\/UX (é autônomo|são autônomos) e pós-publicação/);
 });
@@ -73,7 +76,7 @@ test('DevOps acts on its own at the defined moments and hands off', () => {
   const devops = role('devops');
   assert.match(devops, /## Autonomia/);
   assert.match(devops, /sem esperar\s+ser acionado pelo CTO/);
-  for (const moment of [/Merge em `dev`/, /\| Staging \|/, /RC para `master`/, /\| Release \|/]) {
+  for (const moment of [/Merge na integracao/, /\| Homologacao \|/, /RC para producao/, /\| Release \|/]) {
     assert.match(devops, moment);
   }
 });

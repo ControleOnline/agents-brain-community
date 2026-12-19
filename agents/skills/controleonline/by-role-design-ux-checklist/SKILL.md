@@ -5,24 +5,42 @@ description: Checklist unico Design/UX - Parte A tela (visual) e Parte B jornada
 
 # Design/UX Checklist
 
-Checklist unico do agent `design-ux` (ControleOnline/agents-mcp#355): **Parte A — Tela** (visual) e **Parte B — Jornada** (UX).
-Use as duas partes no **prototipo** (fase design-first, layouts mobile e desktop) e na **tela real aberta no browser** (pos-publicacao).
+Checklist unico do agent `design-ux` (`<OWNER>/agents-brain-community#355`): **Parte A — Tela** (visual) e **Parte B — Jornada** (UX).
+Use as duas partes no **prototipo** (fase design-first, layouts mobile e desktop) e na **tela publicada** (pos-publicacao, pelas capturas do smoke de tela anexadas pelo QA).
+Referencia visual: **Manual de marca** (`<BRAND_MANUAL_PAGE>` na wiki de ajuda, chave `documentation.brand_manual_page`).
 
 ## Parte 0 — Artefato (fase design-first)
 
-- [ ] Um unico artefato interativo navegavel, com link/anexo comentado na issue
+- [ ] Um unico artefato interativo navegavel **publicado como artefato do Claude** (link `https://claude.ai/artifact/...` comentado na issue; revisao = nova versao do mesmo artefato; sem pagina propria, anexo ou Figma no lugar)
 - [ ] Layout **mobile** e layout **desktop** no mesmo artefato (alternavel/navegavel)
 - [ ] Estados vazio/loading/erro/sucesso representados
 - [ ] Criterios de aceite e copy definidos para o Developer
+- [ ] Capturas do proprio prototipo (desktop **e** celular) anexadas na issue, junto com este checklist
+- [ ] Tela existente usada como ponto de partida veio da wiki de ajuda; se veio do navegador, o Documentador foi avisado
+
+## Parte M — Manual de marca
+
+- [ ] Cores so por token do tema (nenhum hex solto); paleta conforme o Manual de marca
+- [ ] Marca do tenant prevalece (logo e cor primaria do cliente); cor de categoria/rota so como acento pequeno, sem "arco-iris"
+- [ ] Cor de terceiro (ex.: marketplace) restrita ao logo/selo do terceiro, nunca fundo de bloco
+- [ ] Uma acao principal por tela; acoes raras/manutencao (reconectar, trocar conta, detalhes tecnicos) recolhidas ou como link
+- [ ] Componentes conforme o Manual (botao primario/secundario/link, cards, listas suspensas x chips, modais, estados vazios, mensagens)
+- [ ] Todo texto em pt-BR com acento, sem ingles nem chave crua, no tom de voz do Manual
+- [ ] Contraste AA (>= 4,5:1) com as cores reais do tenant
 
 ## Parte A — Tela (visual)
 
 ### A1. Cor e contraste
 
 - [ ] Cores seguem tema/tokens do produto (sem cor solta)
+- [ ] Modo escuro so pela regra unica do sistema (`themeRuntime`); nenhum modo proprio da tela ou do modulo
 - [ ] Success / warning / error usados com o mesmo significado em todas as telas do fluxo
 - [ ] Contraste de texto sobre fundo suficiente para leitura do cliente
 - [ ] Cor nao e o unico sinal (acompanha icone ou texto)
+
+- [ ] Navegacao (sidebar/menus): fundo neutro do tema, texto na cor de texto do tema, cor da rota/modulo so como acento (icone ou marcador); item ativo na cor primaria do tenant; nunca um bloco de cor saturada diferente por item
+- [ ] Identidade do tenant (cor primaria, logo) prevalece sobre as cores dos modulos; em tenant com banco proprio as cores de menu/rota/modulo sao dados dele e o ajuste e feito nos dados dele
+- [ ] Revisao visual com captura (do prototipo com as cores do tenant, ou da tela publicada pelo smoke de tela) antes do aceite
 
 ### A2. Hierarquia visual
 
@@ -113,8 +131,11 @@ Base: heuristica de Nielsen (NN/g). Heuristica nao substitui teste com usuario.
 
 ## Decisao
 
-Fase design-first: qualquer `fail` na Parte 0, A ou B → `agent:design-ux:prototype-rejected` (Design/UX revisa o prototipo).
-Tudo `ok` ou `n/a` justificado → `agent:design-ux:prototype-accepted` (libera o Developer).
+Fase design-first: o proprio Design/UX decide; **nao ha aprovacao do dono**.
+Qualquer `fail` na Parte 0, M, A ou B → `agent:design-ux:prototype-rejected` (Design/UX revisa o prototipo).
+Tudo `ok` ou `n/a` justificado, com capturas e checklist na issue → o Design/UX aplica `agent:design-ux:prototype-accepted` (libera o Developer).
 
-Pos-publicacao: qualquer `fail` em tela ou jornada de produto → `agent:design-ux:rejected` (task volta para `todo`).
+**Reprova sempre** (prototipo ou tela publicada) quando a captura mostra: texto em ingles, chave crua ou palavra sem acento; cor fora do Manual de marca; acao rara em destaque.
+
+Pos-publicacao: qualquer `fail` em tela ou jornada de produto, ou divergencia visual em relacao ao prototipo aceito → `agent:design-ux:rejected` (task volta para `todo`).
 Todos `ok` ou `n/a` justificados → `agent:design-ux:accepted`.

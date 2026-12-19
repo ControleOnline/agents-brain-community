@@ -6,8 +6,10 @@ Skill compartilhada pelos agents documentais (`technical-documenter`, `tutorial-
 
 Esta skill define o protocolo de descoberta e captura na fila para quando o prompt **não informar** qual tarefa deve ser executada.
 
-- **Regra primordial:** se o prompt informar a tarefa a ser executada (`owner/repo#issue`, link, número ou escopo direto), o agent deve trabalhar **diretamente nessa tarefa** (validando a elegibilidade do papel), **sem buscar prioridade na fila**.
-- **Apenas se o prompt NÃO tiver informado qual a tarefa a ser executada:** o agent deve buscar e selecionar a próxima prioridade na fila seguindo as regras abaixo.
+- **Entrada de trabalho só pelo plugin do orquestrador.** Nenhum agent busca task por conta própria no GitHub, no Jira ou em qualquer board. Os plugins de entrada abrem a task (status/colunas que abrem, ex.: `Ready`) e a reabrem (status/colunas que reabrem, ex.: `Deploy`), por regra fixa e sem IA, e a atribuem ao agent da etapa.
+- **Regra primordial:** o agent trabalha **diretamente na tarefa que recebeu** (`owner/repo#issue`, link, número ou escopo direto), validando a elegibilidade do papel, **sem buscar prioridade na fila**.
+- **Sem tarefa recebida:** o agent encerra a rodada sem trabalho; não varre fila nem board. Falta de regra no plugin vira task para o CTO corrigir o plugin.
+- Os templates de elegibilidade abaixo descrevem a **regra que o plugin aplica** ao abrir e rotear, e servem ao agent apenas para **validar** a task recebida.
 - A fonte primaria da fila sao **issues + labels** (e estado open/closed).
 - **QA e Security:** quando buscando na fila, podem selecionar e processar **varias** issues elegiveis na mesma execucao/rodada (cada uma com decisao e comentario completos).
 - **Demais papeis** (Developer, DevOps, CTO board, Documentacao, etc.): selecionar **exatamente uma** issue elegivel por execucao quando buscando na fila, salvo prompt ou fonte canonica do papel que ordene o contrario.
@@ -17,7 +19,7 @@ Esta skill define o protocolo de descoberta e captura na fila para quando o prom
 - **Nao e proibido** usar GitHub Projects (ProjectV2).
 - **Prefira nao usar** ProjectV2 quando labels e busca de issues bastarem (fila, elegibilidade, handoff).
 - Use ProjectV2 quando for preciso: associar issue recem-criada ao board, ler status/coluna complementar, ou quando o prompt pedir explicitamente.
-- Projeto operacional padrao da org: [ControleOnline Project #1](https://github.com/orgs/ControleOnline/projects/1/views/1) (`organization` `ControleOnline`, `number` `1`).
+- Projeto operacional padrao da org: Project #1 (`<PROJECT_URL>`; `organization` `<OWNER>`, `number` `1`; valores em `project.*` de `config/ecosystem.config.json`).
 
 ## Associacao obrigatoria ao Project #1 (hands-on — todos os agents)
 
@@ -26,7 +28,7 @@ Esta skill define o protocolo de descoberta e captura na fila para quando o prom
 Sempre que um agent **criar** uma issue/task **ou** abrir/atuar em uma PR:
 
 1. Crie a issue no repositorio adequado (ou identifique a PR).
-2. **Associe-a imediatamente** ao projeto `https://github.com/orgs/ControleOnline/projects/1/views/1` (ProjectV2 da org, number `1`) — **na mesma hora**.
+2. **Associe-a imediatamente** ao projeto `<PROJECT_URL>` (ProjectV2 da org, number `1`) — **na mesma hora**.
 3. Defina o Status do item no board (`Ready` na entrada padrao, ou a coluna coerente com o estado real se ja houver ownership/etapa).
 4. Aplique as labels `agent:*` necessarias.
 5. **Label de página:** se a criação for a partir de erro/relato com URL ou tela identificável, aplique na mesma hora a label com o slug da página (ex.: `client-details`). Detalhe canônico: `agents/skills/controleonline/shared-github-github-issue-handling/SKILL.md` e `agents/skills/controleonline/by-role-cto-github-backlog-task-creation/SKILL.md`.
@@ -54,21 +56,21 @@ Antes de qualquer candidata:
 
 ## Proibicao: Blocked e Backlog
 
-Issues GitHub com Status no Project #1 **`Blocked`** ou **`Backlog`** **nao sao candidatas** em nenhum template de elegibilidade (Developer, QA, Security, DevOps, documentacao, CTO). Esta regra nao descreve a inbox nem o status de tasks no Paperclip.
+Issues GitHub com Status no Project #1 **`Blocked`** ou **`Backlog`** **nao sao candidatas** em nenhum template de elegibilidade (Developer, QA, Security, DevOps, documentacao, CTO). Esta regra nao descreve a inbox nem o status de tasks no orquestrador.
 
 - Filtro obrigatorio antes de selecionar: se a coluna for `Blocked` ou `Backlog`, **descarte**.
 - Nao mover item para fora de `Blocked`/`Backlog` sem ordem humana explicita na issue.
 - Nao usar `Backlog` como fila de recuperacao automatica.
 
-## Fila de recuperacao Paperclip
+## Fila de recuperacao do orquestrador
 
-O status `blocked` de uma task Paperclip e independente da coluna GitHub
-`Blocked`. Para o CTO, a inbox Paperclip `/CON/inbox/blocked` e fila de
+O status `blocked` de uma task do orquestrador e independente da coluna GitHub
+`Blocked`. Para o CTO, a inbox de bloqueadas do orquestrador (`/<company_prefix>/inbox/blocked`, chave `naming.orchestrator.company_prefix`) e fila de
 recuperacao prioritária: diagnostique e retome/corrija tasks e execucoes
-Paperclip antes de capturar novo trabalho, com readback após cada mutacao.
-Recuperar a task Paperclip nao autoriza qualquer mutacao na issue GitHub que
+do orquestrador antes de capturar novo trabalho, com readback após cada mutacao.
+Recuperar a task do orquestrador nao autoriza qualquer mutacao na issue GitHub que
 esteja na coluna `Blocked`; nesse caso, limite a acao a recuperacao operacional
-Paperclip e aguarde a decisao humana sobre o board GitHub.
+no orquestrador e aguarde a decisao humana sobre o board GitHub.
 
 ## Ownership de colunas por trilha
 
@@ -90,7 +92,7 @@ aumentar `Working`. Nunca altere o limite fora da configuração canônica.
 
 ## Fonte de verdade da fila
 
-- Issues do GitHub na org `ControleOnline` (ou escopo restrito pelo prompt).
+- Issues do GitHub na org `<OWNER>` (ou escopo restrito pelo prompt).
 - Labels oficiais do papel + estado da issue + comentarios.
 - ProjectV2 como complemento (board), nao como unico criterio quando labels bastam.
 
@@ -98,7 +100,7 @@ aumentar `Working`. Nunca altere o limite fora da configuração canônica.
 
 1. Se o prompt definir `owner/repo` + numero da issue (ou a tarefa a ser executada) → trabalhe **diretamente nela** (validando a elegibilidade do papel), sem varredura de fila.
 2. **Somente se o prompt NAO definir qual tarefa deve ser executada**:
-   - busque issues em **todos** os repositorios da org `ControleOnline` (preferencialmente por label/estado);
+   - busque issues em **todos** os repositorios da org `<OWNER>` (preferencialmente por label/estado);
    - se util, complemente com itens do Project #1;
    - filtre pelas regras de elegibilidade do papel;
    - **QA/Security:** pode escolher **varias** elegiveis (ordenar por prioridade e `updated`); demais papeis: escolha **exatamente uma**;
@@ -109,13 +111,11 @@ aumentar `Working`. Nunca altere o limite fora da configuração canônica.
 
 ## Template de elegibilidade — `Developer`
 
-O `Developer` deve descobrir trabalho sozinho quando a issue nao vier no prompt. Nao peca ao usuario para escolher uma issue se o GitHub/Project #1 puder ser consultado.
-
-Este template e do `Developer` autonomo: ele mesmo captura a proxima task, **uma por vez** (so pega outra depois de entregar a atual ao CTO). O CTO nao captura nem encaminha trabalho de Developer.
+Regra que o plugin aplica para entregar task ao `Developer`; o Developer usa o template so para validar a task recebida, **uma por vez**. Ele nao captura task no GitHub/Project #1 e o CTO nao encaminha trabalho de Developer.
 
 Fonte primaria:
 
-- issues `open` na org `ControleOnline`;
+- issues `open` na org `<OWNER>`;
 - labels de ownership/estado;
 - Project #1 como complemento para coluna/status (`Ready` e `Working`).
 
@@ -161,16 +161,16 @@ Papeis: `technical-documenter`, `tutorial-assistant`.
 
 ## Template de elegibilidade — papeis pos-publicacao (`ux`, `design`)
 
-Autonomos, por labels, **depois da publicacao**; nao bloqueiam RC, staging, `Deploy`, `master` nem `Done`. Uma issue por rodada.
+Autonomos, por labels, **depois da publicacao**; nao bloqueiam RC, homologacao, `Deploy`, branch de producao nem `Done`. Uma issue por rodada.
 
-Candidata quando a entrega esta **publicada** (issue `Done`/`closed`, RC promovida para `master`, release ou tag) e ainda **nao** possui `agent:<papel>:accepted`. Fica fora enquanto houver `agent:<papel>:rejected` aguardando nova publicacao.
+Candidata quando a entrega esta **publicada** (issue `Done`/`closed`, RC promovida para a branch de producao, release ou tag) e ainda **nao** possui `agent:<papel>:accepted`. Fica fora enquanto houver `agent:<papel>:rejected` aguardando nova publicacao.
 
 - Aprovado: `agent:<papel>:accepted` (remove `agent:<papel>` e `:rejected` anterior).
 - Ajuste: comentario objetivo + `agent:<papel>:rejected`; a task volta para `todo` (issue reaberta e em `Ready`) para o Developer. A publicacao feita nao e desfeita.
 
 Com `agent:design-ux:accepted` a issue fica liberada para os documentadores.
 
-Conclusao documental: comentar + `agent:<papel>:done` + remover `agent:<papel>` + encaminhar a task de execucao ao CTO para revisao. Sem `accepted`/`rejected`. Os documentadores tambem descobrem trabalho de forma autonoma na producao (ver `shared-documentation-documentation-governance`, **Autonomia dos documentadores**).
+Conclusao documental: comentar + `agent:<papel>:done` + remover `agent:<papel>`; o fechamento e do Manager (plugin, quando houver `agent:devops:production`), nao do CTO para revisao. Sem `accepted`/`rejected`. Os documentadores tambem descobrem trabalho de forma autonoma na producao (ver `shared-documentation-documentation-governance`, **Autonomia dos documentadores**).
 
 ## Template de elegibilidade — papeis de revisao (`qa`, `security`)
 
@@ -221,19 +221,19 @@ Em ambos os casos o trabalho **daquele agent** naquela passagem termina. Nao mex
 
 ## Template de elegibilidade — `DevOps`
 
-O `DevOps` descobre trabalho sozinho quando o prompt nao informar issue. Alem do pipeline de **RC**, deve capturar handoffs marcados com `agent:devops` (incluindo **PRs soltas** encaminhadas pela higiene do CTO).
+Regra que o plugin aplica para entregar task ao `DevOps` (label `agent:devops`, reabertura por `Deploy`); o DevOps nao captura task sozinho. Alem do pipeline de **RC**, a task recebida pode ser handoff `agent:devops` (incluindo **PRs soltas** encaminhadas pela higiene do CTO).
 
 Fonte primaria:
 
-- issues `open` na org `ControleOnline` (ou escopo do prompt);
+- issues `open` na org `<OWNER>` (ou escopo do prompt);
 - labels `agent:devops`, estado de RC / dual-accepted / coluna Deploy;
 - Project #1 como complemento (In Review, Deploy, Ready/Working);
 - PRs abertas vinculadas a issues com `agent:devops` (ou mencionadas no handoff).
 
 Candidata se **qualquer** for verdadeira:
 
-1. publicacao: task pai de RC (ou hotfix elegivel) na coluna **`Deploy`** — a coluna e a autorizacao humana explicita para publicar em `master`;
-2. RC aberto: desvio corrigivel de board/freeze/staging (pai/filhas fora de alinhamento);
+1. publicacao: task pai de RC (ou hotfix elegivel) na coluna **`Deploy`** — a coluna e a autorizacao humana explicita para publicar na branch de producao;
+2. RC aberto: desvio corrigivel de board/freeze/homologacao (pai/filhas fora de alinhamento);
 3. montagem de RC: existe dual-accepted (`agent:qa:accepted` + `agent:security:accepted`) limpo e **nenhum** RC aberto;
 4. handoff DevOps: issue com label **`agent:devops`** **ou** **qualquer** PR `open` marcada/encaminhada para DevOps (label `agent:devops`, vinculo a issue `agent:devops`, ou PR solta sem handoff apos higiene). Se a PR **nao** estiver no Project #1, **associar na mesma hora** antes ou junto da decisao.
 
@@ -242,7 +242,7 @@ Nao candidata se a acao pertencer exclusivamente a Developer/QA/Security sem han
 Ordem de prioridade do `DevOps` (uma issue/acao por execucao, salvo fonte canonica que permita lote no mesmo RC):
 
 1. `hotfix` / publicacao em **`Deploy`** (acao executavel)
-2. RC aberto (alinhar board, freeze, staging, promocao quando aplicavel)
+2. RC aberto (alinhar board, freeze, homologacao, promocao quando aplicavel)
 3. montar novo RC (dual-accepted limpo, sem RC aberto)
 4. **PRs/issues com `agent:devops`** (PRs soltas no board ou encaminhadas pela higiene) — a **PR** e objeto de trabalho, nao so a issue
 

@@ -6,15 +6,17 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
+import { defaultCoreRepository, defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GITHUB_API_URL = 'https://api.github.com/graphql';
 const REST_API_URL = 'https://api.github.com';
 const ALL_AGENT_LABELS = ['agent:developer', 'agent:security', 'agent:qa', 'agent:devops'];
 const DEFAULT_KNOWN_AGENT_LOGINS = 'external-coding-agent,external-coding-agent,externalAgent';
 const DEFAULT_UNSUPPORTED_LABEL = 'ops:external-agent-unavailable';
-const DEFAULT_CORE_REPOSITORY = 'ControleOnline/agents-mcp';
-const DEFAULT_PRIORITY_REPOSITORIES =
-  'ControleOnline/app-community,ControleOnline/api-community,ControleOnline/api-whatsapp';
+const DEFAULT_CORE_REPOSITORY = defaultCoreRepository();
+const DEFAULT_PRIORITY_REPOSITORIES = ['app-community', 'api-community', 'api-whatsapp']
+  .map((repo) => `${defaultOwner()}/${repo}`)
+  .join(',');
 const DEFAULT_STALE_HOURS = '24';
 const DEFAULT_STALE_DRAFT_HOURS = '24';
 const DEFAULT_STALE_OPEN_PR_HOURS = '48';
@@ -55,7 +57,7 @@ async function githubGraphQL(query, variables = {}) {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
-            'User-Agent': 'controleonline-cto-supervisor',
+            'User-Agent': userAgent('cto-supervisor'),
           },
           body: JSON.stringify({ query, variables }),
         });
@@ -103,7 +105,7 @@ async function githubRest(path, options = {}) {
             Authorization: `Bearer ${token}`,
             'X-GitHub-Api-Version': '2022-11-28',
             'Content-Type': 'application/json',
-            'User-Agent': 'controleonline-cto-supervisor',
+            'User-Agent': userAgent('cto-supervisor'),
             ...(options.headers || {}),
           },
         });
@@ -1194,7 +1196,7 @@ function writeOutputFile(payload) {
 }
 
 async function main() {
-  const org = env('CTO_PROJECT_ORG', 'ControleOnline');
+  const org = env('CTO_PROJECT_ORG', defaultOwner());
   const projectNumber = Number(env('CTO_PROJECT_NUMBER', '1'));
   const dryRun = env('CTO_DRY_RUN', 'true').toLowerCase() !== 'false';
   const workStatus = env('CTO_WORK_STATUS', 'Ready');

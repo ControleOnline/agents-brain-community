@@ -64,13 +64,13 @@ test('any move into or out of Backlog/Blocked is reported; default placement is 
 test('summary and markdown answer each item individually', () => {
   const records = [
     auditItem({
-      ref: 'ControleOnline/x#1',
+      ref: 'example-org/x#1',
       currentStatus: 'Working',
       transitions: [t('2026-12-10T10:00:00Z', 'Ready', 'Working')],
       evidence: [{ at: '2026-12-10T10:01:00Z', kind: 'commit', ref: 'a' }],
     }),
     auditItem({
-      ref: 'ControleOnline/x#2',
+      ref: 'example-org/x#2',
       currentStatus: 'Backlog',
       transitions: [t('2026-12-10T10:00:00Z', 'Ready', 'Backlog')],
       evidence: [],
@@ -80,8 +80,8 @@ test('summary and markdown answer each item individually', () => {
   assert.equal(summary.workingBeforeWork.PASS, 1);
   assert.equal(summary.protectedColumns.TOUCHED, 1);
   const markdown = renderAuditMarkdown(records);
-  assert.match(markdown, /\| ControleOnline\/x#1 \| Working \| PASS \|/);
-  assert.match(markdown, /\| ControleOnline\/x#2 \| .* \| Ready \| Backlog \| agent \|/);
+  assert.match(markdown, /\| example-org\/x#1 \| Working \| PASS \|/);
+  assert.match(markdown, /\| example-org\/x#2 \| .* \| Ready \| Backlog \| agent \|/);
 });
 
 test('timeline extraction keeps only Project #1 transitions and collects work evidence', () => {
@@ -106,8 +106,8 @@ test('timeline extraction keeps only Project #1 transitions and collects work ev
 });
 
 test('CLI arguments require a selection and validate refs', () => {
-  assert.deepEqual(parseIssueRef('ControleOnline/agents-mcp#324'), { owner: 'ControleOnline', repo: 'agents-mcp', number: 324 });
-  assert.throws(() => parseIssueRef('agents-mcp#324'), /Invalid issue ref/);
+  assert.deepEqual(parseIssueRef('example-org/agents-brain-community#324'), { owner: 'example-org', repo: 'agents-brain-community', number: 324 });
+  assert.throws(() => parseIssueRef('agents-brain-community#324'), /Invalid issue ref/);
   assert.throws(() => parseArgs([]), /--issue, --column or --updated-since/);
   const options = parseArgs(['--column', 'Working', '--since', '2026-12-10T00:00:00Z', '--format', 'json']);
   assert.deepEqual(options.columns, ['Working']);

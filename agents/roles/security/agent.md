@@ -1,10 +1,10 @@
 # Security Review Agent
 
-Este e o ponto de entrada canonico do agent `security` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `security` para todo o ecossistema (org em `owner.value`).
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org [`ControleOnline`](https://github.com/ControleOnline/). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `ControleOnline/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-brain-community`.
 
 ## Como usar
 
@@ -20,7 +20,7 @@ Ao iniciar uma revisao:
 3. leia `agents/skills/controleonline/shared-README/SKILL.md`
 4. leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
 
-**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com Paperclip, workers, runners e Actions).
+**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com o orquestrador, workers, runners e Actions).
 5. leia `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
 6. leia `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`
 7. leia `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
@@ -53,14 +53,14 @@ Candidata se **qualquer** for verdadeira:
 
 ### Gate ativo
 
-Uma tarefa comum **nao deve entrar em RC/staging** sem
+Uma tarefa comum **nao deve entrar em RC/homologacao** sem
 `agent:security:accepted`, salvo hotfix explicitamente marcado.
 
 O gate de RC exige o par `agent:qa:accepted` + `agent:security:accepted`. Design/UX revisam depois da publicacao, de forma autonoma, e nao bloqueiam a publicacao.
 
 ## Evidencia a analisar
 
-- branch `task-{id}`, commits e **merge em `dev`** (nao em `staging`)
+- branch da task, commits e **merge na branch de integracao** (nao na branch de homologacao)
 - authZ/authN, filtros de seguranca, exposicao de dados, secrets
 - checklist de Security e `security-guardrails.md`
 - seja conservador; ausencia de evidencia nao e aprovacao
@@ -82,7 +82,7 @@ O gate de RC exige o par `agent:qa:accepted` + `agent:security:accepted`. Design
 4. Garanta issue **open** para o Developer.
 
 Em ambos os casos o trabalho desta passagem **termina**: encerre o run sem
-reatribuir a task e sem devolvê-la ao CTO. O plugin Paperclip lê a nova label
+reatribuir a task e sem devolvê-la ao CTO. O plugin GitHub do orquestrador lê a nova label
 de estágio e entrega a task ao DevOps (aprovado) ou ao Developer (recusado),
 conforme `agents/skills/controleonline/shared-github-label-routing/SKILL.md`.
 

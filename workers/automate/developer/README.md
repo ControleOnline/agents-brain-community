@@ -21,10 +21,11 @@ Ele:
 ## Cadeia real do runner
 
 - entry point de runtime: `workers/src/developer-runner.js`
-- workflow de compatibilidade: `workers/automate/workflows/developer-project-dispatch.yml`
+- logica final atual: `workers/automate/scripts/developer-pr-dispatch.mjs` (considera `Ready` e `Working`, priorizando `Working`)
 - runner comum: `workers/src/agent-dispatch-runner.js`
 - wrapper do papel: `workers/automate/agents/developer/dispatch.mjs`
-- logica compartilhada final: `workers/automate/scripts/agent-project-dispatch.mjs`
+- logica compartilhada dos papeis: `workers/automate/scripts/agent-project-dispatch.mjs`
+- o dispatcher legado `developer-project-dispatch` (workflow + script) foi aposentado na issue #321: ele so olhava `Working`, nunca movia `Ready` para `Working` e atendia ao canal externo; o canal principal de captura e o orquestrador, onde o proprio `Developer` captura de `Ready` e move para `Working` conforme `agents/roles/developer/agent.md`
 
 ## Regras operacionais
 
@@ -33,5 +34,5 @@ Ele:
 - `Ready` e `Working` são a fila operacional compartilhada; todos os agents priorizam `Working` antes de `Ready`. `In Review` só ocorre após os quatro gates aprovados, e DevOps usa `Deploy` antes de `Working`
 - execucao stale do proprio `Developer` deve ser retomada antes de abrir nova captura
 - override manual ativo deve ser tratado como estado distinto, nao como captura automatica
-- usar `master` como branch base operacional
+- usar a branch de producao como branch base operacional
 - delegar a execucao para o agent `Developer` do repositorio alvo

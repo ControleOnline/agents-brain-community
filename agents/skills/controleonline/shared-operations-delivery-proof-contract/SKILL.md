@@ -19,22 +19,22 @@ compatível com a prioridade:
   `agent:<papel>:rejected`), remoção da solicitação anterior e coluna coerente.
 - **DevOps/board:** merge ou promoção da task individual e mudança confirmada
   de coluna/labels.
-- **Governança (`agents-mcp`):** commit publicado no `agents-mcp`, issue
+- **Governança (`agents-brain-community`):** commit publicado no `agents-brain-community`, issue
   associada ao Project #1 e estado/coluna atualizados. Esta é uma entrega
   direta: não aguarda QA, Security, Design/UX ou aprovação humana.
 
 Um comentário só pode acompanhar a mutação. Nunca pode substituí-la.
 
-## Nova entrega somente em `dev`: reset obrigatório de validação
+## Nova entrega somente na branch de integração: reset obrigatório de validação
 
-Após reconstrução ou correção, se os novos SHAs chegaram somente em `dev`, o
+Após reconstrução ou correção, se os novos SHAs chegaram somente na branch de integração, o
 estado obrigatório é **`Working`**. O CTO deve remover as labels históricas
 `agent:*:accepted` e `agent:*:rejected` da entrega anterior e reativar as
 solicitações aplicáveis `agent:qa` e `agent:security`. QA e Security devem
 decidir novamente sobre os SHAs novos; Design/UX revisam de novo, sozinhos,
 depois da nova publicação.
 
-`In Review` só é coerente depois de merge da task individual em `staging` e
+`In Review` só é coerente depois de merge da task individual na branch de homologação e
 dos dois novos aceites (QA e Security). Aceites antigos não autorizam `In Review` nem
 substituem a nova validação.
 
@@ -44,7 +44,7 @@ Antes de emitir `DONE`, registre na issue a ação executada, SHA(s)/ref(s)
 remotos ou IDs das labels/coluna, verificação pós-ação e próximo papel/coluna.
 Se qualquer item faltar, o resultado não é `DONE`.
 
-Para governança do próprio `agents-mcp`, o fechamento ocorre após a publicação
+Para governança do próprio `agents-brain-community`, o fechamento ocorre após a publicação
 remota do commit e a atualização verificável da issue/board. Não se cria
 handoff para validadores e não se mantém a issue em `Working` aguardando
 aprovação.
@@ -64,8 +64,8 @@ Quando uma dependência impedir a ação:
 Este limite aplica-se ao **GitHub Project #1**: `Blocked`/`Backlog` sao estados
 de board sob controle humano; nenhum agent, worker ou automacao pode comentar,
 validar, rotular, editar ou mover issues nessas colunas. O status `blocked` no
-Paperclip e uma fila operacional separada de recuperacao: CTO devem
-prioriza-la, diagnosticar e retomar/corrigir a task/execucao Paperclip com
+orquestrador e uma fila operacional separada de recuperacao: CTO devem
+prioriza-la, diagnosticar e retomar/corrigir a task/execucao do orquestrador com
 readback. Isso nao autoriza mutar a issue/board GitHub caso ela tambem esteja
 em `Blocked`.
 

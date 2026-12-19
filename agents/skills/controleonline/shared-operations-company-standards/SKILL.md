@@ -1,9 +1,9 @@
 ---
 name: shared-operations-company-standards
-description: Regras permanentes da Controle Online para todos os agentes — codigo, releases, pacotes, repositorios, forks, integracoes, e-mail, infraestrutura e produto.
+description: Regras permanentes da empresa para todos os agentes — codigo, releases, pacotes, repositorios, forks, integracoes, e-mail, infraestrutura e produto.
 ---
 
-# Padroes permanentes da Controle Online
+# Padroes permanentes da empresa
 
 Conhecimento permanente definido pelo dono. Vale para todos os agentes. Novas
 regras permanentes entram aqui (ou no papel/skill adequado) pelo fluxo de
@@ -15,25 +15,25 @@ release, nunca so em memoria local.
   `curl_*`. Se o pacote nao exige `guzzlehttp/guzzle`, adicione ao
   `composer.json`; nos testes, injete o `Client` ou um callable. Os usos antigos
   de curl estao sendo migrados (app-community#1790).
-- **Conflitos e merges** (dev, staging, master): nenhuma funcionalidade pode ser
-  perdida. Para cada lado, leia a issue/PR da task de origem (`task-N`,
+- **Conflitos e merges** (branches de integracao, homologacao e producao): nenhuma funcionalidade pode ser
+  perdida. Para cada lado, leia a issue/PR da task de origem (branch da task,
   manifesto da RC) e combine as duas versoes; nunca "um lado ganha" em bloco.
 - **Sem `git worktree`:** trabalhe em clones ou checkouts normais trocando de
   branch.
 
 ## Releases e pacotes
 
-- Antes de escolher a versao, confira `git ls-remote --heads origin 'rc/X.Y.Z*'`,
+- Antes de escolher a versao, confira as branches de RC remotas da versao (`git ls-remote --heads origin '<branch-de-rc>*'`),
   as tags remotas e a versao `latest` no npm: outras pessoas tambem liberam
   versoes. Se a proxima ja estiver em andamento, use a seguinte. Nunca abra PR
-  ou mescle branch `rc/*` que voce nao criou.
-- **Pacotes `ui-*`** publicam sozinhos no npm a cada merge na `master` (bump
+  ou mescle branch de RC que voce nao criou.
+- **Pacotes `ui-*`** publicam sozinhos no npm a cada merge na branch de producao (bump
   automatico de patch, commit `chore(release): X [skip bump]`). Nao crie tag
-  `v*` manual neles. Depois do merge, leia `npm view @controleonline/<pkg>
-  versions` e o `gitHead` da ultima versao; use a versao cujo `gitHead` contem o
+  `v*` manual neles. Depois do merge, leia `npm view <npm_scope>/<pkg>
+  versions` (escopo em `naming.packages.npm_scope`) e o `gitHead` da ultima versao; use a versao cujo `gitHead` contem o
   commit da task.
 - **Overlay do `ui-common` no `app-community`:** o app aplica overlays em
-  arquivos do `@controleonline/ui-common` (`scripts/apply-*-patch.cjs` +
+  arquivos do `<npm_scope>/ui-common` (`scripts/apply-*-patch.cjs` +
   `patches/*.json`), cada um com versao fixada. Antes de subir o `ui-common`,
   audite o hash (sha256) de cada arquivo do overlay na versao nova contra
   `before`/`after`. So troque `version` se tudo continuar igual a `before`; se
@@ -59,30 +59,42 @@ release, nunca so em memoria local.
 ## Nomes, integracoes e e-mail
 
 - Apps, integracoes, contas e workspaces levam so o nome da empresa
-  ("Controle Online"), sem sufixos inventados.
+  (`naming.company.name`), sem sufixos inventados.
 - Apps e integracoes da empresa (GitHub App, Trello, OAuth etc.) sempre com
   **todas** as permissoes e escopos disponiveis. Configuracoes de app
   (callbacks, tipo de cliente, escopos, nomes) sao feitas direto, sem pedir
   confirmacao; aceitar termos e digitar credenciais continuam com o dono.
-- Todo e-mail de sistema sai de `report@controleonline.com`, pelo mesmo SMTP da
+- Todo e-mail de sistema sai do endereco de sistema da empresa (`naming.services.system_sender_email`), pelo mesmo SMTP da
   API de producao. Nunca `no-reply@` ou `suporte@`.
 
 ## Credenciais
 
-- Cofre oficial: TeamPass (pass.controleonline.com). Credencial nova vai para
+- Cofre oficial: o cofre de senhas da empresa (`naming.services.credentials_vault`). Credencial nova vai para
   la. Consulta tambem no Google Drive do dono e no banco do multi-tenancy. Uso
   detalhado em `agents/roles/sysadmin/agent.md`.
 - Nunca exponha valores. Nao sugira troca de senha so porque ela pode ter sido
   vista (ticket, log, tela).
 
+## Politica de senha dos usuarios dos sistemas
+
+Decisao do dono (agents-brain-community#460): a senha do usuario so exige **tamanho minimo
+de 6** e **confirmacao igual**. A API **nao** recusa senha por constar em
+vazamento publico (Have I Been Pwned, `NotCompromisedPassword` ou equivalente):
+o dono conhece o risco, e a protecao da conta vem do 2FA.
+
+- Nao reintroduza checagem de senha vazada, regra extra de complexidade nem
+  texto de ajuda/aviso sobre senha vazada sem pedido explicito do dono.
+- Security e QA nao recusam entrega pela ausencia dessa checagem e devolvem
+  ao Developer a entrega que a reintroduzir.
+
 ## Infraestrutura
 
-- **`w.controleonline.com` (dd):** hospeda dois servicos.
+- **Host de servicos compartilhados (`naming.services.shared_services_host`, dd):** hospeda dois servicos.
   - **Voz** (repo `api-whisper`), em uso pela IA: `/speak` (TTS),
     `/transcrip` (transcricao) e `/voices`.
   - **Gateway WhatsApp** (repo `api-whatsapp`, Baileys): disponivel, mas hoje
     sem nenhum numero pareado/em uso.
-- **WhatsApp de producao:** a Controle Online atende pela API oficial
+- **WhatsApp de producao:** a empresa atende pela API oficial
   (Meta/WhatsApp Cloud API), nao pelo gateway.
 - **DNS na Locaweb:** toda hospedagem de subdominio cria na zona do dominio uma
   delegacao NS oculta para os servidores da Locaweb. Ao excluir a hospedagem,
@@ -107,7 +119,7 @@ release, nunca so em memoria local.
 
 ## Modulos, dominio e marketplace
 
-O sistema de modulos (pacotes `controleonline/*` / `api-platform-*`,
+O sistema de modulos (pacotes `<composer_vendor>/*` / `api-platform-*`,
 pacotes `ui-*`, agregadores e forks enxutos, versao fixa e bump,
 dominio/tenant/tema, vitrines/depositos e padrao generico de
 marketplace) vive em

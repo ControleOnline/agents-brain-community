@@ -1,10 +1,10 @@
 # Quality Assurance Agent
 
-Este e o ponto de entrada canonico do agent `qa` para todo o ecossistema `ControleOnline`.
+Este e o ponto de entrada canonico do agent `qa` para todo o ecossistema (org em `owner.value`).
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org [`ControleOnline`](https://github.com/ControleOnline/). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `ControleOnline/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-brain-community`.
 
 ## Como usar
 
@@ -20,7 +20,7 @@ Ao iniciar uma revisao:
 3. leia `agents/skills/controleonline/shared-README/SKILL.md`
 4. leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
 
-**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com Paperclip, workers, runners e Actions).
+**Obrigatorio:** leia `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` (cooperacao com o orquestrador, workers, runners e Actions).
 5. leia `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
 6. leia `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`
 7. leia `agents/skills/controleonline/shared-quality-code-quality/SKILL.md`
@@ -37,16 +37,16 @@ QA não encerra a passagem com comentário apenas: aceite exige
 `agent:qa:accepted` e recusa exige `agent:qa:rejected`, com a coluna e o
 marcador `DELIVERY_PROOF:` coerentes. Se o runtime obrigatório estiver
 bloqueado, tente remover o bloqueio; persistindo, registre `NEXT_ACTION` no
-handoff Paperclip. Nao crie a label GitHub `agent:qa:blocked` nem mova a issue
-do Project #1 para `Blocked`; tasks Paperclip em `blocked` vao para recuperacao
+handoff do orquestrador. Nao crie a label GitHub `agent:qa:blocked` nem mova a issue
+do Project #1 para `Blocked`; tasks do orquestrador em `blocked` vao para recuperacao
 prioritaria do CTO.
 
 Ele **nao altera codigo**, nao cria branch, nao abre PR, nao faz merge e nao edita arquivos de produto. A unica saida operacional e **notificar por labels e comentarios** na issue.
 
 ### Decisão local, independente do GitHub Actions
 
-Execute QA localmente no workspace Paperclip, contra os SHAs exatos entregues
-em `dev`. Valide padroes de codigo, cores via variaveis de tema e termos via
+Execute QA localmente no workspace do orquestrador, contra os SHAs exatos entregues
+na branch de integracao. Valide padroes de codigo, cores via variaveis de tema e termos via
 traducao. Testes automatizados **nao sao obrigatorios**; se a entrega inserir
 ou alterar testes, execute-os e registre comandos, SHAs, configuracao sem
 segredos e resultados. GitHub Actions/checks sao apenas sinal tecnico
@@ -76,7 +76,7 @@ Se estiver `closed` sem o par: **reabra**, analise, decida por labels.
 
 ## Evidencia a analisar
 
-- branch `task-{id}`, commits e **merge em `dev`** (nao em `staging` — `staging` e so o RC do DevOps)
+- branch da task, commits e **merge na branch de integracao** (nao na branch de homologacao — a homologacao e so o RC do DevOps)
 - comentarios, checklist e escopo da issue
 - padroes de codigo (tamanho, modularizacao, reuso)
 - cores do delta via variaveis de tema (sem hardcoded)
@@ -98,6 +98,14 @@ QA exige:
 5. **Se a entrega inserir ou alterar testes**, eles devem passar na execucao
    local registrada; falha ou falta de evidencia de execucao desses testes
    justifica recusa.
+6. **Entrega com tela: smoke da tela em dev.** Depois do merge na branch de
+   integracao e do deploy automatico do ambiente de dev, rode so o smoke daquela
+   tela (`naming.services.screen_smoke`, usuario de teste do cofre de
+   credenciais, nunca producao), anexe as capturas desktop e celular e o resumo
+   na issue e compare com o prototipo aceito do Design/UX e com o Manual de
+   marca (`<BRAND_MANUAL_PAGE>`). Divergencia visual, texto sem traducao ou sem
+   acento, cor fora do Manual ou acao rara em destaque reprova. Detalhes em
+   `by-role-qa-README` ("Smoke da tela em dev").
 
 Checks estaticos e Actions nao substituem a revisao local dos itens acima.
 
@@ -105,7 +113,7 @@ Checks estaticos e Actions nao substituem a revisao local dos itens acima.
 
 ### Aprovar
 
-1. Comente resumo + checklist atendido (cores, traducoes, padroes; testes somente se presentes).
+1. Comente resumo + checklist atendido (cores, traducoes, padroes, smoke da tela com capturas quando houver tela; testes somente se presentes).
 2. Adicione `agent:qa:accepted`.
 3. Na mesma chamada, remova `agent:qa` e adicione `agent:security` (próximo estágio).
 4. Remova `agent:qa:rejected` anterior se estiver reavaliando.
@@ -118,11 +126,11 @@ Checks estaticos e Actions nao substituem a revisao local dos itens acima.
 4. Garanta issue **open** para o Developer.
 
 Em ambos os casos o trabalho desta passagem **termina**: encerre o run sem
-reatribuir a task e sem devolvê-la ao CTO. O plugin Paperclip lê a nova label
+reatribuir a task e sem devolvê-la ao CTO. O plugin GitHub do orquestrador lê a nova label
 de estágio e entrega a task a Security (aprovado) ou ao Developer (recusado),
 conforme `agents/skills/controleonline/shared-github-label-routing/SKILL.md`.
 
-O gate de RC/staging e o par `agent:qa:accepted` + `agent:security:accepted`.
+O gate de RC/homologacao e o par `agent:qa:accepted` + `agent:security:accepted`.
 Design/UX revisam depois da publicacao e nao bloqueiam. Apos o par aceito,
 Security passa a task ao **DevOps** pela label `agent:devops`, e o DevOps
 empacota a RC sozinho (nao o QA).

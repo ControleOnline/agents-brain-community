@@ -4,7 +4,7 @@
   "purpose": "Executar Deploy -> Done para as cinco tasks publicadas; trigger pontual autorizado na #201",
   "dry_run": false,
   "report_to": {
-    "repo_full_name": "ControleOnline/agents-mcp",
+    "repo_full_name": "ControleOnline/agents-brain-community",
     "issue_number": 201
   },
   "operations": [

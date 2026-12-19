@@ -1,0 +1,20 @@
+{
+  "$comment": "Board declarativo da governanca. Fonte unica das colunas, de quem move cada uma, dos limites, dos repositorios e da admissao. Os plugins do orquestrador leem este arquivo; a configuracao manual do painel e so override visivel.",
+  "version": 1,
+  "columns": [
+    { "name": "Backlog", "semantics": "backlog", "movedBy": ["human"] },
+    { "name": "Ready", "semantics": "queue", "movedBy": ["human", "cto", "design-ux"] },
+    { "name": "Working", "semantics": "in_progress", "movedBy": ["developer", "cto"], "limit": 5 },
+    { "name": "In Review", "semantics": "review", "movedBy": ["cto"] },
+    { "name": "Deploy", "semantics": "deploy", "movedBy": ["human"] },
+    { "name": "Blocked", "semantics": "blocked", "movedBy": ["human"] },
+    { "name": "Done", "semantics": "done", "movedBy": ["cto", "manager"] }
+  ],
+  "repositories": "owner",
+  "admission": {
+    "maxOpenPerAgent": 1,
+    "priority": ["p0", "critico"],
+    "exclusiveAgent": "SysAdmin",
+    "stages": ["SysAdmin", "CTO", "Technical Documenter", "DevOps", "Security", "QA", "Developer", "Design/UX"]
+  }
+}

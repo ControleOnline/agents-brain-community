@@ -3,7 +3,7 @@
  * Read-only audit of GitHub Project #1 columns.
  *
  * Usage (or `npm run board-audit -- <options>`):
- *   node workers/automate/scripts/project-board-audit.mjs --issue ControleOnline/agents-mcp#324
+ *   node workers/automate/scripts/project-board-audit.mjs --issue <OWNER>/agents-brain-community#324
  *   node workers/automate/scripts/project-board-audit.mjs --updated-since 2026-12-10T00:00:00Z --format json
  *   node workers/automate/scripts/project-board-audit.mjs --column Working --column Backlog
  *
@@ -13,17 +13,18 @@
  *   --updated-since ISO    audit every project item updated since ISO
  *   --since ISO / --until ISO   audit window for work evidence and Backlog/Blocked touches
  *   --format markdown|json (default markdown)
- *   --org, --project       default ControleOnline / 1
+ *   --org, --project       default owner.value (config/ecosystem.config.json) / 1
  *
  * Never mutates GitHub. Token: GH_TOKEN, GITHUB_TOKEN or `gh auth token`.
  */
 import { execFileSync } from 'node:child_process';
 import { auditItem, renderAuditMarkdown, summarizeAudit } from '../project/board-audit.mjs';
+import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 
 export function parseArgs(argv) {
-  const options = { issues: [], columns: [], updatedSince: null, since: null, until: null, format: 'markdown', org: 'ControleOnline', project: 1 };
+  const options = { issues: [], columns: [], updatedSince: null, since: null, until: null, format: 'markdown', org: defaultOwner(), project: 1 };
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index];
     const value = argv[index + 1];
@@ -64,7 +65,7 @@ function resolveToken() {
 async function graphql(token, query, variables) {
   const response = await fetch(GRAPHQL_URL, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'controleonline-board-audit' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': userAgent('board-audit') },
     body: JSON.stringify({ query, variables }),
   });
   const json = await response.json();

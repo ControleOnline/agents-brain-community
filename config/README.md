@@ -1,4 +1,4 @@
-# Configuracao do ecossistema (`agents-mcp`)
+# Configuracao do ecossistema (`agents-brain-community`)
 
 **Obrigatorio:** antes de executar qualquer papel, leia `config/ecosystem.config.json` e use os campos `value` / `runners.defaults` para resolver placeholders.
 
@@ -17,19 +17,53 @@ A documentacao em `agents/` pode usar placeholders genericos. Os valores reais d
 | Placeholder | Campo / env |
 |-------------|-------------|
 | `<OWNER>` / `<env.OWNER>` | `owner.value` → `OWNER`, `PROJECT_ORG`, … |
-| `<OWNER>/agents-mcp` | `github.core_repository.value` → `AGENTS_MCP_REPOSITORY` |
+| `<OWNER>/agents-brain-community` | `github.core_repository.value` → `AGENTS_MCP_REPOSITORY` |
 | `<PROJECT_URL>` | `project.url.value` → `PROJECT_URL` |
 | `<PROJECT_NUMBER>` | `project.number.value` → `PROJECT_NUMBER` |
 | `<HELP_CENTER_URL>` | `documentation.help_center_url.value` |
 | `<HELP_CENTER_HOST>` | `documentation.help_center_host.value` |
 | `<TEAM_EMAIL>` | `documentation.team_email.value` |
+| `<BRAND_MANUAL_PAGE>` | `documentation.brand_manual_page.value` (página na wiki de ajuda) |
+| `<DOC_EXTRA_CONTEXT>` | `documentation.extra_context_sources.value` (opcional: fontes extras de contexto do Documentador, como listas de tarefas de clientes; fica vazio no repositório público) |
 
-## Paperclip
+## Ambientes e smoke de tela
 
-Os endpoints, o ID da empresa, os caminhos do servidor e as referências de
-credenciais usadas pelo CTO ficam em `paperclip`. Este bloco é versionado sem
-valores secretos; tokens, senhas e chaves permanecem no runtime ou nas
-referências autorizadas de credenciais.
+Os textos citam "o ambiente de dev", "o ambiente de staging", "a wiki de ajuda" e "o site
+institucional". Os endereços ficam aqui: `naming.services.dev_app_url`,
+`naming.services.staging_app_url`, `documentation.help_center_url` e
+`naming.company.site_url`. O smoke de tela usa `naming.services.screen_smoke`
+(runner, pasta dos specs, item do usuário de teste no cofre de credenciais e nomes das
+variáveis). Usuário e senha de teste nunca entram nos textos nem nesta configuração.
+
+## Orquestrador (`paperclip`)
+
+Os endpoints do orquestrador, o ID da empresa, os caminhos do servidor e as
+referências de credenciais usadas pelo CTO ficam no bloco `paperclip`. Este
+bloco é versionado sem valores secretos; tokens, senhas e chaves permanecem no
+runtime ou nas referências autorizadas de credenciais.
+
+## Nomes concretos (`naming`)
+
+Os textos do repositório (`agents/`, `AGENTS.md`, READMEs, `workers/**/*.md`)
+são genéricos e open source: não citam nomes de provedor ou modelo de IA, do
+orquestrador, da empresa, de produtos, domínios ou pessoas. Eles citam o papel
+(o orquestrador, o provedor principal de IA, a empresa) ou a chave desta
+configuração. Os nomes concretos ficam somente aqui, no bloco `naming`:
+
+| Chave | Conteúdo |
+|-------|----------|
+| `naming.company` | Nome da empresa e org GitHub |
+| `naming.orchestrator` | Nome do orquestrador, fork, plugin GitHub e endpoints MCP |
+| `naming.ai` | Provedor principal de IA, CLI, extensão de navegador, conector MCP externo e provedores gratuitos |
+| `naming.services` | Cofre de credenciais, monitor, wikis, hosts e serviço de qualidade de código |
+| `naming.packages` | Vendor Composer e escopo npm da organização |
+
+O modelo de cada agente fica em `paperclip.agent_models`.
+
+Nomes de branch não entram nos textos nem nesta configuração: os textos citam
+somente o papel da branch (branch da empresa, de integração, de homologação, de
+produção, da task, de RC). Os nomes reais ficam apenas no código e nos
+workflows que executam as operações git.
 
 ## Limite operacional
 
@@ -48,3 +82,26 @@ alterar esse limite sem mudar a configuração versionada.
 2. Preencher `documentation.*` se houver central de ajuda
 3. Exportar env no CI ou carregar o JSON no entrypoint dos workers
 4. Nao gravar `GITHUB_TOKEN` neste arquivo
+
+## Board declarativo (`board.json`)
+
+`config/board.json` e a fonte unica do board: colunas e semantica, quem move
+cada coluna, limites, repositorios e admissao. Os plugins do orquestrador leem
+este arquivo do repositorio de governanca e derivam dele o mapeamento de
+colunas; a configuracao manual do painel vira so override visivel, com aviso
+quando diverge.
+
+| Semantica | Significado | Efeito no plugin |
+|-----------|-------------|------------------|
+| `backlog` | Ideia ainda nao liberada | nao abre task |
+| `queue` | Fila operacional (`Ready`) | abre task para o agente de entrega |
+| `in_progress` | Em execucao (`Working`, teto `limit`) | abre task; com responsavel humano, fica com ele |
+| `review` | Em homologacao (`In Review`) | nao abre task |
+| `deploy` | Autorizacao humana de publicar (`Deploy`) | reabre a task para a publicacao |
+| `blocked` | Controle humano | nao abre task |
+| `done` | Concluido | nao abre task |
+
+`repositories: "owner"` cobre todos os repositorios de `owner.value`; uma lista
+restringe. `admission` segue a ordem de prioridade do board (uma task aberta
+por agente, labels de prioridade e agente exclusivo de pane geral).
+Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.

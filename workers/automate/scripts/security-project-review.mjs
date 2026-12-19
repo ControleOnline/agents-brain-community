@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
 
 const GITHUB_API_URL = 'https://api.github.com/graphql';
 const SOURCE_STATUS = 'Security';
@@ -93,7 +94,7 @@ async function githubGraphQL(query, variables = {}, extraHeaders = {}) {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
-      'User-Agent': 'controleonline-security-automation',
+      'User-Agent': userAgent('security-automation'),
       ...extraHeaders
     },
     body: JSON.stringify({ query, variables })
@@ -604,7 +605,7 @@ function writeOutputFile(payload) {
 }
 
 async function main() {
-  const org = env('SECURITY_PROJECT_ORG', 'ControleOnline');
+  const org = env('SECURITY_PROJECT_ORG', defaultOwner());
   const projectNumber = Number(env('SECURITY_PROJECT_NUMBER', '1'));
   const dryRun = env('SECURITY_DRY_RUN', 'true').toLowerCase() !== 'false';
   const analysts = new Set(parseCsv(env('SECURITY_ANALYST_LOGINS')).map((login) => login.toLowerCase()));

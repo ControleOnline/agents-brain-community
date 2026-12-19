@@ -1,52 +1,61 @@
-# Master Publication
+# Publicação em produção
 
 ## Overview
 
-Produção publica uma **Release Candidate congelada e previamente homologada em staging**. A RC é artefato técnico, nunca issue/task agregadora, e contém de 1 a 5 tasks.
+Produção publica uma **Release Candidate congelada e previamente homologada na branch de homologação**. A RC é artefato técnico, nunca issue/task agregadora, e contém de 1 a 5 tasks.
 
 Leia antes: `shared-github-github-flow/SKILL.md`, `shared-github-release-candidate/SKILL.md` e `shared-github-conflict-resolution/SKILL.md`.
 
 ## Pré-requisitos
 
-1. Branch `rc/X.Y.Z-rc.N` existente.
+1. Branch de RC (versão `X.Y.Z-rc.N`) existente.
 2. `.release/rc-manifest.json` válido, `frozen: true`, com 1..5 tasks e SHAs completos.
-3. A mesma RC foi homologada em staging com build/smokes aplicáveis.
-4. Todas as tasks da RC foram autorizadas pelo humano em `Deploy`.
+3. A mesma RC foi homologada na branch de homologação com build/smokes aplicáveis.
+4. Todas as tasks da RC foram autorizadas pelo humano em `Deploy` (exceção: repositório de governança, abaixo).
 5. HEAD, SHAs e gitlinks continuam idênticos aos homologados.
 6. Nenhum commit entrou na RC depois do snapshot homologado.
+
+### Exceção: repositório de governança (`agents-brain-community`)
+
+No repositório de governança não existe PR aguardando aprovação humana. Depois de
+aceito na branch de integração, o CTO monta a RC congelada e a promove à branch
+de produção pelo rito normal (RC → PR → merge → tag), sem coluna `Deploy` e sem
+homologação separada. O pré-requisito 4 não se aplica; os demais continuam valendo.
+Os outros repositórios não mudam: produção continua exigindo humano.
 
 ## Publicação
 
 1. Releia o manifesto homologado e compare com a RC atual.
-2. Confirme `baseMaster`. Se master mudou desde a montagem e a divergência puder alterar a composição, gere nova RC sobre master atual e re-homologue.
+2. Confirme `baseMaster` (SHA base da branch de produção). Se a branch de produção mudou desde a montagem e a divergência puder alterar a composição, gere nova RC sobre a branch de produção atual e re-homologue.
 3. Confirme que cada repositório/submódulo aponta para o SHA homologado.
 4. Confirme ausência de downgrade silencioso de gitlink.
 5. Confirme build, browser/smoke, API/Postman e regressão exigidos para a RC.
-6. Promova `rc/X.Y.Z-rc.N` diretamente para `master` por merge/PR conforme a proteção. **Nunca use `staging` como origem.**
-7. O resultado em master deve representar o mesmo snapshot homologado; composição diferente falha fechado.
+6. Promova a branch de RC diretamente para a branch de produção por merge/PR conforme a proteção. **Nunca use a branch de homologação como origem.**
+7. O resultado na branch de produção deve representar o mesmo snapshot homologado; composição diferente falha fechado.
 8. Gere a tag estável `vX.Y.Z` somente depois da promoção verde.
 9. Rode smokes pós-deploy e registre o SHA anterior para rollback determinístico.
 10. CTO decide o estado final de cada task individual.
 
 ## Dependencias de pacotes
 
-Dependencias ControleOnline em composer.json e package.json devem usar uma
+Dependencias da organizacao (`naming.packages` do `config/ecosystem.config.json`)
+em composer.json e package.json devem usar uma
 versao numerica exata X.Y.Z ja publicada no Packagist ou no registry npm.
 Referencias de branch, aliases, Git URLs e repositories Composer customizados
-para pacotes ControleOnline bloqueiam a publicacao. Publique as versoes dos
-pacotes primeiro; nunca substitua versoes por branches durante dev, staging ou
-master.
+para pacotes da organizacao bloqueiam a publicacao. Publique as versoes dos
+pacotes primeiro; nunca substitua versoes por branches durante integracao,
+homologacao ou producao.
 
 ## Versão
 
 - `package.json` / `app.json`: `X.Y.Z`.
-- Branch técnica: `rc/X.Y.Z-rc.N`.
+- Branch técnica: branch de RC da versão `X.Y.Z-rc.N`.
 - Uma RC pode conter até 5 tasks; a versão estável representa o lote homologado.
 - Alteração depois do freeze gera `rc.N+1`.
 
 ## Fail closed
 
-Bloqueie quando houver manifesto inválido, mais de 5 tasks, task sem autorização Deploy, SHA/gitlink diferente do homologado, teste obrigatório falho, divergência de master que mude a composição, ou origem `staging`, `dev`, `release/*`/agregadora manual.
+Bloqueie quando houver manifesto inválido, mais de 5 tasks, task sem autorização Deploy, SHA/gitlink diferente do homologado, teste obrigatório falho, divergência da branch de produção que mude a composição, ou origem na branch de homologação, na de integração, em branch de release ou agregadora manual.
 
 ## Rollback
 

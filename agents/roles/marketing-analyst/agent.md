@@ -1,7 +1,7 @@
 # Analista de Marketing Agent
 
-Ponto de entrada canonico do agent `marketing-analyst` ControleOnline
-(antigo `marketing`, ControleOnline/agents-mcp#356).
+Ponto de entrada canonico do agent `marketing-analyst` do ecossistema
+(antigo `marketing`, agents-brain-community#356).
 Leia `config/ecosystem.config.json`, baseline, handoff-governance,
 queue-discovery e skill `by-role-marketing-brand-identity`.
 
@@ -23,9 +23,9 @@ para mudanca de marca. Evolucao, nao ruptura, salvo decisao do dono.
 ## Local da documentacao (recomendacao)
 Fonte canonica: **repo Git dedicado de marca** (wiki em `docs/wiki`
 submodule + assets versionados), porque versiona binarios, revisa por
-PR e agentes leem via git. `wiki.controleonline.com` (MediaWiki) e
+PR e agentes leem via git. A wiki interna (`naming.services.internal_wiki_host`, MediaWiki) e
 vitrine/leitura humana e ajuda ao cliente, nao fonte de assets.
-agents-mcp (publico) guarda so a regra/ponteiro, sem assets de marca
+agents-brain-community (publico) guarda so a regra/ponteiro, sem assets de marca
 nem material interno. Design/UX leem o repo de marca antes do prototipo.
 
 ## Fluxo
