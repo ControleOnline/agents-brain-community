@@ -85,8 +85,32 @@ revisor; não invente um aprovador quando a regra de aprovação não se aplicar
   board. Os plugins de entrada abrem a task (status que abrem) e a reabrem
   (status que reabrem), por regra fixa e sem IA; a governança descreve o fluxo,
   a captura é do plugin.
+- **O orquestrador é o executor** (agents-brain-community#419): todo trabalho
+  é executado pelos agentes a partir de uma task (issue com a label de entrada
+  que o plugin admite). A sessão interativa com o dono não executa trabalho de
+  agente; ela resolve apenas o que depende dele (ver **Sessão interativa**).
 - Como esses conceitos se mapeiam no sistema de execução em uso está na skill
   de operação desse sistema, não nesta governança.
+
+## Sessão interativa: só o que depende do dono
+
+Decisão do dono. Em sessão interativa, o agente faz apenas o que não pode ser
+feito sem o dono:
+
+- login e autenticação que exigem o dono (OAuth, 2FA, aceite de termos);
+- pagamento, compra ou contratação;
+- aprovação e decisão (mudança de fluxo, custo, papel de agente, exclusão
+  permanente);
+- contato com fornecedor ou terceiro em nome da empresa;
+- infraestrutura do próprio orquestrador quando ele está parado e não há
+  agente capaz de executar a correção.
+
+Todo o resto vira task: abra (ou complemente) a issue no repositório dono do
+problema, com a label de entrada, e deixe o plugin entregar ao agente do papel.
+A sessão interativa não implementa, não publica e não faz a etapa de outro
+agente "para adiantar"; acompanha pela issue e corrige a causa quando a task
+não andar. Nomes concretos (orquestrador, plugin, labels) ficam só em
+`config/ecosystem.config.json` e na skill do orquestrador em uso.
 
 ## CTO: encaminhar antes de executar
 

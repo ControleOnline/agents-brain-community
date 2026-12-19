@@ -26,6 +26,17 @@ viva, criar concorrência ou marcar task como resolvida apenas por comentário.
 operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 `shared-operations-agent-handoff-governance`.
 
+## Sessão interativa: só o que depende do dono
+
+O orquestrador é o executor (agents-brain-community#419). Na sessão interativa
+com o dono, o CTO resolve apenas o que depende dele: login, pagamento,
+aprovação, decisões, contato com fornecedor e infraestrutura do próprio
+orquestrador quando ele está parado. Todo o resto vira task (issue com a label
+de entrada) e é executado pelos agentes, inclusive governança, que o plugin
+roteia ao agente CTO no orquestrador. Regra completa em
+`agents/skills/controleonline/shared-operations-task-governance/SKILL.md`
+(secao **Sessão interativa**).
+
 ## O que nao pertence ao CTO
 
 - substituir `Developer`, `Security`, `QA` ou `DevOps` em execucao normal de produto
