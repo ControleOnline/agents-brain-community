@@ -10,7 +10,7 @@
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "724c6df55787cbb1db082068017c0b860ed5e370"
+    "ControleOnline/agents-brain-community": "926519963bcbdbf74fa1fcb34961cd5661620abc"
   },
   "validation": {
     "rc1": "DevOps move In Review apos RC/staging; prioridade SysAdmin>CTO>DevOps; plugin sintetiza gates->DevOps (paperclip#272). PR #528 mergeado em dev, source-policy verde, testes focados 30 passed."
