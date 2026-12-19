@@ -86,7 +86,10 @@ todos os gates aplicaveis prontos (`agent:design-ux:prototype-accepted` ou
 fora de `Backlog`/`Blocked`/`In Review`/`Deploy`/`Done`, o plugin roteia a
 task ao DevOps mesmo sem a label `agent:devops` — o handoff nao depende de o
 Security lembrar da label, e task sem dono nao volta ao Developer pela regra
-de repositorio. Prioridade dos workers: SysAdmin > CTO > DevOps > demais
+de repositorio. Ao receber por essa rede, o DevOps executa a homologacao
+(RC unica das elegiveis → branch de homologacao == tip → validar → mover
+`In Review` → remover `agent:devops`); estar em `Working` e o gatilho, nao
+motivo de espera nem de `blocked` (#534). Prioridade dos workers: SysAdmin > CTO > DevOps > demais
 (`config/board.json` admission.stages); estagio SysAdmin/CTO vence o DevOps.
 
 Security só entra depois da decisão do QA: nenhuma automação aplica `agent:security` antes de `agent:qa:accepted`
