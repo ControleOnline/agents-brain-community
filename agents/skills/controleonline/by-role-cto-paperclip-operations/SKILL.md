@@ -84,6 +84,20 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
+- **Health pronto nao prova fluxo (agents-brain-community#512):** plugin com
+  health `ready` pode estar com o sync falhando toda rodada (`errors > 0` no
+  ultimo job). Saude se confere no ultimo job/sync de cada plugin e nos runs
+  do intervalo, nunca so no health do servico ou do plugin.
+- **Rotina com assignee morto cancela em silencio:** rotina ativa apontando
+  para agente `terminated`/`paused`/`error` nao executa; o run cancela com
+  `agent_not_invokable`. Confira assignee vivo e `nextRunAt` de toda rotina
+  ativa; a rodada de 3 h do Manager (`agents/roles/manager/agent.md`, **Modo
+  agendado**) le board inteiro, Project/issues e runs do intervalo e relata
+  metricas com zeros explicitos — relatorio sem zeros nao cumpre a rodada.
+- **Dono diferente da label:** task `in_progress` com o agente da etapa
+  anterior e label ja na etapa seguinte, sem run ativo, e handoff seguro do
+  Manager (reatribuir ao agente da label, voltar a `todo`;
+  agents-brain-community#510); a correcao na raiz e do plugin.
 
 ## Entrada de trabalho e plugins
 
@@ -183,6 +197,12 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   explicitamente para entrada manual (registrar a aprovacao na issue); depois
   dela, as tasks voltam a entrar sozinhas. Verifique: tasks novas do periodo
   tem origem no plugin, salvo as aprovadas.
+  Rotinas vivas e rodada de 3 h completa (agents-brain-community#512): toda
+  rotina ativa tem assignee vivo (nao `terminated`/`paused`/`error`), trigger
+  habilitado e `nextRunAt`; a ultima execucao da rotina do Manager terminou
+  com o relatorio de metricas com zeros explicitos (board, Project, runs do
+  intervalo, sync com `errors`), nao so "board ok". Verifique: lista de
+  rotinas + task da ultima execucao.
 - [ ] **2. Plugin cobre todos os repositorios da org.** O plugin de issues
   importa de **todos os repositorios da org automaticamente**, sem lista
   manual de repositorios: repo novo entra sozinho. Issue aberta fora do
