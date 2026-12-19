@@ -65,6 +65,7 @@ url key do agente:
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
 | DevOps | delta publicado na branch de produção | `agent:devops` | `agent:devops:done` (conclusão do DevOps) | — |
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
+| Plugin (sem agente) | task sem UI admitida (#520) | — | `agent:design-ux:not-applicable` (decisão, não roteia) | estágio real (Developer, ou regra de repositório) |
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
 | Technical Documenter | documentação da task concluída | `agent:technical-documenter` | `agent:technical-documenter:done` | — (o plugin acorda o Manager quando a task também tem `agent:devops:production`) |
@@ -118,7 +119,7 @@ Regras:
 Uma issue só está **completa** quando carrega as seis labels abaixo, todas
 exatas (sem equivalência, sem label legada no lugar):
 
-1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem tela recebe a mesma label com a justificativa "sem tela")
+1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem UI: `agent:design-ux:not-applicable` cumpre esta e a 6, ver seção abaixo)
 2. `agent:developer:done` — Developer publicou a entrega (`DELIVERY_PROOF:`)
 3. `agent:qa:accepted` — QA aprovou
 4. `agent:security:accepted` — Security aprovou
@@ -146,6 +147,47 @@ npm run delivery-audit -- --repo <OWNER>/<repo>
 O script lista as issues abertas em **Completas** e **Incompletas**, com as
 tags que faltam. No GitHub, a busca equivalente das completas é
 `is:issue is:open label:"agent:design-ux:prototype-accepted" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done" label:"agent:design-ux:accepted"`.
+
+## Task sem UI — `agent:design-ux:not-applicable` (agents-brain-community#520)
+
+Ordem do dono (2026-12-19). Nem toda task tem cliente/tela: API, MCP, SDK,
+módulo de backend, infra e governança não têm. Antes, essas tasks iam ao
+Design/UX (último estágio da admissão) só para receber
+`agent:design-ux:prototype-accepted` "sem tela" e esperavam a fila inteira.
+
+- **Quem aplica:** o plugin GitHub do orquestrador, quando a task é **pega**
+  (admitida/importada de `Ready`, ou de `Working` sem pessoa). A classificação é
+  determinística (`packages/plugins/plugin-github-issues/src/design.ts` do fork,
+  issue #268 do fork do orquestrador). Ele grava `agent:design-ux:not-applicable` na issue e
+  explica o motivo em um comentário. Nenhum agente precisa aplicar a label.
+- **Classificação, em ordem:**
+  1. label de Design/UX já presente → o Design/UX decide;
+  2. sinal de UI (repositório `ui-*`/`app-*`/`wp-*`/`react-native-*`, label
+     `ui`/`ux`/`frontend`, palavra de tela no título) → **exige protótipo**;
+  3. sinal sem UI (repositório `api-*`, `*-mcp`, `*-sdk*`, `php-*`, `sped-*`,
+     `ops-*`, `agents-brain-community`; label `backend`/`api`/`mcp`/`infra`/`governanca`;
+     título `[governanca]`, `deps:`, `bump:`) → `not-applicable`;
+  4. **ambíguo exige UI** (fail-safe): sem label, segue o design-first.
+- **Efeito:** é label de **decisão** e não roteia. Ela cumpre o gate de design
+  (equivale ao protótipo aceito) e a task segue para o estágio real (Developer,
+  ou regra de repositório). Task com UI continua exigindo
+  `agent:design-ux:prototype-accepted`. `agent:design-ux:prototype-rejected`
+  anula a dispensa.
+- **Seis tags:** para task com `agent:design-ux:not-applicable`, ela substitui
+  `agent:design-ux:prototype-accepted` e `agent:design-ux:accepted`. As outras
+  quatro (`agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted`,
+  `agent:devops:done`) continuam obrigatórias (`classifyDelivery` em
+  `complete-delivery.mjs`). Busca das completas sem UI:
+  `is:issue is:open label:"agent:design-ux:not-applicable" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done"`.
+- **Colunas:** nada muda. A label nunca move coluna. QA → Security → DevOps
+  monta a RC com o par aceito → CTO move para `In Review` → humano move para
+  `Deploy`. `In Review`, `Deploy`, `Backlog` e `Blocked` continuam humanos.
+- **Retroativo:** o plugin aplica a label uma vez nas tasks já vinculadas,
+  abertas, em `Ready` ou `Working` sem pessoa. Nunca em `Backlog`, `Blocked`,
+  `In Review` nem nas colunas de deploy.
+- **Erro de classificação:** remova a label e adicione `agent:design-ux`, ou
+  `agent:design-ux:prototype-rejected`. O plugin não recoloca uma label removida
+  por pessoa.
 
 ## Como aplicar a transição
 

@@ -15,6 +15,15 @@ export const COMPLETE_DELIVERY_TAGS = Object.freeze([
   'agent:design-ux:accepted',
 ]);
 
+/**
+ * Task sem UI (agents-brain-community#520): o plugin do orquestrador aplica
+ * `agent:design-ux:not-applicable` na admissao. Para essa task a label cumpre as
+ * duas tags de Design/UX (prototype-accepted e accepted); as outras quatro
+ * continuam exigidas. Prototipo recusado anula a dispensa.
+ */
+export const DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:not-applicable';
+export const DESIGN_TAGS = Object.freeze(['agent:design-ux:prototype-accepted', 'agent:design-ux:accepted']);
+
 function labelName(label) {
   return typeof label === 'string' ? label : label?.name;
 }
@@ -22,8 +31,15 @@ function labelName(label) {
 /** Classifica uma issue pelas seis tags. Sem equivalencias: a label exata e exigida. */
 export function classifyDelivery(labels = []) {
   const present = new Set(labels.map(labelName).filter(Boolean));
-  const missing = COMPLETE_DELIVERY_TAGS.filter((tag) => !present.has(tag));
+  const designWaived = present.has(DESIGN_NOT_APPLICABLE_TAG) && !present.has('agent:design-ux:prototype-rejected');
+  const missing = COMPLETE_DELIVERY_TAGS.filter((tag) => !present.has(tag) && !(designWaived && DESIGN_TAGS.includes(tag)));
   return { complete: missing.length === 0, missing };
+}
+
+/** Busca das completas sem UI: not-applicable + as quatro tags que nao sao de Design/UX (#520). */
+export function notApplicableDeliverySearchQuery() {
+  const rest = COMPLETE_DELIVERY_TAGS.filter((tag) => !DESIGN_TAGS.includes(tag));
+  return ['is:issue', 'is:open', `label:"${DESIGN_NOT_APPLICABLE_TAG}"`, ...rest.map((tag) => `label:"${tag}"`)].join(' ');
 }
 
 /** Consulta de busca do GitHub que devolve so as issues abertas completas. */

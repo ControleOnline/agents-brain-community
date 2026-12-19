@@ -172,7 +172,8 @@ Labels oficiais de review na task:
 Entrega completa = seis tags na issue (agents-brain-community#318):
 `agent:design-ux:prototype-accepted` + `agent:developer:done` +
 `agent:qa:accepted` + `agent:security:accepted` + `agent:devops:done` +
-`agent:design-ux:accepted`. `agent:devops:done` e a conclusao do DevOps
+`agent:design-ux:accepted` (task sem UI: `agent:design-ux:not-applicable`
+substitui as duas de Design/UX, #520). `agent:devops:done` e a conclusao do DevOps
 (delta na branch de producao); o CTO confere a lista no fechamento. Definicao:
 `agents/skills/controleonline/shared-github-label-routing/SKILL.md`.
 
@@ -308,8 +309,11 @@ volta para Design/UX revisar prototipo, nao para Developer.
 Quartet pos-publicacao: QA, Security e Design/UX (um unico aceite de tela +
 jornada) com `:accepted/:rejected` na tela real; rejeicao pos volta primeiro a
 Design/UX revisar spec/prototipo, depois Developer corrige.
-Task sem tela (infra/backend puro): Design/UX registra
-`agent:design-ux:prototype-accepted` com justificativa "sem tela" na issue.
+Task sem UI (API, MCP, SDK, backend, infra, governanca): o plugin aplica
+`agent:design-ux:not-applicable` quando a task e pega. A classificacao e
+deterministica, e ambiguo exige UI. A label cumpre o gate de design e as duas
+tags de Design/UX das seis, e a task nao passa pelo Design/UX
+(agents-brain-community#520; regra em `shared-github-label-routing`).
 Padroes visuais seguem identidade definida pela cadeia de Marketing
 (CMO → Gerente de Marketing → Analista de Marketing).
 Compatibilidade: labels antigas `agent:design*` / `agent:ux*` em issues ainda
