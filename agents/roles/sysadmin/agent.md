@@ -269,12 +269,29 @@ credencial.
    firewall abertos para os runners e **disparar um deploy de teste** de cada
    ambiente.
 7. **Monitor:** checks do monitor apontando para o destino e acusando falha
-   real (o monitor deve pegar 5xx e timeout, nao so conexao).
+   real (o monitor deve pegar 5xx e timeout, nao so conexao). Vale tambem
+   para toda instalacao, mesmo sem migracao (secao abaixo).
 8. **Cofre e inventario:** toda credencial criada, trocada ou descoberta gravada
    no cofre oficial; inventario SSH e config do ecossistema atualizados.
 9. **Remocao da origem:** so depois dos itens 1 a 8 verificados; apps, crons,
    sites, certificados e usuarios removidos, com uma copia dos arquivos soltos
    preservada no destino.
+
+## Confirmacao no monitor depois de cada instalacao
+
+Toda instalacao (servico, host, ambiente ou nome novo, deploy para um destino
+novo, migracao) so termina quando o monitor (`naming.services.monitor`)
+confirma cada nome afetado: API, fronts e WebSocket.
+
+1. Liste os nomes que a instalacao criou ou mudou.
+2. Confirme que cada um e alvo do monitor e esta respondendo nele. As fontes
+   que o monitor le sao os monitores do painel dele, os registros do SDK de
+   healthcheck e o banco de multi-tenancy configurado para a empresa
+   (`tenancies.app_host` e `servers.health_uri`).
+3. Nome ausente e cadastrado na fonte certa (API com `/health`, WebSocket com
+   checagem de handshake) e conferido no ciclo seguinte do monitor.
+4. Registre na issue os nomes, o estado no monitor e o horario da checagem.
+   Sem essa evidencia a instalacao nao esta concluida.
 
 ## Checklists (incrementar no futuro)
 

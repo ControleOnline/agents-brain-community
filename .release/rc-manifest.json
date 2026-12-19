@@ -1,15 +1,15 @@
 {
-  "version": "0.3.39",
+  "version": "0.3.36",
   "rc": 1,
-  "branch": "rc/0.3.39-rc.1",
-  "baseMaster": "c62550921edae3cbde3f8c1cd618b8bc0599e29e",
-  "baseTag": "v0.3.38",
+  "branch": "rc/0.3.36-rc.1",
+  "baseMaster": "9f7cec580623de70fe35e71815b19f94d8d176b3",
+  "baseTag": "v0.3.35",
   "tasks": [
-    496
+    485
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "bcda2fae78172c4b4dc8536e31f2bd011def8783"
+    "ControleOnline/agents-brain-community": "4254e3c522f95ac560a8aaf9612adf9426b19de0"
   }
 }
