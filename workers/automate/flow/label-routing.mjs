@@ -86,7 +86,13 @@ export function resolvePipelineStage(labels) {
     const required = REQUIRED_DECISION[stage];
     if (!required || labels.includes(required)) return stage;
   }
-  return present[0];
+  // Every present stage is still waiting for its gate: hand the task back to
+  // the stage that owes the missing decision (Security waits for QA, #320).
+  let stage = present[0];
+  while (REQUIRED_DECISION[stage] && !labels.includes(REQUIRED_DECISION[stage])) {
+    stage = PIPELINE_STAGES[PIPELINE_STAGES.indexOf(stage) - 1];
+  }
+  return stage;
 }
 
 /**
@@ -97,7 +103,8 @@ export function collapsePipelineStages(labels) {
   const present = PIPELINE_STAGES.filter((stage) => labels.includes(stage));
   if (present.length <= 1) return null;
   const keep = resolvePipelineStage(labels);
-  return labels.filter((label) => !PIPELINE_STAGES.includes(label) || label === keep);
+  const kept = labels.filter((label) => !PIPELINE_STAGES.includes(label) || label === keep);
+  return kept.includes(keep) ? kept : [...kept, keep];
 }
 
 /**
