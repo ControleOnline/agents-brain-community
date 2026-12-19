@@ -62,6 +62,28 @@ test('duplicate pipeline stages collapse to the most advanced stage whose gate i
   assert.equal(resolvePipelineStage(['agent:devops', 'agent:security:accepted']), 'agent:devops');
 });
 
+test('automation never hands a task to Security before the QA decision (#320)', () => {
+  const pool = [
+    'agent:developer', 'agent:qa', 'agent:security', 'agent:devops',
+    'agent:qa:rejected', 'agent:security:accepted', 'agent:security:rejected',
+  ];
+  for (let mask = 0; mask < 2 ** pool.length; mask += 1) {
+    const labels = pool.filter((_, index) => mask & (2 ** index));
+    const collapsed = collapsePipelineStages(labels);
+    if (!collapsed) continue;
+    assert.equal(collapsed.includes('agent:security'), false, `collapse kept Security without QA decision: ${labels}`);
+  }
+  // Security + DevOps without any decision: the task goes back to QA.
+  assert.deepEqual(collapsePipelineStages(['x', 'agent:security', 'agent:devops']), ['x', 'agent:qa']);
+  assert.equal(resolvePipelineStage(['agent:security', 'agent:devops', 'agent:qa:rejected']), 'agent:qa');
+  // agent-flow-sync is retired in #319; while it exists it must not pair QA + Security.
+  const flowSyncPath = 'workers/automate/scripts/agent-flow-sync.mjs';
+  if (fs.existsSync(flowSyncPath)) {
+    assert.doesNotMatch(fs.readFileSync(flowSyncPath, 'utf8'), /sync-review-pair|syncReviewPair/);
+  }
+  assert.match(skill, /nenhuma automação aplica `agent:security` antes de `agent:qa:accepted`/);
+});
+
 test('the label routing skill documents the plugin as the router, not the CTO', () => {
   assert.match(skill, /O roteamento \*\*não\*\* passa pelo Manager\/CTO/);
   assert.match(skill, /no máximo uma label de estágio por vez/);
