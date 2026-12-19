@@ -233,3 +233,20 @@ test('cto orchestrator governance checklist registers the six owner rules (#332)
     'manual-task rule must appear only once',
   );
 });
+
+test('interactive session only handles owner-dependent work; the orchestrator executes (#419)', () => {
+  const taskGovernance = fs.readFileSync(
+    'agents/skills/controleonline/shared-operations-task-governance/SKILL.md',
+    'utf8',
+  );
+  assert.match(taskGovernance, /## Sessão interativa: só o que depende do dono/);
+  assert.match(taskGovernance, /O orquestrador é o executor/);
+  assert.match(taskGovernance, /login[\s\S]*pagamento[\s\S]*aprovação[\s\S]*fornecedor[\s\S]*orquestrador quando ele está parado/);
+  assert.match(taskGovernance, /Todo o resto vira task/);
+  assert.match(ctoSkill, /## Sessão interativa: só o que depende do dono/);
+  assert.match(ctoSkill, /Todo o resto vira task/);
+  assert.match(ctoAgent, /a execucao e do orquestrador/);
+  assert.doesNotMatch(ctoAgent, /transforma\s+cada pedido em issue e executa/);
+  // Generic wording only: concrete orchestrator names stay in config.
+  assert.doesNotMatch(taskGovernance, /paperclip/i);
+});
