@@ -386,6 +386,8 @@ agents nao selecionam, comentam, validam, rotulam, editam nem movem issues em
 `Blocked` ou `Backlog`. O status `blocked` de tasks do orquestrador e distinto e
 constitui fila prioritária de recuperacao para CTO; essa recuperacao
 operacional nao autoriza mutacao na issue/board GitHub `Blocked`.
+A unica mutacao automatica em `Backlog` e a promocao de pacote pelo plugin de
+entrada (agents-brain-community#499), nunca por agente.
 
 A conformidade com esta regra e com a entrada em `Working` antes do trabalho
 e auditavel pelo historico de colunas: use

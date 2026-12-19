@@ -42,6 +42,24 @@ A criacao da tarefa nao autoriza o CTO a implementar o produto no lugar do Devel
 15. confirme por leitura final a URL da issue, o repositorio, a associacao ao projeto, o tipo, a label de página (quando aplicável) e o status real no board
 16. ao concluir, entregue uma lista curta com cada tarefa criada ou reutilizada, seu link e confirmacao de que esta no Project #1
 
+## Pacotes (sub-issues)
+
+Tarefas que precisam ser entregues juntas formam um **pacote**, e pacote e
+sempre **sub-issue nativa do GitHub** (agents-brain-community#499):
+
+- crie uma issue-mae que descreve o pacote e o aceite do conjunto;
+- cada tarefa do pacote nasce como sub-issue da mae (pode ser de outro
+  repositorio da org): `gh api -X POST repos/<OWNER>/<repo>/issues/<mae>/sub_issues -F sub_issue_id=<id numerico da filha>`
+  (id via `gh api repos/<OWNER>/<repo>/issues/<n> --jq .id`);
+- confira por leitura: `gh api repos/<OWNER>/<repo>/issues/<mae>/sub_issues --jq '.[].number'`;
+- nao use referencia cruzada no texto (`#N`, "parte de") nem label para
+  definir pacote: o plugin so reconhece sub-issues;
+- tarefa sem mae nem filhas e um pacote de 1. Nao ha limite de tamanho.
+
+O plugin de entrada promove o pacote inteiro do `Backlog` para `Ready`
+(mae e todas as filhas, seja qual for a escolhida). Nenhum agente completa
+ou puxa pacote.
+
 ## Issue Template
 
 ```markdown
