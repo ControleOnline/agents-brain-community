@@ -114,6 +114,11 @@ Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve
   comentar, rotular, mover nem importar. Quem decide sair de
   `Backlog` e o dono/CTO, colocando em `Ready` ou com label de
   roteamento para o plugin associar e importar.
+- Excecao unica, so do plugin de entrada: com `Ready`, `Working` e
+  `In Review` vazias e nenhum agente executando, ele promove um pacote
+  do `Backlog` para `Ready` (governanca primeiro). Pacote = issue-mae
+  + todas as sub-issues do GitHub, de qualquer tamanho; escolhida uma
+  filha, vem a mae e todas as filhas. Agente nunca completa pacote.
 - Task normal anda pela fila por prioridade, sem pressa, porque o
   credito e limitado; o agente confere e corrige a causa, nao acelera
   abrindo varias tasks.

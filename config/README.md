@@ -93,7 +93,7 @@ quando diverge.
 
 | Semantica | Significado | Efeito no plugin |
 |-----------|-------------|------------------|
-| `backlog` | Ideia ainda nao liberada | nao abre task |
+| `backlog` | Ideia ainda nao liberada | nao abre task; com `backlogPromotion` ligado, o plugin promove um pacote (sub-issues) para a primeira `queue` quando `queue`, `in_progress` e `review` estao vazias e nenhum agente executa |
 | `queue` | Fila operacional (`Ready`) | abre task para o agente de entrega |
 | `in_progress` | Em execucao (`Working`, teto `limit`) | abre task; com responsavel humano, fica com ele |
 | `review` | Em homologacao (`In Review`) | nao abre task |

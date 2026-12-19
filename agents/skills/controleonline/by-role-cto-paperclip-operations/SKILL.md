@@ -127,7 +127,9 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   manual de repositorios: repo novo entra sozinho. Issue aberta fora do
   Project, com label de roteamento (`agent:<papel>`), e associada ao Project
   ja em `Ready` e importada no mesmo ciclo. Issue ja no Project nunca e movida
-  por isso; `Backlog` e `Blocked` sao intocados. Verifique: configuracao do
+  por isso; `Backlog` e `Blocked` sao intocados, salvo a promocao de pacote
+  (sub-issues) com `Ready`, `Working` e `In Review` vazias (bloco
+  `backlogPromotion` do `config/board.json`, agents-brain-community#499). Verifique: configuracao do
   plugin sem lista de repositorios e health sem repo ignorado.
 - [ ] **3. Uma task por agente por vez** (`maxConcurrentRuns: 1` e
   `maxActiveIssues: 1`); agentes diferentes trabalham em paralelo. Emergencia
