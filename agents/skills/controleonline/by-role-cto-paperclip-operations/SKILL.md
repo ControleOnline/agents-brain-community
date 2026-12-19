@@ -104,6 +104,67 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - Modelo e reservas de cada agente: `agent_models` do
   `config/ecosystem.config.json`.
 
+## Rotina de consumo: maquina e tokens (a cada 3 h)
+
+Faz parte da rodada de 3 h de supervisao (agents-brain-community#420). Quem
+roda a rodada agendada aplica esta secao; o CTO a aplica quando faz a rodada
+na sessao interativa. Os limites ficam em `paperclip.efficiency.consumption`
+do `config/ecosystem.config.json`; servico, host e diretorios, no bloco
+`paperclip.server`.
+
+**Maquina** (leitura no host do orquestrador, sem instalar nada):
+
+| Medida | Onde ler |
+| --- | --- |
+| Load e numero de CPUs | `uptime`, `nproc` |
+| RAM disponivel e swap | `free -m` |
+| iowait | `vmstat 5 3` (coluna `wa`; ignore a 1a linha) |
+| RSS e swap do processo do orquestrador | `VmRSS`/`VmSwap` em `/proc/<MainPID>/status` (`systemctl show -p MainPID --value <servico>`) |
+| Processos de agentes: quantidade e memoria | `ps -eo pid,rss,etime,args --sort=-rss`, filtrando as CLIs de IA |
+| Pausas do event loop e quedas de lease | `journalctl -u <servico> --since -3h` (descarte avisos de deprecacao) |
+| Disco livre | `df -h` no disco de `paperclip.server.data_dir` |
+
+**Tokens** (API do orquestrador, so metricas):
+
+- `GET /api/companies/<id>/heartbeat-runs?limit=1000` com o mapa de
+  `GET /api/companies/<id>/agents`: some por agente e por task
+  `inputTokens`, `cachedInputTokens`, `outputTokens` e `costUsd` (podem vir
+  como texto: converta) nas janelas de 3 h, 24 h e 7 dias.
+- Tokens de runs `failed`, `cancelled` ou `timed_out` sao desperdicio; agrupe
+  por `errorCode` + inicio de `error` para achar a causa repetida (retries do
+  mesmo erro sao execucoes sem progresso).
+- `GET /api/companies/<id>/costs/by-agent`: acumulado e custo equivalente.
+- Compare com a rodada anterior (relatorio anterior na task da rotina) e com a
+  media diaria da janela de 7 dias.
+
+**Board:** runs `queued`/`running` e horario do ultimo run finalizado; sem
+execucao ha mais de `idle_board_hours` com tasks abertas e anomalia a explicar.
+Task `blocked` sem motivo registrado e achado.
+
+**Gatilhos** (cada um vira achado; valores em `paperclip.efficiency.consumption`):
+
+- swap acima de `max_swap_mb` ou iowait acima de `max_iowait_percent` em mais
+  de uma amostra; load acima do numero de CPUs de forma sustentada;
+- orquestrador ocioso (nenhum run ativo) com RSS crescendo mais de
+  `max_idle_alloc_mb_per_s` entre duas leituras;
+- disco livre abaixo de `min_free_disk_percent`;
+- task com tokens (entrada + cache) acima de `task_token_median_multiplier`
+  vezes a mediana do papel na janela de 7 dias;
+- mais de `max_repeated_errors_per_day` runs com o mesmo erro em 24 h;
+- tabela do banco crescendo sem retencao (banco so leitura, quando houver suspeita);
+- os demais limites de `paperclip.efficiency` (taxa de falha, wakes, fila).
+
+**Saida:**
+
+1. Relatorio curto da rodada (na task da rotina ou na issue que pediu) com os
+   numeros, a tendencia (frente a rodada anterior e a media) e os achados.
+2. Uma task por otimizacao, com evidencia (numeros, periodo, ids de runs), no
+   repositorio dono do problema: fork do orquestrador para produto,
+   `agents-brain-community` para governanca e config. Antes, busque issue
+   aberta do mesmo problema e **comente nela** em vez de abrir outra. Host
+   lento (swap/iowait) vai para a task de host do SysAdmin. Sem achado novo,
+   so o relatorio.
+
 ## Encerramento da rodada
 
 Cada mutacao termina com readback (API, CLI, logs ou banco). O que depender do
