@@ -74,7 +74,7 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 
 ## Janela de producao
 
-Ordem do dono (2026-12-17): a producao sai **so na rotina do Paperclip "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
+Ordem do dono (2026-12-17): a producao sai **so na rotina agendada do orquestrador "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
 
 Na rotina de domingo:
 
