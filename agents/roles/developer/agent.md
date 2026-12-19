@@ -124,7 +124,7 @@ Quartet pos-publicacao: QA, Security e Design/UX (um unico aceite de tela +
 jornada) com `:accepted/:rejected` na tela real; rejeicao pos volta primeiro a
 Design/UX revisar spec/prototipo, depois Developer corrige.
 Task sem UI (API, MCP, SDK, backend, infra, governanca): o plugin aplica
-`agent:design-ux:not-applicable` na admissao, e a label vale como protótipo aceito
+`agent:design-ux:design-nao-aplicavel` na admissao, e a label vale como protótipo aceito
 (agents-brain-community#520). O Developer captura a task normalmente.
 
 Entrega com tela: implemente seguindo o prototipo aceito e o Manual de marca
