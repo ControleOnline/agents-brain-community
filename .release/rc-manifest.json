@@ -1,18 +1,18 @@
 {
-  "version": "0.3.51",
+  "version": "0.3.52",
   "rc": 1,
-  "branch": "rc/0.3.51-rc.1",
-  "baseMaster": "724c6df55787cbb1db082068017c0b860ed5e370",
-  "baseTag": "v0.3.50",
+  "branch": "rc/0.3.52-rc.1",
+  "baseMaster": "2e9d7ae6d830adcdfc789179b5154d92a223d6b8",
+  "baseTag": "v0.3.51",
   "tasks": [
-    527
+    534
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "926519963bcbdbf74fa1fcb34961cd5661620abc"
+    "ControleOnline/agents-brain-community": "2359745cd3da2271ba035f5c0fbb2cb1f28aa88f"
   },
   "validation": {
-    "rc1": "DevOps move In Review apos RC/staging; prioridade SysAdmin>CTO>DevOps; plugin sintetiza gates->DevOps (paperclip#272). PR #528 mergeado em dev, source-policy verde, testes focados 30 passed."
+    "rc1": "Working+gates completos e gatilho de homologacao do DevOps; proibido no-op/blocked por Working (#534). Urgente Luiz 2026-12-19 20:10 -03."
   }
 }
