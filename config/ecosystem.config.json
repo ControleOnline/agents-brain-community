@@ -176,7 +176,17 @@
       "min_runs_for_ratio": 10,
       "max_wakes_per_agent_per_hour": 6,
       "daily_token_budget_per_agent": 5000000,
-      "stale_queue_hours": 6
+      "stale_queue_hours": 6,
+      "consumption": {
+        "description": "Limites da rotina de consumo (maquina e tokens) da rodada de 3 h (agents-brain-community#420). Onde ler cada medida: by-role-cto-paperclip-operations, secao Rotina de consumo.",
+        "max_swap_mb": 1024,
+        "max_iowait_percent": 20,
+        "max_idle_alloc_mb_per_s": 1,
+        "min_free_disk_percent": 15,
+        "task_token_median_multiplier": 10,
+        "max_repeated_errors_per_day": 5,
+        "idle_board_hours": 1
+      }
     },
     "governance_repositories": {
       "value": [
