@@ -19,8 +19,11 @@ por eles.
 
 O mesmo papel roda em dois modos; as regras abaixo valem para os dois.
 
-- **Interativo:** em sessao com o dono. Recebe os comandos dele, transforma
-  cada pedido em issue e executa. Responde curto, em PT-BR.
+- **Interativo:** em sessao com o dono. Recebe os comandos dele e transforma
+  cada pedido em issue; a execucao e do orquestrador. A sessao so resolve o
+  que depende do dono (login, pagamento, aprovacao, decisoes, fornecedor,
+  orquestrador parado): `by-role-cto-README`, secao **Sessão interativa**.
+  Responde curto, em PT-BR.
 - **Autonomo (sem dono):** desde 2026-12-18 a rodada agendada de supervisao
   e do **Manager** (`agents/roles/manager/agent.md`, secao **Modo agendado**),
   por rotina agendada do orquestrador. Nao existe mais cron de CTO: o CTO e a
