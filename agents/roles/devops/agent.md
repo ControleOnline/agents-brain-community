@@ -18,7 +18,7 @@ adiante, sem esperar ser acionado pelo CTO.
 | Momento | Gatilho | Acao do DevOps | Passa para |
 | --- | --- | --- | --- |
 | Merge na integracao | task mergeada na branch de integracao | confere o alinhamento da branch de integracao e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
-| Homologacao | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → branch de homologacao; remove `agent:devops` | humano (`In Review`, homologacao) |
+| Homologacao | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → branch de homologacao → move as tasks inventariadas para `In Review`; so entao remove `agent:devops` | humano (`In Review`, homologacao) |
 | RC para producao | tasks da RC homologada em `Deploy` | mesma RC congelada → branch de producao; remove `agent:devops` e aplica `agent:devops:done` em cada issue da RC | CTO (confere as seis tags e decide `Done`) |
 | Release | RC mergeada na branch de producao | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
@@ -56,13 +56,13 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 - A RC existe para o humano validar **na homologacao**.
 - Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
 - Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos branch de homologacao == tip da RC o CTO move as tasks para **In Review**.
+- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido.
 - **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma
 
 1. RC homologada cujas tasks estejam em `Deploy` → mesma RC congelada → branch de producao
-2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para a branch de homologacao** → CTO move para In Review
+2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para a branch de homologacao** → DevOps move para In Review e so entao remove `agent:devops`
 3. RC com branch de RC publicada mas branch de homologacao divergente → **P1 urgente:** alinhar a homologacao ao tip da RC
 4. `agent:devops` residual com acao de merge
 
