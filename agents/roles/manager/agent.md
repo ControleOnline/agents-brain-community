@@ -65,7 +65,12 @@ Nenhuma fonte e amostragem: pagine ate o fim e conte tudo.
 - **Approvals e decisions pendentes:** contagem e identificadores.
 - **Plugins:** health **e** ultimo job de cada plugin (status, horario,
   numero de erros, ultimo erro). Health `ready` **nao** prova sincronia:
-  sync com `errors > 0` e achado mesmo com health pronto.
+  sync com `errors > 0` e achado mesmo com health pronto. Se a API negar
+  plugins/decisions ao agente (`403 board_access_required`), leia **somente
+  leitura** no banco do orquestrador (`plugins`, `plugin_jobs`,
+  `plugin_job_runs`, `decisions`; `DATABASE_URL` do env do servico, nunca
+  imprimir a credencial, nunca escrever) — `indisponivel` so depois das
+  duas rotas (agents-brain-community#516).
 - **Runs do intervalo:** todos os heartbeat runs criados no intervalo,
   contados por status (`succeeded`, `failed`, `cancelled`, `timed_out`,
   `queued`, `running`) e por agente; tokens e custo somados; runs
