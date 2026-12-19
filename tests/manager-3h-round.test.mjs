@@ -43,4 +43,6 @@ test('safe self-correction is bounded: human columns untouchable, no deploy/agen
 test('cto ops skill: health is not flow and routines must have a live assignee', () => {
   assert.match(ops, /Health pronto nao prova fluxo/);
   assert.match(ops, /Rotinas vivas e rodada de 3 h completa \(agents-brain-community#512\)/);
+  assert.match(manager, /403 board_access_required/);
+  assert.match(manager, /plugin_job_runs/);
 });
