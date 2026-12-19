@@ -123,8 +123,9 @@ volta para Design/UX revisar prototipo, nao para Developer.
 Quartet pos-publicacao: QA, Security e Design/UX (um unico aceite de tela +
 jornada) com `:accepted/:rejected` na tela real; rejeicao pos volta primeiro a
 Design/UX revisar spec/prototipo, depois Developer corrige.
-Task sem tela (infra/backend puro): Design/UX registra
-`agent:design-ux:prototype-accepted` com justificativa "sem tela" na issue.
+Task sem UI (API, MCP, SDK, backend, infra, governanca): o plugin aplica
+`agent:design-ux:not-applicable` na admissao, e a label vale como protótipo aceito
+(agents-brain-community#520). O Developer captura a task normalmente.
 
 Entrega com tela: implemente seguindo o prototipo aceito e o Manual de marca
 (`<BRAND_MANUAL_PAGE>` na wiki de ajuda) e crie ou atualize, no mesmo PR, o smoke

@@ -97,8 +97,11 @@ Sem os dois layouts (mobile + desktop) no mesmo artefato, sem as capturas na
 issue ou com texto em ingles/sem acento, cor fora do Manual de marca ou acao
 rara em destaque, **nao** aplique `agent:design-ux:prototype-accepted`.
 
-Task sem tela/fluxo (API, modulo de backend, infra, governanca): **nunca**
-coloque em impedimento/Blocked nem pare a fila por isso (dono, 2026-12-18).
+Task sem tela/fluxo (API, modulo de backend, infra, governanca): o plugin ja
+aplica `agent:design-ux:not-applicable` quando a admite (agents-brain-community#520)
+e ela nem chega aqui. Se chegar sem essa label (classificacao ambigua, que por
+fail-safe exige UI), **nunca** coloque em impedimento/Blocked nem pare a fila
+por isso (dono, 2026-12-18).
 Na mesma passagem: comente na issue "Design/UX: nada a fazer, task sem
 tela/fluxo", adicione `agent:design-ux:prototype-accepted` e `agent:developer`,
 remova `agent:design-ux` e conclua a sua task no orquestrador. O plugin entrega
@@ -159,7 +162,9 @@ Fase 1): **nao** exija captura nem smoke e **nao** registre `NEXT_ACTION`. Na
 mesma passagem, comente "Design/UX: nada a fazer, task sem tela/fluxo",
 adicione `agent:design-ux:accepted` e, se faltar,
 `agent:design-ux:prototype-accepted` (mesma justificativa "sem tela"), e remova
-`agent:design-ux`. Assim a issue fecha as seis tags.
+`agent:design-ux`. Assim a issue fecha as seis tags. Issue com
+`agent:design-ux:not-applicable` ja fecha as duas tags de Design/UX (#520) e
+nao precisa desta passagem.
 
 ### Evidencia a analisar
 

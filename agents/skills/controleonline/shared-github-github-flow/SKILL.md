@@ -272,6 +272,11 @@ correcao ao Developer, sem despublicar a RC. A validacao completa
 (QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
 nao de homologacao.
 
+Task sem UI carrega `agent:design-ux:not-applicable`, aplicada pelo plugin na
+admissao (agents-brain-community#520). Para o DevOps nada muda: o gate continua
+sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
+conferencia das seis tags.
+
 ## DevOps — integração contínua por task (sem RC)
 
 No CTO, DevOps é **P1**. Hotfix é **P2**.
