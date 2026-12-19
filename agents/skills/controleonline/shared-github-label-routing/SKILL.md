@@ -61,7 +61,7 @@ url key do agente:
 | Security | recusado | `agent:security` | `agent:security:rejected` + `agent:developer` | Developer |
 | Developer | correção de recusa entregue | `agent:developer`, decisões da entrega anterior (inclusive `agent:devops:done`) | `agent:developer:done` + `agent:qa` | QA |
 | humano/board | move task aprovada para `Deploy HLG` | — | — (a coluna é o gatilho) | DevOps (RC → branch de homologação) |
-| DevOps | RC congelada publicada na branch de homologação | `agent:devops` | — (task fica em `In Review` para o humano) | — |
+| DevOps | RC congelada publicada na branch de homologação | `agent:devops` (so depois de mover a coluna) | — (DevOps move a task para `In Review`, para o humano) | — |
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
 | DevOps | delta publicado na branch de produção | `agent:devops` | `agent:devops:done` (conclusão do DevOps) | — |
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
@@ -77,6 +77,16 @@ O dual-gate QA + Security continua obrigatório antes de RC/homologação/`Deplo
 ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task com
 `agent:qa:accepted` + `agent:security:accepted` na issue. Hotfix segue a
 exceção já definida em `shared-github-github-flow/SKILL.md`.
+
+Rede de seguranca do plugin (paperclip#272, agents-brain-community#527): com
+todos os gates aplicaveis prontos (`agent:design-ux:prototype-accepted` ou
+`agent:design-ux:design-nao-aplicavel`, `agent:developer:done`,
+`agent:qa:accepted`, `agent:security:accepted`), sem `agent:devops:done` e
+fora de `Backlog`/`Blocked`/`In Review`/`Deploy`/`Done`, o plugin roteia a
+task ao DevOps mesmo sem a label `agent:devops` — o handoff nao depende de o
+Security lembrar da label, e task sem dono nao volta ao Developer pela regra
+de repositorio. Prioridade dos workers: SysAdmin > CTO > DevOps > demais
+(`config/board.json` admission.stages); estagio SysAdmin/CTO vence o DevOps.
 
 Security só entra depois da decisão do QA: nenhuma automação aplica `agent:security` antes de `agent:qa:accepted`
 (agents-mcp#320). O antigo `sync-review-pair`, que completava o par QA +
