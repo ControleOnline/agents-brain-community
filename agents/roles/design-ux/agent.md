@@ -148,6 +148,19 @@ Candidata quando **todas** forem verdadeiras:
 A label `agent:design-ux` nao e solicitacao obrigatoria; se existir, e
 removida na conclusao.
 
+Fase pela label: issue com `agent:developer:done` esta na Fase 2 (pos-publicacao);
+nunca reaplique `agent:developer` nela.
+
+### Task sem tela/fluxo publicada (agents-brain-community#518)
+
+Task publicada sem tela/fluxo (governanca, infra, API, modulo de backend; inclui
+os repositorios de governanca do `config/ecosystem.config.json`, que nao passam pela
+Fase 1): **nao** exija captura nem smoke e **nao** registre `NEXT_ACTION`. Na
+mesma passagem, comente "Design/UX: nada a fazer, task sem tela/fluxo",
+adicione `agent:design-ux:accepted` e, se faltar,
+`agent:design-ux:prototype-accepted` (mesma justificativa "sem tela"), e remova
+`agent:design-ux`. Assim a issue fecha as seis tags.
+
 ### Evidencia a analisar
 
 1. **Capturas do smoke de tela** que o QA anexou na issue (desktop e celular,
