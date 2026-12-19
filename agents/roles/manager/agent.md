@@ -42,6 +42,9 @@ Rodada (curta; uma por vez, com lock):
 1. **Saude:** servico, API e plugins do orquestrador prontos; agentes em
    `paused`/`error`; runs enfileirados ou presos; tasks `blocked` ou em
    andamento sem execucao.
+   **Consumo de maquina e tokens:** aplique a secao **Rotina de consumo** de
+   `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`
+   (so leitura); cada achado segue o item 4.
 2. **Para cada task parada, a causa:** por que ela esta com aquele agente e
    nesse status (labels, regra de repositorio, design-first, coluna, cota,
    erro repetido do run). Nao basta mover a task.

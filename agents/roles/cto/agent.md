@@ -144,7 +144,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente.
+4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
