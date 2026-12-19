@@ -68,6 +68,10 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 
 Hotfix → homologacao e P2 do CTO.
 
+### Working nao e espera: e o gatilho (#534)
+
+Ordem do dono (2026-12-19 20:10 -03): task em `Working` com labels de gate aprovadas e RC **nao** espera a coluna `Deploy`. `Deploy` e so producao, depois da homologacao humana e na janela de domingo; `Deploy HLG` nem existe como coluna no Project #1. Quem acorda o DevOps com gates completos (plugin, label ou CTO) esta pedindo homologacao agora: compor a RC, promover a homologacao, validar e mover para `In Review`. **Proibido** responder "nada a liberar porque esta em Working e nao em Deploy" e proibido por a task em `blocked` por esse motivo — foi esse no-op, repetido a cada wake, que deixou Working cheio de task aprovada com `In Review` vazio. Staging ocupado por outra RC nao e bloqueador: a RC nova compoe os deltas elegiveis preservando o que ja esta no manifesto de homologacao, ate o limite de 5 tasks.
+
 ## Sistema funciona sozinho, sem scripts externos
 
 Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
