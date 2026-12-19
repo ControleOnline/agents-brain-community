@@ -33,7 +33,7 @@ Delegue quando a trilha for de `Developer`, `Security`, `QA`, `DevOps` ou `Sysad
 
 ## Execucao direta pelo orquestrador (obrigatoria)
 
-Todo agent **deve estender** `operations/paperclip-direct-execution.md`.
+Todo agent **deve estender** a skill de execucao direta do orquestrador em uso (`agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md`). Detalhes especificos do orquestrador ficam so nela.
 
 - Coding Agent do orquestrador, workers, runners e GitHub Actions sao superficies de cooperacao
 - Wrappers `.github/agents/*.agent.md` usam o `target` de execucao direta do orquestrador gerado pelo script de sync
@@ -73,7 +73,7 @@ Todo agent **deve estender** `operations/paperclip-direct-execution.md`.
 - `operations/log-investigation-evidence.md`
 - `operations/email-reading-fallback.md`
 - `operations/browser-usage.md` — uso do navegador do dono (extensao de navegador em `naming.ai.browser_extension`): sem senhas, login/captcha do dono (`agents/skills/controleonline/shared-operations-browser-usage/SKILL.md`)
-- `operations/paperclip-direct-execution.md — cooperacao obrigatoria com orquestrador/workers/runners/Actions
+- `agents/skills/controleonline/shared-operations-paperclip-direct-execution/SKILL.md` — cooperacao obrigatoria com orquestrador/workers/runners/Actions
 - `operations/issue-queue-discovery.md`
 
 ## GitHub Flow (branches e entrega)
