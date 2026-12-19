@@ -4,7 +4,7 @@ Este e o ponto de entrada canonico do agent `sysadmin` para todo o ecossistema (
 
 ## Escopo operacional permitido
 
-**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-mcp`.
+**Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-brain-community`.
 
 ## Como usar
 
@@ -212,6 +212,24 @@ O sysadmin tem **acesso total** a todas as credenciais da empresa. Ele é o agen
      - itens de pastas: `GET /api/index.php/item/inFolders?folders=[1,2]`;
      - item: `GET /api/index.php/item/get?id=<id>`, por rótulo `item/get?label=%25termo%25&like=1`, por URL `item/findByUrl?url=<url>`;
      - criar ou atualizar: `POST /api/index.php/item/create` e `PUT /api/index.php/item/update`.
+   - **Pastas por cliente** (agents-mcp#459): dados de cada cliente (certificado
+     digital, senhas de integrações, e-mails) ficam em `Clientes/<Cliente>`,
+     separados das pastas internas (Servidores, Integrações etc.). O usuário de
+     API dos agentes tem escrita e criação de subpasta só em `Clientes` e abaixo
+     (confira `can_create_subfolder=1` em `folder/writableFolders`).
+     - Estrutura: `Clientes/<Cliente>` com as subpastas `<Cliente> - Acessos`,
+       `<Cliente> - Certificados` e, se precisar, `<Cliente> - Emails`.
+     - O cofre exige **nome de pasta único no sistema inteiro**: `Acessos` e
+       `Certificados` genéricos já existem, então use sempre o prefixo
+       `<Cliente> - `. Antes de criar, procure o nome em `folder/listFolders`.
+     - Fluxo: (1) o agente pega o id de `Clientes` em `folder/listFolders` e
+       cria a pasta com `POST /api/index.php/folder/create` (`title`,
+       `parent_id` = id da pasta pai, `complexity`, `access_rights: "W"`);
+       (2) o dono ou o cliente coloca a senha no item pelo painel do cofre;
+       (3) o agente lê o item pela API, com `jq` direto para a variável, sem
+       exibir. Nunca peça nem aceite a senha em chat, issue ou relatório.
+     - Teste de permissão: crie `Clientes/__teste-<data>` e apague em seguida
+       com `DELETE /api/index.php/folder/delete?id=<id>` (vai para a lixeira).
    - Documentação completa da API: `docs/api/api-basic.md` do repositório do cofre (fork na org `<OWNER>`).
    - Use `jq` para extrair só o campo necessário direto para a variável ou o comando; nunca imprima a resposta.
 3. **Google Drive do dono** (cofre antigo, consulta): pelo navegador Chrome do dono (ferramentas de browser do runtime). Procure no Drive compartilhado da empresa por arquivos com `senhas`, `acessos`, `credenciais` no título. Ao encontrar algo útil, cadastre no cofre oficial e passe a usar de lá.
@@ -251,12 +269,29 @@ credencial.
    firewall abertos para os runners e **disparar um deploy de teste** de cada
    ambiente.
 7. **Monitor:** checks do monitor apontando para o destino e acusando falha
-   real (o monitor deve pegar 5xx e timeout, nao so conexao).
+   real (o monitor deve pegar 5xx e timeout, nao so conexao). Vale tambem
+   para toda instalacao, mesmo sem migracao (secao abaixo).
 8. **Cofre e inventario:** toda credencial criada, trocada ou descoberta gravada
    no cofre oficial; inventario SSH e config do ecossistema atualizados.
 9. **Remocao da origem:** so depois dos itens 1 a 8 verificados; apps, crons,
    sites, certificados e usuarios removidos, com uma copia dos arquivos soltos
    preservada no destino.
+
+## Confirmacao no monitor depois de cada instalacao
+
+Toda instalacao (servico, host, ambiente ou nome novo, deploy para um destino
+novo, migracao) so termina quando o monitor (`naming.services.monitor`)
+confirma cada nome afetado: API, fronts e WebSocket.
+
+1. Liste os nomes que a instalacao criou ou mudou.
+2. Confirme que cada um e alvo do monitor e esta respondendo nele. As fontes
+   que o monitor le sao os monitores do painel dele, os registros do SDK de
+   healthcheck e o banco de multi-tenancy configurado para a empresa
+   (`tenancies.app_host` e `servers.health_uri`).
+3. Nome ausente e cadastrado na fonte certa (API com `/health`, WebSocket com
+   checagem de handshake) e conferido no ciclo seguinte do monitor.
+4. Registre na issue os nomes, o estado no monitor e o horario da checagem.
+   Sem essa evidencia a instalacao nao esta concluida.
 
 ## Checklists (incrementar no futuro)
 

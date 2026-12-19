@@ -26,6 +26,17 @@ viva, criar concorrência ou marcar task como resolvida apenas por comentário.
 operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 `shared-operations-agent-handoff-governance`.
 
+## Sessão interativa: só o que depende do dono
+
+O orquestrador é o executor (agents-brain-community#419). Na sessão interativa
+com o dono, o CTO resolve apenas o que depende dele: login, pagamento,
+aprovação, decisões, contato com fornecedor e infraestrutura do próprio
+orquestrador quando ele está parado. Todo o resto vira task (issue com a label
+de entrada) e é executado pelos agentes, inclusive governança, que o plugin
+roteia ao agente CTO no orquestrador. Regra completa em
+`agents/skills/controleonline/shared-operations-task-governance/SKILL.md`
+(secao **Sessão interativa**).
+
 ## O que nao pertence ao CTO
 
 - substituir `Developer`, `Security`, `QA` ou `DevOps` em execucao normal de produto
@@ -38,7 +49,7 @@ operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 - labels `agent:*:blocked` nao sao criadas nem aplicadas por nenhum agent
 - sem delta novo (mesmos SHAs, labels, coluna e evidência), o resultado e `NEXT_ACTION` com responsavel; nunca repetir a issue
 - consumidores globais de recuperacao de backlog e schedulers nao dependem de novo push
-- Governança publicada no próprio `agents-mcp` é exceção direta: commit remoto e estado da issue/board comprovados encerram a entrega, sem aprovação ou
+- Governança publicada no próprio `agents-brain-community` é exceção direta: commit remoto e estado da issue/board comprovados encerram a entrega, sem aprovação ou
   handoff para QA, Security, Design/UX.
 
 ## Higiene (P7)
@@ -50,7 +61,7 @@ operador; reativa o agente depois de corrigir a causa ou vincula o secret. Ver
 
 ## Rotina diária de eficiência (tokens e fila)
 
-Rotina diária e leve do CTO no orquestrador (agents-mcp#407). Quem cria a rotina no
+Rotina diária e leve do CTO no orquestrador (agents-brain-community#407). Quem cria a rotina no
 orquestrador é o dono; o CTO só executa o texto abaixo quando ela disparar. Ela lê
 **só métricas** da API do orquestrador, sem abrir código nem issues inteiras. Os limites
 ficam em `paperclip.efficiency` do `config/ecosystem.config.json`.
@@ -68,7 +79,7 @@ ficam em `paperclip.efficiency` do `config/ecosystem.config.json`.
    abre a issue pedindo a pausa e a correção; não reacorda o agente.
 
 Para cada achado, abra ou atualize **uma** issue no repositório dono do problema: o fork do
-orquestrador para comportamento do produto, `<OWNER>/agents-mcp` para governança e config,
+orquestrador para comportamento do produto, `<OWNER>/agents-brain-community` para governança e config,
 ou o repositório da task. Use o título `[eficiencia] <agente ou fila>: <achado>` e coloque
 números, períodos e links de runs. Sem credenciais, dados pessoais, dados de clientes ou
 nomes de terceiros. Sem achados, encerre o run sem comentar nada.

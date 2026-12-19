@@ -24,7 +24,7 @@ timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
 instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
 como ele, no modo **autonomo**: coordena pelo orquestrador e
 delega ao agente CTO de la, sem executar. Nada de regra no arquivo local; o
-diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-mcp, que o runner deixa na
+diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-brain-community, que o runner deixa na
 branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
 workspace do projeto e costuma estar numa branch de task, entao nao serve como
 fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
@@ -40,9 +40,9 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - **Logs:** `journalctl -u <servico>` (servico em `paperclip.server.service`; o usuario esta no grupo `systemd-journal`).
 - **Permissoes do usuario:** `sudo` para o deploy e para reiniciar o servico;
   `gh` autenticado; credencial de board na API; banco pelo env do servico.
-- **Clone do agents-mcp** que os agentes leem: dentro de
+- **Clone do agents-brain-community** que os agentes leem: dentro de
   `<paperclip.server.projects_dir>`, no workspace do projeto. Depois de cada
-  release do agents-mcp, `git pull --ff-only` como o usuario do servico do orquestrador, so
+  release do agents-brain-community, `git pull --ff-only` como o usuario do servico do orquestrador, so
   quando ele estiver na branch de producao e limpo; nunca troque a branch de um agente
   em execucao.
 
@@ -84,6 +84,20 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
+- **Health pronto nao prova fluxo (agents-brain-community#512):** plugin com
+  health `ready` pode estar com o sync falhando toda rodada (`errors > 0` no
+  ultimo job). Saude se confere no ultimo job/sync de cada plugin e nos runs
+  do intervalo, nunca so no health do servico ou do plugin.
+- **Rotina com assignee morto cancela em silencio:** rotina ativa apontando
+  para agente `terminated`/`paused`/`error` nao executa; o run cancela com
+  `agent_not_invokable`. Confira assignee vivo e `nextRunAt` de toda rotina
+  ativa; a rodada de 3 h do Manager (`agents/roles/manager/agent.md`, **Modo
+  agendado**) le board inteiro, Project/issues e runs do intervalo e relata
+  metricas com zeros explicitos — relatorio sem zeros nao cumpre a rodada.
+- **Dono diferente da label:** task `in_progress` com o agente da etapa
+  anterior e label ja na etapa seguinte, sem run ativo, e handoff seguro do
+  Manager (reatribuir ao agente da label, voltar a `todo`;
+  agents-brain-community#510); a correcao na raiz e do plugin.
 
 ## Entrada de trabalho e plugins
 
@@ -104,6 +118,67 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - Modelo e reservas de cada agente: `agent_models` do
   `config/ecosystem.config.json`.
 
+## Rotina de consumo: maquina e tokens (a cada 3 h)
+
+Faz parte da rodada de 3 h de supervisao (agents-brain-community#420). Quem
+roda a rodada agendada aplica esta secao; o CTO a aplica quando faz a rodada
+na sessao interativa. Os limites ficam em `paperclip.efficiency.consumption`
+do `config/ecosystem.config.json`; servico, host e diretorios, no bloco
+`paperclip.server`.
+
+**Maquina** (leitura no host do orquestrador, sem instalar nada):
+
+| Medida | Onde ler |
+| --- | --- |
+| Load e numero de CPUs | `uptime`, `nproc` |
+| RAM disponivel e swap | `free -m` |
+| iowait | `vmstat 5 3` (coluna `wa`; ignore a 1a linha) |
+| RSS e swap do processo do orquestrador | `VmRSS`/`VmSwap` em `/proc/<MainPID>/status` (`systemctl show -p MainPID --value <servico>`) |
+| Processos de agentes: quantidade e memoria | `ps -eo pid,rss,etime,args --sort=-rss`, filtrando as CLIs de IA |
+| Pausas do event loop e quedas de lease | `journalctl -u <servico> --since -3h` (descarte avisos de deprecacao) |
+| Disco livre | `df -h` no disco de `paperclip.server.data_dir` |
+
+**Tokens** (API do orquestrador, so metricas):
+
+- `GET /api/companies/<id>/heartbeat-runs?limit=1000` com o mapa de
+  `GET /api/companies/<id>/agents`: some por agente e por task
+  `inputTokens`, `cachedInputTokens`, `outputTokens` e `costUsd` (podem vir
+  como texto: converta) nas janelas de 3 h, 24 h e 7 dias.
+- Tokens de runs `failed`, `cancelled` ou `timed_out` sao desperdicio; agrupe
+  por `errorCode` + inicio de `error` para achar a causa repetida (retries do
+  mesmo erro sao execucoes sem progresso).
+- `GET /api/companies/<id>/costs/by-agent`: acumulado e custo equivalente.
+- Compare com a rodada anterior (relatorio anterior na task da rotina) e com a
+  media diaria da janela de 7 dias.
+
+**Board:** runs `queued`/`running` e horario do ultimo run finalizado; sem
+execucao ha mais de `idle_board_hours` com tasks abertas e anomalia a explicar.
+Task `blocked` sem motivo registrado e achado.
+
+**Gatilhos** (cada um vira achado; valores em `paperclip.efficiency.consumption`):
+
+- swap acima de `max_swap_mb` ou iowait acima de `max_iowait_percent` em mais
+  de uma amostra; load acima do numero de CPUs de forma sustentada;
+- orquestrador ocioso (nenhum run ativo) com RSS crescendo mais de
+  `max_idle_alloc_mb_per_s` entre duas leituras;
+- disco livre abaixo de `min_free_disk_percent`;
+- task com tokens (entrada + cache) acima de `task_token_median_multiplier`
+  vezes a mediana do papel na janela de 7 dias;
+- mais de `max_repeated_errors_per_day` runs com o mesmo erro em 24 h;
+- tabela do banco crescendo sem retencao (banco so leitura, quando houver suspeita);
+- os demais limites de `paperclip.efficiency` (taxa de falha, wakes, fila).
+
+**Saida:**
+
+1. Relatorio curto da rodada (na task da rotina ou na issue que pediu) com os
+   numeros, a tendencia (frente a rodada anterior e a media) e os achados.
+2. Uma task por otimizacao, com evidencia (numeros, periodo, ids de runs), no
+   repositorio dono do problema: fork do orquestrador para produto,
+   `agents-brain-community` para governanca e config. Antes, busque issue
+   aberta do mesmo problema e **comente nela** em vez de abrir outra. Host
+   lento (swap/iowait) vai para a task de host do SysAdmin. Sem achado novo,
+   so o relatorio.
+
 ## Encerramento da rodada
 
 Cada mutacao termina com readback (API, CLI, logs ou banco). O que depender do
@@ -122,12 +197,20 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   explicitamente para entrada manual (registrar a aprovacao na issue); depois
   dela, as tasks voltam a entrar sozinhas. Verifique: tasks novas do periodo
   tem origem no plugin, salvo as aprovadas.
+  Rotinas vivas e rodada de 3 h completa (agents-brain-community#512): toda
+  rotina ativa tem assignee vivo (nao `terminated`/`paused`/`error`), trigger
+  habilitado e `nextRunAt`; a ultima execucao da rotina do Manager terminou
+  com o relatorio de metricas com zeros explicitos (board, Project, runs do
+  intervalo, sync com `errors`), nao so "board ok". Verifique: lista de
+  rotinas + task da ultima execucao.
 - [ ] **2. Plugin cobre todos os repositorios da org.** O plugin de issues
   importa de **todos os repositorios da org automaticamente**, sem lista
   manual de repositorios: repo novo entra sozinho. Issue aberta fora do
   Project, com label de roteamento (`agent:<papel>`), e associada ao Project
   ja em `Ready` e importada no mesmo ciclo. Issue ja no Project nunca e movida
-  por isso; `Backlog` e `Blocked` sao intocados. Verifique: configuracao do
+  por isso; `Backlog` e `Blocked` sao intocados, salvo a promocao de pacote
+  (sub-issues) com `Ready`, `Working` e `In Review` vazias (bloco
+  `backlogPromotion` do `config/board.json`, agents-brain-community#499). Verifique: configuracao do
   plugin sem lista de repositorios e health sem repo ignorado.
 - [ ] **3. Uma task por agente por vez** (`maxConcurrentRuns: 1` e
   `maxActiveIssues: 1`); agentes diferentes trabalham em paralelo. Emergencia
@@ -140,7 +223,7 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   `in_progress`, esperar a cota voltar ou a reserva assumir e retomar o fluxo
   normal. Nenhum agente fica pausado. **Documentadores nao sao prioridade:**
   podem ficar em IA gratuita; erro de cota de documentador nao e urgente e se resolve quando a cota volta.
-- [ ] **5. Checagem de governanca e do CTO, no `agents-mcp`.** Toda instrucao
+- [ ] **5. Checagem de governanca e do CTO, no `agents-brain-community`.** Toda instrucao
   do dono sobre como checar/operar o orquestrador vira item deste checklist (ou do
   papel `agents/roles/cto/agent.md`), nunca so memoria de uma instancia.
   Correcao de comportamento de agente vai primeiro para

@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: agents-mcp-github-governance
+  group: agents-brain-community-github-governance
   cancel-in-progress: false
 
 jobs:

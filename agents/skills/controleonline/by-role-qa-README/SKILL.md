@@ -49,6 +49,11 @@ Issue **closed** sem `agent:qa:accepted` **e** `agent:security:accepted` → **r
 - checklist canonico: `agents/skills/controleonline/shared-quality-review-checklists/SKILL.md`
 - nao publica `APPROVE` / `REQUEST_CHANGES` no lugar das labels
 - nao finaliza a task sozinho (precisa do par Security para fechamento legitimo)
+- politica de senha e do dono: so tamanho minimo (6) e confirmacao igual, sem
+  checagem nem aviso de senha vazada (HIBP); recuse a entrega que a
+  reintroduzir sem pedido do dono (`shared-operations-company-standards`,
+  secao **Politica de senha dos usuarios dos sistemas**)
+
 ### Testes automatizados exigidos pelo QA
 
 QA exige somente testes automatizados adequados ao risco e ao comportamento

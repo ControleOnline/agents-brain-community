@@ -17,7 +17,7 @@ Antes de agir em qualquer repositório:
 5. leia o `AGENTS.md` mais próximo do código afetado
 6. confirme o estado atual no GitHub
 
-Se houver conflito entre um wrapper local e esta base, prefira esta base, `github-flow.md` e o arquivo central do tipo no `agents-mcp`.
+Se houver conflito entre um wrapper local e esta base, prefira esta base, `github-flow.md` e o arquivo central do tipo no `agents-brain-community`.
 
 ## Conhecimento do sistema
 

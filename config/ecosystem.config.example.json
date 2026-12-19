@@ -1,6 +1,6 @@
 {
   "$schema": "./ecosystem.config.schema.json",
-  "description": "Configuracao do ecossistema agents-mcp. Copie para ecosystem.config.json e preencha. Nenhum valor de marca/produto deve ir para a documentacao canonica — so neste arquivo.",
+  "description": "Configuracao do ecossistema agents-brain-community. Copie para ecosystem.config.json e preencha. Nenhum valor de marca/produto deve ir para a documentacao canonica — so neste arquivo.",
 
   "owner": {
     "placeholder": "<OWNER>",
@@ -12,10 +12,10 @@
   "github": {
     "token_env": ["GITHUB_TOKEN", "GH_TOKEN"],
     "core_repository": {
-      "placeholder": "<OWNER>/agents-mcp",
+      "placeholder": "<OWNER>/agents-brain-community",
       "env": "AGENTS_MCP_REPOSITORY",
-      "value": "agents-mcp",
-      "description": "Repositorio canonico de agents/skills (nome curto ou full name OWNER/agents-mcp)."
+      "value": "agents-brain-community",
+      "description": "Repositorio canonico de agents/skills (nome curto ou full name OWNER/agents-brain-community)."
     },
     "product_repositories": {
       "env": "PRODUCT_REPOSITORIES",

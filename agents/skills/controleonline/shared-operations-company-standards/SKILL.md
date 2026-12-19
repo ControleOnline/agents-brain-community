@@ -75,6 +75,18 @@ release, nunca so em memoria local.
 - Nunca exponha valores. Nao sugira troca de senha so porque ela pode ter sido
   vista (ticket, log, tela).
 
+## Politica de senha dos usuarios dos sistemas
+
+Decisao do dono (agents-brain-community#460): a senha do usuario so exige **tamanho minimo
+de 6** e **confirmacao igual**. A API **nao** recusa senha por constar em
+vazamento publico (Have I Been Pwned, `NotCompromisedPassword` ou equivalente):
+o dono conhece o risco, e a protecao da conta vem do 2FA.
+
+- Nao reintroduza checagem de senha vazada, regra extra de complexidade nem
+  texto de ajuda/aviso sobre senha vazada sem pedido explicito do dono.
+- Security e QA nao recusam entrega pela ausencia dessa checagem e devolvem
+  ao Developer a entrega que a reintroduzir.
+
 ## Infraestrutura
 
 - **Host de servicos compartilhados (`naming.services.shared_services_host`, dd):** hospeda dois servicos.

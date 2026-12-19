@@ -24,9 +24,9 @@ adiante, sem esperar ser acionado pelo CTO.
 
 Design/UX nao sao gate de nenhum desses momentos (ver "Gate de homologacao — regra unica").
 
-### Gate de homologacao — regra unica (agents-mcp#316)
+### Gate de homologacao — regra unica (agents-brain-community#316)
 
-Decisao do dono (2026-12-11, agents-mcp#350 e #355): Design/UX e gate **antes**
+Decisao do dono (2026-12-11, agents-brain-community#350 e #355): Design/UX e gate **antes**
 do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
 task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
 (excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
@@ -36,6 +36,11 @@ branch de homologacao nem branch de producao. Rejeicao pos-publicacao de Design/
 correcao ao Developer, sem despublicar a RC. A validacao completa
 (QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
 nao de homologacao.
+
+Task sem UI carrega `agent:design-ux:design-nao-aplicavel`, aplicada pelo plugin na
+admissao (agents-brain-community#520). Para o DevOps nada muda: o gate continua
+sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
+conferencia das seis tags.
 
 ## Papel — duas funcoes
 
@@ -72,6 +77,17 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 - Diagnostico se faz por logs, endpoints de status e comandos oficiais. Backup com `mysqldump` continua permitido.
 - Script avulso achado no servidor vai para quarentena e vira issue para o comando/endpoint equivalente.
 
+## Janela de producao
+
+Ordem do dono (2026-12-17): a producao sai **so na rotina agendada do orquestrador "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
+
+Na rotina de domingo:
+
+1. Para cada RC homologada cujas tasks estejam todas em `Deploy`, publique a mesma RC congelada (secao **Publicacao** abaixo).
+2. Se a entrega de um cartao em `Deploy` ja esta na branch de producao (nenhum commit da task fora dela), comente isso, feche a issue e mova o cartao para `Done`.
+3. Em seguida, monte a proxima RC com as tasks aprovadas (`agent:qa:accepted` + `agent:security:accepted`) e promova-a para homologacao.
+4. Termine com o relatorio na task da rotina: o que foi publicado (repositorio, versao, issues), o que ficou e por que.
+
 ## Publicacao
 
 Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC congelada homologada, sem recompor o delta. Artefato de producao nao dispara no push da branch de producao.
@@ -83,7 +99,7 @@ Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (lab
 `agent:devops:done` é a conclusão do DevOps: aplicada em cada issue da RC
 quando o delta chega a branch de producao, e só então. É uma das seis tags de entrega
 completa (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
-agents-mcp#318).
+agents-brain-community#318).
 
 ### Política temporária de força
 

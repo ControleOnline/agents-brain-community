@@ -66,7 +66,7 @@ test('Developer respects the Working capacity read from Project #1', () => {
   assert.equal([1, 2, 3].length >= workingColumnLimit, true);
 });
 
-test('Working capacity is configured centrally in agents-mcp', () => {
+test('Working capacity is configured centrally in agents-brain-community', () => {
   const config = JSON.parse(fs.readFileSync('config/ecosystem.config.json', 'utf8'));
   assert.equal(config.runners.defaults.DEVELOPER_WORKING_LIMIT, '5');
 

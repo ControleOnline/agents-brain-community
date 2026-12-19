@@ -94,11 +94,11 @@ test('cto cannot close a round with commentary-only progress', () => {
   assert.match(deliveryProof, /DELIVERY_PROOF:/);
 });
 
-test('agents-mcp governance is published directly without validator approval', () => {
-  assert.match(deliveryProof, /Governança \(`agents-mcp`\)[\s\S]*não aguarda QA, Security, Design\/UX ou aprovação humana/i);
-  assert.match(deliveryProof, /governança do próprio `agents-mcp`[\s\S]*Não se cria[\s\S]*handoff para validadores/i);
-  assert.match(ctoAgent, /publicacao de governanca do proprio `agents-mcp`[\s\S]*nao aguarda Security/is);
-  assert.match(ctoSkill, /Governança publicada no próprio `agents-mcp`[\s\S]*sem aprovação ou[\s\S]*handoff para QA/is);
+test('agents-brain-community governance is published directly without validator approval', () => {
+  assert.match(deliveryProof, /Governança \(`agents-brain-community`\)[\s\S]*não aguarda QA, Security, Design\/UX ou aprovação humana/i);
+  assert.match(deliveryProof, /governança do próprio `agents-brain-community`[\s\S]*Não se cria[\s\S]*handoff para validadores/i);
+  assert.match(ctoAgent, /publicacao de governanca do proprio `agents-brain-community`[\s\S]*nao aguarda Security/is);
+  assert.match(ctoSkill, /Governança publicada no próprio `agents-brain-community`[\s\S]*sem aprovação ou[\s\S]*handoff para QA/is);
 });
 
 test('scheduled cto recover global backlog independently of push', () => {
@@ -185,12 +185,12 @@ test('Manager is a separate closure role outside the intermediate flow (#369, su
   assert.match(ctoAgent, /Coordenacao da esteira de entrega/);
   assert.match(ctoAgent, /`Developer` → `QA` →\s+`Security`/);
   assert.match(ctoAgent, /Prioridade 3 - Documentacao e fechamento pelo Manager/);
-  assert.match(ctoAgent, /Excecao `agents-mcp`: o CTO pode editar/);
+  assert.match(ctoAgent, /Excecao `agents-brain-community`: o CTO pode editar/);
   assert.doesNotMatch(ctoAgent, /CTO (aprova|revisa|devolve) (a )?(documenta|task documental)/i);
   assert.match(ctoSkill, /Rotina mensal de fechamento/);
 });
 
-test('CTO keeps the board moving on its own and records permanent knowledge in agents-mcp', () => {
+test('CTO keeps the board moving on its own and records permanent knowledge in agents-brain-community', () => {
   assert.match(ctoAgent, /Modo interativo × autonomo/);
   assert.match(ctoAgent, /SysAdmin corrigindo servidor em producao[\s\S]*Governanca[\s\S]*Demais tasks/);
   assert.match(ctoAgent, /Uma task por vez, da mais facil para a mais dificil/);
@@ -232,4 +232,21 @@ test('cto orchestrator governance checklist registers the six owner rules (#332)
     1,
     'manual-task rule must appear only once',
   );
+});
+
+test('interactive session only handles owner-dependent work; the orchestrator executes (#419)', () => {
+  const taskGovernance = fs.readFileSync(
+    'agents/skills/controleonline/shared-operations-task-governance/SKILL.md',
+    'utf8',
+  );
+  assert.match(taskGovernance, /## Sessão interativa: só o que depende do dono/);
+  assert.match(taskGovernance, /O orquestrador é o executor/);
+  assert.match(taskGovernance, /login[\s\S]*pagamento[\s\S]*aprovação[\s\S]*fornecedor[\s\S]*orquestrador quando ele está parado/);
+  assert.match(taskGovernance, /Todo o resto vira task/);
+  assert.match(ctoSkill, /## Sessão interativa: só o que depende do dono/);
+  assert.match(ctoSkill, /Todo o resto vira task/);
+  assert.match(ctoAgent, /a execucao e do orquestrador/);
+  assert.doesNotMatch(ctoAgent, /transforma\s+cada pedido em issue e executa/);
+  // Generic wording only: concrete orchestrator names stay in config.
+  assert.doesNotMatch(taskGovernance, /paperclip/i);
 });

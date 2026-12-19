@@ -1,7 +1,7 @@
 # Analista de Marketing Agent
 
 Ponto de entrada canonico do agent `marketing-analyst` do ecossistema
-(antigo `marketing`, agents-mcp#356).
+(antigo `marketing`, agents-brain-community#356).
 Leia `config/ecosystem.config.json`, baseline, handoff-governance,
 queue-discovery e skill `by-role-marketing-brand-identity`.
 
@@ -25,7 +25,7 @@ Fonte canonica: **repo Git dedicado de marca** (wiki em `docs/wiki`
 submodule + assets versionados), porque versiona binarios, revisa por
 PR e agentes leem via git. A wiki interna (`naming.services.internal_wiki_host`, MediaWiki) e
 vitrine/leitura humana e ajuda ao cliente, nao fonte de assets.
-agents-mcp (publico) guarda so a regra/ponteiro, sem assets de marca
+agents-brain-community (publico) guarda so a regra/ponteiro, sem assets de marca
 nem material interno. Design/UX leem o repo de marca antes do prototipo.
 
 ## Fluxo

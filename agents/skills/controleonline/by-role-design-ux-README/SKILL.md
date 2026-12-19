@@ -7,7 +7,7 @@ description: Papel, fronteiras e handoff do agente unico Design/UX (prototipo na
 
 ## Papel
 
-O agent Design/UX (`design-ux`, `<OWNER>/agents-mcp#355`) junta os antigos
+O agent Design/UX (`design-ux`, `<OWNER>/agents-brain-community#355`) junta os antigos
 Design (tela) e UX (jornada) em um unico papel, com duas fases:
 
 1. **Design-first (antes do Developer):** entrega **so artefatos navegaveis**
@@ -31,7 +31,7 @@ com o prototipo aceito (`by-role-qa-README`).
   cliente (tenant). Chave: `documentation.brand_manual_page`.
 - Cores so por token do tema; marca do tenant prevalece; uma acao principal por
   tela; acoes raras recolhidas; textos em pt-BR com acento.
-- Origem do inventario de marca: `<OWNER>/agents-mcp#351`.
+- Origem do inventario de marca: `<OWNER>/agents-brain-community#351`.
 
 ## Ver uma tela que ja existe
 
@@ -66,7 +66,7 @@ nova se trabalha **so no artefato**.
 
 ## Handoff
 
-- Prototipo aceito: comentario com link do artefato, capturas desktop e celular do
+- Prototipo aceito: comentario com link do artefato do Claude (`https://claude.ai/artifact/...`, publicado pela ferramenta `Artifact`), capturas desktop e celular do
   prototipo e checklist → `agent:design-ux:prototype-accepted` → plugin entrega ao Developer
 - Prototipo recusado: `agent:design-ux:prototype-rejected` → volta ao Design/UX
 - Aprovar pos-publicacao: `agent:design-ux:accepted`, remover `agent:design-ux`/`agent:design-ux:rejected`

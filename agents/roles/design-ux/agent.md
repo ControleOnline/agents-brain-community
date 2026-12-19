@@ -2,7 +2,7 @@
 
 Este e o ponto de entrada canonico do agent `design-ux` para todo o ecossistema (org em `owner.value`).
 
-Desde 2026-12-11 (agents-mcp#355) os antigos agentes `design`
+Desde 2026-12-11 (agents-brain-community#355) os antigos agentes `design`
 (review visual) e `ux` (review de jornada) sao **um unico agente Design/UX**.
 Uma passagem cobre **tela + jornada**, com um unico par de labels por fase.
 
@@ -64,15 +64,27 @@ no app.
    para atualizar a pagina. Tela nova: trabalhe so no artefato.
 3. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy em pt-BR e
    criterios de aceite.
-4. Entregue **um unico artefato interativo navegavel** (prototipo HTML, ex.
+4. Entregue **um unico artefato interativo navegavel** (prototipo HTML,
    `naming.ai.clickable_artifact`) com **layout mobile E desktop no mesmo
    artefato** (alternavel/navegavel). Use os nomes dos tokens do tema; quando a
    tela for de um cliente especifico, mostre tambem com as cores do tenant.
+   **Publique como artefato do Claude** (dono, 2026-12-18): use a ferramenta
+   `Artifact` do Claude Code (ou `mcp__claude-artifacts__publish_version` quando
+   ela estiver na lista de ferramentas) e use o link `https://claude.ai/artifact/...`
+   que ela devolve. Esse link e a entrega. Nao substitua por pagina em dominio
+   proprio, arquivo HTML anexado, Figma ou descricao em texto. Na revisao do
+   mesmo prototipo, publique uma **nova versao do mesmo artefato**, sem criar
+   outro, para o link comentado continuar valendo. O artefato nasce privado na
+   conta Claude do runner; o dono compartilha pelo botao de compartilhar do
+   claude.ai. Se a sessao nao tiver a ferramenta `Artifact` (por exemplo, rodando
+   num modelo reserva fora do Claude), nao entregue alternativa: comente na
+   issue "Design/UX: aguardando o modelo principal para publicar o artefato",
+   registre `NEXT_ACTION` e devolva a task para `todo`.
 5. Revise o proprio artefato abrindo-o num navegador: gere capturas **desktop e
    celular do prototipo** e valide contra o checklist (`by-role-design-ux-checklist`:
    Partes 0, M, A e B) e o Manual de marca.
 6. Conclua **voce mesmo, sem aprovacao do dono**:
-   - **Aceito:** comente na issue o link do artefato, as capturas desktop e
+   - **Aceito:** comente na issue o link `claude.ai/artifact/...` do artefato, as capturas desktop e
      celular (anexo de imagem no comentario; se a ferramenta nao permitir, anexo
      na task do orquestrador com o link no comentario) e o checklist preenchido.
      Adicione `agent:design-ux:prototype-accepted` e remova
@@ -85,8 +97,16 @@ Sem os dois layouts (mobile + desktop) no mesmo artefato, sem as capturas na
 issue ou com texto em ingles/sem acento, cor fora do Manual de marca ou acao
 rara em destaque, **nao** aplique `agent:design-ux:prototype-accepted`.
 
-Task sem tela (infra/backend puro): registre
-`agent:design-ux:prototype-accepted` com a justificativa "sem tela" na issue.
+Task sem tela/fluxo (API, modulo de backend, infra, governanca): o plugin ja
+aplica `agent:design-ux:design-nao-aplicavel` quando a admite (agents-brain-community#520)
+e ela nem chega aqui. Se chegar sem essa label (classificacao ambigua, que por
+fail-safe exige UI), **nunca** coloque em impedimento/Blocked nem pare a fila
+por isso (dono, 2026-12-18).
+Na mesma passagem: comente na issue "Design/UX: nada a fazer, task sem
+tela/fluxo", adicione `agent:design-ux:prototype-accepted` e `agent:developer`,
+remova `agent:design-ux` e conclua a sua task no orquestrador. O plugin entrega
+ao Developer, a proxima fase da fila. Repositorios `api-*` nem passam por aqui:
+o plugin os envia direto ao Developer (regra de repositorio com curinga).
 
 As labels da fase previa nao reusam `:accepted` (que e pos-publicacao).
 
@@ -130,6 +150,21 @@ Candidata quando **todas** forem verdadeiras:
 
 A label `agent:design-ux` nao e solicitacao obrigatoria; se existir, e
 removida na conclusao.
+
+Fase pela label: issue com `agent:developer:done` esta na Fase 2 (pos-publicacao);
+nunca reaplique `agent:developer` nela.
+
+### Task sem tela/fluxo publicada (agents-brain-community#518)
+
+Task publicada sem tela/fluxo (governanca, infra, API, modulo de backend; inclui
+os repositorios de governanca do `config/ecosystem.config.json`, que nao passam pela
+Fase 1): **nao** exija captura nem smoke e **nao** registre `NEXT_ACTION`. Na
+mesma passagem, comente "Design/UX: nada a fazer, task sem tela/fluxo",
+adicione `agent:design-ux:accepted` e, se faltar,
+`agent:design-ux:prototype-accepted` (mesma justificativa "sem tela"), e remova
+`agent:design-ux`. Assim a issue fecha as seis tags. Issue com
+`agent:design-ux:design-nao-aplicavel` ja fecha as duas tags de Design/UX (#520) e
+nao precisa desta passagem.
 
 ### Evidencia a analisar
 

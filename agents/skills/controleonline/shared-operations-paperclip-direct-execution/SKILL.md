@@ -21,7 +21,7 @@ tecnico, worker automatico de push ou outro executor paralelo.
 
 ## Mapeamento da governanca no orquestrador
 
-Esta e a unica skill que descreve o orquestrador; a governanca do agents-mcp e
+Esta e a unica skill que descreve o orquestrador; a governanca do agents-brain-community e
 generica e vale para qualquer sistema de execucao. Todos os agentes herdam esta
 skill enquanto esse orquestrador for o sistema em uso.
 
@@ -61,7 +61,7 @@ Clientes MCP externos (Muse, conector do provedor principal de IA em
 executados pelo proprio orquestrador usam `PAPERCLIP_API_KEY` e nao dependem
 desse fluxo.
 
-Causa observada (auditoria 11/12/2026, `<OWNER>/agents-mcp#312`):
+Causa observada (auditoria 11/12/2026, `<OWNER>/agents-brain-community#312`):
 
 - o desafio `WWW-Authenticate` do recurso e o
   `/.well-known/oauth-protected-resource` anunciam apenas

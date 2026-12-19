@@ -16,8 +16,8 @@ on:
           - 'false'
           - 'true'
 
-# PAUSA CTO agents-mcp#201 (2026-08-29)
-# Reativacao pontual autorizada pelo mantenedor em agents-mcp#201.
+# PAUSA CTO agents-brain-community#201 (2026-08-29)
+# Reativacao pontual autorizada pelo mantenedor em agents-brain-community#201.
 # O push abaixo executa somente a requisicao versionada do GitHub Manager e sera removido apos a verificacao.
   push:
     branches:

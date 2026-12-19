@@ -2,7 +2,7 @@
   "$comment": "Board declarativo da governanca. Fonte unica das colunas, de quem move cada uma, dos limites, dos repositorios e da admissao. Os plugins do orquestrador leem este arquivo; a configuracao manual do painel e so override visivel.",
   "version": 1,
   "columns": [
-    { "name": "Backlog", "semantics": "backlog", "movedBy": ["human"] },
+    { "name": "Backlog", "semantics": "backlog", "movedBy": ["human", "plugin"] },
     { "name": "Ready", "semantics": "queue", "movedBy": ["human", "cto", "design-ux"] },
     { "name": "Working", "semantics": "in_progress", "movedBy": ["developer", "cto"], "limit": 5 },
     { "name": "In Review", "semantics": "review", "movedBy": ["cto"] },
@@ -11,9 +11,15 @@
     { "name": "Done", "semantics": "done", "movedBy": ["cto", "manager"] }
   ],
   "repositories": "owner",
+  "backlogPromotion": {
+    "$comment": "Com as colunas queue, in_progress e review vazias e nenhum agente executando, o plugin de entrada move um pacote (issue-mae + todas as sub-issues) de backlog para a primeira coluna queue. Governanca primeiro (agents-brain-community#499).",
+    "enabled": true,
+    "firstRepositories": ["agents-brain-community", "TeamPass", "paperclip", "monitor-service", "api-monitor", "app-monitor", "ui-monitor"]
+  },
   "admission": {
     "maxOpenPerAgent": 1,
     "priority": ["p0", "critico"],
-    "exclusiveAgent": "SysAdmin"
+    "exclusiveAgent": "SysAdmin",
+    "stages": ["SysAdmin", "CTO", "Technical Documenter", "DevOps", "Security", "QA", "Developer", "Design/UX"]
   }
 }

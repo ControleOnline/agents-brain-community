@@ -3,7 +3,7 @@
  * Read-only audit of GitHub Project #1 columns.
  *
  * Usage (or `npm run board-audit -- <options>`):
- *   node workers/automate/scripts/project-board-audit.mjs --issue <OWNER>/agents-mcp#324
+ *   node workers/automate/scripts/project-board-audit.mjs --issue <OWNER>/agents-brain-community#324
  *   node workers/automate/scripts/project-board-audit.mjs --updated-since 2026-12-10T00:00:00Z --format json
  *   node workers/automate/scripts/project-board-audit.mjs --column Working --column Backlog
  *

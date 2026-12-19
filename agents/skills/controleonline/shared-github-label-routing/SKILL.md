@@ -3,7 +3,7 @@
 ## Overview
 
 Fonte canônica de **como uma task passa de um agente para o próximo**
-(`<OWNER>/agents-mcp#307`).
+(`<OWNER>/agents-brain-community#307`).
 
 O próprio agente que termina a etapa grava o próximo estágio **na issue do
 GitHub, via label**. O plugin GitHub de sincronia do orquestrador
@@ -65,6 +65,7 @@ url key do agente:
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
 | DevOps | delta publicado na branch de produção | `agent:devops` | `agent:devops:done` (conclusão do DevOps) | — |
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
+| Plugin (sem agente) | task sem UI admitida (#520) | — | `agent:design-ux:design-nao-aplicavel` (decisão, não roteia) | estágio real (Developer, ou regra de repositório) |
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
 | Technical Documenter | documentação da task concluída | `agent:technical-documenter` | `agent:technical-documenter:done` | — (o plugin acorda o Manager quando a task também tem `agent:devops:production`) |
@@ -91,8 +92,8 @@ Gatilho: a task está **em produção** (`agent:devops:production`) **e** docume
 (`agent:technical-documenter:done`). O plugin só aplica `agent:manager` (sem wake) e
 nunca mexe em `Backlog` nem `Blocked`. O Manager roda **uma vez por semana, em lote**
 (rotina do orquestrador, `paperclip.efficiency.manager_weekly_cron`) e fecha todas as
-issues com `agent:manager` (agents-mcp#407). Implementação do gatilho:
-issue #162 do fork do orquestrador (CON-1162); governança: `<OWNER>/agents-mcp#369` (CON-1161).
+issues com `agent:manager` (agents-brain-community#407). Implementação do gatilho:
+issue #162 do fork do orquestrador (CON-1162); governança: `<OWNER>/agents-brain-community#369` (CON-1161).
 
 O Manager faz o fechamento. Ele
 lê os comentários da issue (entrega, pareceres de QA/Security/DevOps, Design/UX
@@ -113,12 +114,12 @@ Regras:
 - Nenhum agente pede retrabalho ao Developer por meio do Manager; retrabalho vira
   relatório de melhoria. Recusa de QA/Security/Design-UX continua no roteamento acima.
 
-## Entrega completa — seis tags (agents-mcp#318)
+## Entrega completa — seis tags (agents-brain-community#318)
 
 Uma issue só está **completa** quando carrega as seis labels abaixo, todas
 exatas (sem equivalência, sem label legada no lugar):
 
-1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem tela recebe a mesma label com a justificativa "sem tela")
+1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem UI: `agent:design-ux:design-nao-aplicavel` cumpre esta e a 6, ver seção abaixo)
 2. `agent:developer:done` — Developer publicou a entrega (`DELIVERY_PROOF:`)
 3. `agent:qa:accepted` — QA aprovou
 4. `agent:security:accepted` — Security aprovou
@@ -147,6 +148,47 @@ O script lista as issues abertas em **Completas** e **Incompletas**, com as
 tags que faltam. No GitHub, a busca equivalente das completas é
 `is:issue is:open label:"agent:design-ux:prototype-accepted" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done" label:"agent:design-ux:accepted"`.
 
+## Task sem UI — `agent:design-ux:design-nao-aplicavel` (agents-brain-community#520)
+
+Ordem do dono (2026-12-19). Nem toda task tem cliente/tela: API, MCP, SDK,
+módulo de backend, infra e governança não têm. Antes, essas tasks iam ao
+Design/UX (último estágio da admissão) só para receber
+`agent:design-ux:prototype-accepted` "sem tela" e esperavam a fila inteira.
+
+- **Quem aplica:** o plugin GitHub do orquestrador, quando a task é **pega**
+  (admitida/importada de `Ready`, ou de `Working` sem pessoa). A classificação é
+  determinística (`packages/plugins/plugin-github-issues/src/design.ts` do fork,
+  issue #268 do fork do orquestrador). Ele grava `agent:design-ux:design-nao-aplicavel` na issue e
+  explica o motivo em um comentário. Nenhum agente precisa aplicar a label.
+- **Classificação, em ordem:**
+  1. label de Design/UX já presente → o Design/UX decide;
+  2. sinal de UI (repositório `ui-*`/`app-*`/`wp-*`/`react-native-*`, label
+     `ui`/`ux`/`frontend`, palavra de tela no título) → **exige protótipo**;
+  3. sinal sem UI (repositório `api-*`, `*-mcp`, `*-sdk*`, `php-*`, `sped-*`,
+     `ops-*`, `agents-brain-community`; label `backend`/`api`/`mcp`/`infra`/`governanca`;
+     título `[governanca]`, `deps:`, `bump:`) → `not-applicable`;
+  4. **ambíguo exige UI** (fail-safe): sem label, segue o design-first.
+- **Efeito:** é label de **decisão** e não roteia. Ela cumpre o gate de design
+  (equivale ao protótipo aceito) e a task segue para o estágio real (Developer,
+  ou regra de repositório). Task com UI continua exigindo
+  `agent:design-ux:prototype-accepted`. `agent:design-ux:prototype-rejected`
+  anula a dispensa.
+- **Seis tags:** para task com `agent:design-ux:design-nao-aplicavel`, ela substitui
+  `agent:design-ux:prototype-accepted` e `agent:design-ux:accepted`. As outras
+  quatro (`agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted`,
+  `agent:devops:done`) continuam obrigatórias (`classifyDelivery` em
+  `complete-delivery.mjs`). Busca das completas sem UI:
+  `is:issue is:open label:"agent:design-ux:design-nao-aplicavel" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done"`.
+- **Colunas:** nada muda. A label nunca move coluna. QA → Security → DevOps
+  monta a RC com o par aceito → CTO move para `In Review` → humano move para
+  `Deploy`. `In Review`, `Deploy`, `Backlog` e `Blocked` continuam humanos.
+- **Retroativo:** o plugin aplica a label uma vez nas tasks já vinculadas,
+  abertas, em `Ready` ou `Working` sem pessoa. Nunca em `Backlog`, `Blocked`,
+  `In Review` nem nas colunas de deploy.
+- **Erro de classificação:** remova a label e adicione `agent:design-ux`, ou
+  `agent:design-ux:prototype-rejected`. O plugin não recoloca uma label removida
+  por pessoa.
+
 ## Como aplicar a transição
 
 Faça a troca em **uma única chamada**, para nunca deixar a issue com zero ou
@@ -171,7 +213,7 @@ Depois da troca:
 ## Mecanismo único de roteamento
 
 O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) é o **único** mecanismo de roteamento
-(`<OWNER>/agents-mcp#319`). A entrada também é dele: a issue em `Ready`
+(`<OWNER>/agents-brain-community#319`). A entrada também é dele: a issue em `Ready`
 vira task do orquestrador com o agente default (Developer), sem label semeada por
 script. O antigo `agent-flow-sync.mjs` (one-shot, `FLOW_DRY_RUN=true` por
 padrão, sem agendamento) foi aposentado. Não recrie script, workflow ou rotina
@@ -198,6 +240,14 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
   final de cada etapa — exatamente o gargalo que este fluxo remove;
 - `routing.rules`: `project_column Deploy HLG → DevOps` (homologação) e
   `project_column Deploy → DevOps` (produção, autorização humana);
+- `routing.rules` de repositório (vêm antes do design-first; label de estágio
+  sem sufixo, como `agent:qa`, continua movendo a task): `<OWNER>/api-* →
+  Developer` (API e todos os módulos de backend pulam o Design/UX, dono
+  2026-12-18) e as regras exatas dos repositórios do CTO (`agents-brain-community`, fork do
+  orquestrador, C3PO, TeamPass). `*` é curinga no nome do repositório (não
+  cruza `/`), então repositório novo `api-*` já entra sem configurar; regra
+  exata vence a com curinga. `ui-*` e `app-*` seguem o design-first (Design/UX
+  antes do Developer);
 - `reopenStatuses`: `Deploy HLG` e `Deploy`; `project.columns` inclui
   `Deploy HLG`, para task ainda sem link importar direto para o DevOps;
 - regra de coluna de status reopen vence label de estágio antiga: mover para
