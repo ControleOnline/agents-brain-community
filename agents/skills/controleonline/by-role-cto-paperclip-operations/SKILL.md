@@ -70,6 +70,16 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   build/npm, logs antigos, workspaces orfaos. Backups do banco e dados das
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
+- **Workspace de execucao so sai do disco com a linha arquivada
+  (agents-brain-community#436):** o diretorio de um workspace de execucao nao
+  e "orfao" enquanto a linha dele estiver `active`; apagar o diretorio antes
+  faz as issues ligadas falharem a cada rodada com "inherited execution
+  workspace reuse ... could not be restored" (incidente de 2026-12-15: 66
+  diretorios apagados, ~13 h de loop, SysAdmin parado). Primeiro o
+  orquestrador arquiva a linha; so depois o diretorio e apagado. Se o
+  diretorio ja sumiu: arquive a linha e solte o vinculo `reuse_existing` das
+  issues abertas pelo banco, com backup antes e readback depois, enquanto a
+  API nao fizer isso (correcao no fork: issues #182 e #230).
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando.
   **Todo agente tem `agent_models.primary_fallback` da configuracao como primeira
   opcao** de `runtime_config.modelFallback` (exceto `no_fallback_roles`, hoje
@@ -78,9 +88,12 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
-- **Agentes pausados ou em `error`:** reative com
-  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
-  fora de `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no fork).
+- **Agentes pausados ou em `error`:** antes, corrija a causa (modelo fora de
+  `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no
+  fork). Depois reative pelo endpoint do status: `paused` →
+  `POST /api/agents/{id}/resume`; `error` → `POST /api/agents/{id}/clear-error`
+  (`resume` em agente `error` responde 200 e nao muda nada;
+  agents-brain-community#436). Confira `idle` no readback.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao.
