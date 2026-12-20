@@ -43,6 +43,36 @@ handoff textual ou commit apenas local não são entrega.
     CTO; esse status nao bloqueia nem altera o item no GitHub.
 14. não repita a mesma issue sem SHA/label/coluna/evidência novos.
 
+## Uma task por issue (agents-brain-community#539)
+
+Regra canonica do dono (2026-12-19): **uma issue externa (GitHub, Jira ou
+Trello) = uma unica task de execucao no orquestrador**, para toda a vida da
+issue.
+
+1. **Vinculo unico.** A task de execucao e criada uma vez, quando a issue entra
+   pelo plugin. A chave issue → task e unica e idempotente (empresa + origem do
+   plugin + id externo), garantida no banco por constraint, nao so no codigo.
+   Sync, retry ou reabertura repetidos que batem na constraint resolvem para a
+   task existente.
+2. **Reabrir, nunca duplicar.** Execucao que falhou (cota, erro de servico,
+   timeout, run interrompido), nova etapa da esteira, rejeicao, reabertura por
+   coluna ou comentario: sempre **na mesma task** (retry, reabertura ou
+   reatribuicao). Nunca se abre task de "follow-up", "continuacao", "retry" ou
+   copia para a mesma issue.
+3. **Nenhum agente cria task para issue ja vinculada.** Nem o plugin, nem o
+   CTO, nem o Manager. Complemento do dono entra como comentario na mesma
+   issue/task.
+4. **Uma execucao por task por vez.** Retry so depois de o run anterior
+   terminar; nunca dois runs ativos para a mesma task.
+5. **Duplicada ativa e defeito de governanca.** Achou duas tasks abertas para a
+   mesma issue: mantenha a mais antiga (a vinculada), traga para ela o que a
+   outra tinha de util (comentario com referencia e evidencias), encerre a
+   duplicada como cancelada apontando para a original, **preservando o
+   historico** (nada de apagar) e sem fechar a issue externa indevidamente,
+   e abra/atualize a correcao na raiz do plugin
+   no fork do orquestrador. Encerrar a duplicada sem corrigir a causa nao
+   resolve.
+
 ## Agent de destino nao despachavel
 
 A esteira sequencial depende de encaminhar cada etapa ao papel responsavel.

@@ -1,18 +1,18 @@
 {
-  "version": "0.3.61",
+  "version": "0.3.62",
   "rc": 1,
-  "branch": "rc/0.3.61-rc.1",
-  "baseMaster": "ef888ecf46827e9d1ea7e095d1b45eb4a08f351c",
-  "baseTag": "v0.3.60",
+  "branch": "rc/0.3.62-rc.1",
+  "baseMaster": "a23fea7214d39da99acfd5b4a8105df739f87c2c",
+  "baseTag": "v0.3.61",
   "tasks": [
-    533
+    539
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "aa4702396b0b2310210af08e99b09f6ae47e59d5"
+    "ControleOnline/agents-brain-community": "cba00d08c3e278e58cda398363cddd95ab98491a"
   },
   "validation": {
-    "rc1": "Docs/config governance change; npm test: new board-progress-github tests pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance)."
+    "rc1": "Docs/governance change; npm test 150 pass; new one-task-per-issue tests pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance)."
   }
 }

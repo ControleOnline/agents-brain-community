@@ -266,6 +266,17 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   mensagem propria, **so a chave, sem texto junto**. Contas da organizacao
   usam sempre a conta corporativa do dono, resolvida da memoria/ambiente da
   instancia (nao escrever o endereco neste repositorio publico).
+- [ ] **7. Uma task por issue** (agents-brain-community#539; regra em
+  `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`,
+  secao **Uma task por issue**). O plugin GitHub nunca cria task nova para
+  issue ja vinculada (sem follow-up); retry de run falho e reabertura sao na
+  mesma task; a chave issue → task e unica no banco (constraint). Correcao no
+  fork (`naming.orchestrator.fork_repository`): issues #278 e #264
+  (follow-up herdando assignee).
+  Verifique: nenhuma issue do GitHub com mais de uma task nao cancelada no
+  orquestrador (agrupar tasks por repositorio + numero da issue vinculada);
+  duplicada ativa e reconciliada preservando historico e vira correcao no
+  plugin.
 - Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
   `adapterConfig.model`). Todos tem `agent_models.primary_fallback` como primeira
   reserva em `modelFallback`; nao a remova. A cota do provedor principal e
