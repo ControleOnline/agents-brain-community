@@ -16,7 +16,7 @@ o Luiz so recebe bloqueador humano exato ou decisao dele.
    recebimento alem do limiar configuravel por webhook (padrao iFood 900s,
    99Food 86400s) e falha, mesmo com o endpoint respondendo.
 2. **Task deduplicada**: ausencia/falha detectada cria **uma** task do SysAdmin
-   no Paperclip da Controle Online (status todo, prioridade alta, atribuida ao
+   no orquestrador da empresa (status todo, prioridade alta, atribuida ao
    SysAdmin), com evidencia: servico/webhook, erro, desde quando, ultimo
    recebimento, limiar e frequencia de checagem. Enquanto durar o incidente,
    nenhuma task duplicada e nenhum spam de alerta.
@@ -37,10 +37,40 @@ o Luiz so recebe bloqueador humano exato ou decisao dele.
    decisao do dono vai para o Luiz. Silencio do C3PO diante de falha conhecida
    e falha critica de governanca (brain#394): vira task de governanca para o
    CTO corrigir o monitoramento, nao um aviso solto.
-7. **Independencia**: se o incidente for o proprio Paperclip fora do ar, a
+7. **Independencia**: se o incidente for o proprio orquestrador fora do ar, a
    escalada nao pode depender dele: registrar localmente, avisar por canal
    externo configurado e criar/atualizar a task por caminho independente
    (ex.: issue GitHub `agent:sysadmin`).
+
+## Fonte dos servicos monitorados
+
+Decisao do dono em 2026-12-19 (brain#542). Correcao em andamento:
+api-monitor#63 (API) e app-monitor#20 (front).
+
+1. **Servico so existe no banco do cliente.** O monitor nunca cadastra servico
+   no proprio banco: nao ha tabela, campo, formulario nem tool de "servico
+   avulso" do monitor. A lista de servicos vem sempre do banco do cliente
+   configurado (registros de tenancy/servidor e suas colunas de
+   monitoramento).
+2. **O monitor guarda so** a configuracao da conexao com o banco do cliente e o
+   estado das checagens/incidentes. Nunca o cadastro do servico.
+3. **CRUD na fonte.** Editar, arrumar, monitorar ou remover servico grava direto
+   no banco do cliente, pela conexao configurada, e a tela/API relê o valor da
+   fonte depois de gravar (cache invalidado). Usuario do banco com permissao
+   minima: leitura das tabelas usadas e escrita so nas colunas de
+   monitoramento.
+4. **Remover = tirar do monitoramento na fonte** (marcar como nao monitorado ou
+   limpar a URL de health). Nunca apagar tenancy/servidor do cliente.
+5. **Sem atalho local.** Nenhum agente recria cadastro local de servico para
+   contornar limitacao. Coluna ou permissao faltando no banco do cliente e erro
+   a corrigir na fonte/contrato (migration no pacote de multi-tenancy ou erro
+   claro na tela), nunca fallback para o banco do monitor. Se o modelo do
+   cliente nao permitir criar um servico, a limitacao vai para a issue, sem
+   tabela nova no monitor.
+6. **Legado local.** Dados de servico que ja existam no banco do monitor so saem
+   com inventario (contagem por empresa, sem dado sensivel), backup exportado,
+   mapeamento de cada linha para a fonte do cliente e decisao do dono sobre as
+   orfas; so depois a migration de remocao, com rollback.
 
 ## Quality Bar
 
@@ -49,3 +79,5 @@ o Luiz so recebe bloqueador humano exato ou decisao dele.
 - Prova de funcionamento e comportamento real ponta a ponta (detectar, criar
   task, escalar sem spam, recuperar, relatar e fechar), nao texto de regra.
 - Sem segredos nem dados de clientes em task, log ou relatorio.
+- Nenhum servico nasce ou mora no banco do monitor; edicao e remocao sao
+  provadas relendo o valor do banco do cliente.
