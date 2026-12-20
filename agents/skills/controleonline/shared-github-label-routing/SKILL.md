@@ -167,6 +167,25 @@ O script lista as issues abertas em **Completas** e **Incompletas**, com as
 tags que faltam. No GitHub, a busca equivalente das completas é
 `is:issue is:open label:"agent:design-ux:prototype-accepted" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done" label:"agent:design-ux:accepted"`.
 
+## Software interno — repositórios do CTO (agents-brain-community#435)
+
+Os repositórios de `paperclip.governance_repositories` entram pelo CTO (regra
+de repositório do plugin), mas a regra de repositório vale **só para a
+entrada**:
+
+- **Software interno** (todos, menos o `agents-brain-community`: fork do
+  orquestrador, monitor, cofre etc.) segue a **esteira normal**. O CTO entrega
+  como Developer (`agent:developer:done` + `agent:qa`); a label de estágio sem
+  sufixo vence a regra de repositório no plugin (fork do orquestrador, #224) e a task passa
+  por QA → Security → DevOps. O fechamento exige as **seis tags** acima
+  (repositório sem UI: `agent:design-ux:design-nao-aplicavel`).
+- **`agents-brain-community`** é a única exceção: publicação de governança
+  direta pelo CTO (papel do CTO, seção **Excecao `agents-brain-community`**),
+  sem QA, Security ou Design/UX.
+
+Repositório novo nessa lista precisa das labels `agent:*` (sincronize a partir
+de um repositório de produto) antes da primeira entrega.
+
 ## Task sem UI — `agent:design-ux:design-nao-aplicavel` (agents-brain-community#520)
 
 Ordem do dono (2026-12-19). Nem toda task tem cliente/tela: API, MCP, SDK,

@@ -1,18 +1,18 @@
 {
-  "version": "0.3.53",
+  "version": "0.3.54",
   "rc": 1,
-  "branch": "rc/0.3.53-rc.1",
-  "baseMaster": "aab49940c76d41e7c843c071ab9e8ccea43d5a8b",
-  "baseTag": "v0.3.52",
+  "branch": "rc/0.3.54-rc.1",
+  "baseMaster": "f0383dd51558bc680462e09fe30347af8a197585",
+  "baseTag": "v0.3.53",
   "tasks": [
-    437
+    435
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "10cb6fd6c20facf213baa65cd99864069bfb7a26"
+    "ControleOnline/agents-brain-community": "dc728c39b2ab7680b2caa77b320064f9570ce29b"
   },
   "validation": {
-    "rc1": "Issue de governanca aberta pelo CTO entra no Project em Ready no mesmo passo; rodada confere p0 fora do Project (#437). Suite: 141 pass / 3 fail pre-existentes, iguais na master."
+    "rc1": "Software interno segue QA -> Security -> DevOps pela label de estagio (plugin ja faz, fork #224); so agents-brain-community tem publicacao direta (#435). Suite: 141 pass / 3 fail pre-existentes, iguais na master."
   }
 }
