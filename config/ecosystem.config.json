@@ -197,7 +197,7 @@
         "ControleOnline/app-monitor",
         "ControleOnline/TeamPass"
       ],
-      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns."
+      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns. So a entrada: software interno (todos menos agents-brain-community) segue QA -> Security -> DevOps pela label de estagio e fecha com as seis tags (agents-brain-community#435)."
     }
   },
   "runners": {

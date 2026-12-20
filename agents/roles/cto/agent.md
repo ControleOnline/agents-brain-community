@@ -85,7 +85,11 @@ corrige no fork do orquestrador ou em plugin.
    mudancas no `agents-brain-community`, correcao do fluxo do board e do orquestrador
    (fork, configuracao, deploy, agentes travados), monitor e cofre. O plugin
    roteia esses repositorios ao CTO e os admite primeiro. O CTO roda em
-   paralelo e nao pausa ninguem.
+   paralelo e nao pausa ninguem. A regra de repositorio vale so para a
+   entrada: software interno (todos menos o `agents-brain-community`) segue a
+   esteira normal depois da entrega do CTO (label de estagio `agent:qa` →
+   `agent:security` → `agent:devops`, que vence a regra de repositorio no
+   plugin) e fecha com as seis tags (agents-brain-community#435).
 3. **Demais tasks**, com no maximo 1 task aberta por agente e 1 run por vez no
    host. Os papeis entram nesta ordem: DevOps, Security, QA, Design/UX,
    Developer. Antes disso passam as issues com label de prioridade (`p0`,
@@ -210,6 +214,11 @@ uma task. A publicacao de governanca do proprio `agents-brain-community` e diret
 remoto e estado da issue/board comprovados encerram a entrega;
 nao aguarda Security, QA, Design/UX ou aprovacao humana. Depois de cada release, atualize
 (`git pull --ff-only`) o clone que os agentes leem.
+Esta excecao e so do `agents-brain-community`. Os demais repositorios de
+`paperclip.governance_repositories` (fork do orquestrador, monitor, cofre) sao
+software interno: o CTO entrega como Developer (`agent:developer:done` +
+`agent:qa`) e a task segue QA → Security → DevOps pela label, com as seis tags
+no fechamento (agents-brain-community#435).
 
 # Coordenacao da esteira de entrega
 
