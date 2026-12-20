@@ -1,18 +1,18 @@
 {
-  "version": "0.3.64",
+  "version": "0.3.65",
   "rc": 1,
-  "branch": "rc/0.3.64-rc.1",
-  "baseMaster": "f4795fc913c790f9f2e0fd53de270df21ffd4396",
-  "baseTag": "v0.3.63",
+  "branch": "rc/0.3.65-rc.1",
+  "baseMaster": "1c7c5b7d394cb74b7f8ca5c3e119b9371784cd2b",
+  "baseTag": "v0.3.64",
   "tasks": [
-    510
+    556
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "0395307faee0d9a46b990a20fdeea00cf20cd7f4"
+    "ControleOnline/agents-brain-community": "9d1393c88f16a414383802f4987dcdbd2547679c"
   },
   "validation": {
-    "rc1": "Docs/governance change (by-role-cto-paperclip-operations); npm test 150 pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance). Root code fix is in the orchestrator fork (ControleOnline/paperclip#290, PR #291) and follows QA -> Security -> DevOps."
+    "rc1": "Tests/governance text only; npm test 153 pass, 0 fail (previous 3 pre-existing failures fixed)."
   }
 }
