@@ -115,6 +115,17 @@ repetido do run). Nao basta mover a task.
 
 ### 3. Autocorrecao segura (fazer na rodada, com readback)
 
+Sem teto de escritas por rodada (agents-brain-community#502): o
+`paperclip.efficiency.manager_batch_limit` vale so para o lote semanal de
+fechamento; aqui todas as correcoes seguras encontradas sao aplicadas na
+mesma rodada.
+
+Espelho de issue do GitHub fechada ou apagada com task `blocked` e
+resolvido pelo plugin GitHub do orquestrador (fechada: `done`/`cancelled`;
+apagada: `cancelled`). So fica em conflito o bloqueio que tem pessoa como
+dona, ou a issue apagada com acesso ao repositorio perdido: esse e achado
+do relatorio, nao fechamento manual.
+
 Permitido, sempre com comentario curto na task/issue e conferencia depois
 (antes/depois no relatorio):
 

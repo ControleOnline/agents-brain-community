@@ -1,18 +1,18 @@
 {
-  "version": "0.3.57",
+  "version": "0.3.58",
   "rc": 1,
-  "branch": "rc/0.3.57-rc.1",
-  "baseMaster": "2bcf2c199d64260e694569ec1db9a7b9b6642ef7",
-  "baseTag": "v0.3.56",
+  "branch": "rc/0.3.58-rc.1",
+  "baseMaster": "5afabd264f072a19be5326f032d996baabd5c885",
+  "baseTag": "v0.3.57",
   "tasks": [
-    384
+    502
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "38a4619d36e85c72b4da07e5a7dcd02b999dde58"
+    "ControleOnline/agents-brain-community": "3d3b2c308f2653b24e040bee64970d8ddc7c0c70"
   },
   "validation": {
-    "rc1": "tests/marketing-assistant.test.mjs: 2 pass / 0 fail. Suite: only the 3 failures already on master (orchestrator-neutral, CTO round x2)."
+    "rc1": "Suite: 143 pass / 3 fail, the same 3 failures already on master. Plugin side of #502: ControleOnline/paperclip#286 (196 tests pass)."
   }
 }
