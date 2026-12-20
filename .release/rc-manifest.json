@@ -1,18 +1,18 @@
 {
-  "version": "0.3.63",
+  "version": "0.3.64",
   "rc": 1,
-  "branch": "rc/0.3.63-rc.1",
-  "baseMaster": "39263b48e80ed04a2f32a0fe6cc10f13910a227e",
-  "baseTag": "v0.3.62",
+  "branch": "rc/0.3.64-rc.1",
+  "baseMaster": "f4795fc913c790f9f2e0fd53de270df21ffd4396",
+  "baseTag": "v0.3.63",
   "tasks": [
-    542
+    510
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "591dd7e0423452fc75cfa030b2eef87e8cc5e4cb"
+    "ControleOnline/agents-brain-community": "0395307faee0d9a46b990a20fdeea00cf20cd7f4"
   },
   "validation": {
-    "rc1": "Docs/governance change; npm test 150 pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance: C3PO skill removed from its offenders)."
+    "rc1": "Docs/governance change (by-role-cto-paperclip-operations); npm test 150 pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance). Root code fix is in the orchestrator fork (ControleOnline/paperclip#290, PR #291) and follows QA -> Security -> DevOps."
   }
 }
