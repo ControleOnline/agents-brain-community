@@ -203,8 +203,10 @@ Regras obrigatorias:
 - `Design/UX` captura sozinho tasks publicadas e aplicam labels, sem gate.
 - GitHub Actions, checks de PR e workflows não aprovam, reprovam, bloqueiam nem
   substituem decisao de QA/Design-UX/Security.
-- A decisao de cada validador e local no workspace do orquestrador, com evidencia
-  adequada ao escopo (codigo, tela real no browser, checklist do papel).
+- A decisao de cada validador e do proprio agente no orquestrador, com evidencia
+  adequada ao escopo (codigo, tela real no browser, checklist do papel). O
+  resultado de testes vem do CI para os SHAs revisados: nenhum validador roda
+  build, typecheck, lint ou testes no servidor do orquestrador.
 
 ## Fronteira do CTO
 

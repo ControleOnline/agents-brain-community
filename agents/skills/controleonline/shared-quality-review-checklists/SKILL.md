@@ -12,7 +12,7 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 - **cores:** proibido cor literal no codigo (hex/rgb/rgba/hsl/nome), inclusive fallback, overlay de modal e props de cor; arquivo tocado com cor legada e migrado; `grep -nE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\("` vazio nos arquivos tocados
 - **termos:** todo texto de UI do delta vem da traducao; sem string literal e sem chave crua como label
 - padroes de codigo (modularizacao, reuso, ≤500 linhas) respeitados
-- **testes automatizados nao sao obrigatorios**; se a entrega inserir ou alterar testes, eles devem passar na execucao local registrada
+- **testes automatizados nao sao obrigatorios**; se a entrega inserir ou alterar testes, eles devem estar verdes no CI para os SHAs revisados (QA nao roda testes no servidor do orquestrador)
 - helpers da pasta `ui-common` / `ui-commun` foram usados quando aplicavel
 - a issue e o `AGENTS.md` mais especifico do escopo foram consultados
 
