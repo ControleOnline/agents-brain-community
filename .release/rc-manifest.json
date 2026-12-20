@@ -1,18 +1,18 @@
 {
-  "version": "0.3.58",
+  "version": "0.3.59",
   "rc": 1,
-  "branch": "rc/0.3.58-rc.1",
-  "baseMaster": "5afabd264f072a19be5326f032d996baabd5c885",
-  "baseTag": "v0.3.57",
+  "branch": "rc/0.3.59-rc.1",
+  "baseMaster": "0bd428df12d84d1f2b4be08738f7e316c09c4281",
+  "baseTag": "v0.3.58",
   "tasks": [
-    502
+    509
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "3d3b2c308f2653b24e040bee64970d8ddc7c0c70"
+    "ControleOnline/agents-brain-community": "842311ecd7c0919b03f2a5aac847c26ecf72006c"
   },
   "validation": {
-    "rc1": "Suite: 143 pass / 3 fail, the same 3 failures already on master. Plugin side of #502: ControleOnline/paperclip#286 (196 tests pass)."
+    "rc1": "Suite: 143 pass / 3 fail, the same 3 failures already on master. config/ecosystem.config.json parses."
   }
 }
