@@ -1,18 +1,18 @@
 {
-  "version": "0.3.54",
+  "version": "0.3.55",
   "rc": 1,
-  "branch": "rc/0.3.54-rc.1",
-  "baseMaster": "f0383dd51558bc680462e09fe30347af8a197585",
-  "baseTag": "v0.3.53",
+  "branch": "rc/0.3.55-rc.1",
+  "baseMaster": "87505ed374e3567fee6ff3296a5394222f47df18",
+  "baseTag": "v0.3.54",
   "tasks": [
-    435
+    436
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "dc728c39b2ab7680b2caa77b320064f9570ce29b"
+    "ControleOnline/agents-brain-community": "60cc039920aea3aa46b3e7ecc20c04c8fefa84ba"
   },
   "validation": {
-    "rc1": "Software interno segue QA -> Security -> DevOps pela label de estagio (plugin ja faz, fork #224); so agents-brain-community tem publicacao direta (#435). Suite: 141 pass / 3 fail pre-existentes, iguais na master."
+    "rc1": "Skill CTO/orquestrador: clear-error para agente em error (resume so para paused); workspace de execucao so sai do disco com a linha arquivada (#436). Suite: 141 pass / 3 fail pre-existentes, iguais na master."
   }
 }
