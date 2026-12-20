@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('QA approval is local and independent of GitHub Actions', () => {
+test('QA decides in the orchestrator, reads test results from CI and never runs tests on the server (#432)', () => {
   const policy = [
     read('../AGENTS.md'),
     read('../agents/roles/qa/agent.md'),
@@ -14,9 +14,11 @@ test('QA approval is local and independent of GitHub Actions', () => {
     read('../agents/skills/controleonline/by-role-qa-README/SKILL.md'),
   ].join('\n');
 
-  assert.match(policy, /workspace do orquestrador/);
   assert.match(policy, /não aprovam, reprovam, bloqueiam/i);
-  assert.match(policy, /testes.*localmente/is);
+  assert.match(policy, /Nao rode testes,\s+build, typecheck nem lint/);
+  assert.match(policy, /resultado d(os|e) testes/i);
+  // Regression guard: QA texts must not tell agents to run tests on the orchestrator.
+  assert.doesNotMatch(policy, /execute-os|executando os testes|executa os testes adequados localmente|execucao local registrada|validar no workspace do orquestrador/i);
   assert.equal(fs.existsSync(new URL('../workers/automate/workflows/qa-project-review.yml', import.meta.url)), false);
 });
 
