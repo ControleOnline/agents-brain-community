@@ -1,18 +1,18 @@
 {
-  "version": "0.3.56",
+  "version": "0.3.57",
   "rc": 1,
-  "branch": "rc/0.3.56-rc.1",
-  "baseMaster": "238fc33e21181b21dc1f0ebf1823281c2cc3e270",
-  "baseTag": "v0.3.55",
+  "branch": "rc/0.3.57-rc.1",
+  "baseMaster": "2bcf2c199d64260e694569ec1db9a7b9b6642ef7",
+  "baseTag": "v0.3.56",
   "tasks": [
-    432
+    384
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "74db1357b2dfd0867aa3aef94cae92c49f2c0c94"
+    "ControleOnline/agents-brain-community": "38a4619d36e85c72b4da07e5a7dcd02b999dde58"
   },
   "validation": {
-    "rc1": "QA revisa o codigo e le no CI o resultado dos testes; nunca roda testes/build/lint no servidor do orquestrador (#432). tests/qa-local-approval.test.mjs: 3 pass / 0 fail."
+    "rc1": "tests/marketing-assistant.test.mjs: 2 pass / 0 fail. Suite: only the 3 failures already on master (orchestrator-neutral, CTO round x2)."
   }
 }
