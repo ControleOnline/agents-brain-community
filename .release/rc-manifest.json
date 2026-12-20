@@ -1,19 +1,18 @@
 {
-  "version": "0.3.60",
-  "rc": 2,
-  "branch": "rc/0.3.60-rc.2",
-  "baseMaster": "c42c7c64c791996bc96a7abe5962761f0e0aee8a",
-  "baseTag": "v0.3.59",
+  "version": "0.3.61",
+  "rc": 1,
+  "branch": "rc/0.3.61-rc.1",
+  "baseMaster": "ef888ecf46827e9d1ea7e095d1b45eb4a08f351c",
+  "baseTag": "v0.3.60",
   "tasks": [
-    511
+    533
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "82ed6c6d0c68d6262fac9a2a080c5444009a1d06"
+    "ControleOnline/agents-brain-community": "aa4702396b0b2310210af08e99b09f6ae47e59d5"
   },
   "validation": {
-    "rc1": "Discarded: built without the task-511 merge and with an empty task SHA.",
-    "rc2": "Docs-only change in shared-github-label-routing/SKILL.md; config/ecosystem.config.json untouched."
+    "rc1": "Docs/config governance change; npm test: new board-progress-github tests pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance)."
   }
 }
