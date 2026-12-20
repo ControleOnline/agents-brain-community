@@ -45,7 +45,7 @@ url key do agente:
 | `agent:marketing-manager` | Gerente de Marketing (`gerente-de-marketing`) |
 | `agent:marketing-analyst` | Analista de Marketing (`analista-de-marketing`); `agent:marketing` legado também |
 | `agent:technical-documenter` | Technical Documenter (`technical-documenter`) |
-| `agent:tutorial-assistant` | Tutorial Assistant (`tutorial-assistant`) |
+| `agent:marketing-assistant` | Assistente de Marketing (`assistente-de-marketing`), sob o Gerente de Marketing; `agent:tutorial-assistant` legado também (#384) |
 | `agent:sysadmin` | SysAdmin (`sysadmin`) |
 | `agent:manager` | Manager (`manager`): fechamento pós-produção e documentação |
 
@@ -69,6 +69,9 @@ url key do agente:
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
 | Technical Documenter | documentação da task concluída | `agent:technical-documenter` | `agent:technical-documenter:done` | — (o plugin acorda o Manager quando a task também tem `agent:devops:production`) |
+| Assistente de Marketing | tutorial da Central de Ajuda publicado | `agent:marketing-assistant` | `agent:marketing-assistant:done` | — |
+| Assistente de Marketing | task de marketing entregue | `agent:marketing-assistant` | `agent:marketing-assistant:delivered` + `agent:marketing-manager` | Gerente de Marketing |
+| Gerente de Marketing | entrega do Assistente aprovada / recusada | `agent:marketing-manager` | `agent:marketing-assistant:accepted` / `:rejected` + `agent:marketing-assistant` | — / Assistente de Marketing |
 | DevOps | task publicada em produção | — | `agent:devops:production` | — |
 | Plugin (sem agente) | `agent:technical-documenter:done` + `agent:devops:production`, sem `agent:manager:finished` nem `:improvement-suggested` | — | `agent:manager` (wake único) | Manager |
 | Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue fechada) | — |

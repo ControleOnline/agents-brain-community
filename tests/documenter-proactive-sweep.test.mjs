@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => fs.readFileSync(path, 'utf8').replace(/\s+/g, ' ');
-const skill = read('agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md');
-const role = read('agents/roles/tutorial-assistant/agent.md');
+const skill = read('agents/skills/controleonline/by-role-marketing-assistant-README/SKILL.md');
+const role = read('agents/roles/marketing-assistant/agent.md');
 const config = JSON.parse(fs.readFileSync('config/ecosystem.config.json', 'utf8'));
 
 test('documenter sweeps production by itself and keeps the help wiki updated (#461)', () => {

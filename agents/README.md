@@ -27,13 +27,13 @@ agents/
 - `agents/roles/security/agent.md`
 - `agents/roles/devops/agent.md`
 - `agents/roles/sysadmin/agent.md`
-- `agents/roles/tutorial-assistant/agent.md`
+- `agents/roles/marketing-assistant/agent.md`
 - `agents/roles/technical-documenter/agent.md`
 - `agents/roles/design-ux/agent.md` (Design + UX em um unico agente, #355)
 - `agents/roles/ceo/agent.md`
-- `agents/roles/cmo/agent.md` → `agents/roles/marketing-manager/agent.md` → `agents/roles/marketing-analyst/agent.md` (cadeia de Marketing, abaixo do CEO, #356)
+- `agents/roles/cmo/agent.md` → `agents/roles/marketing-manager/agent.md` → `agents/roles/marketing-analyst/agent.md` e `agents/roles/marketing-assistant/agent.md` (cadeia de Marketing, abaixo do CEO, #356)
 
-Documentação pública e técnica ficam em `tutorial-assistant` e `technical-documenter` (não existe mais o papel `documentor`).
+Documentação pública e técnica ficam em `marketing-assistant` e `technical-documenter` (não existe mais o papel `documentor`).
 
 Os wrappers locais em `.github/agents/*.agent.md` devem apontar para exatamente um desses arquivos centrais por tipo.
 

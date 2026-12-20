@@ -252,7 +252,7 @@ O principio e: **sempre atuar no que esta mais avancado no pipeline do CTO**.
    - Validar ou promover task `hotfix` ja implementada (Security / DevOps → homologacao)
    - Implementacao de hotfix e P6 Developer, nao P2
 3. **P3 Documentacao e fechamento**
-   - `Technical Documenter` e `Tutorial Assistant` sao autonomos: pegam o que esta em producao com `agent:design-ux:accepted`, criam a propria task de execucao e documentam sem depender do CTO
+   - `Technical Documenter` e `Assistente de Marketing` sao autonomos: pegam o que esta em producao com `agent:design-ux:accepted`, criam a propria task de execucao e documentam sem depender do CTO
    - Ao concluir, aplicam `agent:<papel>:done`. O plugin acorda o Manager quando a task está em producao (`agent:devops:production`); o Manager faz o fechamento (`agent:manager:finished` ou `agent:manager:improvement-suggested`). CTO não revisa documentação; sugestões entram na rotina mensal do CTO
    - Layout rico obrigatorio: `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`
 4. **P4 Developer — rejeicoes**
