@@ -189,6 +189,25 @@
         "idle_board_hours": 1
       }
     },
+    "board_progress": {
+      "description": "Definicao de board andando (agents-brain-community#533): o orquestrador anda quando o GitHub Project #1 anda de Ready ate In Review. Relatorio ao dono so com estas colunas, transicoes do intervalo e issues que chegaram em In Review; metricas internas do orquestrador so como diagnostico.",
+      "project_source": "GitHub Project #1",
+      "report_columns": [
+        "Ready",
+        "Working",
+        "In Review",
+        "Deploy"
+      ],
+      "arrival_column": "In Review",
+      "human_columns_count_only": [
+        "Backlog",
+        "Blocked",
+        "In Review"
+      ],
+      "no_arrival_is_stalled": true,
+      "stalled_full_gate_hours": 3,
+      "internal_metrics_as_proof": false
+    },
     "governance_repositories": {
       "value": [
         "ControleOnline/agents-brain-community",

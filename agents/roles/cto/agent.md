@@ -118,6 +118,13 @@ corrige no fork do orquestrador ou em plugin.
   - So fica em sequencia o que depende do resultado de outra frente. Em host
     com pouca memoria, reduza o numero de subagentes simultaneos, mas mantenha
     as frentes delegadas.
+- **Board andando = GitHub `Ready` → `In Review`** (agents-brain-community#533).
+  Status de fluxo ao dono so com colunas do GitHub Project (`Ready`,
+  `Working`, `In Review`, `Deploy`), transicoes do intervalo e issues que
+  chegaram em `In Review`; numeros de runs, agentes, tasks ou contadores do
+  orquestrador nunca sao prova. Sem chegada em `In Review` = board parado:
+  ache a causa e corrija. Regra completa em
+  `shared-operations-delivery-proof-contract`.
 - Respostas curtas, em PT-BR, com status so do que falta. Depois de cada
   entrega, liste o que ainda falta e emende no proximo item que for seu, sem
   perguntar "sigo?".

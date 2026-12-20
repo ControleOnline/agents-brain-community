@@ -86,6 +86,11 @@ Nenhuma fonte e amostragem: pagine ate o fim e conte tudo.
   fechada no GitHub com task aberta no orquestrador e o inverso. Cruzamento
   obrigatorio: **dono da task no orquestrador x label de estagio** da issue
   (especificacao do detector: agents-brain-community#510).
+- **Transicoes do Project no intervalo** (agents-brain-community#533): para
+  cada issue, a coluna no inicio e no fim do intervalo (historico de
+  `status` do item do Project ou o retrato salvo no relatorio anterior).
+  Liste nominalmente as issues que **chegaram em `In Review`** e conte as
+  transicoes `Ready->Working`, `Working->In Review` e `In Review->Deploy`.
 
 Fonte indisponivel nao e zero: registre `indisponivel: <erro>` na metrica e
 siga com as demais. Zero so se escreve quando a leitura aconteceu e o
@@ -108,6 +113,14 @@ resultado foi nenhum.
 8. Approvals/decisions pendentes ha mais de 3 horas.
 9. Divergencia GitHub x orquestrador (fechada de um lado, aberta do outro;
    duas labels de estagio; sem label em `Ready`/`Working`).
+10. **Board parado:** nenhuma issue chegou em `In Review` no intervalo com
+    `Ready` ou `Working` nao vazios (agents-brain-community#533). Causa
+    obrigatoria: onde a fila parou (Developer, QA, Security ou DevOps).
+11. **Gate completo parado em `Working`:** `agent:qa:accepted` +
+    `agent:security:accepted` ha mais de
+    `paperclip.board_progress.stalled_full_gate_hours` sem RC. Confira se o
+    DevOps tem a task (label `agent:devops`, task aberta dele) e por que a
+    RC nao saiu; sem label ou sem task, corrija a label (secao 3).
 
 Para cada achado, a causa: por que a task esta com aquele agente e nesse
 status (labels, regra de repositorio, design-first, coluna, cota, erro
@@ -165,10 +178,25 @@ as metricas ja lidas (e `indisponivel` no resto) e a proxima rodada retoma.
 ### 4. Relatorio obrigatorio na task da execucao
 
 Termina **sempre** com este relatorio na task da rotina, com **todas** as
-metricas e **zeros explicitos** (metrica omitida e defeito da rodada):
+metricas e **zeros explicitos** (metrica omitida e defeito da rodada).
+
+O relatorio tem duas partes (agents-brain-community#533). A **parte do
+dono** vem primeiro e e a unica que prova fluxo: so colunas do GitHub
+Project, transicoes do intervalo e issues que chegaram em `In Review`.
+Numeros internos do orquestrador (tasks, runs, agentes, tokens, plugins)
+ficam so no **diagnostico interno**, abaixo, e nunca sao citados ao dono
+como prova de que o board andou. Sem chegada em `In Review`, a primeira
+linha diz `BOARD PARADO` com a causa e a correcao.
 
 ```
 [Manager 3h] <inicio> -> <fim> America/Sao_Paulo
+== Board GitHub (prova de fluxo) ==
+Status: ANDANDO | BOARD PARADO (<causa>)
+Colunas: Ready=N Working=N/5 In Review=N Deploy=N (inicio -> fim)
+Transicoes: Ready->Working=N Working->In Review=N In Review->Deploy=N
+Chegaram em In Review: <repo#n, ...> ou 0
+Gate completo parado em Working: <repo#n (dono, horas), ...> ou 0
+== Diagnostico interno (nao e prova de fluxo) ==
 Board: total=N backlog=N todo=N in_progress=N in_review=N blocked=N done=N cancelled=N mudaram_no_intervalo=N
 Working (Project): N/5 | Ready: N | <demais colunas>: N cada, inclusive 0
 Agentes: total=N idle=N running=N paused=N error=N terminated=N pending=N
@@ -178,7 +206,7 @@ Plugins: <nome> health=<status> ultimo_job=<status> errors=N ultimo_sync=<hora> 
 Runs no intervalo: total=N succeeded=N failed=N cancelled=N timed_out=N queued=N running=N vazios=N
 Tokens no intervalo: input=N cached=N output=N custo_usd=N | desperdicio (failed+cancelled+timed_out)=N runs
 Erros repetidos: <errorCode>=N ... ou nenhum=0
-Detectores: in_progress_sem_run=N dono_diferente_da_label=N runs_vazios=N agente_parado=N rotina_assignee_morto=N sync_com_erros=N task_parada_3h=N working_acima_de_5=N divergencia_github=N
+Detectores: in_progress_sem_run=N dono_diferente_da_label=N runs_vazios=N agente_parado=N rotina_assignee_morto=N sync_com_erros=N task_parada_3h=N working_acima_de_5=N divergencia_github=N board_parado=N gate_completo_parado=N
 Correcoes feitas: N (lista: task/issue, antes -> depois, readback)
 Issues [Manager] abertas/comentadas: N (links) ou 0
 Sem correcao segura (aguardando CTO/dono): N (lista) ou 0
@@ -186,8 +214,9 @@ Fontes indisponiveis: 0 ou lista com o erro
 ```
 
 Relatorio sem os zeros, sem o intervalo ou so com "board ok" nao cumpre a
-rodada: health pronto e servico no ar nao provam fluxo; prova e run
-executando, sync sem erros e task andando.
+rodada: health pronto, servico no ar, runs executando e tasks do
+orquestrador mudando de status nao provam fluxo; prova e issue chegando em
+`In Review` no GitHub Project.
 
 ## Procedimento de fechamento
 
