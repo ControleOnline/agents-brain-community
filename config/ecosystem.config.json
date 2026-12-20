@@ -177,6 +177,7 @@
       "max_wakes_per_agent_per_hour": 6,
       "daily_token_budget_per_agent": 5000000,
       "stale_queue_hours": 6,
+      "max_tool_calls_per_run": 120,
       "consumption": {
         "description": "Limites da rotina de consumo (maquina e tokens) da rodada de 3 h (agents-brain-community#420). Onde ler cada medida: by-role-cto-paperclip-operations, secao Rotina de consumo.",
         "max_swap_mb": 1024,

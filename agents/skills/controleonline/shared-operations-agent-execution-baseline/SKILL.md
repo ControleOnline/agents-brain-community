@@ -37,6 +37,25 @@ inteiro (swap, iowait de 80%) e travou o board.
   Com check vermelho, leia o log do job e corrija; nao reproduza localmente.
 - Deploy so com o pacote gerado pelo CI.
 
+## Orcamento de contexto por run (todos os agents)
+
+Cada chamada de ferramenta rele o contexto inteiro do run, entao o custo cresce
+com o quadrado do numero de chamadas. Duas tasks gastaram 25-27M tokens cada
+(10-59x a mediana do papel) em **um unico run** de ~200 chamadas, nao em
+retries (agents-brain-community#509).
+
+- Saida de ferramenta curta: `head`/`tail`/`grep`, `--json` com os campos
+  necessarios, leitura de arquivo por trecho. Nunca despeje log, diff ou arquivo
+  inteiro sem precisar.
+- Ao chegar a `paperclip.efficiency.max_tool_calls_per_run` chamadas de
+  ferramenta no mesmo run, pare num ponto seguro: commit e push do que esta
+  pronto, comentario de checkpoint na task (feito, proximo passo, branch/SHA) e
+  encerre o run. O proximo run recomeca com contexto limpo a partir do
+  checkpoint.
+- Task que ja parece exigir mais que isso no inicio (varios repositorios,
+  remocao iterativa de pacotes/modulos, tentativa e erro): quebre em sub-issues
+  menores antes de executar, uma entrega por sub-issue.
+
 ## Credenciais sempre no cofre (todos os agents)
 
 Regra do dono: **todo agente que criar, trocar ou descobrir uma credencial

@@ -189,7 +189,13 @@ Task `blocked` sem motivo registrado e achado.
   `max_idle_alloc_mb_per_s` entre duas leituras;
 - disco livre abaixo de `min_free_disk_percent`;
 - task com tokens (entrada + cache) acima de `task_token_median_multiplier`
-  vezes a mediana do papel na janela de 7 dias;
+  vezes a mediana do papel na janela de 7 dias. Diagnostico antes de abrir a
+  task (`GET /api/issues/<id>/runs`): tokens concentrados em runs
+  `failed`/`cancelled` = retries (fork do orquestrador); um run so com muitas
+  chamadas de ferramenta (contagem no log do run) e quase tudo em
+  `cachedInputTokens` = sessao longa demais, coberta pelo **Orcamento de
+  contexto por run** de `shared-operations-agent-execution-baseline` (cobre o
+  agente que nao parou no teto ou a task que deveria ter sido quebrada);
 - mais de `max_repeated_errors_per_day` runs com o mesmo erro em 24 h;
 - tabela do banco crescendo sem retencao (banco so leitura, quando houver suspeita);
 - os demais limites de `paperclip.efficiency` (taxa de falha, wakes, fila).
