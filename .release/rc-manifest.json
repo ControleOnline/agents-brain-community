@@ -1,18 +1,18 @@
 {
-  "version": "0.3.62",
+  "version": "0.3.63",
   "rc": 1,
-  "branch": "rc/0.3.62-rc.1",
-  "baseMaster": "a23fea7214d39da99acfd5b4a8105df739f87c2c",
-  "baseTag": "v0.3.61",
+  "branch": "rc/0.3.63-rc.1",
+  "baseMaster": "39263b48e80ed04a2f32a0fe6cc10f13910a227e",
+  "baseTag": "v0.3.62",
   "tasks": [
-    539
+    542
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "cba00d08c3e278e58cda398363cddd95ab98491a"
+    "ControleOnline/agents-brain-community": "591dd7e0423452fc75cfa030b2eef87e8cc5e4cb"
   },
   "validation": {
-    "rc1": "Docs/governance change; npm test 150 pass; new one-task-per-issue tests pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance)."
+    "rc1": "Docs/governance change; npm test 150 pass; 3 pre-existing failures identical on master (cto-governance x2, orchestrator-neutral-governance: C3PO skill removed from its offenders)."
   }
 }
