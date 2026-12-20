@@ -278,7 +278,12 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
   reatribui, reabre a rodada concluída e acorda o agente);
 - `routing.reviewerAgent`: **vazio**. Um reviewer (por exemplo `Manager`/`CTO`)
   vira estágio de revisão de toda task importada e faz a task voltar ao CTO ao
-  final de cada etapa — exatamente o gargalo que este fluxo remove;
+  final de cada etapa — exatamente o gargalo que este fluxo remove.
+  Esvaziar o campo só vale para os handoffs seguintes: as tasks que já
+  receberam a etapa continuam com ela (abertas e fechadas, que podem
+  reabrir). Limpe cada uma com `executionPolicy: null` e confira por
+  readback. Task em `in_review` com a etapa ativa volta para `in_progress`
+  nessa limpeza: restaure o status anterior (agents-brain-community#511);
 - `routing.rules`: `project_column Deploy HLG → DevOps` (homologação) e
   `project_column Deploy → DevOps` (produção, autorização humana);
 - `routing.rules` de repositório (vêm antes do design-first; label de estágio
