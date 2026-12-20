@@ -157,7 +157,7 @@
       "free_tier": {
         "roles": [
           "technical-documenter",
-          "tutorial-assistant"
+          "marketing-assistant"
         ],
         "last_fallback": {
           "adapterType": "claude_local",

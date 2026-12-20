@@ -9,7 +9,7 @@ const designReadme = read('agents/skills/controleonline/by-role-design-ux-README
 const checklist = read('agents/skills/controleonline/by-role-design-ux-checklist/SKILL.md');
 const qa = read('agents/skills/controleonline/by-role-qa-README/SKILL.md');
 const qaAgent = read('agents/roles/qa/agent.md');
-const tutorial = read('agents/roles/tutorial-assistant/agent.md');
+const tutorial = read('agents/roles/marketing-assistant/agent.md');
 const developer = read('agents/roles/developer/agent.md');
 
 test('brand manual, environments and screen smoke live in config, not in texts (#351)', () => {
@@ -31,7 +31,7 @@ test('design-ux ships navigable prototypes by the brand manual and accepts them 
     assert.match(text, /sem aprovacao do dono|Nao ha aprovacao do dono/i);
     assert.match(text, /capturas/);
     assert.match(text, /wiki de ajuda/);
-    assert.match(text, /agent:tutorial-assistant/);
+    assert.match(text, /agent:marketing-assistant/);
   }
   assert.match(design, /Tela nova: trabalhe so no artefato/);
   assert.match(checklist, /Parte M — Manual de marca/);

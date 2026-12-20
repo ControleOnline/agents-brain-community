@@ -38,7 +38,7 @@ com o prototipo aceito (`by-role-qa-README`).
 So quando precisa partir do estado atual (redesenho) ou conferir contexto. Tela
 nova se trabalha **so no artefato**.
 
-1. **Primeiro a wiki de ajuda:** o Documentador (`tutorial-assistant`) mantem
+1. **Primeiro a wiki de ajuda:** o Documentador (`marketing-assistant`) mantem
    la a pagina de cada tela com captura atual.
 2. **Navegador so se a wiki nao tiver a tela ou estiver desatualizada:** rode o
    smoke da tela contra o ambiente publicado de dev ou staging
@@ -46,7 +46,7 @@ nova se trabalha **so no artefato**.
    do ambiente e o usuario de teste do cofre de credenciais). Um navegador
    headless por vez, fechado ao terminar.
 3. Nesse caso, **avise o Documentador**: abra uma issue ou marque
-   `agent:tutorial-assistant` na issue da tela, pedindo a atualizacao da pagina.
+   `agent:marketing-assistant` na issue da tela, pedindo a atualizacao da pagina.
 
 ## Skills essenciais
 

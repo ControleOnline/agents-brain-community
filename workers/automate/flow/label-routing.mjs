@@ -11,7 +11,7 @@ export const STAGE_LABELS = {
   'marketing-manager': 'agent:marketing-manager',
   'marketing-analyst': 'agent:marketing-analyst',
   technicalDocumenter: 'agent:technical-documenter',
-  tutorialAssistant: 'agent:tutorial-assistant',
+  marketingAssistant: 'agent:marketing-assistant',
   sysadmin: 'agent:sysadmin',
   // Post-publication closure stage (manager closure, after production + documentation).
   manager: 'agent:manager',
@@ -47,17 +47,21 @@ export const NEXT_STAGE = {
   // Documentation finished: decision label only. The plugin wakes the Manager once the
   // task is also in production (orchestrator fork issue #162), not this transition.
   'technical-documenter': { done: null },
+  // Marketing Assistant (agents-brain-community#384): help-center tutorials end with
+  // `done` (terminal, like the documenter); marketing tasks go to the Marketing Manager.
+  'marketing-assistant': { done: null, delivered: STAGE_LABELS['marketing-manager'] },
   // Manager closure (agents-brain-community#369): both outcomes are terminal for the
   // intermediate flow. No rework → finished (issue closed); rework → improvement report.
   manager: { finished: null, 'improvement-suggested': null },
 };
 
 // Legacy labels kept readable after the Design/UX merge (#355) and the marketing
-// hierarchy (#356): old label -> current stage label.
+// hierarchy (#356, #384): old label -> current stage label.
 export const LEGACY_STAGE_LABELS = {
   'agent:design': STAGE_LABELS['design-ux'],
   'agent:ux': STAGE_LABELS['design-ux'],
   'agent:marketing': STAGE_LABELS['marketing-analyst'],
+  'agent:tutorial-assistant': STAGE_LABELS.marketingAssistant,
 };
 
 /** The current stage label for a (possibly legacy) label. */
