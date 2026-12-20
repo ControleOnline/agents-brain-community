@@ -39,6 +39,17 @@ skill enquanto esse orquestrador for o sistema em uso.
 - **Encaminhar etapa** = atribuir a issue do orquestrador ao agente da proxima etapa
   e comentar o que ele deve fazer. **Devolver ao CTO** = reatribuir a issue
   ao CTO com o comentario `DELIVERY_PROOF:` ou `NEXT_ACTION:`.
+- **Uma task por issue, uma execucao por task (ordem do dono, 2026-12-19):**
+  cada issue externa (GitHub, Jira ou Trello) tem exatamente uma task no
+  orquestrador, vinculada por chave idempotente unica (empresa + origem do
+  plugin + id externo, com constraint unica no banco). Se a execucao der
+  problema, falhar ou a issue for reaberta/rejeitada, reabre-se a MESMA task;
+  nunca se cria outra (sem follow-up, sem task nova para a mesma issue).
+  Sync, retry e reabertura repetidos nao criam segunda task: conflito de
+  constraint resolve para a task existente. Duas tasks ativas para a mesma
+  issue e defeito de governanca: reconciliar preservando o historico,
+  mantendo a canonica vinculada e cancelando a duplicada, sem fechar a issue
+  externa indevidamente.
 - **Uma por vez por executor**: a instancia esta configurada com uma execucao
   simultanea por agente e workspaces serializados; nunca atribua a um executor
   uma nova issue enquanto ele tiver outra em andamento.
