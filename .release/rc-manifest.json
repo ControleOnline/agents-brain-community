@@ -1,18 +1,18 @@
 {
-  "version": "0.3.59",
+  "version": "0.3.60",
   "rc": 1,
-  "branch": "rc/0.3.59-rc.1",
-  "baseMaster": "0bd428df12d84d1f2b4be08738f7e316c09c4281",
-  "baseTag": "v0.3.58",
+  "branch": "rc/0.3.60-rc.1",
+  "baseMaster": "c42c7c64c791996bc96a7abe5962761f0e0aee8a",
+  "baseTag": "v0.3.59",
   "tasks": [
-    509
+    511
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "842311ecd7c0919b03f2a5aac847c26ecf72006c"
+    "ControleOnline/agents-brain-community": "origin/task-511"
   },
   "validation": {
-    "rc1": "Suite: 143 pass / 3 fail, the same 3 failures already on master. config/ecosystem.config.json parses."
+    "rc1": "Docs-only change in shared-github-label-routing/SKILL.md; config/ecosystem.config.json untouched."
   }
 }
