@@ -43,7 +43,7 @@ Se a entrega depender de dados sensiveis para ser explicada, o agent deve saniti
 ## Uso por papel
 
 - todos os agents leem esta skill
-- `Documentor` / `Tutorial Assistant` / `Technical Documenter` a usam com prioridade maxima ao escrever material publico
+- `Documentor` / `Assistente de Marketing` / `Technical Documenter` a usam com prioridade maxima ao escrever material publico
 - `Developer` e `Quality Assurance` a usam quando capturas, prints ou evidencias visuais forem geradas em suporte a uma entrega
 
 ## Documentacao publica

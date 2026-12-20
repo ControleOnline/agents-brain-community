@@ -18,7 +18,7 @@ Para cada task, configure os papéis disponíveis na plataforma nesta ordem:
    hierarquia, independentemente da profundidade da cadeia; o CMO quando o
    responsável estiver abaixo do CMO (cadeia de Marketing).
 3. **Aprovador:** QA para task de Developer; CMO para task da cadeia de
-   Marketing (Gerente e Analista de Marketing); CTO para task de qualquer
+   Marketing (Gerente, Analista e Assistente de Marketing); CTO para task de qualquer
    outro agente que esteja abaixo do CTO.
 
 ## Hierarquia canônica
@@ -26,8 +26,8 @@ Para cada task, configure os papéis disponíveis na plataforma nesta ordem:
 ```
 CEO
 ├── CTO ── Developer, QA, Security, DevOps, SysAdmin, Design/UX,
-│          Technical Documenter, Tutorial Assistant
-└── CMO ── Gerente de Marketing ── Analista de Marketing
+│          Technical Documenter
+└── CMO ── Gerente de Marketing ── Analista de Marketing, Assistente de Marketing
 ```
 
 Marketing **não** fica abaixo de TI/CTO: o CMO reporta ao CEO e é par do CTO.

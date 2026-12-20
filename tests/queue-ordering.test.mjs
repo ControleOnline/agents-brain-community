@@ -9,7 +9,7 @@ const canonicalFiles = [
   'agents/skills/controleonline/by-role-developer-README/SKILL.md',
   'agents/roles/technical-documenter/agent.md',
   'agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md',
-  'agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md',
+  'agents/skills/controleonline/by-role-marketing-assistant-README/SKILL.md',
   'agents/roles/sysadmin/agent.md',
   'agents/skills/controleonline/by-role-cto-README/SKILL.md',
 ];

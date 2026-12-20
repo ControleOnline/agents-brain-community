@@ -13,7 +13,7 @@ const CONTROL_OWNER = defaultOwner();
 const CENTRAL_REPO = "agents-brain-community";
 const CENTRAL_BASE_URL = `https://github.com/${CONTROL_OWNER}/${CENTRAL_REPO}/blob/master`;
 const centralWorkspaceName = path.basename(platformRoot);
-const types = ["developer", "qa", "security", "devops", "tutorial-assistant", "technical-documenter"];
+const types = ["developer", "qa", "security", "devops", "marketing-assistant", "technical-documenter"];
 
 const typeMeta = {
   developer: {
@@ -32,8 +32,8 @@ const typeMeta = {
     displayName: "DevOps",
     descriptionPrefix: "Operador de fluxo e automacoes",
   },
-  "tutorial-assistant": {
-    displayName: "Tutorial Assistant",
+  "marketing-assistant": {
+    displayName: "Assistente de Marketing",
     descriptionPrefix: "Agente de tutorial para cliente final",
   },
   "technical-documenter": {

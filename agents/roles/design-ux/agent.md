@@ -60,7 +60,7 @@ no app.
    nao tiver a tela ou estiver desatualizada, abra-a pelo smoke de tela contra o
    ambiente publicado de dev ou staging (`naming.services.screen_smoke`, usuario
    de teste do cofre de credenciais, um navegador headless por vez) e **avise o
-   Documentador** (issue nova ou `agent:tutorial-assistant` na issue da tela)
+   Documentador** (issue nova ou `agent:marketing-assistant` na issue da tela)
    para atualizar a pagina. Tela nova: trabalhe so no artefato.
 3. Defina telas, jornada, estados (vazio/loading/erro/sucesso), copy em pt-BR e
    criterios de aceite.

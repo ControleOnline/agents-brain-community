@@ -7,9 +7,9 @@ const richLayout = 'agents/skills/controleonline/shared-documentation-rich-layou
 const governance = 'agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md';
 const documenters = [
   'agents/roles/technical-documenter/agent.md',
-  'agents/roles/tutorial-assistant/agent.md',
+  'agents/roles/marketing-assistant/agent.md',
   'agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md',
-  'agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md',
+  'agents/skills/controleonline/by-role-marketing-assistant-README/SKILL.md',
 ];
 
 test('rich layout skill covers Mermaid, carousel, layout kit, PDF, accessibility and mobile', () => {
@@ -33,7 +33,7 @@ test('documenters are autonomous, source production and close via Manager, not C
     const source = read(path);
     assert.ok(source.includes(richLayout.replace(/^agents\/skills\/controleonline\//, '')), path);
     assert.doesNotMatch(source, /CTO para revisao/i, path);
-    assert.match(source, /agent:technical-documenter:done|agent:tutorial-assistant:done/, path);
+    assert.match(source, /agent:technical-documenter:done|agent:marketing-assistant:done/, path);
     assert.match(source, /Manager/, path);
     assert.match(source, /producao/i, path);
   }

@@ -3,7 +3,7 @@
 ## Overview
 
 Padroes de UX e de layout rico para as paginas produzidas pelos documentadores
-(`technical-documenter` e `tutorial-assistant`). Objetivo: paginas bonitas,
+(`technical-documenter` e `marketing-assistant`). Objetivo: paginas bonitas,
 escaneaveis, acessiveis, boas no celular e boas impressas/em PDF — nunca um
 bloco de texto corrido.
 
@@ -125,5 +125,5 @@ O mesmo checklist esta publicado no guia de estilo da wiki
 
 - `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 - `agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md`
-- `agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md`
+- `agents/skills/controleonline/by-role-marketing-assistant-README/SKILL.md`
 - `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`

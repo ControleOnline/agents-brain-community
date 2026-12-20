@@ -6,7 +6,7 @@ Governanca da documentacao tecnica e de tutorial no ecossistema.
 
 ## Trilhas
 
-- `agent:tutorial-assistant` — ajuda pratica para cliente final (MediaWiki / Central de Ajuda)
+- `agent:marketing-assistant` — ajuda pratica para cliente final (MediaWiki / Central de Ajuda)
 - `agent:technical-documenter` — wiki tecnica/negocio por projeto (GitHub Wiki + `docs/technical/`)
 
 ## Fila compartilhada (sem ProjectV2)
@@ -72,18 +72,18 @@ O `technical-documenter` **cria e atualiza** a wiki tecnica dos repositorios afe
 - Navegacao humana: Home da wiki por categoria + `AGENTS.md` como ponte.
 - A wiki de cada repositorio fica versionada como submodulo `docs/wiki` (`<repo>.wiki.git`, branch padrao da wiki); documentacao vai sempre para a wiki e o ponteiro do submodulo e atualizado na branch da task. Substitui a regra antiga de nao usar submodulo `docs/wiki`. Padrao completo: `agents/skills/controleonline/shared-repository-repository-standard/SKILL.md`.
 
-## Tutorial Assistant
+## Assistente de Marketing
 
-O `tutorial-assistant` **cria e atualiza** documentacao **publica** para cliente final.
+O `marketing-assistant` **cria e atualiza** documentacao **publica** para cliente final.
 
 - **Nao aprova** e **nao recusa** tarefas.
-- Labels: `agent:tutorial-assistant` / `agent:tutorial-assistant:done`.
+- Labels: `agent:marketing-assistant` / `agent:marketing-assistant:done`.
 - Destino: MediaWiki `<HELP_CENTER_URL>` (`documentation.help_center_url`) via **API** (`api.php`).
 - Credenciais de runtime: referencia no Google Drive (`wiki.json` com `host`, `user`, `password`) — nunca versionar no Git.
 - Nao versionar paginas `.wiki` nem imagens publicas no Git.
 - E-mail para a lista geral da empresa (`naming.services.all_staff_email`) so apos publicacao validada, com links publicos.
 
-As labels `tutorial-assistant:accepted` / `tutorial-assistant:rejected` **nao** fazem parte deste fluxo.
+As labels `marketing-assistant:accepted` / `marketing-assistant:rejected` **nao** fazem parte deste fluxo.
 
 ## Layout rico
 
@@ -103,7 +103,7 @@ Detalhes operacionais por papel ficam em `agents/skills/controleonline/by-role-<
 
 Para **nao furar** a documentacao no caminho ate `Done`/branch de producao:
 
-1. **DevOps** (publish homologacao → producao): ao mover filhas de produto para `Done`, se ainda nao houver `:done` documental, **aplica** `agent:technical-documenter` e/ou `agent:tutorial-assistant` (solicitacao). Nunca inventa `:done`. Ver `master-publication.md`.
+1. **DevOps** (publish homologacao → producao): ao mover filhas de produto para `Done`, se ainda nao houver `:done` documental, **aplica** `agent:technical-documenter` e/ou `agent:marketing-assistant` (solicitacao). Nunca inventa `:done`. Ver `master-publication.md`.
 2. **CTO** (P7 higiene): `Done`/`closed` sem o par `agent:qa:accepted` + `agent:security:accepted` → reabre; com o par, aplica labels de solicitacao documental ausentes. Design/UX nao sao gate de `Done`. Ver `agents/roles/cto/agent.md` e checklist do README do CTO.
 3. Documentadores processam a fila por `agent:<papel>` (ou `closed` sem `:done`) conforme `issue-queue-discovery.md`, alem da varredura autonoma de producao (secao **Autonomia dos documentadores**), sempre com o pre-requisito `agent:design-ux:accepted`.
 4. Ao concluir, a task de execucao segue para o **fechamento pelo Manager** (`agent:manager`).
