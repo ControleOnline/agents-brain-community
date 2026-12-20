@@ -110,6 +110,19 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   intuitiva: seletores por nome, secoes por proposito, campos avancados
   escondidos, listas com o valor e nunca "Item 1" ou IDs crus.
 - Rotinas: nao crie; as do dono ficam como estao.
+- **Issue de governanca aberta pelo CTO entra no Project em `Ready` no mesmo
+  passo** (agents-brain-community#437). Toda instancia do CTO (interativa ou
+  autonoma) que abre issue em repositorio de
+  `paperclip.governance_repositories` a associa ao Project com status `Ready`
+  e label de roteamento logo depois de criar, e confere por readback. A regra
+  repositorio → CTO do plugin so roteia o que entra por `Ready`; issue fora do
+  Project nao e importada (incidente de 2026-12-15: 6 issues `p0` de
+  governanca ficaram fora do Project e paradas).
+- **Na rodada, confira as `p0` fora do Project:** liste as issues abertas com
+  label `p0` nos repositorios da org que nao tem item no Project. Issue de
+  governanca nessa situacao entra em `Ready`; as demais seguem o item 2 do
+  checklist **Autonomia**. Defeito recorrente vira correcao no plugin, nao
+  ajuste manual a cada rodada.
 
 ## Agentes e modelos
 
