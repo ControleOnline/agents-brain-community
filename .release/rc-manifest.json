@@ -1,18 +1,18 @@
 {
-  "version": "0.3.52",
+  "version": "0.3.53",
   "rc": 1,
-  "branch": "rc/0.3.52-rc.1",
-  "baseMaster": "2e9d7ae6d830adcdfc789179b5154d92a223d6b8",
-  "baseTag": "v0.3.51",
+  "branch": "rc/0.3.53-rc.1",
+  "baseMaster": "aab49940c76d41e7c843c071ab9e8ccea43d5a8b",
+  "baseTag": "v0.3.52",
   "tasks": [
-    534
+    437
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "2359745cd3da2271ba035f5c0fbb2cb1f28aa88f"
+    "ControleOnline/agents-brain-community": "10cb6fd6c20facf213baa65cd99864069bfb7a26"
   },
   "validation": {
-    "rc1": "Working+gates completos e gatilho de homologacao do DevOps; proibido no-op/blocked por Working (#534). Urgente Luiz 2026-12-19 20:10 -03."
+    "rc1": "Issue de governanca aberta pelo CTO entra no Project em Ready no mesmo passo; rodada confere p0 fora do Project (#437). Suite: 141 pass / 3 fail pre-existentes, iguais na master."
   }
 }
