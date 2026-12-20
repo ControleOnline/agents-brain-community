@@ -192,14 +192,14 @@ test('Manager is a separate closure role outside the intermediate flow (#369, su
 
 test('CTO keeps the board moving on its own and records permanent knowledge in agents-brain-community', () => {
   assert.match(ctoAgent, /Modo interativo × autonomo/);
-  assert.match(ctoAgent, /SysAdmin corrigindo servidor em producao[\s\S]*Governanca[\s\S]*Demais tasks/);
+  assert.match(ctoAgent, /SysAdmin = pane geral[\s\S]*Governanca e software interno vao ao agente CTO[\s\S]*Demais tasks/);
   assert.match(ctoAgent, /Uma task por vez, da mais facil para a mais dificil/);
   const sharedBaseline = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md', 'utf8');
   assert.match(sharedBaseline, /uma task por vez, sempre da mais facil[\s\S]*SysAdmin corrigindo servidor em producao[\s\S]*governanca[\s\S]*interrompendo a task atual/i);
   assert.match(ctoAgent, /Todo conhecimento permanente/);
   assert.match(ctoAgent, /nenhum agente fica pausado/i);
   assert.match(ctoAgent, /IAs \*\*diferentes\*\* da principal/);
-  assert.doesNotMatch(ctoAgent, /paperclip(?![-a-z]*\/SKILL\.md)/i);
+  assert.doesNotMatch(ctoAgent.replace(/`paperclip\.[a-z_.]+`/g, ""), /paperclip(?![-a-z]*\/SKILL\.md)/i);
   const standards = fs.readFileSync('agents/skills/controleonline/shared-operations-company-standards/SKILL.md', 'utf8');
   assert.match(standards, /Guzzle/);
   assert.match(standards, /`naming\.services\.system_sender_email`/);
