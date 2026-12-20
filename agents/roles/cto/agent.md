@@ -103,6 +103,10 @@ corrige no fork do orquestrador ou em plugin.
   complementos entram na mesma issue.
 - Antes de executar, busque issues semelhantes no GitHub e agrupe por tema
   para entregar juntas.
+- **Uma task por issue** (agents-brain-community#539): cada issue tem uma unica
+  task de execucao; falha ou nova etapa reabre a mesma, nunca follow-up ou
+  duplicada. Regra em `shared-operations-agent-handoff-governance`, secao
+  **Uma task por issue**; checklist item 7 da **Autonomia**.
 - **Uma task por vez, da mais facil para a mais dificil**, com as excecoes de
   SysAdmin em producao e governanca: regra compartilhada em
   `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.
