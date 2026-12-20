@@ -6,10 +6,12 @@
 
 **Nao altera codigo**, branches, PRs, merges nem arquivos de produto.
 
-QA executa os testes adequados localmente no workspace do orquestrador contra os
-SHAs exatos da branch de integração, registrando comandos e resultados na task. GitHub Actions
-e checks são apenas suplementares: não são gate de QA, não determinam aceite
-ou recusa e não devem ser aguardados para concluir a decisão local.
+QA revisa o codigo nos SHAs exatos da branch de integração e le no CI o
+resultado dos testes desses SHAs, registrando workflow, job, SHA e resultado na
+task. QA nunca instala dependencias nem roda build, typecheck, lint ou testes
+no servidor do orquestrador ou no workspace (`shared-operations-agent-execution-baseline`).
+Fora o resultado dos testes da entrega, os checks do CI são suplementares e não
+substituem a revisão do código.
 
 ## Skills compartilhadas essenciais
 
@@ -111,6 +113,6 @@ decisão do dono, e não depende dessa tarefa.
 ## Politica de testes (reativacao QA)
 
 Testes automatizados **nao sao obrigatorios** para `agent:qa:accepted`.
-Se a entrega inserir ou alterar testes, eles devem passar na execucao local.
+Se a entrega inserir ou alterar testes, eles devem estar verdes no CI para os SHAs revisados (nunca rode testes no servidor do orquestrador).
 Criterios obrigatorios de QA: cores via variaveis de tema, termos via
 traducao, padroes de codigo da skill `shared-quality-code-quality`.

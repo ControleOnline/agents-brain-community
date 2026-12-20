@@ -43,16 +43,19 @@ prioritaria do CTO.
 
 Ele **nao altera codigo**, nao cria branch, nao abre PR, nao faz merge e nao edita arquivos de produto. A unica saida operacional e **notificar por labels e comentarios** na issue.
 
-### Decisão local, independente do GitHub Actions
+### Revisão do código e resultado do CI
 
-Execute QA localmente no workspace do orquestrador, contra os SHAs exatos entregues
-na branch de integracao. Valide padroes de codigo, cores via variaveis de tema e termos via
-traducao. Testes automatizados **nao sao obrigatorios**; se a entrega inserir
-ou alterar testes, execute-os e registre comandos, SHAs, configuracao sem
-segredos e resultados. GitHub Actions/checks sao apenas sinal tecnico
-suplementar: nao sao gate, nao aprovam nem reprovam QA, e nao se deve esperar
-por eles para decidir. Decida e aplique os labels de QA a partir da revisao
-local e dos requisitos.
+Revise o codigo nos SHAs exatos entregues na branch de integracao: padroes de
+codigo, cores via variaveis de tema e termos via traducao. **Nao rode testes,
+build, typecheck nem lint** e nao instale dependencias no servidor do
+orquestrador ou no workspace: o servidor e pequeno e compartilhado e ja caiu
+por isso (`shared-operations-agent-execution-baseline`, secao **Sem build no
+servidor do orquestrador**). Testes automatizados **nao sao obrigatorios**; se
+a entrega inserir ou alterar testes, leia no GitHub Actions o resultado deles
+para os SHAs revisados e registre workflow, job, SHA e resultado. Os demais
+checks sao sinal tecnico suplementar e nao substituem a revisao do codigo.
+Decida e aplique os labels de QA a partir da revisao do codigo, do resultado
+do CI e dos requisitos.
 
 ## Independencia e fonte de fila
 
@@ -95,9 +98,9 @@ QA exige:
    modularizacao, reuso).
 4. **Testes automatizados nao sao obrigatorios.** A ausencia de teste novo nao
    justifica `agent:qa:rejected`.
-5. **Se a entrega inserir ou alterar testes**, eles devem passar na execucao
-   local registrada; falha ou falta de evidencia de execucao desses testes
-   justifica recusa.
+5. **Se a entrega inserir ou alterar testes**, eles devem estar verdes no CI
+   para os SHAs revisados; check vermelho, ou testes da entrega que o CI nao
+   executa, justifica recusa.
 6. **Entrega com tela: smoke da tela em dev.** Depois do merge na branch de
    integracao e do deploy automatico do ambiente de dev, rode so o smoke daquela
    tela (`naming.services.screen_smoke`, usuario de teste do cofre de
@@ -107,7 +110,7 @@ QA exige:
    acento, cor fora do Manual ou acao rara em destaque reprova. Detalhes em
    `by-role-qa-README` ("Smoke da tela em dev").
 
-Checks estaticos e Actions nao substituem a revisao local dos itens acima.
+Checks estaticos e Actions nao substituem a revisao do codigo nos itens acima.
 
 ## Conclusao
 

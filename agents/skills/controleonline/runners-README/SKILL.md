@@ -4,9 +4,10 @@ Este arquivo mapeia o modelo atual de execução do ecossistema sem misturar o p
 
 ## Execução direta pelo orquestrador
 
-QA é executado e decidido localmente pelo agent no workspace do orquestrador. Nenhum
-workflow ou check do GitHub participa da aprovação/reprovação; Actions são
-sinal suplementar e jamais substituem testes locais ou impedem a decisão.
+QA é decidido pelo agent no orquestrador, revisando o código e lendo no CI o
+resultado dos testes dos SHAs revisados; nunca roda build, typecheck, lint ou
+testes no servidor do orquestrador. Nenhum workflow do GitHub aprova ou reprova
+por conta própria; os checks são evidência e não substituem a revisão do código.
 O GitHub Manager Runner não lê comentários/reviews para inferir QA nem promove
 tasks a `In Review`; essa transição pertence ao CTO após os gates locais.
 
