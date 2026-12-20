@@ -15,19 +15,16 @@ Use o bloco `paperclip` de `config/ecosystem.config.json` para empresa, URL,
 servidor, diretorios e servico. Nunca copie valores sensiveis para issue,
 comentario, log ou commit.
 
-## Modo autonomo no servidor
+## Modo autonomo (rodada agendada)
 
-O modo autonomo do CTO e uma sessao da CLI do provedor principal de IA
-(`naming.ai.primary_cli`) no usuario do servico do orquestrador, no servidor
-do orquestrador, disparada pelo cron desse usuario a cada 3 horas (economia de tokens; suficiente para destravar o board), com
-timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
-instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
-como ele, no modo **autonomo**: coordena pelo orquestrador e
-delega ao agente CTO de la, sem executar. Nada de regra no arquivo local; o
-diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-brain-community, que o runner deixa na
-branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
-workspace do projeto e costuma estar numa branch de task, entao nao serve como
-fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
+Nao existe cron nem sessao autonoma de CTO no servidor (agents-brain-community#510).
+A rodada agendada de supervisao de 3 h e do **Manager**
+(`agents/roles/manager/agent.md`, secao **Modo agendado**), por rotina do
+orquestrador visivel no painel. O CTO e a instancia interativa do dono e
+recebe do Manager so issues `[Manager] ...` com `agent:cto`; quem espera uma
+supervisao propria do CTO esta lendo regra antiga. A deteccao de task presa
+(dono diferente da label de estagio, `in_progress` sem run) e corrigida em
+codigo pelo plugin de sincronia, nao por uma rodada de IA.
 
 ## Acesso
 
@@ -96,7 +93,10 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   agents-brain-community#436). Confira `idle` no readback.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
-  fork, nunca empurrar a fila a mao.
+  fork, nunca empurrar a fila a mao. Task `in_progress` cujo dono nao e o
+  agente da label de estagio e sem run ativo e entregue pelo proprio plugin de
+  sincronia ao agente da label, em `todo` (agents-brain-community#510); se
+  persistir por mais de uma sincronia, e defeito do plugin.
 - **Health pronto nao prova fluxo (agents-brain-community#512):** plugin com
   health `ready` pode estar com o sync falhando toda rodada (`errors > 0` no
   ultimo job). Saude se confere no ultimo job/sync de cada plugin e nos runs
