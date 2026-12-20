@@ -82,7 +82,7 @@ ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task co
 `agent:qa:accepted` + `agent:security:accepted` na issue. Hotfix segue a
 exceção já definida em `shared-github-github-flow/SKILL.md`.
 
-Rede de seguranca do plugin (paperclip#272, agents-brain-community#527): com
+Rede de seguranca do plugin (fork do orquestrador #272, agents-brain-community#527): com
 todos os gates aplicaveis prontos (`agent:design-ux:prototype-accepted` ou
 `agent:design-ux:design-nao-aplicavel`, `agent:developer:done`,
 `agent:qa:accepted`, `agent:security:accepted`), sem `agent:devops:done` e
