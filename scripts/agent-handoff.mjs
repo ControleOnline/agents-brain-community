@@ -148,7 +148,7 @@ Opcoes: --apply (sem isso e dry-run), --execution-id ID (obrigatorio com --apply
 Offline/dry-run puro: --column Ready --labels agent:qa,agent:developer:done`;
 
 function gh(args) {
-  const bin = process.env.GH_BIN || "gh-org";
+  const bin = process.env.GH_BIN || "gh";
   return execFileSync(bin, args, { encoding: "utf8" }).trim();
 }
 function ghJson(args) { return JSON.parse(gh(args) || "null"); }
