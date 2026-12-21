@@ -316,3 +316,12 @@ Compatibilidade: labels antigas `agent:design*` / `agent:ux*` em issues ainda
 abertas valem como `agent:design-ux*` (o par antigo equivale ao novo).
 
 Entrega Design/UX: **um unico artefato interativo com layout mobile E desktop**, os dois no mesmo artefato (alternavel/navegavel), antes do Developer. Sem os dois layouts, nao aplicar prototype-accepted.
+
+## Scripts padronizados (obrigatorio)
+
+Atribuicoes de agente (hand-on/hand-off, labels + coluna) devem usar
+`scripts/agent-handoff.mjs` (ver `scripts/README.md`), nunca edicao manual
+de label/coluna. Associada aguardando fica em Ready; Working so quando o
+agente realmente inicia (hand-on). DevOps com gates completos faz hand-off
+para In Review pelo script. Dry-run e o padrao; `--apply` exige
+`--execution-id` (uma execucao por issue).
