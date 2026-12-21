@@ -55,6 +55,8 @@ homologacao ou producao.
 
 ## Fail closed
 
+Promover a branch de integração como lote é proibido (`shared-github-github-flow`, seção **Promoção da branch de integração como lote é proibida**, #267).
+
 Bloqueie quando houver manifesto inválido, mais de 5 tasks, task sem autorização Deploy, SHA/gitlink diferente do homologado, teste obrigatório falho, divergência da branch de produção que mude a composição, ou origem na branch de homologação, na de integração, em branch de release ou agregadora manual.
 
 ## Rollback

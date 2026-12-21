@@ -42,6 +42,22 @@ handoff textual ou commit apenas local não são entrega.
     passa para a inbox de recuperacao do orquestrador e deve ser priorizada pelo
     CTO; esse status nao bloqueia nem altera o item no GitHub.
 14. não repita a mesma issue sem SHA/label/coluna/evidência novos.
+15. **Hand-on/hand-off de coluna (dono, 2026-12-19; paperclip#280):** todo worker
+    exceto `DevOps`, ao receber a task pelo plugin e comecar a executar
+    (hand-on), move a issue para **`Working`** — de `Ready`, `Deploy HLG` ou
+    `Deploy` (rejeicao/retrabalho volta para `Working`). Nunca puxa de
+    `Backlog`, `Blocked` nem `In Review`: sao colunas humanas/aprovacao e so
+    mudam pela mao humana ou pelo hand-off do DevOps. No hand-off, labels de
+    etapa e coluna mudam **juntos**, na mesma mutacao do plugin.
+    `DevOps` nao trabalha em `Ready`/`Working` e nunca move para `Working`:
+    gates completos (`agent:qa:accepted` + `agent:security:accepted` +
+    `agent:devops`) acordam o DevOps pelo plugin; o hand-off dele, apos
+    RC/staging/validacao, move para **`In Review`**; `Deploy` aprovado pelo
+    humano publica em producao e move para **`Done`**. A admissao ordena por
+    prioridade (SysAdmin > CTO > DevOps > Security > QA > Developer >
+    Design/UX > documentadores) sem serializar os agentes: cada um segura a
+    propria task, trabalho morto (`in_progress` sem execucao viva) nao trava
+    ninguem, e o sync acorda agente idle com fila (dispatch).
 
 ## Uma task por issue (agents-brain-community#539)
 
