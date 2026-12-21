@@ -36,6 +36,30 @@ Os outros repositórios não mudam: produção continua exigindo humano.
 9. Rode smokes pós-deploy e registre o SHA anterior para rollback determinístico.
 10. CTO decide o estado final de cada task individual.
 
+## Fronts: PWA obrigatorio (agents-brain-community#477)
+
+Regra de publicacao do dono (2026-12-17): **todo front e PWA instalavel** em
+Windows, Android, iOS e qualquer dispositivo, inclusive os fronts de gestao
+personalizados por cliente. Front sem PWA nao vai para producao. A execucao
+tecnica comum fica no pacote de UI compartilhado (ui-common#244).
+
+Checklist de publicacao (gate da RC de front):
+
+- `manifest.webmanifest` servido e linkado no HTML, com `name`, `short_name`,
+  `start_url`, `scope`, `display: standalone`, `theme_color`,
+  `background_color` e icones 192x192 e 512x512 (um `maskable`).
+- Service worker registrado no escopo do app, servido por HTTPS
+  (`shared-repository-repository-standard`, **HTTPS forçado no código**).
+- iOS: `apple-touch-icon` e as metas `apple-mobile-web-app-capable` e
+  `apple-mobile-web-app-title`.
+- Front personalizado por cliente: manifesto com nome e icones do cliente,
+  gerado pela configuracao do tenant, sem copia manual por cliente.
+
+Prova de instalabilidade, registrada na task da RC (homologacao e de novo
+depois da producao): auditoria PWA do Lighthouse (ou o painel Application do
+DevTools) sem erro de instalabilidade, e captura do app instalado em pelo menos
+um desktop e um celular. Falha em qualquer item bloqueia a publicacao do front.
+
 ## Dependencias de pacotes
 
 Dependencias da organizacao (`naming.packages` do `config/ecosystem.config.json`)
