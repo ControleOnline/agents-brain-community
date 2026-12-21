@@ -322,6 +322,17 @@
         "tools_dir": "~/.local/share/co-smoke-tools",
         "results_dir": "smoke-results",
         "description": "Smoke de tela (um spec por tela, sem mocks) contra o ambiente publicado de dev ou staging. O usuario de teste fica no cofre de credenciais (item test_user_vault_item) e nos secrets do repositorio; nunca no texto. Producao e recusada pelo proprio runner."
+      },
+      "public_storefront_health": {
+        "description": "Smoke anonimo, so leitura, das vitrines publicas de cada tenant ativo com dominio do tipo SHOP (agents-brain-community#450). O DevOps roda depois de cada deploy de producao da API; QA/SysAdmin na verificacao periodica. Os tenants vem da propria API (dominios ativos do tipo SHOP); nenhum dominio ou nome de cliente fica aqui.",
+        "tenant_domain_type": "SHOP",
+        "routes": [
+          "/product-showcases/catalog"
+        ],
+        "routes_note": "Rotas publicas anonimas conferidas; acrescente aqui a de categorias publicas quando a rota for confirmada na API.",
+        "origin": "dominio da loja do tenant (header Origin/Host)",
+        "success": "HTTP 200, JSON valido e, se o tenant tem produtos ativos, totalItems > 0",
+        "on_failure": "alerta e rollback (shared-github-master-publication, Publicacao passo 9)"
       }
     },
     "packages": {

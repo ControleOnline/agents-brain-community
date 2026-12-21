@@ -97,6 +97,7 @@ Ao concluir o freeze (manifesto `frozen: true` + homologacao alinhada), **obriga
 ## Gate de producao
 
 Antes da branch de producao:
+- em RC de pacote PHP, a API publica (metodos `public`) da RC comparada com a tag anterior: metodo publico que sumiu ou mudou de visibilidade sem task que justifique falha a RC (agents-brain-community#450: uma RC montada sobre base sem um commit publicado devolveu um metodo `public` a `private` e derrubou uma vitrine publica por 18 dias);
 - manifesto existe e esta congelado;
 - RC contem de 1 a 5 tasks;
 - HEAD da RC e os SHAs por repositorio sao os mesmos homologados na homologacao;
