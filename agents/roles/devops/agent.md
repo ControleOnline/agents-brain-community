@@ -56,7 +56,7 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 - A RC existe para o humano validar **na homologacao**.
 - Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
 - Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido.
+- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao software interno** (repositorios de `paperclip.governance_repositories`, menos o `agents-brain-community`): mantenha `agent:devops` em `In Review` ate aplicar `agent:devops:done` + `agent:devops:production`; sem a label, a regra de repositorio devolve a task ao CTO (agents-brain-community#570). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
 - **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma
