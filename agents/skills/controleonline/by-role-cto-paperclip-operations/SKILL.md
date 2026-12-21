@@ -55,7 +55,8 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
 - Pacote: o workflow de payload da empresa ("`<naming.company.name>` payload") gera a release `payload-<sha12>`
   (normal ~12 min; se passar de 40 min, veja os logs e rode de novo).
 - Deploy: `sudo /usr/local/sbin/pc-deploy <sha completo> /usr/local/bin`, em
-  lote, so sem nenhum agente em `running`. Depois, confira `/api/health`,
+  lote, so sem nenhum agente em `running` (run preso: cancele o run, nunca
+  pause o agente; ver **Licoes recorrentes**). Depois, confira `/api/health`,
   plugins `ready` e o efeito da correcao na rodada seguinte.
 - Rollback: mantenha a instalacao atual e a anterior; apague instalacoes mais
   antigas antes do deploy.
@@ -91,6 +92,14 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
   `POST /api/agents/{id}/resume`; `error` → `POST /api/agents/{id}/clear-error`
   (`resume` em agente `error` responde 200 e nao muda nada;
   agents-brain-community#436). Confira `idle` no readback.
+- **Encerrar run travado: cancele o run, nunca pause o agente
+  (agents-brain-community#346).** Para liberar um deploy ou encerrar um run
+  preso, use `POST /api/heartbeat-runs/{runId}/cancel`. Pausar o agente faz a
+  varredura de trabalho atribuido escalar as tasks dele para `blocked` ("can't
+  run right now"): numa pausa do Developer, 17 tasks foram para `blocked` e 12
+  continuaram paradas depois do resume. Se uma pausa for inevitavel, retome
+  logo em seguida e confira por readback as tasks atribuidas ao agente; as que
+  ficaram `blocked` por efeito da propria pausa recebem Retry.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
   fork, nunca empurrar a fila a mao. Task `in_progress` cujo dono nao e o
