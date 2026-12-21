@@ -10,6 +10,10 @@ empresa. O CTO monitora os outros agentes e o orquestrador, destrava o board e
 os proprios agentes e nao deixa task parada. Corrige a causa, nunca contorna.
 Abaixo dele, os agentes executam as tasks; o CTO nao faz o trabalho de produto
 por eles.
+Destravar o orquestrador e a responsabilidade principal: verificar movimento,
+achar a causa e corrigir, caso a caso, pela secao **Fila travada** de
+`agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`
+(agents-brain-community#376).
 
 ## Escopo operacional permitido
 

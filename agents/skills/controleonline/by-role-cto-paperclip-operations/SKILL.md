@@ -148,6 +148,14 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
 
 ## Agentes e modelos
 
+- **Prompt minimo (agents-brain-community#376):** nenhum agente tem regra de
+  comportamento fora deste repositorio. `adapterConfig.promptTemplate` fica
+  vazio e `instructionsFilePath` aponta para `agents/roles/<papel>/agent.md` no
+  clone do projeto (secao **Acesso**); o prompt equivale a "leia o seu papel e
+  as skills referenciadas e execute a sua funcao". Regra encontrada em prompt,
+  rotina ou wrapper vem para o papel/skill certo e sai de la. Verifique: lista
+  de agentes da API com `promptTemplate` vazio e `instructionsFilePath` no
+  clone.
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
 - Modelo e reservas de cada agente: `agent_models` do
@@ -219,6 +227,34 @@ Task `blocked` sem motivo registrado e achado.
    aberta do mesmo problema e **comente nela** em vez de abrir outra. Host
    lento (swap/iowait) vai para a task de host do SysAdmin. Sem achado novo,
    so o relatorio.
+
+## Fila travada: caso → acao (agents-brain-community#376)
+
+Destravar o orquestrador e a responsabilidade principal do CTO: verificar
+movimento, achar a causa e corrigir, nao so observar ou abrir issue. A rodada
+agendada e do Manager (alcance seguro em `agents/roles/manager/agent.md`); o
+que passa desse alcance chega ao CTO como `[Manager] ...`. Regra geral: corrigir
+na causa (fork, plugin, configuracao, papel/skill), com readback antes/depois
+(contagem por coluna, runs por agente, proximo passo da fila). Escalar ao dono
+so decisao, aprovacao, pagamento ou credencial humana.
+
+| Caso | Evidencia | Acao | Nunca |
+| --- | --- | --- | --- |
+| Developer parado com `Ready` elegivel | agente `idle`, issue elegivel em `Ready`, sem run no intervalo | conferir admissao (SysAdmin ativo segura a fila), label de estagio e sync do plugin; defeito de captura → fork/plugin | capturar ou executar a task pelo Developer |
+| Design/UX sem prototipo mobile+desktop | issue com UI sem `prototype-accepted` | devolver ao Design/UX pela label; regra em `AGENTS.md` (Design-first) | liberar Developer sem os dois layouts |
+| Handoff parado (QA, Security, Design/UX, Manager) | label de estagio sem task/run do agente da label | conferir label duplicada/ausente e o ultimo sync do plugin; corrigir a label inequivoca uma vez; recorrente → fork/plugin | reatribuir a mao como rotina |
+| Fallback quebrado (`configuration_incomplete`, reserva sem credencial) | `errorCode` dos runs, `modelFallback` do agente | alinhar a `agent_models` da configuracao e vincular o secret faltante (secao **Licoes recorrentes**, Cota de IA) | gravar valor de credencial em issue ou log |
+| Cota, backoff, retry | runs `failed` com erro de cota em sequencia | freio do item 4 do checklist **Autonomia**; esperar a cota ou a reserva | pausar agente ou abrir segunda task |
+| `in_progress` sem run ativo | task `in_progress`, agente sem run `running`/`queued` | o plugin de sincronia devolve ao agente da label (secao **Licoes recorrentes**); persistiu → defeito do plugin | empurrar a fila a mao |
+| Issue estacionada por mapeamento | coluna do Project diferente do status da task fora de `Backlog`/`Blocked` | corrigir o mapeamento no plugin e conferir no proximo sync | tocar `Backlog`/`Blocked` |
+| Homologacao sem DevOps acionado | task em `Deploy HLG` sem run do DevOps | conferir a regra de coluna do plugin (vence a regra de repositorio, #570) | homologar pelo DevOps |
+| Gate humano aprovado sem producao | task em `Deploy` sem run do DevOps | conferir a reabertura por `Deploy` no plugin e o agente DevOps (`error`?) | publicar fora da janela do dono |
+| Drift de labels/Project × run | label, coluna e dono da task divergentes | o sync do plugin e a fonte; corrigir a causa no plugin | editar banco sem backup e readback |
+| Workspace quebrado | erro "execution workspace reuse ... could not be restored" | secao **Licoes recorrentes** (workspace so sai com a linha arquivada) | apagar diretorio de workspace `active` |
+| Plugin com sync parado | ultimo job com `errors > 0` ou sem job no intervalo | secao **Licoes recorrentes** (health pronto nao prova fluxo); corrigir no fork | confiar so no health |
+| Agente em `error` | status do agente | corrigir a causa e `clear-error` (secao **Licoes recorrentes**) | `resume` em agente `error`, pausar |
+| Task sem agente elegivel | label de papel sem agente vivo | rotina/label para o agente vivo do papel; sem agente, decisao do dono | criar agente |
+| Duplicidade ou concorrencia | agente com mais de uma task `in_progress`, issue com duas tasks | itens 3 e 7 do checklist **Autonomia** | abrir mais tasks para compensar |
 
 ## Encerramento da rodada
 
