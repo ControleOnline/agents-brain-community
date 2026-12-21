@@ -10,7 +10,7 @@ const paperclipSkill = fs.readFileSync(
 );
 
 test('CTO unblocks the board in every round, after production and governance', () => {
-  assert.match(cto, /SysAdmin corrigindo servidor em producao[\s\S]*inbox de pendências bloqueadas[\s\S]*readback/i);
+  assert.match(cto, /SysAdmin = pane geral[\s\S]*inbox de pendências bloqueadas[\s\S]*readback/i);
   assert.match(ctoSkill, /Função número 1[\s\S]*readback/i);
   assert.match(paperclipSkill, /\/<company_prefix>\/inbox\/blocked/);
   assert.match(paperclipSkill, /naming\.orchestrator\.company_prefix/);

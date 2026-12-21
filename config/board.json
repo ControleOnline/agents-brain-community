@@ -4,12 +4,11 @@
   "columns": [
     { "name": "Backlog", "semantics": "backlog", "movedBy": ["human", "plugin"] },
     { "name": "Ready", "semantics": "queue", "movedBy": ["human", "cto", "design-ux"] },
-    { "name": "Working", "semantics": "in_progress", "movedBy": ["sysadmin", "cto", "security", "qa", "developer", "design-ux", "technical-documenter", "tutorial-assistant", "manager"], "limit": 5 },
+    { "name": "Working", "semantics": "in_progress", "movedBy": ["developer", "cto"], "limit": 5 },
     { "name": "In Review", "semantics": "review", "movedBy": ["devops", "cto"] },
-    { "name": "Deploy HLG", "semantics": "deploy", "movedBy": ["human", "devops"] },
     { "name": "Deploy", "semantics": "deploy", "movedBy": ["human"] },
     { "name": "Blocked", "semantics": "blocked", "movedBy": ["human"] },
-    { "name": "Done", "semantics": "done", "movedBy": ["devops", "cto", "manager"] }
+    { "name": "Done", "semantics": "done", "movedBy": ["cto", "manager"] }
   ],
   "repositories": "owner",
   "backlogPromotion": {
@@ -18,12 +17,9 @@
     "firstRepositories": ["agents-brain-community", "TeamPass", "paperclip", "monitor-service", "api-monitor", "app-monitor", "ui-monitor"]
   },
   "admission": {
-    "$comment": "stageGate priority: stages ordenam admissao e dispatch (SysAdmin > CTO > DevOps > demais), cada agente segura a propria task em paralelo; admissao conta so trabalho vivo (todo ou in_progress com execucao). dispatchOnPoll acorda agente idle com fila a cada sync. Hand-on/hand-off: skill shared-operations-agent-handoff-governance (paperclip#280).",
     "maxOpenPerAgent": 1,
     "priority": ["p0", "critico"],
     "exclusiveAgent": "SysAdmin",
-    "stages": ["SysAdmin", "CTO", "DevOps", "Security", "QA", "Developer", "Design/UX", "Technical Documenter"],
-    "stageGate": "priority",
-    "dispatchOnPoll": true
+    "stages": ["SysAdmin", "CTO", "DevOps", "Security", "QA", "Developer", "Design/UX", "Technical Documenter"]
   }
 }

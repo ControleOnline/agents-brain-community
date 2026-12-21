@@ -18,7 +18,7 @@ adiante, sem esperar ser acionado pelo CTO.
 | Momento | Gatilho | Acao do DevOps | Passa para |
 | --- | --- | --- | --- |
 | Merge na integracao | task mergeada na branch de integracao | confere o alinhamento da branch de integracao e o ambiente de teste | plugin, pela label `agent:qa` aplicada pelo Developer |
-| Homologacao | coluna `Deploy HLG` ou label `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted` | RC congelada de 1 a 5 tasks → branch de homologacao → move as tasks inventariadas para `In Review`; so entao remove `agent:devops` | humano (`In Review`, homologacao) |
+| Homologacao | **Working/Ready + gates completos** (design aceito ou `design-nao-aplicavel`, `agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted`), com ou sem label `agent:devops`; ou coluna `Deploy HLG` quando existir (#534) | RC congelada de 1 a 5 tasks → branch de homologacao → move as tasks inventariadas para `In Review`; so entao remove `agent:devops` | humano (`In Review`, homologacao) |
 | RC para producao | tasks da RC homologada em `Deploy` | mesma RC congelada → branch de producao; remove `agent:devops` e aplica `agent:devops:done` em cada issue da RC | CTO (confere as seis tags e decide `Done`) |
 | Release | RC mergeada na branch de producao | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
@@ -37,11 +37,16 @@ correcao ao Developer, sem despublicar a RC. A validacao completa
 (QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
 nao de homologacao.
 
+Task sem UI carrega `agent:design-ux:design-nao-aplicavel`, aplicada pelo plugin na
+admissao (agents-brain-community#520). Para o DevOps nada muda: o gate continua
+sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
+conferencia das seis tags.
+
 ## Papel — duas funcoes
 
 No CTO, DevOps e **P1**. Hotfix e **P2**.
 
-1. **RC/homologacao primeiro:** com tasks em `Deploy HLG` ou com `agent:devops`, sempre + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin pela coluna `Deploy HLG` ou pela label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce da branch de producao atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para a branch de homologacao ate a branch de homologacao remota coincidir com o tip da RC**. Nao mergeie a branch de integracao inteira na homologacao. Nao declare RC concluida so com a branch de RC.
+1. **RC/homologacao primeiro:** com tasks em `Working`/`Ready` com os gates completos, em `Deploy HLG` ou com `agent:devops`, sempre + `agent:qa:accepted` + `agent:security:accepted` (roteadas pelo plugin pela rede de seguranca de gates completos, pela coluna `Deploy HLG` ou pela label aplicada por Security; `agents/skills/controleonline/shared-github-label-routing/SKILL.md`), monte uma RC tecnica congelada com 1 a 5 tasks. A RC nasce da branch de producao atual, recebe cada task individualmente, gera manifesto de SHAs e **e promovida como snapshot para a branch de homologacao ate a branch de homologacao remota coincidir com o tip da RC**. Nao mergeie a branch de integracao inteira na homologacao. Nao declare RC concluida so com a branch de RC.
 2. **Producao depois da homologacao:** quando as tasks daquela RC forem autorizadas em Deploy, publique **a mesma RC congelada** na branch de producao. Nao recalcule pins, nao inclua task nova e nao use a branch de homologacao como origem. Se qualquer SHA mudar, gere nova RC e repita a homologacao.
 
 A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (versao X.Y.Z-rc.N); manifesto obrigatorio: `.release/rc-manifest.json`. Maximo de 5 tasks por RC.
@@ -51,17 +56,21 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 - A RC existe para o humano validar **na homologacao**.
 - Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
 - Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido.
+- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao software interno** (repositorios de `paperclip.governance_repositories`, menos o `agents-brain-community`): mantenha `agent:devops` em `In Review` ate aplicar `agent:devops:done` + `agent:devops:production`; sem a label, a regra de repositorio devolve a task ao CTO (agents-brain-community#570). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
 - **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma
 
 1. RC homologada cujas tasks estejam em `Deploy` → mesma RC congelada → branch de producao
-2. tasks em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar RC de 1 a 5 tasks → **promover snapshot para a branch de homologacao** → DevOps move para In Review e so entao remove `agent:devops`
+2. tasks em `Working`/`Ready` com gates completos, em `Deploy HLG` ou com `agent:devops`, + `agent:qa:accepted` + `agent:security:accepted`, ainda fora de RC → montar **uma RC unica com todas as elegiveis (1 a 5)** → **promover snapshot para a branch de homologacao** → validar → DevOps move todas as inventariadas para In Review e so entao remove `agent:devops`; task elegivel que nao entrar na RC recebe o bloqueador exato comentado na issue, sem travar as demais (#534)
 3. RC com branch de RC publicada mas branch de homologacao divergente → **P1 urgente:** alinhar a homologacao ao tip da RC
 4. `agent:devops` residual com acao de merge
 
 Hotfix → homologacao e P2 do CTO.
+
+### Working nao e espera: e o gatilho (#534)
+
+Ordem do dono (2026-12-19 20:10 -03): task em `Working` com labels de gate aprovadas e RC **nao** espera a coluna `Deploy`. `Deploy` e so producao, depois da homologacao humana e na janela de domingo; `Deploy HLG` nem existe como coluna no Project #1. Quem acorda o DevOps com gates completos (plugin, label ou CTO) esta pedindo homologacao agora: compor a RC, promover a homologacao, validar e mover para `In Review`. **Proibido** responder "nada a liberar porque esta em Working e nao em Deploy" e proibido por a task em `blocked` por esse motivo — foi esse no-op, repetido a cada wake, que deixou Working cheio de task aprovada com `In Review` vazio. Staging ocupado por outra RC nao e bloqueador: a RC nova compoe os deltas elegiveis preservando o que ja esta no manifesto de homologacao, ate o limite de 5 tasks.
 
 ## Sistema funciona sozinho, sem scripts externos
 
@@ -74,7 +83,7 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 
 ## Janela de producao
 
-Ordem do dono (2026-12-17): a producao sai **so na rotina do Paperclip "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
+Ordem do dono (2026-12-17): a producao sai **so na rotina agendada do orquestrador "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
 
 Na rotina de domingo:
 

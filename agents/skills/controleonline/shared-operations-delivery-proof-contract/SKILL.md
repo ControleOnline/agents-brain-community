@@ -25,6 +25,32 @@ compatível com a prioridade:
 
 Um comentário só pode acompanhar a mutação. Nunca pode substituí-la.
 
+## Board andando = GitHub `Ready` → `In Review` (agents-brain-community#533)
+
+Ordem do dono (2026-12-19): o orquestrador **andando** significa o **GitHub
+Project #1 andando**, com issues saindo de `Ready`, passando por `Working` e
+**chegando em `In Review`**. A configuração fica em
+`paperclip.board_progress` do `config/ecosystem.config.json`.
+
+- **Prova de fluxo é só GitHub:** contagem das colunas `Ready`, `Working`,
+  `In Review` (e `Deploy`), as transições de coluna do intervalo e a lista
+  nominal das issues que **chegaram em `In Review`** no intervalo.
+- **Métrica interna não prova nada:** números de runs, agentes, tasks do
+  orquestrador, tokens, contadores, health de plugin ou "fila andando" no
+  orquestrador nunca são apresentados ao dono como prova de que o board
+  andou. Servem só de diagnóstico interno, para achar a causa.
+- **Sem chegada em `In Review` = board parado.** Intervalo sem nenhuma issue
+  chegando em `In Review`, com `Ready` ou `Working` não vazios, é desvio: vira
+  achado com causa e correção na mesma rodada, nunca "board ok".
+- **Gate completo parado em `Working`:** issue em `Working` com
+  `agent:qa:accepted` + `agent:security:accepted` (e `agent:developer:done`)
+  há mais de `paperclip.board_progress.stalled_full_gate_hours` sem RC é
+  achado nominal: a próxima ação é do DevOps (compor a RC e mover para
+  `In Review`, agents-brain-community#527) e quem supervisiona confere se ele
+  tem a task e por que não andou.
+- `Backlog`, `Blocked` e `In Review` humanos só entram na contagem: medir não
+  autoriza comentar, rotular ou mover.
+
 ## Nova entrega somente na branch de integração: reset obrigatório de validação
 
 Após reconstrução ou correção, se os novos SHAs chegaram somente na branch de integração, o

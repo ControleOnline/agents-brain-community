@@ -15,19 +15,16 @@ Use o bloco `paperclip` de `config/ecosystem.config.json` para empresa, URL,
 servidor, diretorios e servico. Nunca copie valores sensiveis para issue,
 comentario, log ou commit.
 
-## Modo autonomo no servidor
+## Modo autonomo (rodada agendada)
 
-O modo autonomo do CTO e uma sessao da CLI do provedor principal de IA
-(`naming.ai.primary_cli`) no usuario do servico do orquestrador, no servidor
-do orquestrador, disparada pelo cron desse usuario a cada 3 horas (economia de tokens; suficiente para destravar o board), com
-timeout de 25 min e lock para nao sobrepor execucoes. O arquivo local de
-instrucoes so manda ler `agents/roles/cto/agent.md` deste repositorio e agir
-como ele, no modo **autonomo**: coordena pelo orquestrador e
-delega ao agente CTO de la, sem executar. Nada de regra no arquivo local; o
-diretorio de passagem do runner guarda so estado e dicas pontuais. O CTO le de um **clone proprio** do agents-brain-community, que o runner deixa na
-branch de producao atual antes de cada execucao; o clone compartilhado dos agentes fica no
-workspace do projeto e costuma estar numa branch de task, entao nao serve como
-fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
+Nao existe cron nem sessao autonoma de CTO no servidor (agents-brain-community#510).
+A rodada agendada de supervisao de 3 h e do **Manager**
+(`agents/roles/manager/agent.md`, secao **Modo agendado**), por rotina do
+orquestrador visivel no painel. O CTO e a instancia interativa do dono e
+recebe do Manager so issues `[Manager] ...` com `agent:cto`; quem espera uma
+supervisao propria do CTO esta lendo regra antiga. A deteccao de task presa
+(dono diferente da label de estagio, `in_progress` sem run) e corrigida em
+codigo pelo plugin de sincronia, nao por uma rodada de IA.
 
 ## Acesso
 
@@ -58,7 +55,8 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
 - Pacote: o workflow de payload da empresa ("`<naming.company.name>` payload") gera a release `payload-<sha12>`
   (normal ~12 min; se passar de 40 min, veja os logs e rode de novo).
 - Deploy: `sudo /usr/local/sbin/pc-deploy <sha completo> /usr/local/bin`, em
-  lote, so sem nenhum agente em `running`. Depois, confira `/api/health`,
+  lote, so sem nenhum agente em `running` (run preso: cancele o run, nunca
+  pause o agente; ver **Licoes recorrentes**). Depois, confira `/api/health`,
   plugins `ready` e o efeito da correcao na rodada seguinte.
 - Rollback: mantenha a instalacao atual e a anterior; apague instalacoes mais
   antigas antes do deploy.
@@ -70,6 +68,16 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   build/npm, logs antigos, workspaces orfaos. Backups do banco e dados das
   empresas nao sao apagados sem a causa do crescimento corrigida e retencao
   configurada no painel.
+- **Workspace de execucao so sai do disco com a linha arquivada
+  (agents-brain-community#436):** o diretorio de um workspace de execucao nao
+  e "orfao" enquanto a linha dele estiver `active`; apagar o diretorio antes
+  faz as issues ligadas falharem a cada rodada com "inherited execution
+  workspace reuse ... could not be restored" (incidente de 2026-12-15: 66
+  diretorios apagados, ~13 h de loop, SysAdmin parado). Primeiro o
+  orquestrador arquiva a linha; so depois o diretorio e apagado. Se o
+  diretorio ja sumiu: arquive a linha e solte o vinculo `reuse_existing` das
+  issues abertas pelo banco, com backup antes e readback depois, enquanto a
+  API nao fizer isso (correcao no fork: issues #182 e #230).
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando.
   **Todo agente tem `agent_models.primary_fallback` da configuracao como primeira
   opcao** de `runtime_config.modelFallback` (exceto `no_fallback_roles`, hoje
@@ -78,12 +86,40 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
-- **Agentes pausados ou em `error`:** reative com
-  `POST /api/agents/{id}/resume` e confira `idle`; antes, corrija a causa (modelo
-  fora de `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no fork).
+- **Agentes pausados ou em `error`:** antes, corrija a causa (modelo fora de
+  `agent_models` da configuracao → alinhe ao JSON; erro de startup → issue no
+  fork). Depois reative pelo endpoint do status: `paused` →
+  `POST /api/agents/{id}/resume`; `error` → `POST /api/agents/{id}/clear-error`
+  (`resume` em agente `error` responde 200 e nao muda nada;
+  agents-brain-community#436). Confira `idle` no readback.
+- **Encerrar run travado: cancele o run, nunca pause o agente
+  (agents-brain-community#346).** Para liberar um deploy ou encerrar um run
+  preso, use `POST /api/heartbeat-runs/{runId}/cancel`. Pausar o agente faz a
+  varredura de trabalho atribuido escalar as tasks dele para `blocked` ("can't
+  run right now"): numa pausa do Developer, 17 tasks foram para `blocked` e 12
+  continuaram paradas depois do resume. Se uma pausa for inevitavel, retome
+  logo em seguida e confira por readback as tasks atribuidas ao agente; as que
+  ficaram `blocked` por efeito da propria pausa recebem Retry.
 - **Execucao travada:** run `queued` antigo, task `in_progress` sem run ou o
   mesmo erro repetido sao defeito do orquestrador ou da configuracao: issue no
-  fork, nunca empurrar a fila a mao.
+  fork, nunca empurrar a fila a mao. Task `in_progress` cujo dono nao e o
+  agente da label de estagio e sem run ativo e entregue pelo proprio plugin de
+  sincronia ao agente da label, em `todo` (agents-brain-community#510); se
+  persistir por mais de uma sincronia, e defeito do plugin.
+- **Health pronto nao prova fluxo (agents-brain-community#512):** plugin com
+  health `ready` pode estar com o sync falhando toda rodada (`errors > 0` no
+  ultimo job). Saude se confere no ultimo job/sync de cada plugin e nos runs
+  do intervalo, nunca so no health do servico ou do plugin.
+- **Rotina com assignee morto cancela em silencio:** rotina ativa apontando
+  para agente `terminated`/`paused`/`error` nao executa; o run cancela com
+  `agent_not_invokable`. Confira assignee vivo e `nextRunAt` de toda rotina
+  ativa; a rodada de 3 h do Manager (`agents/roles/manager/agent.md`, **Modo
+  agendado**) le board inteiro, Project/issues e runs do intervalo e relata
+  metricas com zeros explicitos — relatorio sem zeros nao cumpre a rodada.
+- **Dono diferente da label:** task `in_progress` com o agente da etapa
+  anterior e label ja na etapa seguinte, sem run ativo, e handoff seguro do
+  Manager (reatribuir ao agente da label, voltar a `todo`;
+  agents-brain-community#510); a correcao na raiz e do plugin.
 
 ## Entrada de trabalho e plugins
 
@@ -96,6 +132,19 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   intuitiva: seletores por nome, secoes por proposito, campos avancados
   escondidos, listas com o valor e nunca "Item 1" ou IDs crus.
 - Rotinas: nao crie; as do dono ficam como estao.
+- **Issue de governanca aberta pelo CTO entra no Project em `Ready` no mesmo
+  passo** (agents-brain-community#437). Toda instancia do CTO (interativa ou
+  autonoma) que abre issue em repositorio de
+  `paperclip.governance_repositories` a associa ao Project com status `Ready`
+  e label de roteamento logo depois de criar, e confere por readback. A regra
+  repositorio → CTO do plugin so roteia o que entra por `Ready`; issue fora do
+  Project nao e importada (incidente de 2026-12-15: 6 issues `p0` de
+  governanca ficaram fora do Project e paradas).
+- **Na rodada, confira as `p0` fora do Project:** liste as issues abertas com
+  label `p0` nos repositorios da org que nao tem item no Project. Issue de
+  governanca nessa situacao entra em `Ready`; as demais seguem o item 2 do
+  checklist **Autonomia**. Defeito recorrente vira correcao no plugin, nao
+  ajuste manual a cada rodada.
 
 ## Agentes e modelos
 
@@ -103,6 +152,73 @@ fonte do papel. Esse runner e a unica excecao a regra de nada fora do painel.
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
 - Modelo e reservas de cada agente: `agent_models` do
   `config/ecosystem.config.json`.
+
+## Rotina de consumo: maquina e tokens (a cada 3 h)
+
+Faz parte da rodada de 3 h de supervisao (agents-brain-community#420). Quem
+roda a rodada agendada aplica esta secao; o CTO a aplica quando faz a rodada
+na sessao interativa. Os limites ficam em `paperclip.efficiency.consumption`
+do `config/ecosystem.config.json`; servico, host e diretorios, no bloco
+`paperclip.server`.
+
+**Maquina** (leitura no host do orquestrador, sem instalar nada):
+
+| Medida | Onde ler |
+| --- | --- |
+| Load e numero de CPUs | `uptime`, `nproc` |
+| RAM disponivel e swap | `free -m` |
+| iowait | `vmstat 5 3` (coluna `wa`; ignore a 1a linha) |
+| RSS e swap do processo do orquestrador | `VmRSS`/`VmSwap` em `/proc/<MainPID>/status` (`systemctl show -p MainPID --value <servico>`) |
+| Processos de agentes: quantidade e memoria | `ps -eo pid,rss,etime,args --sort=-rss`, filtrando as CLIs de IA |
+| Pausas do event loop e quedas de lease | `journalctl -u <servico> --since -3h` (descarte avisos de deprecacao) |
+| Disco livre | `df -h` no disco de `paperclip.server.data_dir` |
+
+**Tokens** (API do orquestrador, so metricas):
+
+- `GET /api/companies/<id>/heartbeat-runs?limit=1000` com o mapa de
+  `GET /api/companies/<id>/agents`: some por agente e por task
+  `inputTokens`, `cachedInputTokens`, `outputTokens` e `costUsd` (podem vir
+  como texto: converta) nas janelas de 3 h, 24 h e 7 dias.
+- Tokens de runs `failed`, `cancelled` ou `timed_out` sao desperdicio; agrupe
+  por `errorCode` + inicio de `error` para achar a causa repetida (retries do
+  mesmo erro sao execucoes sem progresso).
+- `GET /api/companies/<id>/costs/by-agent`: acumulado e custo equivalente.
+- Compare com a rodada anterior (relatorio anterior na task da rotina) e com a
+  media diaria da janela de 7 dias.
+
+**Board:** runs `queued`/`running` e horario do ultimo run finalizado; sem
+execucao ha mais de `idle_board_hours` com tasks abertas e anomalia a explicar.
+Task `blocked` sem motivo registrado e achado.
+
+**Gatilhos** (cada um vira achado; valores em `paperclip.efficiency.consumption`):
+
+- swap acima de `max_swap_mb` ou iowait acima de `max_iowait_percent` em mais
+  de uma amostra; load acima do numero de CPUs de forma sustentada;
+- orquestrador ocioso (nenhum run ativo) com RSS crescendo mais de
+  `max_idle_alloc_mb_per_s` entre duas leituras;
+- disco livre abaixo de `min_free_disk_percent`;
+- task com tokens (entrada + cache) acima de `task_token_median_multiplier`
+  vezes a mediana do papel na janela de 7 dias. Diagnostico antes de abrir a
+  task (`GET /api/issues/<id>/runs`): tokens concentrados em runs
+  `failed`/`cancelled` = retries (fork do orquestrador); um run so com muitas
+  chamadas de ferramenta (contagem no log do run) e quase tudo em
+  `cachedInputTokens` = sessao longa demais, coberta pelo **Orcamento de
+  contexto por run** de `shared-operations-agent-execution-baseline` (cobre o
+  agente que nao parou no teto ou a task que deveria ter sido quebrada);
+- mais de `max_repeated_errors_per_day` runs com o mesmo erro em 24 h;
+- tabela do banco crescendo sem retencao (banco so leitura, quando houver suspeita);
+- os demais limites de `paperclip.efficiency` (taxa de falha, wakes, fila).
+
+**Saida:**
+
+1. Relatorio curto da rodada (na task da rotina ou na issue que pediu) com os
+   numeros, a tendencia (frente a rodada anterior e a media) e os achados.
+2. Uma task por otimizacao, com evidencia (numeros, periodo, ids de runs), no
+   repositorio dono do problema: fork do orquestrador para produto,
+   `agents-brain-community` para governanca e config. Antes, busque issue
+   aberta do mesmo problema e **comente nela** em vez de abrir outra. Host
+   lento (swap/iowait) vai para a task de host do SysAdmin. Sem achado novo,
+   so o relatorio.
 
 ## Encerramento da rodada
 
@@ -122,6 +238,12 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   explicitamente para entrada manual (registrar a aprovacao na issue); depois
   dela, as tasks voltam a entrar sozinhas. Verifique: tasks novas do periodo
   tem origem no plugin, salvo as aprovadas.
+  Rotinas vivas e rodada de 3 h completa (agents-brain-community#512): toda
+  rotina ativa tem assignee vivo (nao `terminated`/`paused`/`error`), trigger
+  habilitado e `nextRunAt`; a ultima execucao da rotina do Manager terminou
+  com o relatorio de metricas com zeros explicitos (board, Project, runs do
+  intervalo, sync com `errors`), nao so "board ok". Verifique: lista de
+  rotinas + task da ultima execucao.
 - [ ] **2. Plugin cobre todos os repositorios da org.** O plugin de issues
   importa de **todos os repositorios da org automaticamente**, sem lista
   manual de repositorios: repo novo entra sozinho. Issue aberta fora do
@@ -153,6 +275,17 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   mensagem propria, **so a chave, sem texto junto**. Contas da organizacao
   usam sempre a conta corporativa do dono, resolvida da memoria/ambiente da
   instancia (nao escrever o endereco neste repositorio publico).
+- [ ] **7. Uma task por issue** (agents-brain-community#539; regra em
+  `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`,
+  secao **Uma task por issue**). O plugin GitHub nunca cria task nova para
+  issue ja vinculada (sem follow-up); retry de run falho e reabertura sao na
+  mesma task; a chave issue → task e unica no banco (constraint). Correcao no
+  fork (`naming.orchestrator.fork_repository`): issues #278 e #264
+  (follow-up herdando assignee).
+  Verifique: nenhuma issue do GitHub com mais de uma task nao cancelada no
+  orquestrador (agrupar tasks por repositorio + numero da issue vinculada);
+  duplicada ativa e reconciliada preservando historico e vira correcao no
+  plugin.
 - Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
   `adapterConfig.model`). Todos tem `agent_models.primary_fallback` como primeira
   reserva em `modelFallback`; nao a remova. A cota do provedor principal e

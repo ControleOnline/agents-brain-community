@@ -40,7 +40,7 @@ Se houver conflito entre um AGENTS local e esta skill para criterios de qualidad
 - **modo claro/escuro — regra unica do sistema:** o modo vem so do tema do app (`src/styles/themeRuntime`), que resolve as cores da empresa para claro ou escuro e as publica no theme store; a tela apenas consome os tokens ja resolvidos. E recusa um modulo criar modo proprio: chave de aparencia propria (`localStorage`), botao dia/noite que nao use `setThemeMode`, paleta clara/escura no codigo, `isDark`/`isLight` local ou tela sempre escura. Vale tambem para display, TV e PPC; modulo tocado que ja tenha modo proprio migra na mesma entrega
 - **termos/textos de UI:** todo texto visivel ao usuario deve vir do mecanismo de traducao (`t` / `translate` / store de traducao). String literal de UI no delta e recusa; chaves cruas (`mk7`, ids tecnicos) nao podem aparecer como label final
 - **testes automatizados nao sao obrigatorios** para aceite de QA. A ausencia de teste novo nao justifica `agent:qa:rejected`
-- **quando a entrega inserir ou alterar testes automatizados**, esses testes devem passar na execucao local registrada; teste novo/alterado falhando ou sem evidencia de execucao justifica recusa
+- **quando a entrega inserir ou alterar testes automatizados**, esses testes devem estar verdes no CI para os SHAs revisados (nunca rodados no servidor do orquestrador); teste novo/alterado vermelho ou nao executado pelo CI justifica recusa
 - lint do escopo deve estar coerente com o padrao do repositorio
 - o resultado da validacao deve ser descrito com o escopo real do que foi coberto
 

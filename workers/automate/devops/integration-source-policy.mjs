@@ -40,7 +40,7 @@ const GOVERNANCE_PR_ALLOWLISTS = new Map([
     'agents/roles/security/agent.md',
     'agents/roles/sysadmin/agent.md',
     'agents/roles/technical-documenter/agent.md',
-    'agents/roles/tutorial-assistant/agent.md',
+    'agents/roles/marketing-assistant/agent.md',
     'agents/roles/ux/agent.md',
     'agents/skills/controleonline/by-role-developer-README/SKILL.md',
     'agents/skills/controleonline/by-role-devops-README/SKILL.md',

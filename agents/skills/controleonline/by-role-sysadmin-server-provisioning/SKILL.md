@@ -43,12 +43,9 @@ Padrão canônico para criar e instalar qualquer servidor novo do ecossistema. Q
 - [ ] Anexar à task o inventário sanitizado: provedor, região, shape, IP, portas abertas (lista do provedor e do host), resultado dos testes de acesso e alerta de orçamento.
 - [ ] Atualizar o checklist de servidores (`by-role-sysadmin-checklist-server`) com o host novo.
 
-### 6. Confirmação no monitor (C3PO)
-Toda instalação, migração ou novo servidor/serviço (host, nome, API, front, WebSocket) só é entregue quando:
-- [ ] o serviço aparece registrado no C3PO, pelo autorregistro do healthcheck-sdk (env `HEALTHCHECK_MONITORS`, `HEALTHCHECK_TOKEN`, `HEALTHCHECK_URL`, `HEALTHCHECK_NAME`, `HEALTHCHECK_CLIENT`; endpoint `POST /monitor/register`; ver wiki api-monitor, "Autorregistro"); e
-- [ ] a primeira checagem dele está verde em `c3po.controleonline.com`.
-
-A evidência (nome do monitor + horário da checagem verde) vai no comentário de entrega. Sem isso, a task não fecha.
+### 6. Confirmação no monitor
+- [ ] Cada nome criado ou alterado (host, API, fronts, WebSocket) é alvo do monitor (`naming.services.monitor`) e está respondendo nele; nome ausente é cadastrado na fonte que o monitor lê e conferido no ciclo seguinte.
+- [ ] Registrar na task os nomes, o estado no monitor e o horário da checagem. Sem isso a instalação não está concluída (regra completa em `agents/roles/sysadmin/agent.md`, seção **Confirmacao no monitor depois de cada instalacao**).
 
 ## Relacionado
 

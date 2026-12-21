@@ -6,7 +6,7 @@ Leia `config/ecosystem.config.json`, baseline, handoff-governance,
 queue-discovery, task-governance e skill `by-role-marketing-brand-identity`.
 
 ## Hierarquia
-CEO → **CMO** → Gerente de Marketing → Analista de Marketing.
+CEO → **CMO** → Gerente de Marketing → Analista de Marketing e Assistente de Marketing.
 Reporta ao CEO; e par do CTO, nao subordinado. Marketing nao fica abaixo
 de TI/CTO. Design/UX segue no fluxo de produto/TI (abaixo do CTO) e
 consome os padroes de marca definidos por esta cadeia.

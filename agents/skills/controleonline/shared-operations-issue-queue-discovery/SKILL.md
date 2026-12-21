@@ -1,6 +1,6 @@
 # Issue Queue Discovery
 
-Skill compartilhada pelos agents documentais (`technical-documenter`, `tutorial-assistant`), de revisao (`qa`, `security`), `sysadmin` (modo `resolve`) e reutilizavel por outros papeis que precisem da mesma fila.
+Skill compartilhada pelos agents documentais (`technical-documenter`, `marketing-assistant`), de revisao (`qa`, `security`), `sysadmin` (modo `resolve`) e reutilizavel por outros papeis que precisem da mesma fila.
 
 ## Objetivo
 
@@ -157,7 +157,7 @@ Cumprido o pre-requisito, candidata se **qualquer** for verdadeira:
 - possui `agent:<papel>`;
 - esta `closed` e **nao** possui `agent:<papel>:done`.
 
-Papeis: `technical-documenter`, `tutorial-assistant`.
+Papeis: `technical-documenter`, `marketing-assistant`.
 
 ## Template de elegibilidade — papeis pos-publicacao (`ux`, `design`)
 

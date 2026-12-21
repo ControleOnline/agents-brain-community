@@ -192,14 +192,14 @@ test('Manager is a separate closure role outside the intermediate flow (#369, su
 
 test('CTO keeps the board moving on its own and records permanent knowledge in agents-brain-community', () => {
   assert.match(ctoAgent, /Modo interativo × autonomo/);
-  assert.match(ctoAgent, /SysAdmin corrigindo servidor em producao[\s\S]*Governanca[\s\S]*Demais tasks/);
+  assert.match(ctoAgent, /SysAdmin = pane geral[\s\S]*Governanca e software interno vao ao agente CTO[\s\S]*Demais tasks/);
   assert.match(ctoAgent, /Uma task por vez, da mais facil para a mais dificil/);
   const sharedBaseline = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md', 'utf8');
   assert.match(sharedBaseline, /uma task por vez, sempre da mais facil[\s\S]*SysAdmin corrigindo servidor em producao[\s\S]*governanca[\s\S]*interrompendo a task atual/i);
   assert.match(ctoAgent, /Todo conhecimento permanente/);
   assert.match(ctoAgent, /nenhum agente fica pausado/i);
   assert.match(ctoAgent, /IAs \*\*diferentes\*\* da principal/);
-  assert.doesNotMatch(ctoAgent, /paperclip(?![-a-z]*\/SKILL\.md)/i);
+  assert.doesNotMatch(ctoAgent.replace(/`paperclip\.[a-z_.]+`/g, ""), /paperclip(?![-a-z]*\/SKILL\.md)/i);
   const standards = fs.readFileSync('agents/skills/controleonline/shared-operations-company-standards/SKILL.md', 'utf8');
   assert.match(standards, /Guzzle/);
   assert.match(standards, /`naming\.services\.system_sender_email`/);
@@ -208,7 +208,7 @@ test('CTO keeps the board moving on its own and records permanent knowledge in a
   assert.match(baseline, /shared-operations-company-standards/);
 });
 
-test('cto orchestrator governance checklist registers the six owner rules (#332)', () => {
+test('cto orchestrator governance checklist registers the owner rules (#332, #539)', () => {
   const ops = fs.readFileSync(
     'agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md',
     'utf8',
@@ -216,7 +216,7 @@ test('cto orchestrator governance checklist registers the six owner rules (#332)
   const section = ops.split('## Autonomia: checklist de governanca do orquestrador')[1];
   assert.ok(section, 'checklist section must exist');
   const items = section.match(/^- \[ \] \*\*\d\./gm) ?? [];
-  assert.equal(items.length, 6);
+  assert.equal(items.length, 7); // #539 added item 7 (one task per issue)
   assert.match(section, /nao cria task manual no orquestrador como rotina/i);
   assert.match(section, /Unica excecao:\*\* task especifica que o dono aprovar/i);
   assert.match(section, /todos os repositorios da org automaticamente/i);
@@ -232,4 +232,21 @@ test('cto orchestrator governance checklist registers the six owner rules (#332)
     1,
     'manual-task rule must appear only once',
   );
+});
+
+test('interactive session only handles owner-dependent work; the orchestrator executes (#419)', () => {
+  const taskGovernance = fs.readFileSync(
+    'agents/skills/controleonline/shared-operations-task-governance/SKILL.md',
+    'utf8',
+  );
+  assert.match(taskGovernance, /## Sessão interativa: só o que depende do dono/);
+  assert.match(taskGovernance, /O orquestrador é o executor/);
+  assert.match(taskGovernance, /login[\s\S]*pagamento[\s\S]*aprovação[\s\S]*fornecedor[\s\S]*orquestrador quando ele está parado/);
+  assert.match(taskGovernance, /Todo o resto vira task/);
+  assert.match(ctoSkill, /## Sessão interativa: só o que depende do dono/);
+  assert.match(ctoSkill, /Todo o resto vira task/);
+  assert.match(ctoAgent, /a execucao e do orquestrador/);
+  assert.doesNotMatch(ctoAgent, /transforma\s+cada pedido em issue e executa/);
+  // Generic wording only: concrete orchestrator names stay in config.
+  assert.doesNotMatch(taskGovernance, /paperclip/i);
 });

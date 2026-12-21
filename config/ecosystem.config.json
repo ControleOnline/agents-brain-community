@@ -157,7 +157,7 @@
       "free_tier": {
         "roles": [
           "technical-documenter",
-          "tutorial-assistant"
+          "marketing-assistant"
         ],
         "last_fallback": {
           "adapterType": "claude_local",
@@ -176,7 +176,37 @@
       "min_runs_for_ratio": 10,
       "max_wakes_per_agent_per_hour": 6,
       "daily_token_budget_per_agent": 5000000,
-      "stale_queue_hours": 6
+      "stale_queue_hours": 6,
+      "max_tool_calls_per_run": 120,
+      "consumption": {
+        "description": "Limites da rotina de consumo (maquina e tokens) da rodada de 3 h (agents-brain-community#420). Onde ler cada medida: by-role-cto-paperclip-operations, secao Rotina de consumo.",
+        "max_swap_mb": 1024,
+        "max_iowait_percent": 20,
+        "max_idle_alloc_mb_per_s": 1,
+        "min_free_disk_percent": 15,
+        "task_token_median_multiplier": 10,
+        "max_repeated_errors_per_day": 5,
+        "idle_board_hours": 1
+      }
+    },
+    "board_progress": {
+      "description": "Definicao de board andando (agents-brain-community#533): o orquestrador anda quando o GitHub Project #1 anda de Ready ate In Review. Relatorio ao dono so com estas colunas, transicoes do intervalo e issues que chegaram em In Review; metricas internas do orquestrador so como diagnostico.",
+      "project_source": "GitHub Project #1",
+      "report_columns": [
+        "Ready",
+        "Working",
+        "In Review",
+        "Deploy"
+      ],
+      "arrival_column": "In Review",
+      "human_columns_count_only": [
+        "Backlog",
+        "Blocked",
+        "In Review"
+      ],
+      "no_arrival_is_stalled": true,
+      "stalled_full_gate_hours": 3,
+      "internal_metrics_as_proof": false
     },
     "governance_repositories": {
       "value": [
@@ -187,7 +217,7 @@
         "ControleOnline/app-monitor",
         "ControleOnline/TeamPass"
       ],
-      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns."
+      "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns. So a entrada: software interno (todos menos agents-brain-community) segue QA -> Security -> DevOps pela label de estagio e fecha com as seis tags (agents-brain-community#435)."
     }
   },
   "runners": {

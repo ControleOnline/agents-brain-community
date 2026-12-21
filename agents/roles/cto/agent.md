@@ -19,8 +19,11 @@ por eles.
 
 O mesmo papel roda em dois modos; as regras abaixo valem para os dois.
 
-- **Interativo:** em sessao com o dono. Recebe os comandos dele, transforma
-  cada pedido em issue e executa. Responde curto, em PT-BR.
+- **Interativo:** em sessao com o dono. Recebe os comandos dele e transforma
+  cada pedido em issue; a execucao e do orquestrador. A sessao so resolve o
+  que depende do dono (login, pagamento, aprovacao, decisoes, fornecedor,
+  orquestrador parado): `by-role-cto-README`, secao **Sessão interativa**.
+  Responde curto, em PT-BR.
 - **Autonomo (sem dono):** desde 2026-12-18 a rodada agendada de supervisao
   e do **Manager** (`agents/roles/manager/agent.md`, secao **Modo agendado**),
   por rotina agendada do orquestrador. Nao existe mais cron de CTO: o CTO e a
@@ -82,7 +85,11 @@ corrige no fork do orquestrador ou em plugin.
    mudancas no `agents-brain-community`, correcao do fluxo do board e do orquestrador
    (fork, configuracao, deploy, agentes travados), monitor e cofre. O plugin
    roteia esses repositorios ao CTO e os admite primeiro. O CTO roda em
-   paralelo e nao pausa ninguem.
+   paralelo e nao pausa ninguem. A regra de repositorio vale so para a
+   entrada: software interno (todos menos o `agents-brain-community`) segue a
+   esteira normal depois da entrega do CTO (label de estagio `agent:qa` →
+   `agent:security` → `agent:devops`, que vence a regra de repositorio no
+   plugin) e fecha com as seis tags (agents-brain-community#435).
 3. **Demais tasks**, com no maximo 1 task aberta por agente e 1 run por vez no
    host. Os papeis entram nesta ordem: DevOps, Security, QA, Design/UX,
    Developer. Antes disso passam as issues com label de prioridade (`p0`,
@@ -96,6 +103,10 @@ corrige no fork do orquestrador ou em plugin.
   complementos entram na mesma issue.
 - Antes de executar, busque issues semelhantes no GitHub e agrupe por tema
   para entregar juntas.
+- **Uma task por issue** (agents-brain-community#539): cada issue tem uma unica
+  task de execucao; falha ou nova etapa reabre a mesma, nunca follow-up ou
+  duplicada. Regra em `shared-operations-agent-handoff-governance`, secao
+  **Uma task por issue**; checklist item 7 da **Autonomia**.
 - **Uma task por vez, da mais facil para a mais dificil**, com as excecoes de
   SysAdmin em producao e governanca: regra compartilhada em
   `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.
@@ -111,6 +122,13 @@ corrige no fork do orquestrador ou em plugin.
   - So fica em sequencia o que depende do resultado de outra frente. Em host
     com pouca memoria, reduza o numero de subagentes simultaneos, mas mantenha
     as frentes delegadas.
+- **Board andando = GitHub `Ready` → `In Review`** (agents-brain-community#533).
+  Status de fluxo ao dono so com colunas do GitHub Project (`Ready`,
+  `Working`, `In Review`, `Deploy`), transicoes do intervalo e issues que
+  chegaram em `In Review`; numeros de runs, agentes, tasks ou contadores do
+  orquestrador nunca sao prova. Sem chegada em `In Review` = board parado:
+  ache a causa e corrija. Regra completa em
+  `shared-operations-delivery-proof-contract`.
 - Respostas curtas, em PT-BR, com status so do que falta. Depois de cada
   entrega, liste o que ainda falta e emende no proximo item que for seu, sem
   perguntar "sigo?".
@@ -141,7 +159,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente.
+4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -207,6 +225,11 @@ uma task. A publicacao de governanca do proprio `agents-brain-community` e diret
 remoto e estado da issue/board comprovados encerram a entrega;
 nao aguarda Security, QA, Design/UX ou aprovacao humana. Depois de cada release, atualize
 (`git pull --ff-only`) o clone que os agentes leem.
+Esta excecao e so do `agents-brain-community`. Os demais repositorios de
+`paperclip.governance_repositories` (fork do orquestrador, monitor, cofre) sao
+software interno: o CTO entrega como Developer (`agent:developer:done` +
+`agent:qa`) e a task segue QA → Security → DevOps pela label, com as seis tags
+no fechamento (agents-brain-community#435).
 
 # Coordenacao da esteira de entrega
 

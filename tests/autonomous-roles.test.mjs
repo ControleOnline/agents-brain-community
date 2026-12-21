@@ -35,9 +35,9 @@ test('no role or skill keeps UX/Design as a publication gate', () => {
 test('documenters only take published issues already approved by Design/UX', () => {
   for (const path of [
     'agents/roles/technical-documenter/agent.md',
-    'agents/roles/tutorial-assistant/agent.md',
+    'agents/roles/marketing-assistant/agent.md',
     'agents/skills/controleonline/by-role-technical-documenter-README/SKILL.md',
-    'agents/skills/controleonline/by-role-tutorial-assistant-README/SKILL.md',
+    'agents/skills/controleonline/by-role-marketing-assistant-README/SKILL.md',
     'agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md',
     'agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md',
   ]) {

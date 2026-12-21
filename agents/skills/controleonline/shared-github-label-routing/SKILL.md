@@ -45,7 +45,7 @@ url key do agente:
 | `agent:marketing-manager` | Gerente de Marketing (`gerente-de-marketing`) |
 | `agent:marketing-analyst` | Analista de Marketing (`analista-de-marketing`); `agent:marketing` legado também |
 | `agent:technical-documenter` | Technical Documenter (`technical-documenter`) |
-| `agent:tutorial-assistant` | Tutorial Assistant (`tutorial-assistant`) |
+| `agent:marketing-assistant` | Assistente de Marketing (`assistente-de-marketing`), sob o Gerente de Marketing; `agent:tutorial-assistant` legado também (#384) |
 | `agent:sysadmin` | SysAdmin (`sysadmin`) |
 | `agent:manager` | Manager (`manager`): fechamento pós-produção e documentação |
 
@@ -65,9 +65,13 @@ url key do agente:
 | humano | move para `Deploy` | — | `agent:devops` | DevOps |
 | DevOps | delta publicado na branch de produção | `agent:devops` | `agent:devops:done` (conclusão do DevOps) | — |
 | Design/UX | protótipo aprovado (design-first) | `agent:design-ux` | `agent:design-ux:prototype-accepted` + `agent:developer` | Developer |
+| Plugin (sem agente) | task sem UI admitida (#520) | — | `agent:design-ux:design-nao-aplicavel` (decisão, não roteia) | estágio real (Developer, ou regra de repositório) |
 | Design/UX | protótipo a revisar | — | `agent:design-ux:prototype-rejected` | Design/UX |
 | Design/UX | ajuste pedido pós-publicação | `agent:design-ux` | `agent:design-ux:rejected` + `agent:developer` | Developer |
 | Technical Documenter | documentação da task concluída | `agent:technical-documenter` | `agent:technical-documenter:done` | — (o plugin acorda o Manager quando a task também tem `agent:devops:production`) |
+| Assistente de Marketing | tutorial da Central de Ajuda publicado | `agent:marketing-assistant` | `agent:marketing-assistant:done` | — |
+| Assistente de Marketing | task de marketing entregue | `agent:marketing-assistant` | `agent:marketing-assistant:delivered` + `agent:marketing-manager` | Gerente de Marketing |
+| Gerente de Marketing | entrega do Assistente aprovada / recusada | `agent:marketing-manager` | `agent:marketing-assistant:accepted` / `:rejected` + `agent:marketing-assistant` | — / Assistente de Marketing |
 | DevOps | task publicada em produção | — | `agent:devops:production` | — |
 | Plugin (sem agente) | `agent:technical-documenter:done` + `agent:devops:production`, sem `agent:manager:finished` nem `:improvement-suggested` | — | `agent:manager` (wake único) | Manager |
 | Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue fechada) | — |
@@ -78,14 +82,17 @@ ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task co
 `agent:qa:accepted` + `agent:security:accepted` na issue. Hotfix segue a
 exceção já definida em `shared-github-github-flow/SKILL.md`.
 
-Rede de seguranca do plugin (paperclip#272, agents-brain-community#527): com
+Rede de seguranca do plugin (fork do orquestrador #272, agents-brain-community#527): com
 todos os gates aplicaveis prontos (`agent:design-ux:prototype-accepted` ou
 `agent:design-ux:design-nao-aplicavel`, `agent:developer:done`,
 `agent:qa:accepted`, `agent:security:accepted`), sem `agent:devops:done` e
 fora de `Backlog`/`Blocked`/`In Review`/`Deploy`/`Done`, o plugin roteia a
 task ao DevOps mesmo sem a label `agent:devops` — o handoff nao depende de o
 Security lembrar da label, e task sem dono nao volta ao Developer pela regra
-de repositorio. Prioridade dos workers: SysAdmin > CTO > DevOps > demais
+de repositorio. Ao receber por essa rede, o DevOps executa a homologacao
+(RC unica das elegiveis → branch de homologacao == tip → validar → mover
+`In Review` → remover `agent:devops`); estar em `Working` e o gatilho, nao
+motivo de espera nem de `blocked` (#534). Prioridade dos workers: SysAdmin > CTO > DevOps > demais
 (`config/board.json` admission.stages); estagio SysAdmin/CTO vence o DevOps.
 
 Security só entra depois da decisão do QA: nenhuma automação aplica `agent:security` antes de `agent:qa:accepted`
@@ -134,7 +141,7 @@ Regras:
 Uma issue só está **completa** quando carrega as seis labels abaixo, todas
 exatas (sem equivalência, sem label legada no lugar):
 
-1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem tela recebe a mesma label com a justificativa "sem tela")
+1. `agent:design-ux:prototype-accepted` — Design/UX aprovou o protótipo antes do Developer (task sem UI: `agent:design-ux:design-nao-aplicavel` cumpre esta e a 6, ver seção abaixo)
 2. `agent:developer:done` — Developer publicou a entrega (`DELIVERY_PROOF:`)
 3. `agent:qa:accepted` — QA aprovou
 4. `agent:security:accepted` — Security aprovou
@@ -162,6 +169,73 @@ npm run delivery-audit -- --repo <OWNER>/<repo>
 O script lista as issues abertas em **Completas** e **Incompletas**, com as
 tags que faltam. No GitHub, a busca equivalente das completas é
 `is:issue is:open label:"agent:design-ux:prototype-accepted" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done" label:"agent:design-ux:accepted"`.
+
+## Software interno — repositórios do CTO (agents-brain-community#435)
+
+Os repositórios de `paperclip.governance_repositories` entram pelo CTO (regra
+de repositório do plugin), mas a regra de repositório vale **só para a
+entrada**:
+
+- **Software interno** (todos, menos o `agents-brain-community`: fork do
+  orquestrador, monitor, cofre etc.) segue a **esteira normal**. O CTO entrega
+  como Developer (`agent:developer:done` + `agent:qa`); a label de estágio sem
+  sufixo vence a regra de repositório no plugin (fork do orquestrador, #224) e a task passa
+  por QA → Security → DevOps. O fechamento exige as **seis tags** acima
+  (repositório sem UI: `agent:design-ux:design-nao-aplicavel`).
+- **Colunas de deploy vencem a regra de repositório (#570):** task aberta em
+  `Deploy HLG`/`Deploy` sem label de estágio vai ao DevOps pela regra
+  `project_column`, nunca de volta ao dono do repositório (fork do
+  orquestrador #314). `In Review` continua coluna humana: em software interno
+  o DevOps **mantém `agent:devops`** em `In Review` até aplicar
+  `agent:devops:done` + `agent:devops:production`; sem a label a regra de
+  repositório devolve a task ao CTO.
+- **`agents-brain-community`** é a única exceção: publicação de governança
+  direta pelo CTO (papel do CTO, seção **Excecao `agents-brain-community`**),
+  sem QA, Security ou Design/UX.
+
+Repositório novo nessa lista precisa das labels `agent:*` (sincronize a partir
+de um repositório de produto) antes da primeira entrega.
+
+## Task sem UI — `agent:design-ux:design-nao-aplicavel` (agents-brain-community#520)
+
+Ordem do dono (2026-12-19). Nem toda task tem cliente/tela: API, MCP, SDK,
+módulo de backend, infra e governança não têm. Antes, essas tasks iam ao
+Design/UX (último estágio da admissão) só para receber
+`agent:design-ux:prototype-accepted` "sem tela" e esperavam a fila inteira.
+
+- **Quem aplica:** o plugin GitHub do orquestrador, quando a task é **pega**
+  (admitida/importada de `Ready`, ou de `Working` sem pessoa). A classificação é
+  determinística (`packages/plugins/plugin-github-issues/src/design.ts` do fork,
+  issue #268 do fork do orquestrador). Ele grava `agent:design-ux:design-nao-aplicavel` na issue e
+  explica o motivo em um comentário. Nenhum agente precisa aplicar a label.
+- **Classificação, em ordem:**
+  1. label de Design/UX já presente → o Design/UX decide;
+  2. sinal de UI (repositório `ui-*`/`app-*`/`wp-*`/`react-native-*`, label
+     `ui`/`ux`/`frontend`, palavra de tela no título) → **exige protótipo**;
+  3. sinal sem UI (repositório `api-*`, `*-mcp`, `*-sdk*`, `php-*`, `sped-*`,
+     `ops-*`, `agents-brain-community`; label `backend`/`api`/`mcp`/`infra`/`governanca`;
+     título `[governanca]`, `deps:`, `bump:`) → `not-applicable`;
+  4. **ambíguo exige UI** (fail-safe): sem label, segue o design-first.
+- **Efeito:** é label de **decisão** e não roteia. Ela cumpre o gate de design
+  (equivale ao protótipo aceito) e a task segue para o estágio real (Developer,
+  ou regra de repositório). Task com UI continua exigindo
+  `agent:design-ux:prototype-accepted`. `agent:design-ux:prototype-rejected`
+  anula a dispensa.
+- **Seis tags:** para task com `agent:design-ux:design-nao-aplicavel`, ela substitui
+  `agent:design-ux:prototype-accepted` e `agent:design-ux:accepted`. As outras
+  quatro (`agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted`,
+  `agent:devops:done`) continuam obrigatórias (`classifyDelivery` em
+  `complete-delivery.mjs`). Busca das completas sem UI:
+  `is:issue is:open label:"agent:design-ux:design-nao-aplicavel" label:"agent:developer:done" label:"agent:qa:accepted" label:"agent:security:accepted" label:"agent:devops:done"`.
+- **Colunas:** nada muda. A label nunca move coluna. QA → Security → DevOps
+  monta a RC com o par aceito → CTO move para `In Review` → humano move para
+  `Deploy`. `In Review`, `Deploy`, `Backlog` e `Blocked` continuam humanos.
+- **Retroativo:** o plugin aplica a label uma vez nas tasks já vinculadas,
+  abertas, em `Ready` ou `Working` sem pessoa. Nunca em `Backlog`, `Blocked`,
+  `In Review` nem nas colunas de deploy.
+- **Erro de classificação:** remova a label e adicione `agent:design-ux`, ou
+  `agent:design-ux:prototype-rejected`. O plugin não recoloca uma label removida
+  por pessoa.
 
 ## Como aplicar a transição
 
@@ -211,7 +285,12 @@ A configuração do plugin é exclusiva do board (humano). Para este fluxo:
   reatribui, reabre a rodada concluída e acorda o agente);
 - `routing.reviewerAgent`: **vazio**. Um reviewer (por exemplo `Manager`/`CTO`)
   vira estágio de revisão de toda task importada e faz a task voltar ao CTO ao
-  final de cada etapa — exatamente o gargalo que este fluxo remove;
+  final de cada etapa — exatamente o gargalo que este fluxo remove.
+  Esvaziar o campo só vale para os handoffs seguintes: as tasks que já
+  receberam a etapa continuam com ela (abertas e fechadas, que podem
+  reabrir). Limpe cada uma com `executionPolicy: null` e confira por
+  readback. Task em `in_review` com a etapa ativa volta para `in_progress`
+  nessa limpeza: restaure o status anterior (agents-brain-community#511);
 - `routing.rules`: `project_column Deploy HLG → DevOps` (homologação) e
   `project_column Deploy → DevOps` (produção, autorização humana);
 - `routing.rules` de repositório (vêm antes do design-first; label de estágio

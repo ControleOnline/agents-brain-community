@@ -24,7 +24,7 @@ handoff textual ou commit apenas local não são entrega.
    - humano move a task/RC homologada para **`Deploy`**; a mudança é a autorização explícita de publicação
    - item em **`Deploy`** publica a **mesma RC congelada** na branch de producao; com Security aceito move para **`Done`**, sem Security/evidencia move para **`Working`** para segunda rodada de validação
    - `Design/UX`: fora da esteira e **sem bloquear a publicacao**. Autonomos, por labels, pegam issues publicadas sem `agent:design-ux:accepted`; aprovam com a label `:accepted` ou, se precisar de ajuste, comentam, aplicam `:rejected` e voltam a task para `todo` (issue reaberta em `Ready`) para o Developer
-   - documentacao: fora da esteira do CTO. O `technical-documenter` e o `tutorial-assistant` capturam sozinhos, a cada rodada, **uma** issue publicada que ja tenha `agent:design-ux:accepted` (sem o `:done` do proprio papel), documentam, aplicam `agent:<papel>:done`; o plugin acorda o Manager quando a task também está em producao (`agent:devops:production`) e o Manager faz o fechamento (`agent:manager:finished` ou `agent:manager:improvement-suggested`), sem devolver a task ao documentador e sem passar pelo CTO; so os documentadores marcam `:done`
+   - documentacao: fora da esteira do CTO. O `technical-documenter` e o `marketing-assistant` capturam sozinhos, a cada rodada, **uma** issue publicada que ja tenha `agent:design-ux:accepted` (sem o `:done` do proprio papel), documentam, aplicam `agent:<papel>:done`; o plugin acorda o Manager quando a task também está em producao (`agent:devops:production`) e o Manager faz o fechamento (`agent:manager:finished` ou `agent:manager:improvement-suggested`), sem devolver a task ao documentador e sem passar pelo CTO; so os documentadores marcam `:done`
 6. **Pulo de etapa ja concluida:** se o passo ja estiver feito (evidencia no GitHub), pule, avance e comente a justificativa. Security ainda registra aceite/recusa da propria etapa.
 7. qualquer etapa pode abrir task paralela de infraestrutura com `agent:sysadmin`; nunca substitui a tarefa-mae
 8. quando o `Sysadmin` concluir a paralela, comenta na mae e aplica o handoff cabivel
@@ -58,6 +58,36 @@ handoff textual ou commit apenas local não são entrega.
     Design/UX > documentadores) sem serializar os agentes: cada um segura a
     propria task, trabalho morto (`in_progress` sem execucao viva) nao trava
     ninguem, e o sync acorda agente idle com fila (dispatch).
+
+## Uma task por issue (agents-brain-community#539)
+
+Regra canonica do dono (2026-12-19): **uma issue externa (GitHub, Jira ou
+Trello) = uma unica task de execucao no orquestrador**, para toda a vida da
+issue.
+
+1. **Vinculo unico.** A task de execucao e criada uma vez, quando a issue entra
+   pelo plugin. A chave issue → task e unica e idempotente (empresa + origem do
+   plugin + id externo), garantida no banco por constraint, nao so no codigo.
+   Sync, retry ou reabertura repetidos que batem na constraint resolvem para a
+   task existente.
+2. **Reabrir, nunca duplicar.** Execucao que falhou (cota, erro de servico,
+   timeout, run interrompido), nova etapa da esteira, rejeicao, reabertura por
+   coluna ou comentario: sempre **na mesma task** (retry, reabertura ou
+   reatribuicao). Nunca se abre task de "follow-up", "continuacao", "retry" ou
+   copia para a mesma issue.
+3. **Nenhum agente cria task para issue ja vinculada.** Nem o plugin, nem o
+   CTO, nem o Manager. Complemento do dono entra como comentario na mesma
+   issue/task.
+4. **Uma execucao por task por vez.** Retry so depois de o run anterior
+   terminar; nunca dois runs ativos para a mesma task.
+5. **Duplicada ativa e defeito de governanca.** Achou duas tasks abertas para a
+   mesma issue: mantenha a mais antiga (a vinculada), traga para ela o que a
+   outra tinha de util (comentario com referencia e evidencias), encerre a
+   duplicada como cancelada apontando para a original, **preservando o
+   historico** (nada de apagar) e sem fechar a issue externa indevidamente,
+   e abra/atualize a correcao na raiz do plugin
+   no fork do orquestrador. Encerrar a duplicada sem corrigir a causa nao
+   resolve.
 
 ## Agent de destino nao despachavel
 

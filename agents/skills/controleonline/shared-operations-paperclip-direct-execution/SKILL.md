@@ -33,6 +33,11 @@ skill enquanto esse orquestrador for o sistema em uso.
   abrem e reabrem issues, por regra fixa e sem IA (abertura por `Ready`,
   reabertura por `Deploy` ou comentario externo). Nenhum agente captura do
   board por conta propria; o CTO corrige o plugin quando faltar regra.
+- **Uma task por issue** (agents-brain-community#539): cada issue do GitHub
+  tem uma unica issue do orquestrador vinculada; o plugin GitHub reabre,
+  reatribui ou reexecuta essa mesma issue (retry de run falho incluido) e
+  nunca cria follow-up ou copia. Regra canonica em
+  `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`.
 - **Ordem de selecao**: SysAdmin corrigindo producao, depois governanca, depois
   as demais (mais facil primeiro, semelhantes agrupadas), conforme
   `agents/roles/cto/agent.md`.
