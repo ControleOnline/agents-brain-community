@@ -326,8 +326,8 @@ Entrega Design/UX: **um unico artefato interativo com layout mobile E desktop**,
 ## Scripts padronizados (obrigatorio)
 
 Atribuicoes de agente (hand-on/hand-off, labels + coluna) devem usar
- (ver ), nunca edicao manual
+`scripts/agent-handoff.mjs` (ver `scripts/README.md`), nunca edicao manual
 de label/coluna. Associada aguardando fica em Ready; Working so quando o
 agente realmente inicia (hand-on). DevOps com gates completos faz hand-off
-para In Review pelo script. Dry-run e o padrao;  exige
- (uma execucao por issue).
+para In Review pelo script. Dry-run e o padrao; `--apply` exige
+`--execution-id` (uma execucao por issue).
