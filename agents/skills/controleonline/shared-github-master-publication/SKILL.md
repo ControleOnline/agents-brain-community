@@ -34,6 +34,14 @@ Os outros repositórios não mudam: produção continua exigindo humano.
 7. O resultado na branch de produção deve representar o mesmo snapshot homologado; composição diferente falha fechado.
 8. Gere a tag estável `vX.Y.Z` somente depois da promoção verde.
 9. Rode smokes pós-deploy e registre o SHA anterior para rollback determinístico.
+   Depois de todo deploy de produção da API, inclua o smoke **anônimo, só
+   leitura** das vitrines públicas de cada tenant ativo com domínio de loja
+   (`naming.services.public_storefront_health`; agents-brain-community#450):
+   a rota pública chamada com o domínio da loja como origem responde HTTP 200
+   e JSON válido e, se o tenant tem produtos ativos, `totalItems > 0`. Falha
+   = alerta e rollback. Em seguida, revise os `request.CRITICAL` novos no log
+   de produção (agrupados por mensagem) e abra issue para assinatura nova.
+   Evidência pública cita "tenant de cliente", nunca o nome ou o domínio.
 10. CTO decide o estado final de cada task individual.
 
 ## Dependencias de pacotes
