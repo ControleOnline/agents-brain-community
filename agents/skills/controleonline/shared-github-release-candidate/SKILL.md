@@ -13,6 +13,7 @@ A RC existe para o **humano validar na homologacao**. Criar a branch de RC sem p
 - `Working` continua limitado a no maximo 5 tasks.
 - A branch de integracao integra somente branches individuais de task.
 - Uma RC contem de **1 a 5** tasks ja integradas/aceitas para composicao.
+- **Elegibilidade (obrigatoria, verificada issue a issue antes do freeze):** so entra na RC task com todos os gates completos nas labels (`agent:developer:done` + `agent:qa:accepted` + `agent:security:accepted` + design aceito ou `agent:design-ux:design-nao-aplicavel`) e coluna `Working` (ou `Ready` com gates completos aguardando DevOps). Task em `Backlog`, task nova/sem execucao, ou sem qualquer gate **nunca** entra na RC nem vai para `In Review` pelo rito de RC — volta para o fluxo normal (Backlog/Ready/Working) e so depois dos gates o DevOps faz o hand-off para `In Review`. A label `rc/*` e so marcador de identificacao: nao move coluna, nao substitui gate e nao autoriza captura direta. Desvio 21/12/2026 00:10 -03: app-community#2107 (sem QA/Security), ui-common#267 (Backlog, sem gates) e app-community#2111 (nova, sem gates) foram para In Review pelo rito de RC — proibido repetir.
 - A branch de RC identifica a versao no formato `X.Y.Z-rc.N`.
 - A RC nasce da branch de producao remota atual e recebe somente os deltas das tasks listadas no manifesto.
 - O manifesto `.release/rc-manifest.json` e obrigatorio e imutavel depois do freeze.
@@ -90,7 +91,7 @@ Ao concluir o freeze (manifesto `frozen: true` + homologacao alinhada), **obriga
 7. **Promova o snapshot para a branch de homologacao ate a branch de homologacao remota coincidir com o tip da RC** (reset se necessario).
 8. Confirme runtime/deploy da homologacao (workflow ou evidencia de servidor) a partir desse SHA.
 9. **Aplique a label da branch de RC em cada issue inventariada** (criar a label no repo se necessario).
-10. CTO move as tasks inventariadas para **In Review** (homologacao humana no ambiente de homologacao).
+10. DevOps/CTO move para **In Review** somente as tasks inventariadas **elegiveis** (gates completos, ver Elegibilidade); task inelegivel nao e inventariada na RC.
 11. Se qualquer correcao for necessaria apos o freeze, **nao altere a RC homologada**: gere `rc.N+1` e repita a promocao a homologacao (e a label da nova RC).
 12. Quando o humano autorizar **Deploy**, promova a **mesma** RC congelada para a branch de producao.
 
