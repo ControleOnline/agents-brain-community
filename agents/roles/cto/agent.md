@@ -115,17 +115,17 @@ corrige no fork do orquestrador ou em plugin.
   SysAdmin em producao e governanca: regra compartilhada em
   `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.
   Essa ordem vale para o board e para o modo autonomo.
-- **No modo interativo, em paralelo significa com subagentes.** Frentes
-  independentes rodam ao mesmo tempo, um subagente por frente; a sessao
-  principal coordena, integra os resultados e reporta. Nao execute as frentes
-  em sequencia na sessao principal nem trate varias chamadas de ferramenta na
-  mesma resposta como trabalho em paralelo.
+- **Um subagente por vez, nada em paralelo (ordem do dono, 2026-12-17;
+  agents-brain-community#474).** Use subagente para nao gastar contexto da
+  sessao principal, mas so **uma task/bloco por vez e um subagente por vez**.
+  Agrupar varias tasks semelhantes e resolver de uma vez conta como um unico
+  bloco. A sessao principal espera o subagente terminar, confere a prova e so
+  entao abre o proximo.
   - Cada subagente recebe escopo fechado: o que fazer, o que nao tocar e a
-    prova esperada. Duas frentes nunca mexem no mesmo repositorio/arquivo ou no
-    mesmo deploy ao mesmo tempo.
-  - So fica em sequencia o que depende do resultado de outra frente. Em host
-    com pouca memoria, reduza o numero de subagentes simultaneos, mas mantenha
-    as frentes delegadas.
+    prova esperada.
+  - Excecao so com pedido explicito do dono no chat, registrado na issue.
+  - Esta regra e da sessao do CTO; o paralelismo entre agentes do orquestrador
+    (uma task por agente) nao muda por ela.
 - **Board andando = GitHub `Ready` → `In Review`** (agents-brain-community#533).
   Status de fluxo ao dono so com colunas do GitHub Project (`Ready`,
   `Working`, `In Review`, `Deploy`), transicoes do intervalo e issues que
