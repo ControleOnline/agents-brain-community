@@ -1,18 +1,19 @@
 {
-  "version": "0.3.66",
+  "version": "0.3.67",
   "rc": 1,
-  "branch": "rc/0.3.66-rc.1",
-  "baseMaster": "824f37a4b6281fcdff6be14ed57b7310f3e9554e",
-  "baseTag": "v0.3.65",
+  "branch": "rc/0.3.67-rc.1",
+  "baseMaster": "559eabbe76ed3a9d5d585f73ccf9c19a6b991598",
+  "baseTag": "v0.3.66",
   "tasks": [
-    570
+    320
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "86c1abfbdf159b6360b4fc3fe456f9e74d50e5c0"
+    "ControleOnline/agents-brain-community": "d2df0d132d4837a8fcc4c36c2f68fea61cc7a1ce"
   },
+  "composition": "origin/master + cherry-pick -x of task-320 commits 75a9a67, 3820c64 (e573bb4 already in master). Package #575: #318 already in master (30e6adf); #312, #313, #314, #315 operational, closed with evidence.",
   "validation": {
-    "rc1": "Governance text only (devops role + label-routing skill); npm test 153 pass, 0 fail. Plugin code fix in ControleOnline/paperclip#314."
+    "rc1": "npm test 154 pass, 0 fail."
   }
 }
