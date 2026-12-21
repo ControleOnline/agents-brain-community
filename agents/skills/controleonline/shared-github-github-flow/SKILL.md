@@ -102,6 +102,26 @@ atualize o gitlink do pai para o SHA dessa ref. Não declare alinhamento até
 que toda a árvore recursiva passe; um reset apenas do repositório pai não é
 suficiente.
 
+## Promoção da branch de integração como lote é proibida (agents-brain-community#267)
+
+Promover a branch de integração (ou uma branch de release/agregadora) para a
+de homologação ou de produção **como bloco é proibido**. A branch de
+integração acumula trabalho de várias tasks em estados diferentes de
+validação; levar o estado inteiro dela arrasta trabalho de terceiros ainda não
+aceito. Cada task chega à homologação e à produção individualmente, dentro de
+uma RC congelada: RC a partir da branch de produção + somente os commits
+daquela task + manifesto (`shared-github-release-candidate`).
+
+- Errado: PR `<integracao>` → `<producao>`; `git merge origin/<integracao>` na
+  branch de RC; reset da homologação para a ponta da integração.
+- Certo: branch de RC a partir de `origin/<producao>`; cherry-pick `-x` dos
+  commits da linha first-parent de cada `task-N` (ou o script
+  `workers/automate/scripts/rc-release.mjs`); manifesto congelado; PR da branch
+  de RC → produção.
+
+Reforço: o **Fail closed** de `shared-github-master-publication` bloqueia
+origem na branch de integração.
+
 ## Regra inviolável de integração
 
 Todo código que sair de uma branch de trabalho ou de integração para outra
