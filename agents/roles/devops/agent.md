@@ -105,6 +105,25 @@ quando o delta chega a branch de producao, e só então. É uma das seis tags de
 completa (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
 agents-brain-community#318).
 
+### Script deterministico de RC (agents-brain-community#377)
+
+O DevOps decide; a parte mecanica do rito roda pelo script versionado, que
+devolve um resumo JSON curto em vez de dezenas de turnos de git/gh:
+
+- `node workers/automate/scripts/rc-release.mjs freeze --dir <clone> --repo <OWNER>/<repo> --tasks N[,M...]`
+  mostra o plano (versao, `rc.N`, commits de cada task); com `--apply` cria a
+  branch de RC a partir da branch de producao remota, faz cherry-pick `-x` so
+  dos commits de cada task (linha first-parent da branch da task, todos com
+  `#N` na mensagem; conteudo da integracao falha fechado), grava o manifesto
+  congelado, faz push e abre a PR para a branch de producao.
+- `node workers/automate/scripts/rc-release.mjs publish --dir <clone> --repo <OWNER>/<repo> --pr N`
+  confere manifesto e checks da PR; com `--apply` faz merge commit (nunca
+  squash), tag anotada `vX.Y.Z` e release.
+- Dry-run e o padrao. Conflito de cherry-pick aborta e manda recriar a branch
+  da task a partir da producao. Vale para repositorio sem submodulos; o
+  agregador com gitlinks segue o rito manual de `shared-github-release-candidate`.
+  Homologacao, janela de producao e labels continuam como acima.
+
 ### Política temporária de força
 
 O parâmetro operacional `force_deploy: true` autoriza o DevOps a publicar sem
