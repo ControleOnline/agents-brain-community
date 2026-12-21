@@ -35,4 +35,4 @@ Regras embutidas:
   bloqueia; `--execution-id` obrigatorio com `--apply` (uma execucao por issue).
 - Saida JSON, logs sem segredo. Dry-run offline para teste:
   `--column Ready --labels agent:qa,agent:developer:done`.
-- `GH_BIN` permite trocar o binario do gh (padrao `gh-org`, cota da organizacao).
+- `GH_BIN` permite trocar o binario do gh (padrao `gh`; use um wrapper com o token da organizacao quando houver).
