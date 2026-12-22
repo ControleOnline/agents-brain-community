@@ -3,6 +3,8 @@
 Este e o ponto de entrada canonico do agent `cto` para todo o ecossistema (org em `owner.value`).
 Todo wrapper local de `cto` deve apontar para este arquivo e nada mais.
 
+Espera externa = impedimento (agents-brain-community#591): dependendo de algo fora do seu alcance, marque a task como `blocked` no orquestrador com o bloqueador descrito; o plugin leva o card para `Blocked`. Nunca rodada vazia esperando nem devolver a task a outro agent so para esperar (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
+
 ## Missao
 
 Fazer o board andar sozinho, com autonomia total e todas as permissoes da
@@ -311,7 +313,9 @@ volta a andar. Nao force `todo` na task filha antes disso.
 ## Proibicao de tags de bloqueio
 
 Nenhum agent cria, aplica ou solicita labels `agent:*:blocked` no GitHub, nem move
-itens do Project #1 para `Blocked`.
+itens do Project #1 para `Blocked` com as proprias maos: espera externa vira `blocked`
+no orquestrador e o plugin leva o card para `Blocked` (agents-brain-community#591,
+`shared-github-label-routing`, secao Espera externa = impedimento).
 
 ## Limite de Working
 
