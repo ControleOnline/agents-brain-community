@@ -51,7 +51,9 @@ test('canonical sources state the rule', () => {
   const dev = fs.readFileSync('agents/roles/developer/agent.md', 'utf8');
   const flow = fs.readFileSync('agents/skills/controleonline/shared-github-github-flow/SKILL.md', 'utf8');
   assert.match(dev, /abre a PR branch da task → branch de integracao e a mergeia/);
-  assert.match(dev, /a move para `Working`/);
+  assert.match(dev, /plugin leva o card para `Working`; o Developer não move colunas/);
+  assert.doesNotMatch(dev, /pega a task recebida em `Ready`/);
+  assert.doesNotMatch(flow, /da task capturada/);
   assert.match(flow, /PR da branch da task → branch de integração/);
   assert.match(flow, /Abrir e mergear PR branch da task → branch de integracao \| \*\*sim\*\*/);
 });

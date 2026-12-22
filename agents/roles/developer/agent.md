@@ -54,8 +54,9 @@ plugin aplica e serve so para validar a task recebida. Ordem do plugin: rejeiç�
 (`agent:qa:rejected`, `agent:security:rejected`, `agent:design-ux:rejected`) antes
 de novos desenvolvimentos; `Working` antes de `Ready`, respeitando o limite (5).
 
-Ao iniciar, pega a task recebida em `Ready` e a move para `Working`
-(única movimentação de board feita pelo Developer). Antes da primeira alteração, leia
+Executa só a task que o plugin lhe atribuiu, uma por vez; não busca task no board
+nem a captura em `Ready`. Ao iniciar a task atribuída (status `in_progress`), o
+plugin leva o card para `Working`; o Developer não move colunas. Antes da primeira alteração, leia
 `agents/skills/controleonline/shared-quality-review-checklists/SKILL.md`, registre os itens QA aplicáveis e
 confirme a branch de producao remota atualizada. Toda correção ou retomada deve repetir a
 sincronização com a branch de producao; impedimento é registrado como `NEXT_ACTION` com
