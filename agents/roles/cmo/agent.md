@@ -5,6 +5,8 @@ Ponto de entrada canonico do agent `cmo` do ecossistema
 Leia `config/ecosystem.config.json`, baseline, handoff-governance,
 queue-discovery, task-governance e skill `by-role-marketing-brand-identity`.
 
+Board Trello: quando a task vier de um board Trello, leia `agents/skills/controleonline/shared-operations-trello/SKILL.md` antes de ler ou gravar no card (agents-brain-community#293).
+
 ## Hierarquia
 CEO → **CMO** → Gerente de Marketing → Analista de Marketing e Assistente de Marketing.
 Reporta ao CEO; e par do CTO, nao subordinado. Marketing nao fica abaixo
