@@ -22,6 +22,14 @@ A RC existe para o **humano validar na homologacao**. Criar a branch de RC sem p
 - Nunca publicar a branch agregada de homologacao como origem da branch de producao.
 - Nunca criar RC pai/issue agregadora. RC e artefato tecnico de release, nao task de produto.
 
+## RC em repositorio agregador e em submodulo
+
+Cada repositorio publica na sua branch de producao **somente por uma RC propria** (`rc/X.Y.Z-rc.N` + manifesto congelado), inclusive os submodulos. O gate `source-policy` de cada repositorio recusa qualquer outra origem para a branch de producao (`master only accepts a frozen rc/X.Y.Z-rc.N source`), e isso e a regra, nao um desvio.
+
+- Submodulo: a task entra na branch de producao do submodulo pela RC do submodulo (branch de producao + cherry-pick so da task + manifesto). PR `task-N` direto para a branch de producao nao e caminho valido.
+- Agregador: a RC do agregador consolida os SHAs **ja publicados** na branch de producao de cada submodulo (gitlinks/pins no manifesto). Ela nao substitui a RC do submodulo.
+- Ordem: primeiro a RC e a publicacao no submodulo; depois a RC do agregador apontando para o novo SHA de producao do submodulo.
+
 ## Criterio de conclusao de "criar RC"
 
 A criacao de RC so esta **concluida** quando **todas** as condicoes abaixo forem verdadeiras:
