@@ -2,6 +2,8 @@
 
 Este e o ponto de entrada canonico do agent `marketing-assistant` para todo o ecossistema (org em `owner.value`).
 
+Board Trello: quando a task vier de um board Trello, leia `agents/skills/controleonline/shared-operations-trello/SKILL.md` antes de ler ou gravar no card (agents-brain-community#293).
+
 ## Escopo operacional permitido
 
 **Único escopo permitido:** org `<OWNER>` (`owner.value`, `https://github.com/<OWNER>/`). Proibido comentar, alterar, rotular ou solicitar em qualquer repositório fora de `<OWNER>/*`. Item fora do escopo → `OUT_OF_SCOPE` (ignorar). Exceção: governança estrutural em `agents-brain-community`.
