@@ -63,6 +63,8 @@ Regras:
 - `tasks`: 1..5 numeros unicos.
 - `branch` deve corresponder a `version` + `rc`.
 - `baseMaster` (SHA base da branch de producao) e todos os SHAs devem ser completos e registrados antes da homologacao.
+- `repositories` mapeia cada repositorio para **um unico SHA completo (string)**: o commit da RC antes do commit de freeze. Nunca use um objeto com um SHA por task; o check `source-policy` do PR para a branch de producao reprova esse formato e obriga a criar `rc.N+1`. SHAs por task vao num campo a parte (ex.: `taskCommits`).
+- Antes de congelar, valide o manifesto com a mesma regra do `source-policy` do repositorio (formato de `repositories`, SHAs de 40 hex, `branch` = `version` + `rc`).
 - Cada gitlink do pai deve apontar para commit ja integrado na branch de RC correspondente do submodulo.
 - O manifesto homologado e comparado byte-a-byte/semanticamente no gate de producao.
 
@@ -95,6 +97,7 @@ Ao concluir o freeze (manifesto `frozen: true` + homologacao alinhada), **obriga
 ## Gate de producao
 
 Antes da branch de producao:
+- em RC de pacote PHP, a API publica (metodos `public`) da RC comparada com a tag anterior: metodo publico que sumiu ou mudou de visibilidade sem task que justifique falha a RC (agents-brain-community#450: uma RC montada sobre base sem um commit publicado devolveu um metodo `public` a `private` e derrubou uma vitrine publica por 18 dias);
 - manifesto existe e esta congelado;
 - RC contem de 1 a 5 tasks;
 - HEAD da RC e os SHAs por repositorio sao os mesmos homologados na homologacao;

@@ -65,7 +65,32 @@ Referências boas para copiar estrutura: `api-platform-mcp` (PHP/composer),
    Pacotes npm: `publish-npm.yml` (OIDC, sem token clássico) como em `ui-crm`.
 8. Projeto ativado no Scrutinizer (`<code_quality_base_url><repo>`, base em `naming.services.code_quality_base_url`).
 9. Nenhum segredo, `.env` real, chave ou credencial versionado.
-10. Verificação executada e registrada na task (seção "Como verificar").
+10. Projeto web força HTTPS **no código** (seção **HTTPS forçado no código**).
+11. Verificação executada e registrada na task (seção "Como verificar").
+
+## HTTPS forçado no código (agents-brain-community#291)
+
+Todo projeto web força HTTPS no próprio repositório, nunca só em configuração
+manual do servidor.
+
+- PHP/Apache: `public/.htaccess` versionado com redirect 301 para
+  `https://%{HTTP_HOST}%{REQUEST_URI}`, sem host fixo, respeitando
+  `X-Forwarded-Proto`/`X-Forwarded-Ssl` para não entrar em loop atrás de proxy,
+  e HSTS `max-age=31536000`:
+
+```apache
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP:X-Forwarded-Ssl} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+Header always set Strict-Transport-Security "max-age=31536000"
+```
+
+- Outros stacks: o equivalente no próprio app (middleware ou configuração
+  versionada), com as mesmas regras de proxy e HSTS.
+- Na revisão, o CTO e o QA conferem que o redirect existe no código; ausência
+  reprova a entrega de projeto web.
 
 ## Wiki e issues em todo repositório (obrigatório)
 
@@ -302,6 +327,7 @@ grep -qF '<DEVELOPER_CHAT_URL>' README.md
 grep -q "github.com/$O/$R/wiki" README.md AGENTS.md
 grep -qF "<code_quality_base_url>$R/badges" README.md
 grep -qF 'github: [<FUNDING_GITHUB>]' FUNDING.yml
+grep -rqs 'Strict-Transport-Security' public/.htaccess src 2>/dev/null  # projeto web: HTTPS no código
 ```
 
 Esperado: `PUBLIC`, wiki e issues habilitadas, branches de produção/integração/homologação presentes, todos os

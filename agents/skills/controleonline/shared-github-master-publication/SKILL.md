@@ -34,7 +34,39 @@ Os outros repositórios não mudam: produção continua exigindo humano.
 7. O resultado na branch de produção deve representar o mesmo snapshot homologado; composição diferente falha fechado.
 8. Gere a tag estável `vX.Y.Z` somente depois da promoção verde.
 9. Rode smokes pós-deploy e registre o SHA anterior para rollback determinístico.
+   Depois de todo deploy de produção da API, inclua o smoke **anônimo, só
+   leitura** das vitrines públicas de cada tenant ativo com domínio de loja
+   (`naming.services.public_storefront_health`; agents-brain-community#450):
+   a rota pública chamada com o domínio da loja como origem responde HTTP 200
+   e JSON válido e, se o tenant tem produtos ativos, `totalItems > 0`. Falha
+   = alerta e rollback. Em seguida, revise os `request.CRITICAL` novos no log
+   de produção (agrupados por mensagem) e abra issue para assinatura nova.
+   Evidência pública cita "tenant de cliente", nunca o nome ou o domínio.
 10. CTO decide o estado final de cada task individual.
+
+## Fronts: PWA obrigatorio (agents-brain-community#477)
+
+Regra de publicacao do dono (2026-12-17): **todo front e PWA instalavel** em
+Windows, Android, iOS e qualquer dispositivo, inclusive os fronts de gestao
+personalizados por cliente. Front sem PWA nao vai para producao. A execucao
+tecnica comum fica no pacote de UI compartilhado (ui-common#244).
+
+Checklist de publicacao (gate da RC de front):
+
+- `manifest.webmanifest` servido e linkado no HTML, com `name`, `short_name`,
+  `start_url`, `scope`, `display: standalone`, `theme_color`,
+  `background_color` e icones 192x192 e 512x512 (um `maskable`).
+- Service worker registrado no escopo do app, servido por HTTPS
+  (`shared-repository-repository-standard`, **HTTPS forçado no código**).
+- iOS: `apple-touch-icon` e as metas `apple-mobile-web-app-capable` e
+  `apple-mobile-web-app-title`.
+- Front personalizado por cliente: manifesto com nome e icones do cliente,
+  gerado pela configuracao do tenant, sem copia manual por cliente.
+
+Prova de instalabilidade, registrada na task da RC (homologacao e de novo
+depois da producao): auditoria PWA do Lighthouse (ou o painel Application do
+DevTools) sem erro de instalabilidade, e captura do app instalado em pelo menos
+um desktop e um celular. Falha em qualquer item bloqueia a publicacao do front.
 
 ## Dependencias de pacotes
 
@@ -54,6 +86,8 @@ homologacao ou producao.
 - Alteração depois do freeze gera `rc.N+1`.
 
 ## Fail closed
+
+Promover a branch de integração como lote é proibido (`shared-github-github-flow`, seção **Promoção da branch de integração como lote é proibida**, #267).
 
 Bloqueie quando houver manifesto inválido, mais de 5 tasks, task sem autorização Deploy, SHA/gitlink diferente do homologado, teste obrigatório falho, divergência da branch de produção que mude a composição, ou origem na branch de homologação, na de integração, em branch de release ou agregadora manual.
 
