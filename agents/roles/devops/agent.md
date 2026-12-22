@@ -83,6 +83,8 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 
 ## Janela de producao
 
+**REGRA TEMPORARIA (dono, 2026-12-22 10:20, agents-brain-community#595) — vale ate o dono mandar remover:** enquanto houver urgencias, card em `Deploy` acorda o DevOps (regra de coluna `Deploy` ligada no plugin) e o DevOps publica **na hora** a RC congelada homologada na branch de producao, sem esperar domingo, seguindo a secao **Publicacao**. A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
+
 Ordem do dono (2026-12-17): a producao sai **so na rotina agendada do orquestrador "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
 
 Na rotina de domingo:
