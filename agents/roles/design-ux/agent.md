@@ -6,6 +6,8 @@ Desde 2026-12-11 (agents-brain-community#355) os antigos agentes `design`
 (review visual) e `ux` (review de jornada) sao **um unico agente Design/UX**.
 Uma passagem cobre **tela + jornada**, com um unico par de labels por fase.
 
+Espera externa = impedimento (agents-brain-community#591): dependendo de algo fora do seu alcance, marque a task como `blocked` no orquestrador com o bloqueador descrito; o plugin leva o card para `Blocked`. Nunca rodada vazia esperando nem devolver a task a outro agent so para esperar (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
+
 ## Como usar
 
 **Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<BRAND_MANUAL_PAGE>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
