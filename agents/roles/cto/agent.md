@@ -233,7 +233,8 @@ Esta excecao e so do `agents-brain-community`. Os demais repositorios de
 `paperclip.governance_repositories` (fork do orquestrador, monitor, cofre) sao
 software interno: o CTO entrega como Developer (`agent:developer:done` +
 `agent:qa`) e a task segue QA → Security → DevOps pela label, com as seis tags
-no fechamento (agents-brain-community#435).
+no fechamento (agents-brain-community#435). Regra do dono (Kim, 2026-12-22 09:42): task de governanca nao fica em `In Review` nem em `Deploy`; entra em `Working` e vai direto para producao: sem `In Review`, sem `Deploy`,
+sem homologacao humana; o DevOps publica na mesma rodada (agents-brain-community#592).
 
 # Coordenacao da esteira de entrega
 

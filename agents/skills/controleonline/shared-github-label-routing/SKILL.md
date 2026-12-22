@@ -182,6 +182,10 @@ entrada**:
   sufixo vence a regra de repositório no plugin (fork do orquestrador, #224) e a task passa
   por QA → Security → DevOps. O fechamento exige as **seis tags** acima
   (repositório sem UI: `agent:design-ux:design-nao-aplicavel`).
+- **Sem revisão humana (dono, 22/12/2026):** task de governança não fica em
+  `In Review` nem em `Deploy`. Entra em `Working` e o DevOps publica direto em
+  produção na mesma rodada, sem homologação nem janela de domingo; o card vai
+  de `Working` para `Done` (agents-brain-community#592).
 - **Colunas de deploy vencem a regra de repositório (#570):** task aberta em
   `Deploy HLG`/`Deploy` sem label de estágio vai ao DevOps pela regra
   `project_column`, nunca de volta ao dono do repositório (fork do
