@@ -1,40 +1,20 @@
 {
-  "version": "0.3.68",
+  "version": "0.3.69",
   "rc": 1,
-  "branch": "rc/0.3.68-rc.1",
-  "baseMaster": "d9866617ce87243712931ff12fc10ff5a6e446e7",
-  "baseTag": "v0.3.67",
+  "branch": "rc/0.3.69-rc.1",
+  "baseMaster": "1cd1bd6b64677da6872701e8036fd10a76da265c",
+  "baseTag": "v0.3.68",
   "tasks": [
-    346,
-    376,
-    377,
-    565
+    592
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "a834a7013a1149cec9fe448fc40dbce4a91a7455"
+    "ControleOnline/agents-brain-community": "0617755b71c20c181ae8fb9eaecb3fcc0413c23c"
   },
   "composition": {
-    "task-346": [
-      "f4f449c85256fb56a82e47cd4812e5a3bf3031f3"
-    ],
-    "task-376": [
-      "b01a926599ef264e89bfbfcd97d1f35161f0f549"
-    ],
-    "task-377": [
-      "0e8a102fe0b2d1d3154500d4d5fd57b6ff3ec715"
-    ],
-    "task-565": [
-      "c16a79974fc0b079d34a5ff998b6ec3a91f9f9f3",
-      "e72d700d12039a4823ec05136a72603afa394daf",
-      "ac46447e563274d13001381efc7b014a9a90cd29",
-      "06af66588176d497cc75f10605ed662025cbce8d",
-      "8056f403f4e793e28c25c9a3a46a8a25ad74e1e2",
-      "65371c5584699289dbad167fd88f6d3adc123f0e"
+    "task-592": [
+      "2e5e8c8e8ea7f37320b385fc3e4d781870b480fc"
     ]
-  },
-  "validation": {
-    "rc1": "npm test 172 pass, 0 fail. package.json conflict between #377 and #565 (adjacent script lines) resolved by keeping both."
   }
 }
