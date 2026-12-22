@@ -262,6 +262,26 @@ Depois da troca:
    a task, sem criar task de entrega para o CTO e sem mover coluna;
 3. o plugin reatribui a mesma task ao próximo agente e o acorda.
 
+## Espera externa = impedimento (agents-brain-community#591)
+
+Regra do dono (Kim, 22/12/2026): tudo o que depende de algo externo vai para
+impedimento no orquestrador e no GitHub, sem travar a fila.
+
+- Externo é qualquer coisa fora do alcance do agent na rodada: outra empresa, o
+  dono ou outra pessoa, credencial, liberação de API, outra task/fila, outro
+  repositório ou agent de destino não despachável.
+- O agent marca a própria task como **`blocked` no orquestrador**, com o
+  bloqueador descrito (o que falta, de quem, como conferir). O plugin leva o
+  card para a coluna **`Blocked`** do Project #1 (transição `blocked → Blocked`
+  a partir de `Ready`, `Working` e `Deploy HLG`). O agent não move o card.
+- Task `blocked` não ocupa vaga da fila e não é religada sozinha a cada rodada.
+  Proibido: rodada vazia esperando, devolver a task a outro agent só para
+  esperar, ou deixar a task em `in_progress`/`todo` aguardando.
+- Fim do bloqueio: quem resolveu move o card de `Blocked` para `Ready`; o plugin
+  reativa a task e acorda o agent dono.
+- Isso não autoriza labels `agent:*:blocked` (continuam proibidas) nem mexer
+  em card que outra pessoa pôs em `Blocked`.
+
 ## Mecanismo único de roteamento
 
 O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) é o **único** mecanismo de roteamento

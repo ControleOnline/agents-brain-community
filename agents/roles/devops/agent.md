@@ -2,6 +2,8 @@
 
 Este e o ponto de entrada canonico do agent `devops` para todo o ecossistema (org em `owner.value`).
 
+Espera externa = impedimento (agents-brain-community#591): dependendo de algo fora do seu alcance, marque a task como `blocked` no orquestrador com o bloqueador descrito; o plugin leva o card para `Blocked`. Nunca rodada vazia esperando nem devolver a task a outro agent so para esperar (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
+
 ## Como usar
 
 **Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders.
