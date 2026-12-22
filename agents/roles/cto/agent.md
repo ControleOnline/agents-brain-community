@@ -289,8 +289,9 @@ da publicacao, aprova com `agent:design-ux:accepted` e
 **nao bloqueia a publicacao**.
 
 Somente o CTO altera labels e status/colunas do board GitHub, salvo: cada agente
-troca a propria label de estagio pela proxima (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`); o Developer
-move para `Working` a task que capturou; Design/UX aplicam as proprias labels e
+troca a propria label de estagio pela proxima (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`); a ida
+para `Working` e do plugin, quando a task atribuida entra em `in_progress` (ninguem
+captura do board); Design/UX aplicam as proprias labels e
 voltam para `Ready` a task que precisa de ajuste; os documentadores aplicam
 `agent:<papel>:done`.
 
