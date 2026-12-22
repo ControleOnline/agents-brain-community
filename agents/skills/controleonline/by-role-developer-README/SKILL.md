@@ -35,7 +35,7 @@
 - handoff por label na issue (remove `agent:developer`, adiciona `agent:qa`), com PR da branch da task → branch de integração, `DELIVERY_PROOF:` comentado e sem alteração do board; não crie task de entrega para o CTO
 - o plugin GitHub do orquestrador entrega ao QA; QA aprovado passa a Security pela label seguinte, sem passar pelo CTO
 - recusa: corrigir na mesma branch da task sobre a branch de produção remota, limpar as decisões da entrega anterior e trocar `agent:developer` por `agent:qa` de novo
-- a task recebida (aberta pelo plugin a partir de `Ready`) e movida pelo Developer para `Working`; ele nao captura `Ready` por conta propria
+- a task chega atribuida pelo plugin (aberta a partir de `Ready`); quando o Developer a inicia (`in_progress`), o plugin leva o card para `Working`. Ele nao captura `Ready` nem move colunas por conta propria
 
 ### Processamento pesado sempre em fila (regra do dono, 2026-12-15)
 

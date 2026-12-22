@@ -368,7 +368,7 @@ Detalhes: `agents/skills/controleonline/shared-github-master-publication/SKILL.m
 | Abrir e mergear PR branch da task → branch de integracao | **sim** | nao | nao |
 | Merge branch da task → branch de homologacao | **nao** | **nao** | **sim** |
 | Abrir outra PR de produto / task (fora de branch da task → integracao) | **nao** | **nao** | **nao** (salvo excecao) |
-| Mover `Ready` → `Working` da task capturada | **sim** (única movimentação de board) | nao | nao |
+| Mover `Ready` → `Working` | **nao** (o plugin move quando a task atribuída entra em `in_progress`) | nao | nao |
 | Labels `:accepted` / `:rejected` | nao | sim | nao |
 | Criar task pai RC | **nao** | **nao** | **nao** |
 | Merge delta → branch de producao | **nao** | **nao** | **sim** (coluna Deploy) |
