@@ -178,6 +178,9 @@
       "daily_token_budget_per_agent": 5000000,
       "stale_queue_hours": 6,
       "max_tool_calls_per_run": 120,
+      "task_token_budget": 3000000,
+      "session_compact_tokens": 200000,
+      "token_economy_skill": "agents/skills/controleonline/shared-operations-token-economy/SKILL.md (agents-brain-community#476): orçamento por task (alerta TOKEN_BUDGET_EXCEEDED, não bloqueio) e compactação de sessão acima de session_compact_tokens.",
       "consumption": {
         "description": "Limites da rotina de consumo (maquina e tokens) da rodada de 3 h (agents-brain-community#420). Onde ler cada medida: by-role-cto-paperclip-operations, secao Rotina de consumo.",
         "max_swap_mb": 1024,

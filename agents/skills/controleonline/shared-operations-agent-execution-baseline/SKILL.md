@@ -25,6 +25,11 @@ Exceção: correção estrutural de governança em `<OWNER>/agents-brain-communi
 
 Ao encontrar fila/item fora da org `<OWNER>` → ignorar e reportar `OUT_OF_SCOPE`.
 
+## Economia de tokens e contexto (todos os agents)
+
+**Obrigatorio:** leia e siga `agents/skills/controleonline/shared-operations-token-economy/SKILL.md`
+(sessao nova por task, brief minimo, saida resumida, espera longa em script, orcamento por task; agents-brain-community#476).
+
 ## Sem build no servidor do orquestrador (todos os agents)
 
 O servidor do orquestrador e pequeno e compartilhado: um typecheck derrubou o host
