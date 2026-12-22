@@ -23,6 +23,21 @@ afirmar estrutura; nao presuma modulo pelo nome da tela.
   login, usuarios, pessoas, MCP e layout compartilhado quando couberem;
   o resto sai. Fork que carrega o agregador inteiro e defeito a enxugar,
   incluindo arquivos de configuracao que listam entidades/rotas herdadas.
+- **Fork do community nao e projeto paralelo** (Luiz, 20/12/2026;
+  agents-brain-community#564). O fork reaproveita o layout e os modulos do
+  upstream, so com os modulos usados:
+  - **Front** (fork do `app-community`): usa `ui-login`, `ui-common`,
+    `ui-layout`, `ui-default`, o tema e o topo com troca de empresa do
+    `app-community`. Proibido kit visual proprio, layout paralelo ou copia de
+    componente que ja existe num `ui-*`.
+  - **API** (fork do `api-community`): usa `common`, `people`, `users`,
+    multi-tenancy e os modulos usados da `api-community`; a empresa e `People`.
+    Proibido entidade paralela (outra tabela/entidade de empresa, usuario ou
+    pessoa) e shim permanente.
+  - **Atualizacao:** o fork acompanha o upstream por grupo de tasks, com prova
+    registrada (versao do upstream antes e depois e o que mudou no fork).
+  - Referencia de correcao: C3PO (`app-monitor`/`api-monitor`). Fork que ja
+    divergiu vira task de alinhamento, nao excecao permanente.
 - **Pacote novo** segue a mesma estrutura dos existentes e
   `shared-repository-repository-standard`: repo publico, wiki em submodulo
   `docs/wiki`, `AGENTS.md`, README, FUNDING, scrutinizer, LICENSE.
