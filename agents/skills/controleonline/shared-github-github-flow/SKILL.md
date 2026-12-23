@@ -14,7 +14,7 @@ Integração de desenvolvimento continua **por task**. A publicação usa Releas
 
 Aplicacoes consumidoras devem depender somente de versoes estaveis numericas ja
 publicadas no registry correspondente. Para pacotes da organização (vendor
-Composer e escopo npm em `naming.packages` do `config/ecosystem.config.json`), use a
+Composer e escopo npm em `naming.packages` do `config/ecosystem.config.resolved.json`), use a
 versao exata no formato X.Y.Z. Exemplo de Composer:
 
 ```json

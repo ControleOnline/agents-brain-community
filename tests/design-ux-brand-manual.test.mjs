@@ -14,12 +14,13 @@ const developer = read('agents/roles/developer/agent.md');
 
 test('brand manual, environments and screen smoke live in config, not in texts (#351)', () => {
   assert.equal(config.documentation.brand_manual_page.placeholder, '<BRAND_MANUAL_PAGE>');
-  assert.ok(config.documentation.brand_manual_page.value);
-  assert.ok(config.naming.services.dev_app_url);
-  assert.ok(config.naming.services.staging_app_url);
+  // Values live in GitHub Secrets (#561); the versioned file only names them.
+  assert.equal(config.documentation.brand_manual_page.value, '${BRAND_MANUAL_PAGE}');
+  assert.equal(config.naming.services.dev_app_url, '${DEV_APP_URL}');
+  assert.equal(config.naming.services.staging_app_url, '${STAGING_APP_URL}');
   const smoke = config.naming.services.screen_smoke;
   assert.match(smoke.runner, /smoke\/run\.cjs/);
-  assert.equal(typeof smoke.test_user_vault_item, 'number');
+  assert.equal(smoke.test_user_vault_item, '${SCREEN_SMOKE_TEST_USER_VAULT_ITEM:number}');
   for (const text of [design, designReadme, checklist, qa, qaAgent, tutorial, developer]) {
     assert.doesNotMatch(text, /(dev|staging|ajuda|www)\.controleonline\.com/);
   }

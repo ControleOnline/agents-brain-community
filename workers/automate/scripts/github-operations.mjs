@@ -6,7 +6,7 @@ import {
   retryAsync,
   retryableError,
 } from '../../src/retry.js';
-import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
+import { defaultOwner, ecosystemConfig, userAgent } from '../common/ecosystem-config.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const REST_URL = 'https://api.github.com';
@@ -412,8 +412,7 @@ function assertWorkingCapacity(project, item, targetStatus) {
   const requestedStatus = String(targetStatus || '').trim().toLowerCase();
   if (requestedStatus !== 'working' || currentStatus === 'working') return;
 
-  const configPath = new URL('../../../config/ecosystem.config.json', import.meta.url);
-  const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  const config = ecosystemConfig();
   const limit = Number(config?.runners?.defaults?.DEVELOPER_WORKING_LIMIT);
   if (!Number.isInteger(limit) || limit < 1) {
     throw new Error('Working capacity is unavailable; refusing to move a task into Working.');

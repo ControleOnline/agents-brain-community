@@ -203,7 +203,7 @@ test('CTO keeps the board moving on its own and records permanent knowledge in a
   const standards = fs.readFileSync('agents/skills/controleonline/shared-operations-company-standards/SKILL.md', 'utf8');
   assert.match(standards, /Guzzle/);
   assert.match(standards, /`naming\.services\.system_sender_email`/);
-  assert.match(JSON.parse(fs.readFileSync('config/ecosystem.config.json', 'utf8')).naming.services.system_sender_email, /^[^@\s]+@[^@\s]+$/);
+  assert.equal(JSON.parse(fs.readFileSync('config/ecosystem.config.json', 'utf8')).naming.services.system_sender_email, '${SYSTEM_SENDER_EMAIL}');
   const baseline = fs.readFileSync('agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md', 'utf8');
   assert.match(baseline, /shared-operations-company-standards/);
 });

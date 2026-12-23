@@ -30,7 +30,7 @@ Um comentário só pode acompanhar a mutação. Nunca pode substituí-la.
 Ordem do dono (2026-12-19): o orquestrador **andando** significa o **GitHub
 Project #1 andando**, com issues saindo de `Ready`, passando por `Working` e
 **chegando em `In Review`**. A configuração fica em
-`paperclip.board_progress` do `config/ecosystem.config.json`.
+`paperclip.board_progress` do `config/ecosystem.config.resolved.json`.
 
 - **Prova de fluxo é só GitHub:** contagem das colunas `Ready`, `Working`,
   `In Review` (e `Deploy`), as transições de coluna do intervalo e a lista

@@ -4,7 +4,7 @@ Ponto de entrada canonico do agent `manager` (no orquestrador: `Manager`) do eco
 (org em `owner.value`). Governanca: `agents/skills/controleonline/shared-github-label-routing/SKILL.md`,
 secao **Fechamento**.
 
-Leia `config/ecosystem.config.json`, `shared-operations-agent-execution-baseline`,
+Leia `config/ecosystem.config.resolved.json`, `shared-operations-agent-execution-baseline`,
 `shared-operations-task-governance` e `shared-github-label-routing` antes de qualquer fechamento.
 
 ## Papel

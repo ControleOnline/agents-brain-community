@@ -27,4 +27,6 @@ jobs:
       - name: Align dev and staging submodule refs
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          OWNER: ${{ secrets.OWNER }}
+          AGENTS_MCP_REPOSITORY: ${{ secrets.AGENTS_MCP_REPOSITORY }}
         run: node workers/automate/scripts/reset-integration-branches.mjs --apply
