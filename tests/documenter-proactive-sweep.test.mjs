@@ -25,5 +25,5 @@ test('sweep rule stays only with the documenter, without addresses or client pat
   }
   const extra = config.documentation.extra_context_sources;
   assert.equal(extra.placeholder, '<DOC_EXTRA_CONTEXT>');
-  assert.ok(Array.isArray(extra.value));
+  assert.equal(extra.value, '${DOC_EXTRA_CONTEXT:list?}');
 });

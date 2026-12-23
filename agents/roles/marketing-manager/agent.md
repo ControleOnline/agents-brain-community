@@ -2,7 +2,7 @@
 
 Ponto de entrada canonico do agent `marketing-manager` do ecossistema
 (agents-brain-community#356).
-Leia `config/ecosystem.config.json`, baseline, handoff-governance,
+Leia `config/ecosystem.config.resolved.json`, baseline, handoff-governance,
 queue-discovery, task-governance e skill `by-role-marketing-brand-identity`.
 
 Board Trello: quando a task vier de um board Trello, leia `agents/skills/controleonline/shared-operations-trello/SKILL.md` antes de ler ou gravar no card (agents-brain-community#293).

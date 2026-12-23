@@ -70,7 +70,7 @@ um desktop e um celular. Falha em qualquer item bloqueia a publicacao do front.
 
 ## Dependencias de pacotes
 
-Dependencias da organizacao (`naming.packages` do `config/ecosystem.config.json`)
+Dependencias da organizacao (`naming.packages` do `config/ecosystem.config.resolved.json`)
 em composer.json e package.json devem usar uma
 versao numerica exata X.Y.Z ja publicada no Packagist ou no registry npm.
 Referencias de branch, aliases, Git URLs e repositories Composer customizados

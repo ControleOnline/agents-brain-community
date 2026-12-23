@@ -1,6 +1,6 @@
 # agents-brain-community
 
-Repositório de orquestração dos agents, skills e workers do ecossistema (org em `owner.value` de `config/ecosystem.config.json`).
+Repositório de orquestração dos agents, skills e workers do ecossistema (org em `owner.value` de `config/ecosystem.config.resolved.json`).
 
 ## Estrutura
 
@@ -33,4 +33,4 @@ Este repositório é a fonte canônica. A execução ocorre diretamente pelo orq
 
 ## Configuracao do fork (obrigatoria)
 
-Leia **`config/ecosystem.config.json`** antes de executar agents ou workers. Veja `config/README.md`.
+Leia **`config/ecosystem.config.resolved.json`** antes de executar agents ou workers (gere com `npm run config:resolve`). A estrutura versionada fica em `config/ecosystem.config.json` e os valores em Secrets do GitHub, uma por campo. Veja `config/README.md`.

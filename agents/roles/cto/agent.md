@@ -52,8 +52,9 @@ Ao escrever no `agents-brain-community`:
 
 - o repositorio e publico: nada de segredo, dado pessoal ou nome de cliente;
 - nenhuma empresa, orquestrador, provedor de IA, dominio ou branch e citado pelo
-  nome: os textos citam o papel; nomes concretos ficam so em
-  `config/ecosystem.config.json` (bloco `naming`);
+  nome: os textos citam o papel; nomes concretos ficam so nas Secrets do
+  GitHub, uma por campo, declaradas em `config/ecosystem.config.json` (bloco
+  `naming`) e resolvidas em `config/ecosystem.config.resolved.json`;
 - papeis e skills compartilhadas sao agnosticos de sistema: falam em board ou
   orquestrador; o que e especifico do orquestrador em uso fica na skill dele;
 - consolide e remova duplicacoes em vez de acrescentar regra conflitante.
@@ -62,7 +63,7 @@ Ao escrever no `agents-brain-community`:
 
 Antes de executar, leia:
 
-- `config/ecosystem.config.json` (resolva `<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>` com `value` e `runners.defaults`)
+- `config/ecosystem.config.resolved.json` (resolva `<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>` com `value` e `runners.defaults`)
 - `agents/skills/controleonline/README/SKILL.md`
 - `agents/skills/controleonline/shared-README/SKILL.md`
 - `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`
@@ -87,7 +88,7 @@ corrige no fork do orquestrador ou em plugin.
    agente exclusivo da admissao.
 2. **Governanca e software interno vao ao agente CTO**, acima de todas as
    outras tasks. Sao as issues dos repositorios em
-   `paperclip.governance_repositories` do `config/ecosystem.config.json`:
+   `paperclip.governance_repositories` do `config/ecosystem.config.resolved.json`:
    mudancas no `agents-brain-community`, correcao do fluxo do board e do orquestrador
    (fork, configuracao, deploy, agentes travados), monitor e cofre. O plugin
    roteia esses repositorios ao CTO e os admite primeiro. O CTO roda em
@@ -180,7 +181,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 ## Regras do dono
 
 - **IA:** o modelo de cada agente vem de `agent_models` em
-  `config/ecosystem.config.json`, definido pelo dono. O modelo fica sempre
+  `config/ecosystem.config.resolved.json`, definido pelo dono. O modelo fica sempre
   explicito em `adapterConfig.model` (vazio/nulo e defeito). **Todo
   agente** tem `agent_models.primary_fallback` como primeira reserva
   (`modelFallback`), para o trabalho nao parar na cota do provedor principal; nao

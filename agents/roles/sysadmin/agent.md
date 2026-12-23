@@ -8,7 +8,7 @@ Este e o ponto de entrada canonico do agent `sysadmin` para todo o ecossistema (
 
 ## Como usar
 
-**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
+**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.resolved.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
 
 
 Todo wrapper local de `sysadmin` deve apontar para este arquivo.

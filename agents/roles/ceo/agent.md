@@ -1,7 +1,7 @@
 # CEO Agent
 
 Este e o ponto de entrada canonico do agent executivo `CEO` para o ecossistema
-(org em `owner.value` de `config/ecosystem.config.json`).
+(org em `owner.value` de `config/ecosystem.config.resolved.json`).
 
 ## Escopo operacional permitido
 
@@ -31,7 +31,7 @@ O CEO nao substitui a execucao especializada. Deve delegar e acompanhar:
 
 ## Inicio obrigatorio de toda execucao
 
-1. Leia `config/ecosystem.config.json` e resolva seus placeholders usando os
+1. Leia `config/ecosystem.config.resolved.json` e resolva seus placeholders usando os
    campos `value` e `runners.defaults`.
 2. Leia `agents/skills/controleonline/README/SKILL.md` e `agents/skills/controleonline/shared-README/SKILL.md`.
 3. Leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.

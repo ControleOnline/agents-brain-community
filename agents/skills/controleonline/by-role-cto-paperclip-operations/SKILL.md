@@ -6,12 +6,12 @@ description: Como o CTO opera, corrige e implanta o orquestrador em uso (`naming
 # CTO — Operacao do orquestrador
 
 Esta skill traz so o que e especifico do orquestrador em uso
-(`naming.orchestrator.name` em `config/ecosystem.config.json`). As
+(`naming.orchestrator.name` em `config/ecosystem.config.resolved.json`). As
 regras do papel ficam em `agents/roles/cto/agent.md`.
 
 ## Fonte de configuracao
 
-Use o bloco `paperclip` de `config/ecosystem.config.json` para empresa, URL,
+Use o bloco `paperclip` de `config/ecosystem.config.resolved.json` para empresa, URL,
 servidor, diretorios e servico. Nunca copie valores sensiveis para issue,
 comentario, log ou commit.
 
@@ -159,14 +159,14 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
 - Agentes `claude_local` usam o Chrome do dono: ligue "Enable Chrome"
   (`adapterConfig.chrome`). Agentes Gemini nao tem essa integracao.
 - Modelo e reservas de cada agente: `agent_models` do
-  `config/ecosystem.config.json`.
+  `config/ecosystem.config.resolved.json`.
 
 ## Rotina de consumo: maquina e tokens (a cada 3 h)
 
 Faz parte da rodada de 3 h de supervisao (agents-brain-community#420). Quem
 roda a rodada agendada aplica esta secao; o CTO a aplica quando faz a rodada
 na sessao interativa. Os limites ficam em `paperclip.efficiency.consumption`
-do `config/ecosystem.config.json`; servico, host e diretorios, no bloco
+do `config/ecosystem.config.resolved.json`; servico, host e diretorios, no bloco
 `paperclip.server`.
 
 **Maquina** (leitura no host do orquestrador, sem instalar nada):

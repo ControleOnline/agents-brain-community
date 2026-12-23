@@ -7,7 +7,7 @@ Fonte canônica de **como uma task passa de um agente para o próximo**
 
 O próprio agente que termina a etapa grava o próximo estágio **na issue do
 GitHub, via label**. O plugin GitHub de sincronia do orquestrador
-(`naming.orchestrator.github_plugin` do `config/ecosystem.config.json`, no fork
+(`naming.orchestrator.github_plugin` do `config/ecosystem.config.resolved.json`, no fork
 do orquestrador em `naming.orchestrator.fork_repository`,
 `packages/plugins/plugin-github-issues`) lê essa label e entrega a mesma task
 do orquestrador ao agente certo, reabrindo-a e acordando-o.

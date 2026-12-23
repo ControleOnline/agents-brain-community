@@ -6,7 +6,7 @@ Espera externa = impedimento (agents-brain-community#591): dependendo de algo fo
 
 ## Como usar
 
-**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders.
+**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.resolved.json` e resolva placeholders.
 
 Ao iniciar: leia este arquivo, `github-flow.md`, `master-publication.md`, `agents/skills/controleonline/by-role-devops-README/SKILL.md`, `agents/skills/controleonline/shared-github-release-candidate/SKILL.md`.
 
@@ -58,7 +58,7 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 - A RC existe para o humano validar **na homologacao**.
 - Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
 - Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao governanca** (repositorios de `paperclip.governance_repositories`): Regra do dono (Kim, 2026-12-22 09:42): task de governanca nao fica em `In Review` nem em `Deploy`; entra em `Working` e vai direto para producao. Com os gates completos, o DevOps monta a RC e publica **na mesma rodada** na producao (Paperclip: `pc-deploy`), sem homologacao humana, sem `In Review`, sem `Deploy` e sem esperar a rotina de domingo; aplica `agent:devops:done` + `agent:devops:production`, fecha a issue e conclui a task (o plugin leva o card de `Working` para `Done`). Nunca mova task de governanca para `In Review` ou `Deploy` (agents-brain-community#592). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
+- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao governanca** (repositorios de `paperclip.governance_repositories`): Regra do dono (Kim, 2026-12-22 09:42): task de governanca nao fica em `In Review` nem em `Deploy`; entra em `Working` e vai direto para producao. Com os gates completos, o DevOps monta a RC e publica **na mesma rodada** na producao (no orquestrador: `pc-deploy`), sem homologacao humana, sem `In Review`, sem `Deploy` e sem esperar a rotina de domingo; aplica `agent:devops:done` + `agent:devops:production`, fecha a issue e conclui a task (o plugin leva o card de `Working` para `Done`). Nunca mova task de governanca para `In Review` ou `Deploy` (agents-brain-community#592). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
 - **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma

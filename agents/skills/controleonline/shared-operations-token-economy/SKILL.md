@@ -7,7 +7,7 @@ description: Regras de economia de tokens e contexto para todos os agents (sess�
 
 Regra do dono (Luiz, 17/12/2026; agents-brain-community#476). Vale para todo
 agent e para qualquer sessão humana assistida por IA que trabalhe no
-ecossistema. Os limites numéricos ficam em `config/ecosystem.config.json`
+ecossistema. Os limites numéricos ficam em `config/ecosystem.config.resolved.json`
 (`paperclip.efficiency`); não repita números aqui.
 
 ## Sessão
