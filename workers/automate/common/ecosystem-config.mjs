@@ -2,9 +2,9 @@
 // config/ecosystem.config.json e so a estrutura: cada campo especifico da empresa
 // cita a sua Secret como "${NAME}" ("${NAME:list}" = lista separada por virgula,
 // "${NAME:number}" = numero; sufixo "?" = opcional, ex.: "${NAME:list?}"). Os valores vem do ambiente, nesta ordem:
-//   1. process.env[NAME] (Secret exportada no job ou variavel do host);
-//   2. ECOSYSTEM_SECRETS_JSON (objeto JSON, ex.: ${{ toJSON(secrets) }} no CI);
-//   3. arquivo local KEY=VALUE fora do git (ECOSYSTEM_ENV_FILE ou config/ecosystem.env).
+//   1. process.env[NAME] (Secret exportada no passo do workflow ou variavel do host);
+//   2. arquivo local KEY=VALUE fora do git (ECOSYSTEM_ENV_FILE ou config/ecosystem.env).
+// No CI cada Secret e exportada pelo nome; ${{ toJSON(secrets) }} e barrado pelo GitHub.
 // Sem valor, o campo resolve vazio ("" / [] / null) e os chamadores falham fechado.
 import fs from 'node:fs';
 
@@ -40,22 +40,11 @@ function readEnvFile(env) {
   }
 }
 
-function readSecretsJson(env) {
-  if (!env.ECOSYSTEM_SECRETS_JSON) return {};
-  try {
-    const parsed = JSON.parse(env.ECOSYSTEM_SECRETS_JSON);
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-// Fonte unica de valores: env do processo > JSON de Secrets > arquivo local.
+// Fonte unica de valores: env do processo > arquivo local.
 export function secretSource(env = process.env) {
   const file = readEnvFile(env);
-  const json = readSecretsJson(env);
   return (name) => {
-    for (const source of [env, json, file]) {
+    for (const source of [env, file]) {
       const value = source[name];
       if (value !== undefined && value !== null && String(value) !== '') return String(value);
     }

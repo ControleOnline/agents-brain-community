@@ -42,13 +42,13 @@ test('loader resolves strings, lists, numbers and optional fields from the env',
   assert.deepEqual(resolved, { a: 'x', l: ['a', 'b', 'c'], n: 42, o: [], m: '', k: 'keep' });
 });
 
-test('loader order: process env, then Secrets JSON, then local env file', () => {
+test('loader order: process env, then local env file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eco-'));
   const file = path.join(dir, 'ecosystem.env');
   fs.writeFileSync(file, '# comment\nA=file\nB=file\nC="quoted"\n');
-  const lookup = secretSource({ A: 'env', ECOSYSTEM_SECRETS_JSON: JSON.stringify({ A: 'json', B: 'json' }), ECOSYSTEM_ENV_FILE: file });
+  const lookup = secretSource({ A: 'env', ECOSYSTEM_ENV_FILE: file });
   assert.equal(lookup('A'), 'env');
-  assert.equal(lookup('B'), 'json');
+  assert.equal(lookup('B'), 'file');
   assert.equal(lookup('C'), 'quoted');
   assert.equal(lookup('D'), '');
 });
@@ -75,4 +75,9 @@ test('workflows calling the owner loader export the Secrets they need', () => {
   }
   const check = fs.readFileSync('.github/workflows/ecosystem-config-check.yml', 'utf8');
   assert.match(check, /scripts\/ecosystem-config\.mjs check/);
+  // GitHub refuses runs that expand toJSON(secrets); each Secret is exported by name.
+  assert.doesNotMatch(check, /toJSON\(secrets\)/);
+  for (const { secret } of uniqueSecrets(secretFields(template))) {
+    assert.ok(check.includes(`${secret}: \${{ secrets.${secret} }}`), `ecosystem-config-check.yml exports ${secret}`);
+  }
 });
