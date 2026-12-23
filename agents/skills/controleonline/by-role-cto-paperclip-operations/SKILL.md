@@ -132,6 +132,16 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
   intuitiva: seletores por nome, secoes por proposito, campos avancados
   escondidos, listas com o valor e nunca "Item 1" ou IDs crus.
 - Rotinas: nao crie; as do dono ficam como estao.
+- **GitHub pela cota da organizacao, nunca do usuario** (agents-brain-community#562).
+  Plugin de GitHub, monitor do board e scripts `gh` automaticos usam o token de
+  instalacao do GitHub App da organizacao (cota propria do App, renovado
+  automaticamente): no orquestrador, conexao de ferramenta GitHub compartilhada
+  com o secret da chave privada vinculado e o plugin em `authMode=connection`.
+  A chave privada fica so no cofre oficial e no secret, nunca em chat ou repo.
+  `gh` de conta pessoal e so emergencia humana. Rate limit de GraphQL estourado
+  com login de usuario = automacao fora da conexao do App: corrija a origem.
+  Prova de saude: comentarios de sync assinados pelo bot do App e
+  `rate_limit` do App separado do usuario.
 - **Issue de governanca aberta pelo CTO entra no Project em `Ready` no mesmo
   passo** (agents-brain-community#437). Toda instancia do CTO (interativa ou
   autonoma) que abre issue em repositorio de
