@@ -29,9 +29,10 @@ Sem valor, o campo resolve vazio (`""`, `[]` ou `null`) e quem depende dele falh
 
 O loader (`workers/automate/common/ecosystem-config.mjs`) procura cada Secret nesta ordem:
 
-1. `process.env.NOME` — Secret exportada no passo do workflow (`NOME: ${{ secrets.NOME }}`) ou variavel do host;
-2. `ECOSYSTEM_SECRETS_JSON` — objeto JSON com as Secrets (ex.: `${{ toJSON(secrets) }}`, usado so no workflow de verificacao);
-3. arquivo local `config/ecosystem.env` (ou o caminho em `ECOSYSTEM_ENV_FILE`).
+1. `process.env.NOME` — Secret exportada pelo nome no passo do workflow (`NOME: ${{ secrets.NOME }}`) ou variavel do host;
+2. arquivo local `config/ecosystem.env` (ou o caminho em `ECOSYSTEM_ENV_FILE`).
+
+No Actions, exporte so as Secrets que o passo usa. `${{ toJSON(secrets) }}` e barrado pelo GitHub (run fica `action_required` sem jobs).
 
 As Secrets ficam no repositorio de governanca (nivel repo). Secrets do GitHub sao so de escrita: a fonte dos valores no servidor e o `config/ecosystem.env` local (copia de seguranca no cofre de credenciais); `push-secrets` replica esse arquivo para o GitHub. Nenhuma Secret existente da org cobria estes campos, alem do `GH_TOKEN`, que continua o token dos workflows; os nomes reaproveitam o `env` que o proprio JSON ja declarava (`OWNER`, `PROJECT_URL`, `PAPERCLIP_COMPANY_ID`, ...).
 
@@ -45,7 +46,7 @@ As Secrets ficam no repositorio de governanca (nivel repo). Secrets do GitHub sa
 | `node scripts/ecosystem-config.mjs push-secrets --repo <OWNER>/agents-brain-community` | Grava cada Secret no GitHub a partir do ambiente/arquivo local (valor via stdin, nunca em log) |
 | `node scripts/ecosystem-config.mjs extract <json-antigo>` | Migracao: converte um `ecosystem.config.json` antigo com valores no formato `SECRET=valor` |
 
-O workflow `.github/workflows/ecosystem-config-check.yml` prova no Actions que cada Secret declarada existe e que o loader resolve a org (imprime so nomes). Os workflows que chamam `defaultOwner()`/`defaultCoreRepository()` exportam `OWNER` e `AGENTS_MCP_REPOSITORY` das Secrets no proprio passo.
+O bloco `env:` do workflow de verificacao e gerado por `node scripts/ecosystem-config.mjs workflow-env` (um teste confere que lista todas as Secrets). O workflow `.github/workflows/ecosystem-config-check.yml` prova no Actions que cada Secret declarada existe e que o loader resolve a org (imprime so nomes). Os workflows que chamam `defaultOwner()`/`defaultCoreRepository()` exportam `OWNER` e `AGENTS_MCP_REPOSITORY` das Secrets no proprio passo.
 
 ## Mapa campo -> Secret
 

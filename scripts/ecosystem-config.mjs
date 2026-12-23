@@ -8,6 +8,8 @@
 //       Lista as Secrets sem valor (so nomes) e sai com erro se faltar alguma.
 //   node scripts/ecosystem-config.mjs fields
 //       Tabela markdown campo -> Secret -> tipo (documentacao, sem valores).
+//   node scripts/ecosystem-config.mjs workflow-env
+//       Imprime o bloco env: do workflow de verificacao (uma linha por Secret).
 //   node scripts/ecosystem-config.mjs env-example
 //       Imprime o modelo KEY= de todas as Secrets (config/ecosystem.env.example).
 //   node scripts/ecosystem-config.mjs push-secrets [--repo OWNER/REPO | --org ORG] [--dry-run]
@@ -109,6 +111,10 @@ function main(argv) {
       }
       return 0;
     }
+    case 'workflow-env': {
+      for (const secret of secrets) console.log(`          ${secret.secret}: \${{ secrets.${secret.secret} }}`);
+      return 0;
+    }
     case 'env-example': {
       console.log('# Modelo das Secrets da configuracao do ecossistema (agents-brain-community#561).');
       console.log('# Copie para config/ecosystem.env (fora do git) e preencha; listas separadas por virgula.');
@@ -149,7 +155,7 @@ function main(argv) {
       return 0;
     }
     default:
-      console.log('uso: node scripts/ecosystem-config.mjs <resolve|check|fields|env-example|push-secrets|extract>');
+      console.log('uso: node scripts/ecosystem-config.mjs <resolve|check|fields|workflow-env|env-example|push-secrets|extract>');
       return command ? 1 : 0;
   }
 }
