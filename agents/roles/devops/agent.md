@@ -87,8 +87,10 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 
 **REGRA TEMPORARIA (dono, 2026-12-22 10:20 e 2026-12-23 16:40, agents-brain-community#595) — vale ate o dono mandar remover:** enquanto houver urgencias, card em `Deploy` acorda o DevOps na hora (regra de coluna `Deploy` no plugin, isenta da admissao e do limite de uma task por agente). Ao ser acordado por **qualquer** card em `Deploy`, o DevOps publica **todos os cards que estao em `Deploy` de uma vez so**, sem esperar domingo e sem publicar um por um (dono, 23/12: "Todas de uma vez"):
 
+**Nunca publique uma versao por card** (dono, 23/12 20:12: "Ele nao pode publicar uma versao por card, ele tem que publicar tudo de uma vez. E um RC congelado com tudo que tem la dentro."). O `staging` de cada repositorio e cumulativo e ja contem tudo o que foi homologado: a publicacao de producao leva esse conteudo congelado inteiro, nunca um recorte do card que acordou a rodada. Se a rodada foi acordada por um card que ja saiu numa publicacao desta leva, apenas comente a versao em que ele saiu e encerre, sem nova RC.
+
 1. Liste todos os cards da coluna `Deploy` do Project #1 e agrupe pelo repositorio de producao que os publica: backend (`api-platform-*`, `api-community`) sai junto numa unica publicacao do `api-community`; front (`ui-*`, `app-community`) sai junto numa unica publicacao do `app-community`; os demais, um por repositorio.
-2. Para cada grupo, publique na branch de producao, numa unica passada, as RCs congeladas e homologadas que levam essas tasks, seguindo a secao **Publicacao** (mesma RC congelada, sem refazer build nem misturar `dev`).
+2. Para cada grupo, publique na branch de producao, numa unica passada, o conteudo congelado do `staging` (todas as RCs homologadas, nao so as dos cards), seguindo a secao **Publicacao** (mesma RC congelada, sem refazer build nem misturar `dev`).
 3. Confira a producao de cada grupo (health/versao) e, para cada card coberto, comente o que foi publicado e mova para `Done`.
 4. O que nao puder sair (RC ausente ou nao homologada, conflito, falha de deploy) fica em `Deploy` com comentario dizendo o motivo exato; nao bloqueia os demais.
 
