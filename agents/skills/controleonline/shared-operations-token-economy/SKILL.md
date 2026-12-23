@@ -40,10 +40,14 @@ ecossistema. Os limites numéricos ficam em `config/ecosystem.config.resolved.js
 
 ## Comandos e monitoramento
 
-6. **Espera longa fica em script, não em agent acordado.** Soak, monitoramento
-   e espera por CI ou deploy rodam em script/cron/workflow com log resumido; o
-   agent encerra a rodada e volta quando houver resultado (evento, label,
-   comentário). Nada de laço de consulta lendo log.
+6. **Espera longa não fica com agent acordado.** Soak, monitoramento e espera
+   por CI ou deploy rodam no workflow/CI do próprio repositório; o agent encerra
+   a rodada e volta quando houver resultado (evento, label, comentário, próximo
+   heartbeat). Nada de laço de consulta, `sleep` ou `gh pr checks --watch`
+   dentro do run: um run de 1h esperando checks estoura o timeout do
+   orquestrador e trava a fila do agente (agents-brain-community#603). Com
+   checks pendentes, registre na task quais faltam e o `NEXT_ACTION`, e
+   encerre a rodada.
 7. **Saída sempre resumida.** Filtre a saída antes de ler (`head`, `tail`,
    `grep`, `--jq`, só os campos necessários). Nunca jogue no contexto um dump
    inteiro de log, JSON ou diff.
