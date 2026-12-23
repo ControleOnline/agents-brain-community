@@ -7,13 +7,13 @@ description: Criar, padronizar ou auditar um repositório da organização (incl
 
 ## Objetivo
 
-Todo repositório da org (`owner.value` em `config/ecosystem.config.json`) nasce e permanece no mesmo padrão:
+Todo repositório da org (`owner.value` em `config/ecosystem.config.resolved.json`) nasce e permanece no mesmo padrão:
 público, open source, com documentação na **wiki do próprio repositório** e
 arquivos de projeto compatíveis com os demais.
 
 Nos templates abaixo, `<OWNER>` é `owner.value` e os demais nomes concretos
 (empresa, vendor/escopo de pacotes, serviço de qualidade de código, site,
-chat e financiamento) vêm do bloco `naming` do `config/ecosystem.config.json`.
+chat e financiamento) vêm do bloco `naming` do `config/ecosystem.config.resolved.json`.
 O nome concreto das branches não entra neste texto: cada branch é citada pelo
 papel (produção, integração, homologação, task, RC).
 

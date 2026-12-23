@@ -1,0 +1,41 @@
+name: Ecosystem config secrets
+
+# agents-brain-community#561: config/ecosystem.config.json is only the structure;
+# every company-specific field reads its own GitHub Secret. This job proves that
+# each declared Secret is available to Actions and that the loader resolves it.
+# Only Secret names are printed, never values.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - config/ecosystem.config.json
+      - workers/automate/common/ecosystem-config.mjs
+      - scripts/ecosystem-config.mjs
+      - .github/workflows/ecosystem-config-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Every config field has its Secret
+        env:
+          ECOSYSTEM_SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: node scripts/ecosystem-config.mjs check
+      - name: Loader resolves the canonical owner
+        env:
+          OWNER: ${{ secrets.OWNER }}
+          AGENTS_MCP_REPOSITORY: ${{ secrets.AGENTS_MCP_REPOSITORY }}
+        run: |
+          node --input-type=module -e "
+          import { defaultOwner, defaultCoreRepository } from './workers/automate/common/ecosystem-config.mjs';
+          if (!defaultOwner() || !defaultCoreRepository().startsWith(defaultOwner() + '/')) process.exit(1);
+          console.log('owner and core repository resolved from Secrets');
+          "

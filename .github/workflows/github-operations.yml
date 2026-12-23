@@ -46,6 +46,8 @@ jobs:
         env:
           GH_TOKEN: ''
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          OWNER: ${{ secrets.OWNER }}
+          AGENTS_MCP_REPOSITORY: ${{ secrets.AGENTS_MCP_REPOSITORY }}
           GITHUB_OPS_DRY_RUN: ${{ github.event_name == 'schedule' && 'true' || github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}
           OPERATIONS_JSON: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.operations_json || '' }}
           OPERATIONS_FILE: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !github.event.inputs.operations_json)) && 'workers/automate/requests/github-manager.json' || '' }}

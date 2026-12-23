@@ -17,6 +17,8 @@
     "board-audit": "node workers/automate/scripts/project-board-audit.mjs",
     "delivery-audit": "node workers/automate/scripts/complete-delivery-audit.mjs",
     "rc-release": "node workers/automate/scripts/rc-release.mjs",
-    "agent-handoff": "node scripts/agent-handoff.mjs"
+    "agent-handoff": "node scripts/agent-handoff.mjs",
+    "config:resolve": "node scripts/ecosystem-config.mjs resolve",
+    "config:check": "node scripts/ecosystem-config.mjs check"
   }
 }

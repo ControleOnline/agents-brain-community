@@ -110,7 +110,7 @@ problema, com a label de entrada, e deixe o plugin entregar ao agente do papel.
 A sessão interativa não implementa, não publica e não faz a etapa de outro
 agente "para adiantar"; acompanha pela issue e corrige a causa quando a task
 não andar. Nomes concretos (orquestrador, plugin, labels) ficam só em
-`config/ecosystem.config.json` e na skill do orquestrador em uso.
+`config/ecosystem.config.resolved.json` e na skill do orquestrador em uso.
 
 ## CTO: encaminhar antes de executar
 

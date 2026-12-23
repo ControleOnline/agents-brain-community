@@ -1,6 +1,6 @@
 # GitHub Project MCP Agents
 
-Este repositorio e a fonte oficial para automacoes, agents, runners, workflows e instrucoes operacionais do ecossistema (org em `owner.value` de `config/ecosystem.config.json`).
+Este repositorio e a fonte oficial para automacoes, agents, runners, workflows e instrucoes operacionais do ecossistema (org em `owner.value` de `config/ecosystem.config.resolved.json`).
 
 ## Escopo operacional permitido (obrigatório — todos os agents)
 
@@ -33,11 +33,11 @@ Entradas principais:
 
 ## Configuracao do fork (obrigatoria)
 
-Antes de qualquer acao operacional, leia **`config/ecosystem.config.json`**.
+Antes de qualquer acao operacional, leia **`config/ecosystem.config.resolved.json`** (gerado por `npm run config:resolve`, fora do git).
 
 - Use os campos `value` e `runners.defaults` para resolver `<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<TEAM_EMAIL>` e repositorios de produto.
 - Tokens (`GITHUB_TOKEN`) nao ficam no arquivo; use secrets do ambiente.
-- Modelo: `config/ecosystem.config.example.json` — detalhes em `config/README.md`.
+- Estrutura e nome da Secret de cada campo: `config/ecosystem.config.json`; valores so em Secrets do GitHub (uma por campo) ou no arquivo local `config/ecosystem.env` — detalhes em `config/README.md`.
 
 ## Execucao direta pelo orquestrador
 

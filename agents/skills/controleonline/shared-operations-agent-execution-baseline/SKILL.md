@@ -1,6 +1,7 @@
 ## Configuracao do fork
 
-**Obrigatorio:** leia `config/ecosystem.config.json` no inicio da execucao e resolva os placeholders com os campos `value` / `runners.defaults`.
+**Obrigatorio:** leia `config/ecosystem.config.resolved.json` no inicio da execucao e resolva os placeholders com os campos `value` / `runners.defaults`.
+Esse arquivo e gerado, fica fora do git e traz os valores das Secrets. Se nao existir ou estiver desatualizado, rode `npm run config:resolve` na raiz do repositorio de governanca. A estrutura versionada e o nome da Secret de cada campo ficam em `config/ecosystem.config.json`; nunca grave valor especifico da empresa nele (agents-brain-community#561, `config/README.md`).
 
 **Obrigatorio:** leia e siga `agents/skills/controleonline/shared-operations-company-standards/SKILL.md` (regras permanentes da empresa).
 
@@ -12,7 +13,7 @@ Use esta skill quando um agent precisar executar uma trilha normal de produto, r
 
 ## Escopo operacional permitido (todos os agents)
 
-**Único escopo permitido:** `https://github.com/<OWNER>/` (org `<OWNER>`, de `allowed_scope.orgs` / `owner.value` em `config/ecosystem.config.json`).
+**Único escopo permitido:** `https://github.com/<OWNER>/` (org `<OWNER>`, de `allowed_scope.orgs` / `owner.value` em `config/ecosystem.config.resolved.json`).
 
 Proibido em qualquer papel:
 - comentar, alterar, rotular, abrir/fechar issues ou PRs
@@ -119,7 +120,7 @@ Ao concluir, deixe claro:
 
 ## Board / Project #1 (hands-on)
 
-Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo `<OWNER>` (ver `config/ecosystem.config.json`; nunca org fora de `<OWNER>`) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
+Todo agent, em qualquer papel, ao **criar** ou **capturar** issue **ou PR** deve garantir associacao ao Project #1 da org operacional do escopo `<OWNER>` (ver `config/ecosystem.config.resolved.json`; nunca org fora de `<OWNER>`) **na mesma hora**, com Status coerente. Tudo e Project #1. Item solto e desvio; falha de vinculo deve ser registrada. Ver `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
 
 ## Quality Bar
 

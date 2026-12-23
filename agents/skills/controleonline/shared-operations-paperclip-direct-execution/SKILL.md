@@ -2,7 +2,7 @@
 
 Esta skill transversal define o canal operacional atual do ecossistema: a
 execucao direta pelo orquestrador (`naming.orchestrator.name` em
-`config/ecosystem.config.json`).
+`config/ecosystem.config.resolved.json`).
 
 ## Regra central
 
@@ -12,7 +12,7 @@ tecnico, worker automatico de push ou outro executor paralelo.
 
 ## Como executar
 
-1. Leia `config/ecosystem.config.json`.
+1. Leia `config/ecosystem.config.resolved.json`.
 2. Leia `agents/skills/controleonline/shared-operations-agent-execution-baseline/SKILL.md`.
 3. Leia `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`.
 4. Leia `agents/skills/controleonline/shared-operations-agent-handoff-governance/SKILL.md`.

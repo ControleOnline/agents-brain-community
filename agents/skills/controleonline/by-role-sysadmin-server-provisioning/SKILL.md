@@ -1,6 +1,6 @@
 # Instalação de servidores novos (SysAdmin)
 
-Padrão canônico para criar e instalar qualquer servidor novo do ecossistema. Quem executa é o `Sysadmin`, ou o `CTO` agindo como Sysadmin, sempre seguindo esta skill. Os nomes concretos (provedor, contas, gateway e destino de cada sistema) ficam em `config/ecosystem.config.json` → `infrastructure`; este texto cita só as chaves.
+Padrão canônico para criar e instalar qualquer servidor novo do ecossistema. Quem executa é o `Sysadmin`, ou o `CTO` agindo como Sysadmin, sempre seguindo esta skill. Os nomes concretos (provedor, contas, gateway e destino de cada sistema) ficam em `config/ecosystem.config.resolved.json` → `infrastructure`; este texto cita só as chaves.
 
 ## Regras invariáveis
 

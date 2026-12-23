@@ -23,6 +23,8 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
           BASE_REF: ${{ github.base_ref }}
+          OWNER: ${{ secrets.OWNER }}
+          AGENTS_MCP_REPOSITORY: ${{ secrets.AGENTS_MCP_REPOSITORY }}
           REPOSITORY: ${{ github.repository }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -65,6 +67,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ secrets.OWNER }}
+          AGENTS_MCP_REPOSITORY: ${{ secrets.AGENTS_MCP_REPOSITORY }}
           GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
           GITHUB_BASE_REF: ${{ github.base_ref }}
         run: node workers/automate/scripts/verify-submodule-branches.mjs

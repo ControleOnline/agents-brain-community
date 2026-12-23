@@ -19,7 +19,7 @@ Esta skill define o protocolo de descoberta e captura na fila para quando o prom
 - **Nao e proibido** usar GitHub Projects (ProjectV2).
 - **Prefira nao usar** ProjectV2 quando labels e busca de issues bastarem (fila, elegibilidade, handoff).
 - Use ProjectV2 quando for preciso: associar issue recem-criada ao board, ler status/coluna complementar, ou quando o prompt pedir explicitamente.
-- Projeto operacional padrao da org: Project #1 (`<PROJECT_URL>`; `organization` `<OWNER>`, `number` `1`; valores em `project.*` de `config/ecosystem.config.json`).
+- Projeto operacional padrao da org: Project #1 (`<PROJECT_URL>`; `organization` `<OWNER>`, `number` `1`; valores em `project.*` de `config/ecosystem.config.resolved.json`).
 
 ## Associacao obrigatoria ao Project #1 (hands-on — todos os agents)
 

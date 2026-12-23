@@ -10,7 +10,7 @@ Espera externa = impedimento (agents-brain-community#591): dependendo de algo fo
 
 ## Como usar
 
-**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<BRAND_MANUAL_PAGE>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
+**Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.resolved.json` e resolva placeholders (`<OWNER>`, `<env.OWNER>`, `<PROJECT_URL>`, `<PROJECT_NUMBER>`, `<HELP_CENTER_URL>`, `<BRAND_MANUAL_PAGE>`, `<TEAM_EMAIL>`) com os campos `value` e `runners.defaults`.
 
 Todo wrapper local de `design-ux` deve apontar para este arquivo.
 
@@ -159,7 +159,7 @@ nunca reaplique `agent:developer` nela.
 ### Task sem tela/fluxo publicada (agents-brain-community#518)
 
 Task publicada sem tela/fluxo (governanca, infra, API, modulo de backend; inclui
-os repositorios de governanca do `config/ecosystem.config.json`, que nao passam pela
+os repositorios de governanca do `config/ecosystem.config.resolved.json`, que nao passam pela
 Fase 1): **nao** exija captura nem smoke e **nao** registre `NEXT_ACTION`. Na
 mesma passagem, comente "Design/UX: nada a fazer, task sem tela/fluxo",
 adicione `agent:design-ux:accepted` e, se faltar,

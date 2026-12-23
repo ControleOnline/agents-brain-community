@@ -1,11 +1,11 @@
 {
   "$schema": "./ecosystem.config.schema.json",
-  "description": "Valores canônicos. Escopo operacional de mutação: SOMENTE org ControleOnline (https://github.com/ControleOnline/). Tokens/secrets NÃO entram neste arquivo.",
+  "description": "Estrutura canonica da configuracao do ecossistema. Valores especificos da empresa nao ficam aqui: cada campo especifico cita a sua Secret do GitHub como ${NOME} (uma Secret por campo; ${NOME:list} = lista separada por virgula, ${NOME:number} = numero; sufixo ? = opcional). O loader resolve a partir do ambiente (Secrets no CI; arquivo local fora do git no servidor). Valores genericos (limites, regras, crons) continuam literais. Mapa campo -> Secret em config/README.md.",
   "owner": {
     "placeholder": "<OWNER>",
     "env": "OWNER",
-    "value": "ControleOnline",
-    "description": "Organizacao canônica de referência e mutação operacional. Ver allowed_scope."
+    "value": "${OWNER}",
+    "description": "Organizacao canonica de referencia e mutacao operacional. Ver allowed_scope."
   },
   "github": {
     "token_env": [
@@ -15,26 +15,20 @@
     "core_repository": {
       "placeholder": "<OWNER>/agents-brain-community",
       "env": "AGENTS_MCP_REPOSITORY",
-      "value": "ControleOnline/agents-brain-community",
+      "value": "${AGENTS_MCP_REPOSITORY}",
       "description": "Repositorio canonico de agents e skills (nome curto ou OWNER/agents-brain-community)."
     },
     "product_repositories": {
       "env": "PRODUCT_REPOSITORIES",
-      "value": [
-        "ControleOnline/agents-brain-community",
-        "ControleOnline/app-community",
-        "ControleOnline/api-community",
-        "ControleOnline/ui-common",
-        "ControleOnline/ui-tests"
-      ],
-      "description": "Repositorios no escopo permitido (org ControleOnline apenas)."
+      "value": "${PRODUCT_REPOSITORIES:list}",
+      "description": "Repositorios no escopo permitido (somente a org de owner.value)."
     }
   },
   "project": {
     "url": {
       "placeholder": "<PROJECT_URL>",
       "env": "PROJECT_URL",
-      "value": "https://github.com/orgs/ControleOnline/projects/1",
+      "value": "${PROJECT_URL}",
       "description": "URL do ProjectV2 operacional."
     },
     "org": {
@@ -44,7 +38,7 @@
         "QA_PROJECT_ORG",
         "DEVOPS_PROJECT_ORG"
       ],
-      "value": "ControleOnline",
+      "value": "${PROJECT_ORG}",
       "description": "Organizacao do ProjectV2."
     },
     "number": {
@@ -54,7 +48,7 @@
         "QA_PROJECT_NUMBER",
         "DEVOPS_PROJECT_NUMBER"
       ],
-      "value": 1,
+      "value": "${PROJECT_NUMBER:number}",
       "description": "Numero do ProjectV2 operacional."
     }
   },
@@ -62,64 +56,56 @@
     "help_center_url": {
       "placeholder": "<HELP_CENTER_URL>",
       "env": "HELP_CENTER_URL",
-      "value": "ajuda.controleonline.com",
+      "value": "${HELP_CENTER_URL}",
       "description": "URL base da central de ajuda."
     },
     "help_center_host": {
       "placeholder": "<HELP_CENTER_HOST>",
       "env": "HELP_CENTER_HOST",
-      "value": "ajuda.controleonline.com",
+      "value": "${HELP_CENTER_HOST}",
       "description": "Host da central de ajuda sem esquema."
     },
     "team_email": {
       "placeholder": "<TEAM_EMAIL>",
       "env": "TEAM_EMAIL",
-      "value": "report@controleonline.com",
+      "value": "${TEAM_EMAIL}",
       "description": "E-mail para avisos de documentacao publicada."
     },
     "brand_manual_page": {
       "placeholder": "<BRAND_MANUAL_PAGE>",
       "env": "BRAND_MANUAL_PAGE",
-      "value": "Manual de marca",
+      "value": "${BRAND_MANUAL_PAGE}",
       "description": "Titulo da pagina do Manual de marca na wiki de ajuda (<HELP_CENTER_URL>). Subpaginas: Componentes, Textos e tom de voz, Padroes de tela do ERP, Marca do cliente (tenant)."
     },
     "extra_context_sources": {
       "placeholder": "<DOC_EXTRA_CONTEXT>",
-      "value": [],
+      "env": "DOC_EXTRA_CONTEXT",
+      "value": "${DOC_EXTRA_CONTEXT:list?}",
       "description": "Fontes extras de contexto que o Documentador le na varredura proativa (ex.: listas de tarefas de clientes). Lista de caminhos ou nomes logicos; vazia = so GitHub, codigo, telas e wiki."
     }
   },
   "paperclip": {
     "company_id": {
       "env": "PAPERCLIP_COMPANY_ID",
-      "value": "3fed493c-bd7b-487c-99f8-0bd5e2908faf",
-      "description": "Empresa ControleOnline no Paperclip."
+      "value": "${PAPERCLIP_COMPANY_ID}",
+      "description": "Empresa no orquestrador."
     },
     "base_url": {
       "env": "PAPERCLIP_BASE_URL",
-      "value": "https://ia.controleonline.com",
-      "description": "URL base da API e interface do Paperclip."
+      "value": "${PAPERCLIP_BASE_URL}",
+      "description": "URL base da API e interface do orquestrador."
     },
     "server": {
-      "host": "vps66769.publiccloud.com.br",
-      "data_dir": "/home/paperclip/.paperclip",
-      "service": "paperclip.service",
-      "projects_dir": "/home/paperclip/.paperclip/instances/default/projects/3fed493c-bd7b-487c-99f8-0bd5e2908faf",
-      "description": "Destino operacional do Paperclip no servidor."
+      "host": "${PAPERCLIP_SERVER_HOST}",
+      "data_dir": "${PAPERCLIP_DATA_DIR}",
+      "service": "${PAPERCLIP_SERVICE}",
+      "projects_dir": "${PAPERCLIP_PROJECTS_DIR}",
+      "description": "Destino operacional do orquestrador no servidor."
     },
     "credentials": {
-      "drive_folder_url": "https://drive.google.com/drive/u/1/folders/1oAb6nRTyotkDxHaPQ8TV7rsJ7gzD7YFu",
+      "drive_folder_url": "${PAPERCLIP_CREDENTIALS_DRIVE_FOLDER_URL}",
       "drive_subfolder": ".",
-      "drive_candidate_files": [
-        "PAPERCLIP_API_KEY",
-        ".env",
-        ".env.local",
-        "env.local.js",
-        "key.local.js",
-        "ssh-hosts-prod.txt",
-        "ssh-hosts.txt",
-        "agents-controle-online.private-key.pem"
-      ],
+      "drive_candidate_files": "${PAPERCLIP_CREDENTIALS_DRIVE_CANDIDATE_FILES:list}",
       "key_names": [
         "PAPERCLIP_API_KEY",
         "GH_TOKEN",
@@ -127,19 +113,19 @@
       ],
       "api_key_env": "PAPERCLIP_API_KEY",
       "ssh_reference_env": "PAPERCLIP_SSH_KEY_PATH",
-      "ssh_host_file": "ssh-hosts-prod.txt",
-      "ssh_private_key_file": "agents-controle-online.private-key.pem",
+      "ssh_host_file": "${PAPERCLIP_SSH_HOST_FILE}",
+      "ssh_private_key_file": "${PAPERCLIP_SSH_PRIVATE_KEY_FILE}",
       "temporary_use_only": true,
       "description": "Referencias de credenciais; os valores secretos nunca entram neste JSON."
     },
-    "description": "Endpoints e caminhos canônicos usados pela skill operacional do CTO.",
+    "description": "Endpoints e caminhos canonicos usados pela skill operacional do CTO.",
     "agent_models": {
       "description": "Modelo de cada agente no orquestrador, definido pelo dono. O CTO aplica pela API (adapterType, adapterConfig.model, runtimeConfig.modelFallback) e corrige o que divergir; nao troca por conta propria.",
       "default": {
         "adapterType": "claude_local",
         "model": "claude-opus-5-5",
         "env": {
-          "CLAUDE_CODE_EXECUTABLE": "/home/paperclip/.local/bin/claude"
+          "CLAUDE_CODE_EXECUTABLE": "${AGENT_MODELS_DEFAULT_EXECUTABLE}"
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
@@ -149,7 +135,7 @@
         "adapterType": "opencode_local",
         "model": "opencode/muse-ember-1.1-free",
         "adapterConfig": {
-          "command": "/home/paperclip/.paperclip/cli/current/node_modules/.bin/opencode"
+          "command": "${AGENT_MODELS_FALLBACK_COMMAND}"
         },
         "restoreAfterMinutes": 360,
         "command_note": "O OpenCode vem embutido no orquestrador e nao esta no PATH do servico; o caminho por current acompanha as atualizacoes."
@@ -212,14 +198,8 @@
       "internal_metrics_as_proof": false
     },
     "governance_repositories": {
-      "value": [
-        "ControleOnline/agents-brain-community",
-        "ControleOnline/paperclip",
-        "ControleOnline/monitor-service",
-        "ControleOnline/api-monitor",
-        "ControleOnline/app-monitor",
-        "ControleOnline/TeamPass"
-      ],
+      "env": "GOVERNANCE_REPOSITORIES",
+      "value": "${GOVERNANCE_REPOSITORIES:list}",
       "description": "Repositorios de governanca e software interno: o plugin de entrada roteia as issues deles ao agente CTO e os admite antes das tasks comuns. So a entrada: software interno (todos menos agents-brain-community) segue QA -> Security -> DevOps pela label de estagio e fecha com as seis tags (agents-brain-community#435)."
     }
   },
@@ -230,16 +210,16 @@
       "QA_AUTO_MERGE": "false",
       "DEVOPS_FORCE_DEPLOY": "false",
       "DEVELOPER_EXTERNAL_AGENT_BASE_REF": "master",
-      "OWNER": "ControleOnline",
-      "PROJECT_ORG": "ControleOnline",
-      "QA_PROJECT_ORG": "ControleOnline",
-      "DEVOPS_PROJECT_ORG": "ControleOnline",
-      "PROJECT_NUMBER": "1",
-      "QA_PROJECT_NUMBER": "1",
-      "DEVOPS_PROJECT_NUMBER": "1",
-      "AGENTS_MCP_REPOSITORY": "ControleOnline/agents-brain-community",
-      "CTO_CORE_REPOSITORY": "ControleOnline/agents-brain-community",
-      "TECHNICAL_LEAD_CORE_REPOSITORY": "ControleOnline/agents-brain-community",
+      "OWNER": "${OWNER}",
+      "PROJECT_ORG": "${PROJECT_ORG}",
+      "QA_PROJECT_ORG": "${PROJECT_ORG}",
+      "DEVOPS_PROJECT_ORG": "${PROJECT_ORG}",
+      "PROJECT_NUMBER": "${PROJECT_NUMBER}",
+      "QA_PROJECT_NUMBER": "${PROJECT_NUMBER}",
+      "DEVOPS_PROJECT_NUMBER": "${PROJECT_NUMBER}",
+      "AGENTS_MCP_REPOSITORY": "${AGENTS_MCP_REPOSITORY}",
+      "CTO_CORE_REPOSITORY": "${AGENTS_MCP_REPOSITORY}",
+      "TECHNICAL_LEAD_CORE_REPOSITORY": "${AGENTS_MCP_REPOSITORY}",
       "RELEASE_CANDIDATE_MAX_TASKS": "5",
       "RELEASE_CANDIDATE_REQUIRED": "true",
       "RELEASE_CANDIDATE_MANIFEST": ".release/rc-manifest.json"
@@ -247,77 +227,70 @@
     "description": "Defaults de runtime. Secrets (GITHUB_TOKEN) nao ficam neste arquivo."
   },
   "allowed_scope": {
-    "orgs": [
-      "ControleOnline"
-    ],
-    "rule": "Único escopo permitido para comentar, alterar, rotular, abrir issues/PRs ou solicitações. Fora de ControleOnline/* = OUT_OF_SCOPE.",
+    "orgs": "${ALLOWED_SCOPE_ORGS:list}",
+    "rule": "Único escopo permitido para comentar, alterar, rotular, abrir issues/PRs ou solicitações. Fora das orgs de allowed_scope.orgs = OUT_OF_SCOPE.",
     "exception": "Governança estrutural em agents-brain-community."
   },
   "naming": {
     "description": "Nomes concretos do ecossistema. Os textos (agents/, AGENTS.md, READMEs, workers/**/*.md) sao genericos: citam o papel (ex.: o orquestrador, o provedor principal de IA, a empresa) ou a chave daqui. Nomes de branch nao entram nos textos nem neste arquivo; os textos citam o papel da branch (integracao, homologacao, producao, task, RC).",
     "company": {
-      "name": "Controle Online",
-      "github_org": "ControleOnline",
-      "site_url": "http://controleonline.com/",
-      "developer_chat_url": "https://chat.whatsapp.com/EjMN2VQ8jnf2J02FYtzitq",
-      "funding_github": "controleonline",
+      "name": "${COMPANY_NAME}",
+      "github_org": "${OWNER}",
+      "site_url": "${COMPANY_SITE_URL}",
+      "developer_chat_url": "${COMPANY_DEVELOPER_CHAT_URL}",
+      "funding_github": "${COMPANY_FUNDING_GITHUB}",
       "description": "Empresa dona do ecossistema. A org GitHub canonica fica em owner.value."
     },
     "orchestrator": {
-      "name": "Paperclip",
-      "fork_repository": "ControleOnline/paperclip",
-      "github_plugin": "paperclip.github-issues",
-      "mcp_url": "https://ia.controleonline.com/mcp/paperclip",
-      "oauth_token_url": "https://ia.controleonline.com/mcp/oauth/token",
-      "upstream_repository": "paperclipai/paperclip",
-      "company_prefix": "CON",
+      "name": "${ORCHESTRATOR_NAME}",
+      "fork_repository": "${ORCHESTRATOR_FORK_REPOSITORY}",
+      "github_plugin": "${ORCHESTRATOR_GITHUB_PLUGIN}",
+      "mcp_url": "${ORCHESTRATOR_MCP_URL}",
+      "oauth_token_url": "${ORCHESTRATOR_OAUTH_TOKEN_URL}",
+      "upstream_repository": "${ORCHESTRATOR_UPSTREAM_REPOSITORY}",
+      "company_prefix": "${ORCHESTRATOR_COMPANY_PREFIX}",
       "description": "Orquestrador dos agentes. Endpoints, empresa e caminhos operacionais ficam no bloco paperclip."
     },
     "ai": {
-      "primary_provider": "Claude",
-      "primary_cli": "Claude Code / Claude CLI",
-      "primary_settings_file": ".claude/settings.local.json",
-      "browser_extension": "Claude in Chrome",
-      "external_mcp_connector": "claude.ai",
-      "clickable_artifact": "artefato Claude",
-      "free_providers": [
-        "Gemini",
-        "OpenRouter :free",
-        "Groq",
-        "Nemotron"
-      ],
+      "primary_provider": "${AI_PRIMARY_PROVIDER}",
+      "primary_cli": "${AI_PRIMARY_CLI}",
+      "primary_settings_file": "${AI_PRIMARY_SETTINGS_FILE}",
+      "browser_extension": "${AI_BROWSER_EXTENSION}",
+      "external_mcp_connector": "${AI_EXTERNAL_MCP_CONNECTOR}",
+      "clickable_artifact": "${AI_CLICKABLE_ARTIFACT}",
+      "free_providers": "${AI_FREE_PROVIDERS:list}",
       "description": "Provedores de IA. O modelo de cada agente fica em paperclip.agent_models."
     },
     "services": {
       "credentials_vault": {
-        "name": "TeamPass",
-        "url": "https://pass.controleonline.com"
+        "name": "${CREDENTIALS_VAULT_NAME}",
+        "url": "${CREDENTIALS_VAULT_URL}"
       },
       "monitor": {
-        "name": "C3PO",
-        "host": "c3po.controleonline.com"
+        "name": "${MONITOR_NAME}",
+        "host": "${MONITOR_HOST}"
       },
-      "internal_wiki_host": "wiki.controleonline.com",
-      "shared_services_host": "w.controleonline.com",
+      "internal_wiki_host": "${INTERNAL_WIKI_HOST}",
+      "shared_services_host": "${SHARED_SERVICES_HOST}",
       "product_mcp": {
-        "url": "api.controleonline.com/mcp",
-        "composer_package": "controleonline/mcp"
+        "url": "${PRODUCT_MCP_URL}",
+        "composer_package": "${PRODUCT_MCP_COMPOSER_PACKAGE}"
       },
-      "staging_app_url": "https://staging.controleonline.com",
-      "dev_app_url": "https://dev.controleonline.com",
-      "code_quality_base_url": "https://scrutinizer-ci.com/g/controleonline/",
-      "all_staff_email": "todos@controleonline.com",
-      "system_sender_email": "report@controleonline.com",
+      "staging_app_url": "${STAGING_APP_URL}",
+      "dev_app_url": "${DEV_APP_URL}",
+      "code_quality_base_url": "${CODE_QUALITY_BASE_URL}",
+      "all_staff_email": "${ALL_STAFF_EMAIL}",
+      "system_sender_email": "${SYSTEM_SENDER_EMAIL}",
       "description": "Servicos e dominios citados pelos papeis; os textos referenciam estas chaves.",
       "screen_smoke": {
         "runner": "node smoke/run.cjs <tela> [--project=desktop|mobile]",
         "specs_dir": "smoke/screens",
-        "repository": "ControleOnline/app-community",
+        "repository": "${SCREEN_SMOKE_REPOSITORY}",
         "base_url_keys": [
           "naming.services.dev_app_url",
           "naming.services.staging_app_url"
         ],
-        "test_user_vault_item": 56,
+        "test_user_vault_item": "${SCREEN_SMOKE_TEST_USER_VAULT_ITEM:number}",
         "credential_envs": [
           "SMOKE_ADMIN_USERNAME",
           "SMOKE_ADMIN_PASSWORD"
@@ -339,35 +312,33 @@
       }
     },
     "packages": {
-      "composer_vendor": "controleonline",
-      "npm_scope": "@controleonline",
+      "composer_vendor": "${COMPOSER_VENDOR}",
+      "npm_scope": "${NPM_SCOPE}",
       "description": "Vendor Composer e escopo npm dos pacotes da organizacao."
     }
   },
   "infrastructure": {
     "description": "Servidores do ecossistema. A skill by-role-sysadmin-server-provisioning cita estas chaves. Todo servidor abre so SSH e aceita SSH so do gateway.",
-    "provider": "Oracle Cloud Infrastructure (Free Tier)",
+    "provider": "${INFRA_PROVIDER}",
     "ssh_gateway": {
-      "tenancy": "luizkim",
-      "region": "sa-saopaulo-1",
-      "shape": "VM.Standard.E2.1.Micro",
-      "host": "ssh.controleonline.com",
-      "allowed_sources": [
-        "0.0.0.0/0"
-      ],
-      "description": "Host dedicado e minimo, so SSH por chave. host fica null ate o IP existir.",
-      "account": "conta Free Tier pessoal do dono (bastião pessoal, acessa as empresas dele)"
+      "tenancy": "${INFRA_OWNER_TENANCY}",
+      "region": "${INFRA_SSH_GATEWAY_REGION}",
+      "shape": "${INFRA_SSH_GATEWAY_SHAPE}",
+      "host": "${SSH_GATEWAY_HOST}",
+      "allowed_sources": "${INFRA_SSH_GATEWAY_ALLOWED_SOURCES:list}",
+      "description": "Host dedicado e minimo, so SSH por chave. host fica vazio ate o IP existir.",
+      "account": "${INFRA_SSH_GATEWAY_ACCOUNT}"
     },
     "targets": {
       "orchestrator": {
-        "tenancy": "controleonline",
-        "region": "sa-saopaulo-1",
-        "shape": "VM.Standard.A1.Flex",
-        "ocpus": 2,
-        "memory_gb": 12,
-        "database": "externo (Locaweb DBaaS)",
+        "tenancy": "${INFRA_COMPANY_TENANCY}",
+        "region": "${INFRA_ORCHESTRATOR_REGION}",
+        "shape": "${INFRA_ORCHESTRATOR_SHAPE}",
+        "ocpus": "${INFRA_ORCHESTRATOR_OCPUS:number}",
+        "memory_gb": "${INFRA_ORCHESTRATOR_MEMORY_GB:number}",
+        "database": "${INFRA_ORCHESTRATOR_DATABASE}",
         "description": "Servidor do orquestrador. Banco continua externo.",
-        "account": "conta Free Tier da empresa (PJ)"
+        "account": "${INFRA_ORCHESTRATOR_ACCOUNT}"
       }
     },
     "budget": {
@@ -376,39 +347,31 @@
       "description": "So recursos Always Free; alerta de orcamento antes da primeira VM."
     },
     "tenancies": {
-      "description": "Uma conta Free Tier por pessoa: empresa (PJ) e dono (PF), sem misturar uso. Cada conta: 2 VCN, 2 E2.1.Micro, A1 4 OCPU/24 GB, 200 GB de disco.",
-      "controleonline": {
+      "description": "Uma conta por pessoa: empresa (PJ) e dono (PF), sem misturar uso. Cada conta tem a sua tenancy e os seus hosts.",
+      "company": {
+        "tenancy": "${INFRA_COMPANY_TENANCY}",
         "type": "PJ",
-        "hosts": [
-          "c3po (Micro)",
-          "api-dev: d e s (Micro)",
-          "paperclip (A1 2/12)",
-          "whisper (A1 2/12)"
-        ]
+        "hosts": "${INFRA_COMPANY_TENANCY_HOSTS:list}"
       },
-      "luizkim": {
+      "owner": {
+        "tenancy": "${INFRA_OWNER_TENANCY}",
         "type": "PF",
-        "hosts": [
-          "gateway ssh (Micro)",
-          "reserva-micro (Micro)",
-          "agentes (A1 2/12)",
-          "reserva (A1 2/12)"
-        ]
+        "hosts": "${INFRA_OWNER_TENANCY_HOSTS:list}"
       }
     }
   },
   "environments_api": {
     "description": "Ambientes de staging e dev da API: rodam completos (nginx, php-fpm, cron, consumers e websocket) na VM do gateway SSH.",
-    "host": "ssh.controleonline.com",
+    "host": "${SSH_GATEWAY_HOST}",
     "staging": {
-      "domain": "s.controleonline.com",
-      "app_dir": "/home/staging/api-community",
-      "websocket_port": 8080
+      "domain": "${API_STAGING_DOMAIN}",
+      "app_dir": "${API_STAGING_APP_DIR}",
+      "websocket_port": "${API_STAGING_WEBSOCKET_PORT:number}"
     },
     "dev": {
-      "domain": "d.controleonline.com",
-      "app_dir": "/home/dev/api-community",
-      "websocket_port": 8081
+      "domain": "${API_DEV_DOMAIN}",
+      "app_dir": "${API_DEV_APP_DIR}",
+      "websocket_port": "${API_DEV_WEBSOCKET_PORT:number}"
     }
   }
 }

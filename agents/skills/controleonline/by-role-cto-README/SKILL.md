@@ -64,7 +64,7 @@ roteia ao agente CTO no orquestrador. Regra completa em
 Rotina diária e leve do CTO no orquestrador (agents-brain-community#407). Quem cria a rotina no
 orquestrador é o dono; o CTO só executa o texto abaixo quando ela disparar. Ela lê
 **só métricas** da API do orquestrador, sem abrir código nem issues inteiras. Os limites
-ficam em `paperclip.efficiency` do `config/ecosystem.config.json`.
+ficam em `paperclip.efficiency` do `config/ecosystem.config.resolved.json`.
 
 1. Runs das últimas 24 h por agente e status: conte `succeeded`, `failed` e `cancelled`.
    Agente com taxa de falha ou cancelamento acima de `max_failed_or_cancelled_ratio`
