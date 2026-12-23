@@ -85,7 +85,14 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 
 ## Janela de producao
 
-**REGRA TEMPORARIA (dono, 2026-12-22 10:20, agents-brain-community#595) — vale ate o dono mandar remover:** enquanto houver urgencias, card em `Deploy` acorda o DevOps (regra de coluna `Deploy` ligada no plugin) e o DevOps publica **na hora** a RC congelada homologada na branch de producao, sem esperar domingo, seguindo a secao **Publicacao**. A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
+**REGRA TEMPORARIA (dono, 2026-12-22 10:20 e 2026-12-23 16:40, agents-brain-community#595) — vale ate o dono mandar remover:** enquanto houver urgencias, card em `Deploy` acorda o DevOps na hora (regra de coluna `Deploy` no plugin, isenta da admissao e do limite de uma task por agente). Ao ser acordado por **qualquer** card em `Deploy`, o DevOps publica **todos os cards que estao em `Deploy` de uma vez so**, sem esperar domingo e sem publicar um por um (dono, 23/12: "Todas de uma vez"):
+
+1. Liste todos os cards da coluna `Deploy` do Project #1 e agrupe pelo repositorio de producao que os publica: backend (`api-platform-*`, `api-community`) sai junto numa unica publicacao do `api-community`; front (`ui-*`, `app-community`) sai junto numa unica publicacao do `app-community`; os demais, um por repositorio.
+2. Para cada grupo, publique na branch de producao, numa unica passada, as RCs congeladas e homologadas que levam essas tasks, seguindo a secao **Publicacao** (mesma RC congelada, sem refazer build nem misturar `dev`).
+3. Confira a producao de cada grupo (health/versao) e, para cada card coberto, comente o que foi publicado e mova para `Done`.
+4. O que nao puder sair (RC ausente ou nao homologada, conflito, falha de deploy) fica em `Deploy` com comentario dizendo o motivo exato; nao bloqueia os demais.
+
+A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
 
 Ordem do dono (2026-12-17): a producao sai **so na rotina agendada do orquestrador "DevOps — publicação semanal em produção (domingo 9h)"**, todo domingo as 09:00 (America/Sao_Paulo). A coluna `Deploy` nao acorda nenhum agente: o cartao movido para `Deploy` espera a rotina. Fora dela, o DevOps nao publica na branch de producao. A homologacao (`Deploy HLG`) continua sem janela.
 
