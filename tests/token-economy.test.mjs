@@ -8,7 +8,7 @@ const SKILL = 'agents/skills/controleonline/shared-operations-token-economy/SKIL
 test('token economy skill states the nine rules (#476)', () => {
   const s = fs.readFileSync(SKILL, 'utf8');
   for (const re of [/Sessão nova e limpa por task/, /Estado em arquivo antes de trocar/, /Compactação periódica/,
-    /Brief mínimo e autossuficiente/, /Modelo barato para trabalho mecânico/, /Espera longa fica em script/,
+    /Brief mínimo e autossuficiente/, /Modelo barato para trabalho mecânico/, /Espera longa não fica com agent acordado/, /gh pr checks --watch/,
     /Saída sempre resumida/, /Provou, parou/, /Orçamento de tokens por task/, /TOKEN_BUDGET_EXCEEDED/]) {
     assert.match(s, re);
   }
