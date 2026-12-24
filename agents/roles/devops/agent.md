@@ -24,23 +24,30 @@ adiante, sem esperar ser acionado pelo CTO.
 | RC para producao | tasks da RC homologada em `Deploy` | mesma RC congelada → branch de producao; remove `agent:devops` e aplica `agent:devops:done` em cada issue da RC | CTO (confere as seis tags e decide `Done`) |
 | Release | RC mergeada na branch de producao | tag/versao publicada e runtime conferido | CTO; Design/UX e documentadores pegam a publicacao sozinhos |
 
-Design/UX nao sao gate de nenhum desses momentos (ver "Gate de homologacao — regra unica").
+Design/UX e gate de RC para task com tela (ver "Aceite do Design/UX antes de publicar", #632).
+
+### Aceite do Design/UX antes de publicar (Kim, 24/12/2026, agents-brain-community#632)
+
+**Substitui #350/#355 na parte de publicacao.** Nenhuma tela vai para RC, homologacao,
+producao ou release sem `agent:design-ux:accepted`. O Design/UX ve a tela implementada,
+no celular e no desktop, e aprova **antes** de publicar.
+
+- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
+  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
+- Vale para todos, inclusive a sessao do CTO, e para `hotfix` com tela.
+- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
+- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
 
 ### Gate de homologacao — regra unica (agents-brain-community#316)
 
-Decisao do dono (2026-12-11, agents-brain-community#350 e #355): Design/UX e gate **antes**
-do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
-task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
-(excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
-entra antes do Developer (`agent:design-ux:prototype-accepted`) e a revisao
-pos-publicacao (`agent:design-ux:accepted`/`:rejected`) nao bloqueia RC,
-branch de homologacao nem branch de producao. Rejeicao pos-publicacao de Design/UX volta como
-correcao ao Developer, sem despublicar a RC. A validacao completa
-(QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
-nao de homologacao.
+Decisao do dono (2026-12-11, #350/#355), **alterada em 24/12 (#632)**: o Design/UX aprova o
+prototipo antes do Developer e **tambem aprova a tela implementada antes da RC**. Portanto o
+DevOps so coloca uma task com tela em RC/branch de homologacao com `agent:qa:accepted` +
+`agent:security:accepted` + `agent:design-ux:accepted` (o `hotfix` com tela tambem exige o aceite).
+Task sem tela segue so com o par QA + Security. Recusa do Design/UX volta ao Developer antes da RC.
 
 Task sem UI carrega `agent:design-ux:design-nao-aplicavel`, aplicada pelo plugin na
-admissao (agents-brain-community#520). Para o DevOps nada muda: o gate continua
+admissao (agents-brain-community#520). Para essa task o gate continua
 sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
 conferencia das seis tags.
 
