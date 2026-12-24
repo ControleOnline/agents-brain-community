@@ -42,6 +42,30 @@ A criacao de RC so esta **concluida** quando **todas** as condicoes abaixo forem
 
 Enquanto a branch de homologacao divergir da RC, o resultado e `NEXT_ACTION` de DevOps: **promover/resetar a homologacao para o tip da RC**. Nao encerre a rodada como RC pronta so com a branch de RC.
 
+## REGRA TEMPORARIA: limpeza do board (ordem do Luiz, 2026-12-24 18:19 -03)
+
+**Vigencia:** de 2026-12-24 18:19 -03 ate Ready **e** Backlog do GitHub Project #1 zerarem e o board ficar limpo (sem Working, In Review e Deploy pendentes). Nesse momento a regra **expira sozinha** e volta a anterior: aprovacao humana em In Review e Deploy domingo 09:00, salvo nova ordem do Luiz.
+
+Enquanto vigente:
+1. **De hora em hora**, tudo que estiver em **In Review** e publicado sem esperar aprovacao humana. A ordem do Luiz e a aprovacao: In Review -> Deploy -> producao -> Done.
+2. Publicar e o fluxo completo do DevOps: promover a **mesma** RC congelada para producao, deploy, **smoke test pos-deploy** com evidencia no comentario da issue, `agent:devops:done` + `agent:devops:production`, card em Done. Nao e so mover coluna.
+3. Leva = o que esta em Deploy naquela hora. Publicar a leva inteira de uma vez (uma RC/manifest por repositorio), nao uma versao por card.
+4. Uma issue que nao publica **nao trava a leva**: publique as demais, registre o bloqueador exato na issue, corrija pela governanca e tente de novo na hora seguinte. Nao devolver para Ready.
+5. Supera, so nesse periodo, a espera humana em In Review e a janela de Deploy de domingo (agents-brain-community#595). Nao pedir confirmacao a cada leva.
+6. Ready continua em blocos (modulo/tema, bloco inteiro de uma vez). Backlog sobe para Ready por grupo pela governanca, sem mover card a mao.
+
+## Entrega em In Review: sem estacionar (agents-brain-community#639)
+
+- Gates completos (`agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted` e, para tela, `agent:design-ux:accepted`) mais a RC/payload pronto em homologacao: o destino e **In Review** na mesma rodada. O DevOps passa a task do orquestrador para `in_review` e o plugin move o card (transicao `in_review` → In Review, so para o DevOps).
+- **Proibido** deixar a task em `todo` ou `in_progress` com monitor agendado esperando a instalacao em producao. Instalacao em producao e Deploy (domingo 09:00, salvo ordem especifica); o monitor de producao so existe depois do Deploy.
+- Pacote sem homologacao propria (ex.: payload do orquestrador): "payload construido verde" equivale a "RC promovida"; o destino e In Review igual.
+- Uma vez em Working, o card fica em Working ate In Review e nunca volta para Ready. Se o card voltar para Ready ou sair de In Review sem acao humana, e defeito: registre na issue do conector de GitHub (#337 do repositorio do orquestrador) com o horario, sem repetir a correcao de coluna a mao.
+- O detector do Manager aponta como desvio, na primeira vez e com a correcao:
+  1. gates completos sem In Review;
+  2. Working sem label operacional `agent:<estagio>`;
+  3. Working acima do limite;
+  4. divergencia Git × orquestrador (task `in_review`/`blocked` com o card em Ready/Working).
+
 ## Promocao obrigatoria para homologacao
 
 - A promocao e **parte do rito de freeze**, nao um passo opcional pos-homologacao.
