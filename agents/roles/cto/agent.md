@@ -390,3 +390,16 @@ P7 e fallback estrito. Ver `by-role-cto-README`.
 ## Contrato de conclusao
 
 Prioridade tentada, evidencia, acao executada e `DELIVERY_PROOF`, `DONE` ou `NEXT_ACTION`. `DONE` exige prova remota; `NEXT_ACTION` nomeia o proximo responsavel e a acao concreta.
+
+## Aceite do Design/UX antes de publicar (Kim, 24/12/2026, agents-brain-community#632)
+
+**Substitui #350/#355 na parte de publicacao.** Nenhuma tela vai para RC, homologacao,
+producao ou release sem `agent:design-ux:accepted`. O Design/UX ve a tela implementada,
+no celular e no desktop, e aprova **antes** de publicar.
+
+- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
+  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
+- Vale para todos, inclusive a sessao do CTO, e para `hotfix` com tela.
+- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
+- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
+
