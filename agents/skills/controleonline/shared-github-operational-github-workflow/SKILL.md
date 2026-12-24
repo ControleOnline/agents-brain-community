@@ -39,3 +39,10 @@ Quando a correcao de codigo tambem precisar entrar no fluxo normal de trabalho t
 - nao trate validacao manual como opcional quando ela for necessaria
 - nao exponha informacoes sensiveis em issues, comentarios ou resumos
 - nao ignore a chave anexada quando ela for o unico caminho operacional restante para concluir a mudanca autorizada
+
+## Identidade no GitHub (ordem do Luiz, 2026-12-24 20:16)
+
+- Agentes e automacoes usam **somente o GitHub App da organizacao** (`cto-controle-online`): token de instalacao rotacionado (`gh-org-token`), via `gh`/`gh-org`/`GH_TOKEN`. O autor esperado e `cto-controle-online[bot]`.
+- **Proibido** login pessoal (`gh auth login` com conta de pessoa, PAT pessoal) em servidor ou runner de agente. A conta pessoal do dono e so para uso humano.
+- Sem fallback: se o token do App falhar, o comando falha e o agente registra o bloqueio; nunca troca para conta pessoal.
+- Desvio detectavel pelo Manager: `~/.config/gh/hosts.yml` com usuario pessoal em servidor de agente, ou issue/comentario/commit de agente com autor pessoa. Apontar na primeira vez, com a correcao.
