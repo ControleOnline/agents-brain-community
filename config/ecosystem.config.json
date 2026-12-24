@@ -143,7 +143,7 @@
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
-      "no_fallback_roles": [],
+      "no_fallback_roles": ["Developer", "SysAdmin", "DevOps", "CTO"],
       "primary_fallback": {
         "description": "Primeira reserva de TODOS os agentes, definida pelo dono. Fica em primeiro lugar em runtimeConfig.modelFallback.options; as demais reservas do agente vem depois.",
         "adapterType": "opencode_local",
@@ -164,7 +164,7 @@
           "model": "claude-haiku-4-5"
         }
       },
-      "fallback_rule": "Todo agente tem primary_fallback como primeira reserva em runtimeConfig.modelFallback; depois dela podem vir outras IAs diferentes da principal, cada opcao com adapterType explicito. So os papeis listados em no_fallback_roles (hoje nenhum) ficam sem reserva.",
+      "fallback_rule": "Ordem do Luiz (2026-12-24 20:38/20:39): Developer, SysAdmin, DevOps e CTO sao Claude somente, SEM nenhuma reserva (nem Claude menor, nem OpenRouter/Muse, nemotron, opencode, Gemini ou Groq): runtimeConfig.modelFallback ausente. Em limite de quota o agente para (status error) e o sweep provider-limit-recovery o devolve a idle no reset do provedor, retomando a mesma task; a fila pode ficar parada aguardando. Os demais papeis seguem primary_fallback como primeira reserva em runtimeConfig.modelFallback, depois outras IAs com adapterType explicito.",
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
     },
     "efficiency": {
