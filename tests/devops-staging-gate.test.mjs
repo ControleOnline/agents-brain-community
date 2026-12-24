@@ -14,8 +14,8 @@ test('devops agent and github-flow skill state the same staging gate rule (#316)
   const devops = stagingGateRule(read('agents/roles/devops/agent.md'));
   const flow = stagingGateRule(read('agents/skills/controleonline/shared-github-github-flow/SKILL.md'));
   assert.equal(devops, flow);
-  assert.match(devops, /`agent:qa:accepted` \+ `agent:security:accepted`/);
-  assert.match(devops, /Design\/UX \*\*nao\*\* e gate de homologacao/);
+  assert.match(devops, /`agent:qa:accepted` \+\n?\s*`agent:security:accepted` \+ `agent:design-ux:accepted`/);
+  assert.match(devops, /#632/);
   assert.match(devops, /agent:design-ux:prototype-accepted/);
 });
 
@@ -28,5 +28,6 @@ test('staging promotion script enforces the QA + Security pair by default', () =
   const script = read('workers/automate/scripts/cto-staging-promotion.mjs');
   assert.match(script, /DEFAULT_QA_APPROVED_LABEL = 'agent:qa:accepted'/);
   assert.match(script, /DEFAULT_SECURITY_APPROVED_LABEL = 'agent:security:accepted'/);
-  assert.doesNotMatch(script, /agent:design-ux:accepted/);
+  assert.match(script, /DEFAULT_DESIGN_APPROVED_LABEL = 'agent:design-ux:accepted'/);
+  assert.match(script, /agent:design-ux:design-nao-aplicavel/);
 });

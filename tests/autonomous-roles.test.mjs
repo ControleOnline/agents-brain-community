@@ -6,14 +6,14 @@ const read = (path) => fs.readFileSync(path, 'utf8');
 const role = (name) => read(`agents/roles/${name}/agent.md`);
 const skill = (name) => read(`agents/skills/controleonline/${name}/SKILL.md`);
 
-test('Design/UX is autonomous, post-publication and never blocks publication (#355)', () => {
+test('Design/UX is autonomous and approves the screen before publication (#632, replaces #355)', () => {
   assert.equal(fs.existsSync('agents/roles/design'), false);
   assert.equal(fs.existsSync('agents/roles/ux'), false);
   for (const name of ['design-ux']) {
     const source = role(name);
     assert.match(source, /autonomo/i, name);
-    assert.match(source, /depois da\s+publicacao/i, name);
-    assert.match(source, /\*\*nunca bloqueia\*\*/, name);
+    assert.match(source, /antes da\s+publicacao/i, name);
+    assert.match(source, /\*\*bloqueia\*\*/, name);
     assert.match(source, new RegExp(`agent:${name}:accepted`), name);
     assert.match(source, /Volte a task para `todo`/, name);
     assert.match(source, /publicacao ja feita nao e desfeita/i, name);

@@ -281,22 +281,10 @@ Gate de homologacao/RC (task comum):
 
 ### Gate de homologacao — regra unica (agents-brain-community#316)
 
-Decisao do dono (2026-12-11, agents-brain-community#350 e #355): Design/UX e gate **antes**
-do Developer (prototipo), nao antes de homologacao. Portanto o DevOps so coloca uma
-task em RC/branch de homologacao com o **par** `agent:qa:accepted` + `agent:security:accepted`
-(excecao: `hotfix`). Design/UX **nao** e gate de homologacao: o aceite de Design/UX
-entra antes do Developer (`agent:design-ux:prototype-accepted`) e a revisao
-pos-publicacao (`agent:design-ux:accepted`/`:rejected`) nao bloqueia RC,
-branch de homologacao nem branch de producao. Rejeicao pos-publicacao de Design/UX volta como
-correcao ao Developer, sem despublicar a RC. A validacao completa
-(QA + Security + Design/UX) continua sendo a condicao de entrega completa da task,
-nao de homologacao.
-
-Task sem UI carrega `agent:design-ux:design-nao-aplicavel`, aplicada pelo plugin na
-admissao (agents-brain-community#520). Para o DevOps nada muda: o gate continua
-sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
-conferencia das seis tags.
-
+Decisao do dono (2026-12-11, #350/#355), **alterada em 24/12 (#632)**: o Design/UX aprova o
+prototipo antes do Developer (`agent:design-ux:prototype-accepted`) e **tambem aprova a tela implementada antes da RC**. Portanto o
+DevOps so coloca uma task com tela em RC/branch de homologacao com `agent:qa:accepted` +
+`agent:security:accepted` + `agent:design-ux:accepted` (o `hotfix` com tela tambem exige o aceite).
 ## DevOps — integração contínua por task (sem RC)
 
 No CTO, DevOps é **P1**. Hotfix é **P2**.

@@ -15,6 +15,9 @@ const ALL_AGENT_LABELS = ['agent:developer', 'agent:security', 'agent:qa', 'agen
 const DEFAULT_KNOWN_AGENT_LOGINS = 'external-coding-agent,external-coding-agent,external-agent';
 const DEFAULT_QA_APPROVED_LABEL = 'agent:qa:accepted';
 const DEFAULT_SECURITY_APPROVED_LABEL = 'agent:security:accepted';
+// agents-brain-community#632 (Kim, 24/12): task com tela so vai a staging com o aceite do Design/UX.
+const DEFAULT_DESIGN_APPROVED_LABEL = 'agent:design-ux:accepted';
+const DESIGN_NOT_APPLICABLE_LABELS = ['agent:design-ux:design-nao-aplicavel', 'agent:design-ux:not-applicable'];
 const DEFAULT_STAGING_BRANCH = 'staging';
 const DEFAULT_READY_STATUSES = 'Ready,Working,In Review';
 const PROTECTED_PROJECT_STATUSES = new Set(['blocked', 'backlog']);
@@ -434,6 +437,7 @@ async function main() {
   const readyStatuses = parseCsv(env('CTO_READY_STATUSES', DEFAULT_READY_STATUSES));
   const qaApprovedLabel = env('CTO_QA_APPROVED_LABEL', DEFAULT_QA_APPROVED_LABEL);
   const securityApprovedLabel = env('CTO_SECURITY_APPROVED_LABEL', DEFAULT_SECURITY_APPROVED_LABEL);
+  const designApprovedLabel = env('CTO_DESIGN_APPROVED_LABEL', DEFAULT_DESIGN_APPROVED_LABEL);
   const stagingBranch = env('CTO_STAGING_BRANCH', DEFAULT_STAGING_BRANCH);
   const mergeMethod = env('CTO_STAGING_MERGE_METHOD', 'merge');
   const commentChanges = env('CTO_STAGING_COMMENT_CHANGES', 'true').toLowerCase() !== 'false';
@@ -458,7 +462,8 @@ async function main() {
     const pullRequests = normalizePullRequests(issue);
     const securityApproved = approvalPresent(issue, pullRequests, securityApprovedLabel);
     const qaApproved = approvalPresent(issue, pullRequests, qaApprovedLabel);
-    if (!securityApproved || !qaApproved) continue;
+    const designApproved = [designApprovedLabel, ...DESIGN_NOT_APPLICABLE_LABELS].some((label) => approvalPresent(issue, pullRequests, label));
+    if (!securityApproved || !qaApproved || !designApproved) continue;
 
     const stagingPullRequests = pullRequests.filter((pr) => pr.baseRefName === stagingBranch);
     const mergedStagingPullRequests = stagingPullRequests.filter((pr) => pr.mergedAt);

@@ -41,7 +41,7 @@ no celular e no desktop, e aprova **antes** de publicar.
 ### Gate de homologacao — regra unica (agents-brain-community#316)
 
 Decisao do dono (2026-12-11, #350/#355), **alterada em 24/12 (#632)**: o Design/UX aprova o
-prototipo antes do Developer e **tambem aprova a tela implementada antes da RC**. Portanto o
+prototipo antes do Developer (`agent:design-ux:prototype-accepted`) e **tambem aprova a tela implementada antes da RC**. Portanto o
 DevOps so coloca uma task com tela em RC/branch de homologacao com `agent:qa:accepted` +
 `agent:security:accepted` + `agent:design-ux:accepted` (o `hotfix` com tela tambem exige o aceite).
 Task sem tela segue so com o par QA + Security. Recusa do Design/UX volta ao Developer antes da RC.
