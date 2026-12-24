@@ -120,15 +120,26 @@ smoke daquela tela (um spec por tela) e compara as capturas com o prototipo
 aceito. Divergencia visual ou texto sem traducao reprova
 (`by-role-qa-README`).
 
-## Fase 2 — Revisao pos-publicacao (nao bloqueia publicacao)
+### Aceite do Design/UX antes de publicar (Kim, 24/12/2026, agents-brain-community#632)
+
+**Substitui #350/#355 na parte de publicacao.** Nenhuma tela vai para RC, homologacao,
+producao ou release sem `agent:design-ux:accepted`. O Design/UX ve a tela implementada,
+no celular e no desktop, e aprova **antes** de publicar.
+
+- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
+  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
+- Vale para todos, inclusive a sessao do CTO, e para `hotfix` com tela.
+- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
+- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
+
+## Fase 2 — Aceite da tela antes de publicar (bloqueia publicacao, #632)
 
 O quartet pos-publicacao e **QA + Security + Design/UX**: Design/UX da **um
 unico aceite** (tela + jornada). Nao ha mais aceite separado de Design e de UX.
 
 O agent `design-ux` e **autonomo** nesta fase: executa a task que o plugin lhe entrega por labels (nao busca task no board),
-como os documentadores, sem esperar o CTO nem outro agente. Atua **depois da
-publicacao** e **nunca bloqueia** RC, homologacao, `Deploy`, branch de producao, release ou
-`Done`.
+como os documentadores, sem esperar o CTO nem outro agente. Atua **antes da
+publicacao** e **bloqueia** RC, homologacao, `Deploy`, branch de producao e release ate o aceite (#632).
 
 - Fonte de fila: **issues + labels**; siga `issue-queue-discovery.md`
   (template **papeis pos-publicacao**).
@@ -144,8 +155,8 @@ publicacao** e **nunca bloqueia** RC, homologacao, `Deploy`, branch de producao,
 
 Candidata quando **todas** forem verdadeiras:
 
-1. a entrega da issue esta **publicada** em producao (issue `Done`/`closed`,
-   RC promovida para a branch de producao, release ou tag);
+1. a entrega da issue esta **mergeada na branch de integracao** (`dev`) e publicada
+   no ambiente de dev/staging, ainda **antes** da RC (#632). Revise ali, nunca so depois de producao;
 2. ainda **nao** possui `agent:design-ux:accepted`;
 3. nao esta aguardando correcao de uma recusa anterior deste papel
    (`agent:design-ux:rejected` com issue reaberta e sem nova publicacao).
