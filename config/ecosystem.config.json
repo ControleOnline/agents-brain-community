@@ -143,7 +143,8 @@
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
-      "no_fallback_roles": ["Developer", "SysAdmin", "DevOps", "CTO"],
+      "no_fallback_roles": ["Developer", "DevOps", "CTO"],
+      "sysadmin_fallback_exception": {"description": "Ordem do Luiz 2026-12-24 20:45: SysAdmin e a excecao porque servidor fora do ar e muito prioritario. Cadeia so com modelos bons o suficiente para resolver servidor fora; Muse/OpenRouter e a reserva final. Elo que falha sempre nao fica na cadeia.", "chain": ["meta/muse-ember-1.1 (claude_local via OpenRouter, reserva final)"], "removed_links": {"nvidia/nemotron-3-ultra-550b-a55b:free": "76 rodadas em 10 dias, 76 falhas por erro do provedor (function id), 0 sucesso: elo morto", "opencode/muse-ember-1.1-free": "25 rodadas em 10 dias, 6 sucessos, 8 timeouts e limite de uso gratuito atingido: trava em silencio ate o timeout de 1 h"}},
       "primary_fallback": {
         "description": "Primeira reserva de TODOS os agentes, definida pelo dono. Fica em primeiro lugar em runtimeConfig.modelFallback.options; as demais reservas do agente vem depois.",
         "adapterType": "opencode_local",
@@ -164,7 +165,7 @@
           "model": "claude-haiku-4-5"
         }
       },
-      "fallback_rule": "Ordem do Luiz (2026-12-24 20:38/20:39): Developer, SysAdmin, DevOps e CTO sao Claude somente, SEM nenhuma reserva (nem Claude menor, nem OpenRouter/Muse, nemotron, opencode, Gemini ou Groq): runtimeConfig.modelFallback ausente. Em limite de quota o agente para (status error) e o sweep provider-limit-recovery o devolve a idle no reset do provedor, retomando a mesma task; a fila pode ficar parada aguardando. Os demais papeis seguem primary_fallback como primeira reserva em runtimeConfig.modelFallback, depois outras IAs com adapterType explicito.",
+      "fallback_rule": "Ordem do Luiz (2026-12-24 20:38/20:39/20:45): Developer, DevOps e CTO sao Claude somente, SEM nenhuma reserva (runtimeConfig.modelFallback ausente); em limite de quota param (status error) e o sweep provider-limit-recovery os devolve a idle no reset do provedor, retomando a mesma task; a fila pode ficar parada aguardando. SysAdmin e a excecao (sysadmin_fallback_exception): servidor fora do ar e prioritario, entao ele tem cadeia de reserva so com modelos bons o suficiente, terminando em Muse/OpenRouter. Os demais papeis seguem primary_fallback como primeira reserva em runtimeConfig.modelFallback, depois outras IAs com adapterType explicito.",
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
     },
     "efficiency": {
