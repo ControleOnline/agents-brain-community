@@ -103,5 +103,7 @@ quando diverge.
 
 `repositories: "owner"` cobre todos os repositorios de `owner.value`; uma lista
 restringe. `admission` segue a ordem de prioridade do board (uma task aberta
-por agente, labels de prioridade e agente exclusivo de pane geral).
+por agente, teto global `maxWorking` de 5 tarefas simultaneas,
+`stageGate: "priority"` para estagios ordenarem sem serializar o pipeline,
+labels de prioridade e agente exclusivo de pane geral).
 Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.
