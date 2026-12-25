@@ -26,7 +26,11 @@ test('Ready and Working are the delivery queue and Working is capped at 5', () =
 test('board admission follows the owner priority order', () => {
   assert.equal(board.repositories, 'owner');
   assert.equal(board.admission.maxOpenPerAgent, 1);
-  assert.deepEqual(board.admission.priority, ['p0', 'critico']);
+  assert.equal(board.admission.maxWorking, 5);
+  assert.equal(board.admission.stageGate, 'priority');
+  assert.equal(board.admission.dispatchOnPoll, true);
+  assert.equal(board.admission.priority[0], 'bloco-atual');
+  assert.ok(board.admission.priority.includes('p0'));
   assert.ok(board.admission.exclusiveAgent);
 });
 
