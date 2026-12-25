@@ -1,5 +1,5 @@
 {
-  "$comment": "Board declarativo da governanca. Fonte unica das colunas, de quem move cada uma, dos limites, dos repositorios e da admissao. Os plugins do orquestrador leem este arquivo; a configuracao manual do painel e so override visivel.",
+  "$comment": "Board declarativo da governanca. Fonte das colunas, de quem move cada uma, dos repositorios e da admissao. Excecao #203: o teto de tarefas simultaneas e o campo do painel do plugin GitHub Issues, Admission -> Simultaneous tasks (admission.maxWorking, valor atual 5); salvar aplica na hora, sem restart e sem deploy de codigo, e esse campo tambem deriva o limite de execucoes da instancia. O maxWorking deste arquivo e apenas o padrao quando o campo do painel esta vazio.",
   "version": 1,
   "columns": [
     { "name": "Backlog", "semantics": "backlog", "movedBy": ["human", "plugin"] },
