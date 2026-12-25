@@ -106,4 +106,12 @@ restringe. `admission` segue a ordem de prioridade do board (uma task aberta
 por agente, teto global `maxWorking` de 5 tarefas simultaneas,
 `stageGate: "priority"` para estagios ordenarem sem serializar o pipeline,
 labels de prioridade e agente exclusivo de pane geral).
-Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.
+Excecao #203: `maxWorking` e campo configuravel do painel do plugin GitHub
+Issues (**Admission -> Simultaneous tasks**, `admission.maxWorking`, valor
+atual 5, inteiro de 1 a 50). Salvar aplica na hora na admissao e no limite de
+execucoes da instancia, sem restart e sem deploy de codigo; baixar o valor nao
+mata execucao em andamento, so impede novas entradas acima do teto. SysAdmin
+fica fora do teto. O `maxWorking` deste arquivo e so o padrao quando o campo
+do painel esta vazio; `PAPERCLIP_MAX_CONCURRENT_RUNS` e so fallback sem campo.
+Mudou o board? Altere este arquivo pelo fluxo de release; o teto simultaneo
+muda no campo do painel.
