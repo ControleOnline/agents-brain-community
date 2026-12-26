@@ -36,6 +36,14 @@ afirmar estrutura; nao presuma modulo pelo nome da tela.
     pessoa) e shim permanente.
   - **Atualizacao:** o fork acompanha o upstream por grupo de tasks, com prova
     registrada (versao do upstream antes e depois e o que mudou no fork).
+  - **Bump automatico (app-community #2258):** o fork do Jagunços
+    (`jaguncos/app-community`) recebe TODO release dos demais apps, sem pedido.
+    O sync diario precisa de credencial propria com permissao `workflows`
+    (secret `SYNC_TOKEN` no fork, ou GitHub App instalado no owner
+    `jaguncos`); o `GITHUB_TOKEN` nunca basta quando o upstream muda
+    `.github/workflows`. Sync falhando = alerta, nao silencio. Versao do
+    fork menor que a do upstream por mais de 1 dia e defeito. APK de teste
+    nao pode ficar no tablet de cliente depois do release vigente.
   - Referencia de correcao: C3PO (`app-monitor`/`api-monitor`). Fork que ja
     divergiu vira task de alinhamento, nao excecao permanente.
 - **Pacote novo** segue a mesma estrutura dos existentes e
