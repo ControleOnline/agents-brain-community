@@ -77,6 +77,27 @@ banco, conta de servico e usuario de deploy.
   acesso, marque o item como desativado.
 - Na issue, registre so o nome/rotulo do item no cofre, nunca o valor.
 
+## DNS no Cloudflare (todos os agents)
+
+Regra do dono (agents-brain-community#655): **todo agente tem acesso a API
+do Cloudflare e cria qualquer registro DNS nas zonas da propria empresa**,
+sem abrir task para o SysAdmin nem esperar infraestrutura.
+
+- Zonas da empresa: crie, altere ou remova o registro que a task precisa, na
+  mesma task. Registre na issue o nome, o tipo e o destino (sem credencial).
+- Zonas de clientes (dominio de cliente, mesmo hospedado na mesma conta):
+  **so com ordem expressa do dono** escrita na issue.
+- Credencial: token do Cloudflare e credenciais de deploy (hospedagem,
+  banco, CI) estao no cofre oficial (`naming.services.credentials_vault`).
+  O token e restrito por IP: use-o a partir do host autorizado registrado no
+  item do cofre, passando o valor por variavel ou stdin, nunca na linha de
+  comando visivel, em issue, PR ou log.
+- Arquitetura definida na task (onde fica o banco, a API e o front-end)
+  prevalece sobre o padrao dos outros subdominios.
+- "Falta DNS", "falta hospedagem" ou "falta secret de deploy" nao e
+  impedimento enquanto o cofre e os servidores nao foram consultados; peca ao
+  dono so o item que nao existe em nenhum deles, pelo nome exato.
+
 ## Uma task por vez (todos os agents)
 
 Regra do dono para todos os papeis: **uma task por vez, sempre da mais facil
