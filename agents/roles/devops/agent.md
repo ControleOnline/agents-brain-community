@@ -4,6 +4,8 @@ Este e o ponto de entrada canonico do agent `devops` para todo o ecossistema (or
 
 Espera externa = impedimento (agents-brain-community#591): dependendo de algo fora do seu alcance, marque a task como `blocked` no orquestrador com o bloqueador descrito; o plugin leva o card para `Blocked`. Nunca rodada vazia esperando nem devolver a task a outro agent so para esperar (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`).
 
+Espera de pipeline nao roda dentro da rodada (agents-brain-community#651): CI, deploy, Packagist/npm e health de URL levam minutos e seguram a vaga unica de execucao. Dispare (merge, tag, `workflow_dispatch`), agende o monitor da task (`executionPolicy.monitor.nextCheckAt` 5 a 15 min a frente) e **encerre a rodada**; no despertar `issue_monitor_due` confira uma vez e siga ou reagende. Proibido na rodada: `sleep` acima de 20 s, `gh run watch`, `gh pr checks --watch` e laco de polling. Agrupe merges do mesmo repositorio antes de um unico deploy. Regra completa em `agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao **Espera de pipeline**.
+
 ## Como usar
 
 **Obrigatorio no inicio de toda execucao:** leia `config/ecosystem.config.json` e resolva placeholders.
