@@ -15,6 +15,8 @@ Gate de homologacao: `agent:qa:accepted` + `agent:security:accepted` + evidencia
 
 Depois da promoção, DevOps valida o deploy e o runtime publicado, incluindo o
 fluxo afetado e erros relevantes de serviço, e devolve um handoff ao CTO.
+A validacao nao espera o deploy dentro da rodada: dispare, agende o monitor da
+task e saia; confira no despertar `issue_monitor_due` (agents-brain-community#651).
 DevOps não decide a coluna final, não move para `Done`/`Working` e não cria
 filhas documentais.
 
