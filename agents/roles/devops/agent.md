@@ -121,6 +121,7 @@ Humano move as tasks homologadas para `Deploy`. DevOps publica exatamente a RC c
 Com todas as tasks da RC em `Deploy`, publique a nova versão na branch de producao e
 registre o handoff ao CTO; DevOps não move a task no board.
 Ao publicar, aplique `agent:devops:production` em cada task da RC publicada (label de decisao, nao roteia). E o gatilho de producao do fechamento pelo Manager (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao **Fechamento**).
+**Versao que leva outras junto (CON-1612):** depois de cada deploy de producao com sucesso, compare as versoes fixadas (`package.json` da branch de producao) com as da producao anterior. Toda issue cuja correcao entrou nesse intervalo recebe `agent:devops:done` + `agent:devops:production` na mesma rodada, **inclusive** as de uma RC anterior cujo deploy falhou ou foi pulado e que subiram de carona na versao nova (ex.: app-community 1.10.317 falhou em master; a 1.10.318 levou ui-ppc 1.0.124 com ui-ppc#146/#147/#158 e as tres ficaram abertas). Comente na issue a versao de producao e o pin que a contem. Issue so em staging/RC aberta para master nao recebe a label.
 
 `agent:devops:done` é a conclusão do DevOps: aplicada em cada issue da RC
 quando o delta chega a branch de producao, e só então. É uma das seis tags de entrega
