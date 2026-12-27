@@ -198,7 +198,17 @@ entrada**:
   sem QA, Security ou Design/UX.
 
 Repositório novo nessa lista precisa das labels `agent:*` (sincronize a partir
-de um repositório de produto) antes da primeira entrega.
+de um repositório de produto) antes da primeira entrega, **inclusive
+`agent:cto`** (faltava em `api-monitor` e `app-monitor`, CON-1612).
+
+**Triagem de repositório de governança (CON-1612):** na entrada, a label de
+estágio é **`agent:cto`**, nunca `agent:developer`. Como a label sem sufixo
+vence a regra de repositório no plugin, `agent:developer` numa issue desses
+repositórios manda a task ao agente Developer, fora da regra (paperclip#326 foi
+assim, depois de uma triagem que escreveu "vai ao CTO" e aplicou
+`agent:developer`). `agent:developer` só entra se o CTO delegar de propósito,
+com comentário dizendo isso. Depois da entrega do CTO, a esteira segue normal
+(`agent:developer:done` + `agent:qa`).
 
 ## Task sem UI — `agent:design-ux:design-nao-aplicavel` (agents-brain-community#520)
 
