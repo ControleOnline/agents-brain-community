@@ -282,6 +282,31 @@ impedimento no orquestrador e no GitHub, sem travar a fila.
 - Isso não autoriza labels `agent:*:blocked` (continuam proibidas) nem mexer
   em card que outra pessoa pôs em `Blocked`.
 
+## Espera de pipeline: disparar, agendar monitor e sair (agents-brain-community#651)
+
+Medido em 27/12/2026: 71% do tempo das rodadas do DevOps (814 de 1150 min, de
+24 a 27/12) era espera dentro da rodada (`sleep`, `gh run watch`, laços de
+`gh run view`), com 18 estouros de 30 min. Com execução única no servidor,
+essa espera segura a vaga de todos os agentes.
+
+- CI, deploy, publicação no Packagist/npm e health de URL **não são espera
+  externa**: são o pipeline do próprio agent. Não vão para `blocked`.
+- Fluxo: dispare (merge, tag, push, `workflow_dispatch`) e anote o run/versão
+  esperado → agende o monitor da task (`PATCH /api/issues/{id}` com
+  `executionPolicy.monitor` = `nextCheckAt` 5 a 15 min à frente,
+  `kind: external_service`, `serviceName` = workflow, `externalRef` = URL do
+  run, `maxAttempts`) → **encerre a rodada** com a task `in_progress`.
+- No despertar `issue_monitor_due`: confira **uma vez** (`gh run view`,
+  `gh pr checks` sem `--watch`, uma leitura do Packagist/npm/URL). Terminou:
+  siga o rito. Não terminou: reagende o monitor e saia. Falhou: trate a falha.
+- Proibido dentro da rodada: `sleep` acima de 20 s, `gh run watch`,
+  `gh pr checks --watch`, laço de polling (`for`/`while`/`until` com `sleep`).
+  Build, typecheck, lint e testes continuam só no CI.
+- Agrupe: vários merges do mesmo repositório antes de um único deploy; uma
+  leva/RC por repositório.
+- Não conflita com #639: este monitor é para espera curta de pipeline, nunca
+  para esperar a janela de produção.
+
 ## Mecanismo único de roteamento
 
 O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) é o **único** mecanismo de roteamento
