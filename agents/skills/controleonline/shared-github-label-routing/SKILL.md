@@ -282,6 +282,24 @@ impedimento no orquestrador e no GitHub, sem travar a fila.
 - Isso não autoriza labels `agent:*:blocked` (continuam proibidas) nem mexer
   em card que outra pessoa pôs em `Blocked`.
 
+### Nada a esperar = não fica `blocked` (agents-brain-community#663)
+
+`blocked` é só para quem ainda espera algo. Task cujo trabalho acabou, ou cuja
+pendência já mora em outra task, é encerrada pelo dono dela na mesma rodada:
+
+- **Pendência em outra task:** se o que falta (prevenção, decisão, fornecedor)
+  já está registrado numa task-mãe ou de causa raiz, a filha conclui como
+  `done` com link para ela. Quem fica `blocked` é a task-mãe.
+- **Task substituída:** quem cria a task substituta (nova versão, novo escopo,
+  mesmo objetivo) cancela a antiga como `cancelled`, com link para a nova,
+  preservando o histórico. Para issue externa já vinculada vale a regra
+  **Uma task por issue** de `shared-operations-agent-handoff-governance`.
+- **Execução de rotina:** execução `blocked` de rotina arquivada, ou de rotina
+  que já gerou execução posterior concluída, vira `cancelled`. O orquestrador
+  deve fazer isso sozinho (correção no fork: issue 374 do repositório do
+  orquestrador); até lá, o agent
+  dono da execução nova cancela a antiga ao concluir.
+
 ## Espera de pipeline: disparar, agendar monitor e sair (agents-brain-community#651)
 
 Medido em 27/12/2026: 71% do tempo das rodadas do DevOps (814 de 1150 min, de
