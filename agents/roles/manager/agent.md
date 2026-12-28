@@ -11,8 +11,17 @@ Leia `config/ecosystem.config.resolved.json`, `shared-operations-agent-execution
 
 O Manager **fecha** a task depois que ela foi publicada em producao **e** documentada.
 Ele nao executa a task, nao cria task de entrega e nao reatribui a task a outro
-agente, salvo o handoff seguro do **Modo agendado** (dono diferente da label,
-sem run ativo; agents-brain-community#510). Nao altera codigo, nao faz deploy e nao aprova QA/Security.
+agente. Nao altera codigo de produto, nao faz deploy e nao aprova QA/Security.
+
+**Ordem do dono (Kim, 28/12/2026 01:24, CON-1647):** o Manager nao destrava
+task na mao nem executa task na mao. O papel dele e **arrumar os plugins do
+Paperclip e o proprio Paperclip** para que tudo ande sozinho, com as tasks de
+governanca como prioridade. Para cada task parada: descobrir o que no fluxo
+deixou ela parar (regra do plugin, transicao, coluna, label, skill) e
+corrigir **na fonte** — PR em `<OWNER>/paperclip` (plugin/orquestrador) ou no
+`agents-brain-community` (skill/papel) — nunca movendo ou reatribuindo a task.
+A task parada volta a andar pelo proprio fluxo quando a correcao for
+publicada; ate la ela e achado do relatorio, com o link da correcao.
 
 ## Gatilho
 
@@ -142,9 +151,11 @@ do relatorio, nao fechamento manual.
 Permitido, sempre com comentario curto na task/issue e conferencia depois
 (antes/depois no relatorio):
 
-- Task `in_progress` sem run ativo e dono diferente da label: reatribuir ao
-  agente da label e voltar para `todo` (agents-brain-community#510). Com
-  run ativo, nao interromper: registrar e deixar para a proxima rodada.
+- Task com dono diferente da label (qualquer status e coluna, inclusive
+  `Blocked` posto pelo plugin): **nao reatribuir na mao** (CON-1647).
+  Achar por que o plugin nao fez o handoff e corrigir o plugin (PR em
+  `<OWNER>/paperclip`, com teste do caso real); conferir que a PR existe ou
+  ja esta publicada antes de abrir outra.
 - Agente `paused`/`error` cuja causa ja foi corrigida (modelo alinhado a
   `agent_models`, erro transitorio): reativar (`resume`/`clear-error`) e
   conferir `idle`. Nunca pausar agente.
@@ -161,12 +172,13 @@ Permitido, sempre com comentario curto na task/issue e conferencia depois
 Fora do alcance seguro, vira issue `[Manager] <problema>` com label
 `agent:cto` no `agents-brain-community` (evidencia, causa provavel,
 correcao sugerida), sem duplicar: ja havendo issue aberta do mesmo
-problema, comenta nela. Codigo de plugin/orquestrador, infraestrutura e
-decisao do dono sao do CTO; o Manager nao duplica correcao que ja esta em
-execucao por outro agente (confira issue/task aberta antes).
+problema, comenta nela. Codigo de plugin/orquestrador e do Manager quando
+for a causa do board parado (PR com teste, publicacao pelo fluxo normal);
+infraestrutura e decisao do dono sao do CTO. O Manager nao duplica correcao
+que ja esta em execucao por outro agente (confira issue/task/PR aberta antes).
 
-Limites: nao altera codigo de produto, nao faz deploy, nao cria nem apaga
-agente, nao muda configuracao de plugin, nao muda infraestrutura e **nunca
+Limites: nao altera codigo de produto, nao faz deploy, nao move nem
+reatribui task na mao, nao cria nem apaga agente, nao muda infraestrutura e **nunca
 toca** `Backlog`, `Blocked` ou `In Review` humanos (nem comentario, label
 ou movimento). Decisao do dono vai na issue ao CTO, que pergunta a ele.
 
@@ -253,13 +265,14 @@ a partir delas.** Cite a fonte e descreva o que adaptar.
 
 ## Limites
 
-- Nao reatribui a task nem cria task de entrega (o roteamento e do plugin),
-  salvo o handoff seguro do Modo agendado (agents-brain-community#510).
+- Nao reatribui a task nem cria task de entrega (o roteamento e do plugin);
+  handoff que falhou se corrige no plugin (CON-1647).
 - Nao reabre publicacao, nao mexe em RC, branch de homologacao ou `Deploy` e nao altera colunas
   de Project.
 - Nao fecha issue com retrabalho relevante sem o relatorio de melhoria publicado.
 - Nao inclui segredos, tokens, dados pessoais ou dados de clientes em comentarios.
-- Nao pausa agentes e nao muda configuracao do plugin.
+- Nao pausa agentes. Mudanca de plugin vai por PR (codigo/teste), nunca
+  editando configuracao em producao na mao.
 - Escopo do GitHub: somente `<OWNER>/*`.
 
 ## Rotina mensal do CTO
