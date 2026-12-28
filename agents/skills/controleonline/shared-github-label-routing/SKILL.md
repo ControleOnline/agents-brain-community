@@ -325,6 +325,51 @@ essa espera segura a vaga de todos os agentes.
 - Não conflita com #639: este monitor é para espera curta de pipeline, nunca
   para esperar a janela de produção.
 
+## Máquina de estados do board — fonte única (fork do orquestrador #348)
+
+As regras de coluna, teto, admissão e hand-on/hand-off do board **não** são
+mais inferidas em vários pontos: uma função pura decide tudo a partir do estado
+lido (coluna, labels, execução vinculada, configuração) e uma camada separada
+aplica. O código fica no fork do orquestrador, em
+`packages/plugins/plugin-github-issues/src/board-machine.ts` (`BOARD_RULES`,
+`decideBoard`, `checkInvariants`), com um teste nomeado por regra
+(`tests/board-machine-rules.spec.ts`), os desvios históricos
+(`board-machine-history.spec.ts`) e a simulação do board inteiro
+(`board-machine-simulation.spec.ts`). A máquina roda em `boardMachine.mode:
+"enforce"` na configuração do conector; `"shadow"` é o rollback (só log).
+
+| Regra | O que a máquina garante |
+| --- | --- |
+| R01 | Board andando = colunas do GitHub `Ready → Working → In Review`; métrica interna nunca é resultado. |
+| R02 | Uma execução por issue; falha reabre a mesma. |
+| R03 | Só o plugin atribui; `Working` não é fila: atribuído aguardando fica `Ready`. |
+| R04 | Hand-on de todo worker, exceto DevOps, move para `Working` (nunca captura task humana, `Backlog`, `Blocked` ou coluna humana). |
+| R05 | Uma vez em `Working`, fica até `In Review` (exceção: R17). |
+| R06 | Pipeline Design/UX → Developer → QA → Security → DevOps; rejeição volta ao Developer limpando os gates seguintes. |
+| R07 | Gates completos acordam o DevOps na mesma rodada; hand-off do DevOps sem `devops:production` vai para `In Review`, nunca `Done`. |
+| R08 | Teto de simultâneas (campo do Project, hoje 5) contando a coluna `Working` inteira; Deploy e SysAdmin fora do teto; abaixo do teto, repõe. |
+| R09 | Prioridade SysAdmin > CTO > DevOps; governança antes do resto, salvo servidor fora; blocos por módulo. |
+| R10 | `Backlog`, `Blocked` e colunas humanas intocáveis; `In Review` nunca reroteado nem devolvido a `Ready`. |
+| R11 | Regra de publicação vigente vem da configuração, com expiração explícita. |
+| R12 | `Deploy` só DevOps; produção → `Done`. |
+| R13 | Cota estourada para sem girar e retoma a mesma execução. |
+| R14 | Issue nova nasce em `Backlog`; auto-add nunca reseta coluna. |
+| R15 | Task humana em `Working` capturada: parar e avisar o dono. |
+| R16 | Agente só com o GitHub App da organização; login pessoal é desvio. |
+| R17 | Task `in_review` estacionada no próprio estágio (monitor futuro, sem run, sem dono humano) não ocupa vaga e sai de `Working` para `Ready`. |
+
+Uso pelos agentes:
+
+- Esta tabela e o código são a fonte. Texto de papel ou skill que descreva
+  teto, coluna ou admissão de outro jeito está errado: aponte para cá e
+  corrija pelo fluxo de release, não acrescente regra paralela.
+- Mudança de regra de board = PR no fork alterando `BOARD_RULES`, o teste
+  nomeado e a simulação, nunca patch no plugin rodando.
+- Desvio no board é invariante quebrado com a regra nomeada: cada ciclo o
+  plugin registra `board-machine` com as violações de `checkInvariants`
+  (ex.: `R08-ceiling-counts-whole-working-column`). Ao relatar desvio, cite a
+  regra.
+
 ## Mecanismo único de roteamento
 
 O plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) é o **único** mecanismo de roteamento

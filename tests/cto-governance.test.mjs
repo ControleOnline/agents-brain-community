@@ -173,11 +173,11 @@ test('an undispatchable target agent is a human-owned blocker, not a control-pla
   assert.match(ctoSkill, /Agent de destino nao despachavel/i);
 });
 
-test('cto repairs Working overflow before doing more work', () => {
-  assert.match(ctoAgent, /mais de 5.*Working/is);
-  assert.match(ctoAgent, /5 mais antigos.*Working/is);
-  assert.match(ctoAgent, /excedente.*Ready/is);
-  assert.match(ctoAgent, /createdAt.*crescente/is);
+test('cto treats Working overflow as a broken board-machine invariant (paperclip#348)', () => {
+  assert.match(ctoAgent, /acima do teto e invariante\s+R08/is);
+  assert.match(ctoAgent, /Máquina de estados do board — fonte única/);
+  assert.match(ctoAgent, /nunca\s+movendo cards a mao/is);
+  assert.doesNotMatch(ctoAgent, /5 mais antigos/);
 });
 
 test('Manager is a separate closure role outside the intermediate flow (#369, supersedes #286)', () => {

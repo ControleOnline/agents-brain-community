@@ -109,7 +109,8 @@ resultado foi nenhum.
 6. Plugin com health pronto mas ultimo sync/job com erros, ou sync parado
    ha mais de 2 ciclos.
 7. Task `todo`/`in_progress` sem atualizacao ha mais de 3 horas com agente
-   livre; agente com mais de 1 task `in_progress`; `Working` acima de 5.
+   livre; agente com mais de 1 task `in_progress`; `Working` acima do teto
+   (invariante R08, item 12).
 8. Approvals/decisions pendentes ha mais de 3 horas.
 9. Divergencia GitHub x orquestrador (fechada de um lado, aberta do outro;
    duas labels de estagio; sem label em `Ready`/`Working`).
@@ -121,6 +122,21 @@ resultado foi nenhum.
     `paperclip.board_progress.stalled_full_gate_hours` sem RC. Confira se o
     DevOps tem a task (label `agent:devops`, task aberta dele) e por que a
     RC nao saiu; sem label ou sem task, corrija a label (secao 3).
+12. **Invariantes da maquina do board** (fork do orquestrador #348; tabela
+    R01–R17 em `shared-github-label-routing`, secao **Máquina de estados do
+    board — fonte unica**). Verifique pelo GitHub Project e pela timeline das
+    issues do intervalo; cada desvio sai com a regra nomeada:
+    - `R05`: card que foi de `Working` para `Ready` sem ser `in_review`
+      estacionado (R17);
+    - `R08`: `Working` acima do teto contando so trabalho vivo (estacionado
+      em monitor futuro nao conta);
+    - `R07`: gates completos sem o DevOps acordado, ou hand-off do DevOps
+      sem `agent:devops:production` indo para `Done`;
+    - `R10`: item de `Backlog`, `Blocked`, coluna humana ou `In Review`
+      movido ou reroteado por automatico;
+    - `R12`: issue em `Done` aberta sem `agent:devops:production`.
+    Desvio confirmado = defeito da maquina: issue `[Manager]` com `agent:cto`
+    citando a regra e a prova (issue, colunas, horario), sem mover card a mao.
 
 Para cada achado, a causa: por que a task esta com aquele agente e nesse
 status (labels, regra de repositorio, design-first, coluna, cota, erro
