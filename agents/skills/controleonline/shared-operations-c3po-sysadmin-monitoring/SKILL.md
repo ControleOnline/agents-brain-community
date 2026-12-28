@@ -32,7 +32,11 @@ o Luiz so recebe bloqueador humano exato ou decisao dele.
    verificacao de assinatura.
 5. **Recuperacao**: quando voltar, o C3PO comenta na task o relatorio do
    periodo fora/ausente (inicio, fim, duracao) e fecha a task. Incidente sem
-   relatorio de recuperacao nao esta encerrado.
+   relatorio de recuperacao nao esta encerrado. Se o C3PO nao fechou, o
+   SysAdmin fecha como `done` assim que confirmar o servico de volta e
+   registrar a causa raiz, com link para a task-mae da causa/prevencao
+   (agents-brain-community#663). Incidente recuperado nunca fica `blocked`
+   esperando a prevencao: ela mora so na task-mae.
 6. **Escalada humana**: so bloqueador humano exato (quem faz o que, onde) ou
    decisao do dono vai para o Luiz. Silencio do C3PO diante de falha conhecida
    e falha critica de governanca (brain#394): vira task de governanca para o

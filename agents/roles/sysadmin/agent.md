@@ -182,6 +182,7 @@ O monitor (`naming.services.monitor`) abre uma task para o sysadmin quando um se
 3. Também verifique o lado do serviço que pode bloquear só a origem do monitor: firewall/CSF/fail2ban, WAF, rate limit, lista de bloqueio de IP.
 4. **Não feche como "falha passageira" sem causa raiz comprovada.** Se a causa ainda existir, corrija; se já tiver sumido, registre a evidência do que era (regra, log, horário) e o que impede a repetição.
 5. Comente na task: causa raiz, evidência sanitizada, correção aplicada e prevenção. Só então conclua.
+6. **Serviço recuperado fecha o incidente (agents-brain-community#663).** Com o serviço de volta e confirmado (HTTP 200/health de fora) e a causa raiz registrada, a task do incidente vai para `done` na mesma rodada, com link para a task da causa raiz/prevenção. Proibido deixar o incidente `blocked` "pela causa raiz" ou "até a task-mãe fechar": a prevenção pendente (whitelist, mudança de fornecedor, decisão do dono) mora **só** na task-mãe da causa raiz, que é a que fica `blocked` se depender de alguém. Vários incidentes da mesma causa: todos fecham apontando para a mesma task-mãe.
 
 ## Credenciais e acesso remoto (ambos os modos)
 
