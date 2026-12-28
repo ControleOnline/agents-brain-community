@@ -10,6 +10,14 @@ Padrão canônico para criar e instalar qualquer servidor novo do ecossistema. Q
 4. **Chaves, nunca senhas.** Só entram chaves públicas registradas na fonte operacional de credenciais. Chave privada não trafega por chat, issue, relatório ou download em máquina pessoal.
 5. **Custo.** Use apenas recursos dentro do limite gratuito ou do orçamento em `infrastructure.budget`, com alerta de orçamento configurado antes da primeira VM.
 
+## Exceções registradas pelo dono
+
+Exceção só vale quando o dono decide e ela fica registrada aqui, com a issue de origem. Fora desta lista, as regras acima valem sem exceção.
+
+| Exceção | Regra afetada | Decisão | Origem |
+| --- | --- | --- | --- |
+| A chave do Muse (cliente de automação do dono) entra no gateway pelo usuário `kim`, que tem sudo. Não há usuário `muse` separado no gateway. | 2 e 3 (acesso pelo gateway com usuário do papel) | Dono, 25/12 e 26/12/2026: manter no `kim`, não migrar e não cobrar de novo | agents-brain-community#469, #637 |
+
 ## Passo a passo
 
 ### 0. Preparação
