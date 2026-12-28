@@ -37,6 +37,12 @@
 - recusa: corrigir na mesma branch da task sobre a branch de produção remota, limpar as decisões da entrega anterior e trocar `agent:developer` por `agent:qa` de novo
 - a task chega atribuida pelo plugin (aberta a partir de `Ready`); quando o Developer a inicia (`in_progress`), o plugin leva o card para `Working`. Ele nao captura `Ready` nem move colunas por conta propria
 
+### Reaproveitar o fluxo existente antes de codar (agents-brain-community#659)
+
+- Antes de escrever codigo, nomeie a capacidade da task e procure quem ja faz isso no sistema (repositorios tocados, `ui-common`, modulo equivalente da API). Achou: estenda esse caminho; nao crie servico, fila, pipeline ou tela paralela para a mesma coisa.
+- Registre o bloco `REUSE_CHECK:` na issue na primeira passagem (formato em `shared-quality-code-quality`, secao **Fluxo existente**). Sem ele o QA reprova.
+- Manter dois caminhos so com ordem expressa do dono linkada na issue.
+
 ### Processamento pesado sempre em fila (regra do dono, 2026-12-15)
 
 - Sincronizacoes, importacoes, backfills, lancamentos em lote e qualquer operacao com muitos dados NUNCA rodam dentro da requisicao HTTP.

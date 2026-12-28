@@ -112,13 +112,23 @@ QA exige:
    acento, cor fora do Manual ou acao rara em destaque reprova. Detalhes em
    `by-role-qa-README` ("Smoke da tela em dev").
 
+7. **Reaproveitar o fluxo existente (obrigatorio, agents-brain-community#659).**
+   Antes de aceitar codigo novo, o QA procura **no codigo, fora do diff**, se
+   ja existe fluxo/servico que faz a mesma capacidade (repositorios tocados,
+   `ui-common` e modulo equivalente da API) e confere o `REUSE_CHECK:` do
+   Developer (secao **Fluxo existente** de `shared-quality-code-quality`).
+   Reprova (`agent:qa:rejected`): fluxo paralelo para capacidade que ja
+   existe, `REUSE_CHECK` ausente ou raso, ou issue que pedia a estrutura
+   existente e nao foi atendida. Diff limpo nao prova reuso.
+
 Checks estaticos e Actions nao substituem a revisao do codigo nos itens acima.
 
 ## Conclusao
 
 ### Aprovar
 
-1. Comente resumo + checklist atendido (cores, traducoes, padroes, smoke da tela com capturas quando houver tela; testes somente se presentes).
+1. Comente resumo + checklist atendido (reuso de fluxo com a linha `QA_REUSE_CHECK:` abaixo, cores, traducoes, padroes, smoke da tela com capturas quando houver tela; testes somente se presentes). Sem essa linha a aprovacao nao vale:
+   `QA_REUSE_CHECK: capacidade=<frase> | busca=<termos e repositorios que o QA procurou> | existente=<repo:arquivo ou "nenhum"> | resultado=<estende o existente|nenhum equivalente|excecao do dono: link>`
 2. Adicione `agent:qa:accepted`.
 3. Na mesma chamada, remova `agent:qa` e adicione `agent:security` (próximo estágio).
 4. Remova `agent:qa:rejected` anterior se estiver reavaliando.

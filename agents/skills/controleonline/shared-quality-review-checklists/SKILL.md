@@ -7,7 +7,8 @@ Estas listas sao o criterio de aprovacao que deve ser copiado para a task quando
 - base da implementação confirmada na branch de produção remota atualizada; em cada
   correção/retomada, a nova rodada foi sincronizada novamente com a branch de produção
 - limite de linhas e tamanho do componente estao coerentes com o escopo
-- componentes, hooks, services e helpers existentes foram reaproveitados quando possivel
+- **fluxo existente (obrigatorio, #659):** o QA procurou no codigo, fora do diff (repositorios tocados, `ui-common`, modulo equivalente da API), quem ja faz a mesma capacidade; a entrega estende esse caminho e nao cria fluxo paralelo; o `REUSE_CHECK:` do Developer esta na issue; a aprovacao traz `QA_REUSE_CHECK:`. Fluxo paralelo, `REUSE_CHECK` ausente ou requisito de reuso da issue ignorado: reprovar
+- componentes, hooks, services e helpers existentes foram reaproveitados (obrigatorio; excecao so justificada na issue)
 - subchecklist de reaproveitamento de componentes em `agents/skills/controleonline/shared-quality-review-checklists/component-reuse-checklist.md` foi executado quando a entrega afetar frontend
 - **cores:** proibido cor literal no codigo (hex/rgb/rgba/hsl/nome), inclusive fallback, overlay de modal e props de cor; arquivo tocado com cor legada e migrado; `grep -nE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\("` vazio nos arquivos tocados
 - **termos:** todo texto de UI do delta vem da traducao; sem string literal e sem chave crua como label

@@ -40,7 +40,8 @@ Uma revisão de QA só pode começar quando a task estiver explicitamente marcad
 
 Antes da decisão final:
 
-- confirme que a implementação atende à issue
+- confirme que a implementação atende à issue, inclusive frases como "usar a mesma estrutura que já existe"
+- procure no código, fora do diff, se já existe fluxo/serviço com a mesma capacidade e confira o `REUSE_CHECK:` do Developer; fluxo paralelo ou `REUSE_CHECK` ausente reprova; registre `QA_REUSE_CHECK:` na aprovação (`shared-quality-code-quality`, seção **Fluxo existente**, agents-brain-community#659)
 - confirme que o `AGENTS.md` aplicável foi consultado
 - confirme **merge da branch da task na branch de integração** (ou bloqueio explícito / pulo justificado com evidência)
 - não rode testes, build, typecheck nem lint localmente; se a entrega inserir ou alterar testes, leia no GitHub Actions o resultado deles para os SHAs revisados e registre workflow, job, SHA e resultado; check vermelho, ou testes da entrega que o CI não executa, recusa e devolve para o `Developer`
