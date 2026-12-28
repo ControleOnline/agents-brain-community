@@ -154,7 +154,7 @@ test('board mutations fail closed before creating a sixth Working task', () => {
   assert.match(ctoOperations, /assertWorkingCapacity/);
   assert.match(ctoOperations, /Working capacity exceeded/);
   assert.match(ctoOperations, /DEVELOPER_WORKING_LIMIT/);
-  assert.match(cto, /teto absoluto de 5 tasks/is);
+  assert.match(cto, /nenhuma admissao passa do\s+teto/is);
   assert.match(cto, /não cria uma sexta.*Working/is);
   assert.match(discovery, /mutacao que produziria `6\/5`.*recusada/is);
 });
