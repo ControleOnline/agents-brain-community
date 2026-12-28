@@ -116,6 +116,15 @@ QA exige:
    pelo workflow de emulador do repositorio do app. Nunca peca prints ou testes
    a pessoas; sem capacidade, siga `by-role-qa-README` ("Evidencia em aparelho
    e do agente").
+8. **Bug de campo e comportamento em aparelho: reproduza o relato**
+   (agents-brain-community#676), com ou sem tela: impressao, spool,
+   Bluetooth/USB, servico de fundo, camera, notificacao. O criterio e o relato
+   do usuario, com cada sintoma, e nao a descricao do Developer. Reproduza em
+   `dev` depois do merge e do CI nativo verde. Teste unitario com dado
+   sintetico nao vale. O aceite traz `Relato reproduzido em dev: sim` com a
+   evidencia. Sem capacidade para reproduzir: `blocked` apontando para a issue
+   de capacidade do CTO, nunca aceite. Detalhes em `by-role-qa-README` ("Bug
+   de campo e comportamento em aparelho").
 
 Checks estaticos e Actions nao substituem a revisao do codigo nos itens acima.
 
@@ -123,7 +132,7 @@ Checks estaticos e Actions nao substituem a revisao do codigo nos itens acima.
 
 ### Aprovar
 
-1. Comente resumo + checklist atendido (cores, traducoes, padroes, smoke da tela com capturas quando houver tela; testes somente se presentes).
+1. Comente resumo + checklist atendido (cores, traducoes, padroes, smoke da tela com capturas quando houver tela; `Relato reproduzido em dev: sim` com evidencia quando for bug de campo ou comportamento de aparelho; testes somente se presentes).
 2. Adicione `agent:qa:accepted`.
 3. Na mesma chamada, remova `agent:qa` e adicione `agent:security` (próximo estágio).
 4. Remova `agent:qa:rejected` anterior se estiver reavaliando.

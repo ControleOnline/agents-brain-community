@@ -64,7 +64,9 @@ válido para os commits revisados. Testes ausentes, falhando ou sem evidência d
 execução justificam recusa. Checks estáticos não substituem testes funcionais.
 
 QA não exige smokes de fluxo, prints por etapa, manifesto nem wiki de smoke
-como condição geral de aceite. A exceção é a **entrega com tela**, abaixo.
+como condição geral de aceite. As exceções são a **entrega com tela** e o
+**bug de campo ou comportamento em aparelho** (reproduzir o relato em `dev`,
+sem criar smoke versionado), abaixo.
 Nenhum agente adiciona smoke de **fluxo** sem tarefa específica criada por humano
 com esse objetivo explícito (autoria, escopo e link conforme
 `agents/skills/controleonline/shared-quality-code-quality/SKILL.md`; tarefa
@@ -109,6 +111,52 @@ pessoas. Vale para QA e Design/UX, em web, app nativo, widget ou APK.
    abra uma no repositorio do app se nao houver) e marque a task `blocked`
    apontando para essa issue, nunca para uma pessoa. Quando a capacidade
    chegar, a task volta e o QA gera a evidencia.
+
+### Bug de campo e comportamento em aparelho: reproduzir o relato (agents-brain-community#676)
+
+Vale para toda entrega que corrige um defeito **relatado por usuario** (dono,
+cliente, loja) ou que muda comportamento de aparelho: impressao, spool,
+Bluetooth/USB, servico de fundo, camera, notificacao, permissao, bip. Vale
+**com ou sem tela**. "Nao tem tela" nao dispensa esta secao. Origem: ui-common#349,
+app-community#2328 e #2344 foram aceitos so com revisao de codigo e teste
+unitario, e no tablet a impressora continuou imprimindo o texto base64.
+
+1. **O criterio de aceite e o relato, nao a descricao do Developer.** Antes de
+   revisar o codigo, copie no comentario do QA, como passos numerados, o
+   cenario do usuario e **cada** sintoma citado: o relato original, as
+   reaberturas e as issues irmas do mesmo relato (ex.: "reimprimir a etiqueta 5
+   -> a impressora recebe ESC/POS, nao texto base64" e "botao Imprimir -> lista
+   o job enviado"). Sintoma do relato fora do escopo da entrega: aponte a issue
+   que cobre esse sintoma. Se nenhuma cobrir, comente ao CTO. Nao aceite em
+   silencio.
+2. **Reproduza esse cenario em `dev`, depois do merge na branch de integracao e
+   do deploy.** Nunca aceite um PR sem merge nem com o CI nativo (`Native
+   Build Checks`) na fila ou vermelho. Reproduza com o usuario de teste e no
+   ambiente mais proximo do aparelho que o agente consegue rodar:
+   - app: workflow de emulador do repositorio do app (secao acima), seguindo
+     os passos do relato na tela;
+   - impressao: job real criado em `dev` pela API (o mesmo endpoint e o mesmo
+     tipo de job do relato), conteudo lido pela API de arquivos como o app le,
+     e os bytes que o app enviaria conferidos (devem comecar com o comando
+     ESC/POS, nunca com texto ASCII/base64). No emulador, use uma impressora
+     de rede falsa que grava os bytes recebidos;
+   - API/servidor: a chamada real em `dev`, com a resposta anexada.
+3. **Teste unitario com dado sintetico, escrito a partir da hipotese do
+   Developer, nao vale como reproducao.** Fixture so vale se veio de um job ou
+   payload real (de `dev`, ou de producao anonimizado) e se mostra o defeito
+   antes da correcao e o comportamento certo depois.
+4. **O aceite traz a linha `Relato reproduzido em dev: sim`**, com a evidencia
+   de cada sintoma (prints, bytes, run do workflow, resposta da API). Sem essa
+   linha, `agent:qa:accepted` e invalido. "Fica para acompanhar em campo"
+   nao e aceite: o risco e reproduzido agora ou volta ao Developer.
+5. **Sem capacidade para reproduzir** (emulador inexistente, como em
+   app-community#2347, ou sem impressora falsa): **nao aceite**. Comente na
+   issue de capacidade do CTO e marque a task `blocked` apontando para ela,
+   como na secao acima. Nunca troque a reproducao por revisao de codigo, nem
+   peca o teste a uma pessoa.
+6. **Defeito que volta depois de aceito** (relato repetido no aparelho): o QA
+   abre o aceite anterior, identifica qual passo destas regras faltou e
+   registra isso na nova revisao.
 
 ### Textos traduzidos (obrigatorio em entrega com tela)
 
