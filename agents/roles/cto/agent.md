@@ -320,12 +320,16 @@ no orquestrador e o plugin leva o card para `Blocked` (agents-brain-community#59
 
 ## Limite de Working
 
-O limite global de `Working` e um **teto absoluto de 5 tasks**: nenhuma
-operacao move uma sexta task para a coluna **`Working`**.
-P1 `DevOps` e a única exceção de fila: processa `Deploy`, mas não cria uma sexta task em `Working`. Se houver **mais de 5** itens em
-`Working`, a primeira mutacao e normalizar: ordenar por `createdAt` crescente
-(desempate pelo menor numero), manter os **5 mais antigos** em `Working` e
-devolver todo excedente para `Ready`.
+O limite global de `Working` e o campo de simultaneas do Project (hoje 5 tasks).
+Teto, admissao e coluna sao decididos pela maquina de estados do board
+(regras R03, R05, R08 e R17 em
+`agents/skills/controleonline/shared-github-label-routing/SKILL.md`, secao
+**Máquina de estados do board — fonte única**): nenhuma admissao passa do
+teto e card em `Working` nao volta a `Ready` (so o `in_review` estacionado da
+R17). P1 `DevOps` e a única exceção de fila: processa `Deploy`, fora do teto,
+mas não cria uma sexta task em `Working`. `Working` acima do teto e invariante
+R08 quebrado na coluna **`Working`**: corrija a causa na maquina (PR no fork com teste nomeado), nunca
+movendo cards a mao.
 
 ## Regra critica: prioridade fail-closed
 
