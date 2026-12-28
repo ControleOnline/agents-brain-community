@@ -117,6 +117,13 @@ resultado foi nenhum.
 10. **Board parado:** nenhuma issue chegou em `In Review` no intervalo com
     `Ready` ou `Working` nao vazios (agents-brain-community#533). Causa
     obrigatoria: onde a fila parou (Developer, QA, Security ou DevOps).
+    O teto vem da **ocupacao do plugin**, nao da contagem da coluna:
+    leia `occupancy` na linha `board-machine shadow` e a lista
+    `working_limit` de `admission deferred` no log do servico. Card em
+    `Ready` com task `todo` reserva vaga, mesmo retido por `executionBlocker`
+    (CON-1717: o Project mostrava 3/5 e a ocupacao era 6/5). Card em
+    `In Review` so e "espera humana" quando uma pessoa e dona do gate.
+    Dependencia de outra issue e espera do fluxo: nomeie a issue.
 11. **Gate completo parado em `Working`:** `agent:qa:accepted` +
     `agent:security:accepted` ha mais de
     `paperclip.board_progress.stalled_full_gate_hours` sem RC. Confira se o
