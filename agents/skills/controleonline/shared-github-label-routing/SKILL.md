@@ -47,7 +47,7 @@ url key do agente:
 | `agent:technical-documenter` | Technical Documenter (`technical-documenter`) |
 | `agent:marketing-assistant` | Assistente de Marketing (`assistente-de-marketing`), sob o Gerente de Marketing; `agent:tutorial-assistant` legado também (#384) |
 | `agent:sysadmin` | SysAdmin (`sysadmin`) |
-| `agent:manager` | Manager (`manager`): fechamento pós-produção e documentação |
+| `agent:manager` | Manager (`manager`): revisão pós-produção e documentação (issue já fechada) |
 
 ## Máquina de estados (task comum)
 
@@ -72,10 +72,10 @@ url key do agente:
 | Assistente de Marketing | tutorial da Central de Ajuda publicado | `agent:marketing-assistant` | `agent:marketing-assistant:done` | — |
 | Assistente de Marketing | task de marketing entregue | `agent:marketing-assistant` | `agent:marketing-assistant:delivered` + `agent:marketing-manager` | Gerente de Marketing |
 | Gerente de Marketing | entrega do Assistente aprovada / recusada | `agent:marketing-manager` | `agent:marketing-assistant:accepted` / `:rejected` + `agent:marketing-assistant` | — / Assistente de Marketing |
-| DevOps | task publicada em produção | — | `agent:devops:production` (+ `agent:technical-documenter` se a issue segue aberta, #680) | Technical Documenter (issue aberta) / — |
+| DevOps | task publicada em produção | — | `agent:devops:production` + `agent:technical-documenter` e **issue fechada** (card em `Done`, CON-1741) | Technical Documenter (issue já fechada) |
 | Plugin (sem agente) | `agent:technical-documenter:done` + `agent:devops:production`, sem `agent:manager:finished` nem `:improvement-suggested` | — | `agent:manager` (wake único) | Manager |
-| Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue fechada) | — |
-| Manager | com retrabalho (relatório de melhoria) | `agent:manager` | `agent:manager:improvement-suggested` (issue aberta) | — |
+| Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue já fechada) | — |
+| Manager | com retrabalho (relatório de melhoria) | `agent:manager` | `agent:manager:improvement-suggested` (issue segue fechada) | — |
 
 O dual-gate QA + Security continua obrigatório antes de RC/homologação/`Deploy`:
 ele é cumprido em sequência (QA → Security), e o DevOps só recebe a task com
@@ -101,6 +101,13 @@ Security assim que `agent:qa` existia, foi removido; o colapso de estágios
 duplicados (`collapsePipelineStages`) mantém `agent:security` somente quando
 `agent:qa:accepted` já está na issue e, sem essa decisão, devolve a task ao QA.
 
+**Documentação só depois de `Done` (regra do dono, Kim, 2026-12-28 20:14; CON-1741):**
+"A documentação é feita quando já está na coluna de Done." Publicou em produção
+(`agent:devops:production`), o DevOps fecha a issue na mesma rodada e o card vai
+para `Done` (R12). A documentação acontece depois, na issue fechada; nenhuma
+label ou etapa de documentação reabre a issue, a mantém aberta ou tira o card de
+`Done`.
+
 Depois da publicação, Design/UX e documentadores recebem do plugin as issues
 publicadas (regra em `shared-operations-issue-queue-discovery`, template
 pós-publicação); nenhum deles busca task por conta própria. Ao concluir a documentação, o documentador troca
@@ -121,14 +128,16 @@ O Manager faz o fechamento. Ele
 lê os comentários da issue (entrega, pareceres de QA/Security/DevOps, Design/UX
 e documentação) e avalia se houve retrabalho relevante.
 
-- **Sem retrabalho relevante:** troca `agent:manager` por `agent:manager:finished`,
-  comenta o fechamento em inglês e **fecha a issue**.
-- **Com retrabalho:** troca `agent:manager` por `agent:manager:improvement-suggested`,
-  publica o relatório de melhoria **na própria issue** (em inglês) e **deixa a issue
-  aberta**. Sem nova rota: o Manager não reatribui a task.
+A issue já está fechada e em `Done` desde a produção (CON-1741); o Manager não
+reabre nem segura issue.
+
+- **Sem retrabalho relevante:** troca `agent:manager` por `agent:manager:finished`
+  e comenta o fechamento em inglês (se a issue ainda estiver aberta, fecha).
+- **Com retrabalho:** troca `agent:manager` por `agent:manager:improvement-suggested`
+  e publica o relatório de melhoria **na própria issue** (em inglês), sem reabri-la. Sem nova rota: o Manager não reatribui a task.
 - **Rotina mensal do CTO:** lê as issues com `agent:manager:improvement-suggested`,
-  decide sobre cada relatório, troca `agent:manager:improvement-suggested` por
-  `agent:cto:concluded` e **encerra a issue**.
+  decide sobre cada relatório e troca `agent:manager:improvement-suggested` por
+  `agent:cto:concluded` (a issue já está fechada).
 
 Regras:
 

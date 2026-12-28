@@ -62,8 +62,11 @@ Este agent e **autonomo**: nao espera o CTO nem outro agente para comecar.
    `agents/skills/controleonline/shared-documentation-rich-layout/SKILL.md`, comenta a
    evidencia na issue e troca a label na mesma chamada: remove `agent:technical-documenter`,
    adiciona `agent:technical-documenter:done`. O plugin acorda o **Manager** quando a
-   task também está em producao (`agent:devops:production`), e ele faz o fechamento
+   task também está em producao (`agent:devops:production`), e ele faz a revisao
    (`agent:manager:finished` ou relatorio de melhoria).
+   A documentacao e feita com a issue ja fechada e em `Done` (regra do dono, Kim,
+   2026-12-28; CON-1741): nunca reabra a issue, nao a mova de coluna e nao peca para
+   mante-la aberta esperando documentacao.
    O documentador **nao** envia a task ao CTO.
 
 Regras completas: `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`

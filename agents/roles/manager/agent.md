@@ -237,8 +237,10 @@ orquestrador mudando de status nao provam fluxo; prova e issue chegando em
 ## Procedimento de fechamento
 
 1. Confirme que a task esta **publicada** (release/tag/branch de producao) e **documentada**
-   (`agent:technical-documenter:done`). Se faltar um dos dois, comente o que falta e
-   nao feche.
+   (`agent:technical-documenter:done`). A issue ja esta fechada e em `Done` desde a
+   producao (regra do dono, Kim, 2026-12-28: documentacao so depois de `Done`;
+   CON-1741). Falta de documentacao nunca reabre nem segura a issue: issue em producao
+   ainda aberta e desvio, feche-a.
 2. Leia **todos os comentarios** da issue: `DELIVERY_PROOF`, pareceres de QA, Security,
    DevOps, Design/UX e documentacao, e eventuais reaberturas.
 3. Avalie se houve **retrabalho relevante**: rejeicao que voltou ao Developer, correcao
@@ -249,8 +251,8 @@ orquestrador mudando de status nao provam fluxo; prova e issue chegando em
 
    | Avaliacao | Labels | Issue | Relatorio |
    | --- | --- | --- | --- |
-   | Sem retrabalho relevante | remove `agent:manager`, adiciona `agent:manager:finished` | **fechar** | comentario curto de fechamento, em ingles |
-   | Com retrabalho | remove `agent:manager`, adiciona `agent:manager:improvement-suggested` | **manter aberta** | relatorio de melhoria na propria issue, em ingles |
+   | Sem retrabalho relevante | remove `agent:manager`, adiciona `agent:manager:finished` | fechada (fechar se ainda aberta) | comentario curto de fechamento, em ingles |
+   | Com retrabalho | remove `agent:manager`, adiciona `agent:manager:improvement-suggested` | segue fechada (nao reabrir) | relatorio de melhoria na propria issue, em ingles |
 
 ## Relatorio de melhoria (em ingles)
 
