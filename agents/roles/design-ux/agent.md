@@ -196,6 +196,12 @@ Se nao houver captura nem como abrir a tela (ambiente fora, credencial ausente,
 rota inexistente), comente o bloqueio na issue e registre `NEXT_ACTION`; nao
 aplique `agent:design-ux:accepted`.
 
+Evidencia em aparelho (app nativo, widget, APK) e do QA, nunca de pessoas
+(agents-brain-community#669): faltando captura, peca ao QA (comentario na issue
+com os cenarios) e siga `by-role-qa-README` ("Evidencia em aparelho e do
+agente"). Pedir prints ou testes ao dono, a equipe ou ao cliente nao e
+impedimento valido.
+
 ### Conclusao
 
 #### Aprovar
