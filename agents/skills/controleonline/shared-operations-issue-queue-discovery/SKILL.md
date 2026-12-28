@@ -155,7 +155,8 @@ Pre-requisito obrigatorio: issue **publicada** com `agent:design-ux:accepted`. S
 Cumprido o pre-requisito, candidata se **qualquer** for verdadeira:
 
 - possui `agent:<papel>`;
-- esta `closed` e **nao** possui `agent:<papel>:done`.
+- esta `closed` e **nao** possui `agent:<papel>:done`;
+- esta aberta com `agent:devops:production` e **nao** possui `agent:<papel>:done` (issue de produto publicada segue aberta ate o fechamento pelo Manager; agents-brain-community#680).
 
 Papeis: `technical-documenter`, `marketing-assistant`.
 

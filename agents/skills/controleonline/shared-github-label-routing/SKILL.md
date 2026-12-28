@@ -72,7 +72,7 @@ url key do agente:
 | Assistente de Marketing | tutorial da Central de Ajuda publicado | `agent:marketing-assistant` | `agent:marketing-assistant:done` | — |
 | Assistente de Marketing | task de marketing entregue | `agent:marketing-assistant` | `agent:marketing-assistant:delivered` + `agent:marketing-manager` | Gerente de Marketing |
 | Gerente de Marketing | entrega do Assistente aprovada / recusada | `agent:marketing-manager` | `agent:marketing-assistant:accepted` / `:rejected` + `agent:marketing-assistant` | — / Assistente de Marketing |
-| DevOps | task publicada em produção | — | `agent:devops:production` | — |
+| DevOps | task publicada em produção | — | `agent:devops:production` (+ `agent:technical-documenter` se a issue segue aberta, #680) | Technical Documenter (issue aberta) / — |
 | Plugin (sem agente) | `agent:technical-documenter:done` + `agent:devops:production`, sem `agent:manager:finished` nem `:improvement-suggested` | — | `agent:manager` (wake único) | Manager |
 | Manager | sem retrabalho relevante (fechamento) | `agent:manager` | `agent:manager:finished` (issue fechada) | — |
 | Manager | com retrabalho (relatório de melhoria) | `agent:manager` | `agent:manager:improvement-suggested` (issue aberta) | — |
