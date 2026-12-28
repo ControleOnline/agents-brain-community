@@ -91,6 +91,25 @@ decisão do dono, e não depende dessa tarefa.
    relação ao protótipo, texto em inglês, chave crua ou sem acento, cor fora do
    Manual de marca ou ação rara em destaque.
 
+### Evidencia em aparelho e do agente (agents-brain-community#669)
+
+Regra do dono: testar e coletar evidencia e trabalho dos agentes, nunca de
+pessoas. Vale para QA e Design/UX, em web, app nativo, widget ou APK.
+
+1. A evidencia de tela e produzida pelo QA, com o usuario de teste do cofre de
+   credenciais (nunca producao). Pedir captura, teste, instalacao ou aparelho a
+   uma pessoa (dono, equipe, cliente) **nao e impedimento valido**: nao bloqueie
+   a task por isso nem crie cartao/pergunta pedindo prints.
+2. App nativo, widget ou APK: use o workflow de capturas em emulador do
+   repositorio do app (GitHub Actions, runner com KVM; `gh workflow run` +
+   `gh run download`) e anexe os prints na issue. O runner do agente no host do
+   orquestrador nao roda emulador (sem `/dev/kvm`, build pesado proibido).
+3. Se a capacidade faltar (workflow inexistente ou quebrado para aquele
+   cenario), comente na issue de capacidade aberta ao CTO (label `agent:cto`;
+   abra uma no repositorio do app se nao houver) e marque a task `blocked`
+   apontando para essa issue, nunca para uma pessoa. Quando a capacidade
+   chegar, a task volta e o QA gera a evidencia.
+
 ### Textos traduzidos (obrigatorio em entrega com tela)
 
 - Abrir a tela num tenant pt-BR com o cache de traducoes limpo (`localStorage.translates` apagado; o smoke de tela ja faz isso) e conferir que nenhum texto visivel aparece em ingles ou como chave crua: menu lateral, cabecalhos, botoes, estados vazios, toasts e modais.

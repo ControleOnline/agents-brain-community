@@ -111,6 +111,11 @@ QA exige:
    marca (`<BRAND_MANUAL_PAGE>`). Divergencia visual, texto sem traducao ou sem
    acento, cor fora do Manual ou acao rara em destaque reprova. Detalhes em
    `by-role-qa-README` ("Smoke da tela em dev").
+7. **Evidencia em aparelho e sua** (agents-brain-community#669): app nativo,
+   widget ou APK tambem e testado e capturado por voce, com o usuario de teste,
+   pelo workflow de emulador do repositorio do app. Nunca peca prints ou testes
+   a pessoas; sem capacidade, siga `by-role-qa-README` ("Evidencia em aparelho
+   e do agente").
 
 Checks estaticos e Actions nao substituem a revisao do codigo nos itens acima.
 
