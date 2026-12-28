@@ -72,6 +72,26 @@ criada por agente não satisfaz essa condição, mesmo usando conta humana). O
 **smoke de tela** (um spec por tela, sem mocks) é parte da entrega com tela, por
 decisão do dono, e não depende dessa tarefa.
 
+### Fluxo existente (obrigatorio em toda entrega, agents-brain-community#659)
+
+O QA nao revisa so o diff. Antes de aceitar codigo novo:
+
+1. Nomeie a capacidade da entrega e procure no codigo quem ja faz isso
+   (repositorios tocados, `ui-common`, modulo equivalente da API; `rg` no
+   clone ou `gh search code --owner <OWNER>`).
+2. Confira o `REUSE_CHECK:` do Developer na issue e se a busca dele bate com
+   a sua. Confira tambem frases da issue como "usar a mesma estrutura".
+3. Reprova (`agent:qa:rejected`) com o caminho existente citado: fluxo
+   paralelo para capacidade que ja existe, `REUSE_CHECK` ausente ou raso,
+   ou requisito de reuso da issue nao atendido. Excecao so com ordem do dono
+   linkada na issue.
+4. Na aprovacao, registre `QA_REUSE_CHECK:` (formato em
+   `agents/roles/qa/agent.md`).
+
+Exemplo do que tem de ser barrado: impressao Bluetooth pela tela
+(app-community#2164) quando ja existia o servico de background que recebe o
+spool por WebSocket e imprime com o app fechado.
+
 ### Smoke da tela em dev (obrigatorio em entrega com tela)
 
 1. Espere o merge da task na branch de integração e o deploy automático do
@@ -114,5 +134,6 @@ decisão do dono, e não depende dessa tarefa.
 
 Testes automatizados **nao sao obrigatorios** para `agent:qa:accepted`.
 Se a entrega inserir ou alterar testes, eles devem estar verdes no CI para os SHAs revisados (nunca rode testes no servidor do orquestrador).
-Criterios obrigatorios de QA: cores via variaveis de tema, termos via
-traducao, padroes de codigo da skill `shared-quality-code-quality`.
+Criterios obrigatorios de QA: reaproveitamento do fluxo existente
+(`QA_REUSE_CHECK`), cores via variaveis de tema, termos via traducao, padroes
+de codigo da skill `shared-quality-code-quality`.
