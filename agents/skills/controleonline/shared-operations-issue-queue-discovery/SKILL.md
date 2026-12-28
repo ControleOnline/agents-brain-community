@@ -156,7 +156,9 @@ Cumprido o pre-requisito, candidata se **qualquer** for verdadeira:
 
 - possui `agent:<papel>`;
 - esta `closed` e **nao** possui `agent:<papel>:done`;
-- esta aberta com `agent:devops:production` e **nao** possui `agent:<papel>:done` (issue de produto publicada segue aberta ate o fechamento pelo Manager; agents-brain-community#680).
+- esta aberta com `agent:devops:production` e **nao** possui `agent:<papel>:done` (legado: issue publicada deve estar fechada desde a producao, CON-1741; aberta assim e desvio a fechar, nunca motivo para segurar a issue).
+
+A documentacao e feita com a issue ja em `Done` e fechada (regra do dono, Kim, 2026-12-28): o documentador nunca reabre, move ou mantem aberta a issue.
 
 Papeis: `technical-documenter`, `marketing-assistant`.
 
