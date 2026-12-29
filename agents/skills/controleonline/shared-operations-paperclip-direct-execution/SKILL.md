@@ -33,6 +33,13 @@ skill enquanto esse orquestrador for o sistema em uso.
   abrem e reabrem issues, por regra fixa e sem IA (abertura por `Ready`,
   reabertura por `Deploy` ou comentario externo). Nenhum agente captura do
   board por conta propria; o CTO corrige o plugin quando faltar regra.
+- **Issue sem label de estagio fica fora do board** (agents-brain-community#690):
+  o plugin GitHub so adiciona ao Project (`project.autoAddLabelled`) a issue
+  que ja tem label `agent:*`. Quem cria issue fora da esteira (sessao direta,
+  rodada, achado) aplica a label de estagio da etapa real na criacao; codigo
+  feito fora da esteira entra por PR com hand-off `agent:qa`, nunca por merge
+  direto na branch de integracao. Regra em
+  `shared-operations-task-governance`, secao **Sessão interativa**.
 - **Uma task por issue** (agents-brain-community#539): cada issue do GitHub
   tem uma unica issue do orquestrador vinculada; o plugin GitHub reabre,
   reatribui ou reexecuta essa mesma issue (retry de run falho incluido) e
