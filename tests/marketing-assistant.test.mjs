@@ -18,7 +18,7 @@ test('tutorial-assistant became marketing-assistant under the Marketing Manager 
   assert.match(role, /agent:design-ux:accepted/, 'keeps the tutorial prerequisite');
   assert.match(read('agents/roles/marketing-manager/agent.md'), /Assistente de Marketing/);
   const config = JSON.parse(read('config/ecosystem.config.json'));
-  assert.ok(config.paperclip.agent_models.free_tier.roles.includes('marketing-assistant'));
+  assert.ok(config.paperclip.agent_models.marketing_free.roles.includes('marketing-assistant'));
 });
 
 test('legacy agent:tutorial-assistant label maps to agent:marketing-assistant (#384)', () => {

@@ -121,6 +121,7 @@
     "description": "Endpoints e caminhos canonicos usados pela skill operacional do CTO.",
     "agent_models": {
       "description": "Modelo de cada agente no orquestrador, definido pelo dono. O CTO aplica pela API (adapterType, adapterConfig.model, runtimeConfig.modelFallback) e corrige o que divergir; nao troca por conta propria.",
+      "owner_order": "Ordem do dono (Luiz) de 2026-12-28 22:02-22:05 -03 (CON-1758): marketing so no gratuito OpenCode, tecnologia so Claude sem reserva, SysAdmin com Claude e todas as outras IAs como reserva. Esta e a unica fonte da regra; configuracao solta que divergir e corrigida para ela.",
       "default": {
         "adapterType": "claude_local",
         "model": "claude-opus-5-5",
@@ -129,9 +130,8 @@
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
-      "no_fallback_roles": [],
       "primary_fallback": {
-        "description": "Primeira reserva de TODOS os agentes, definida pelo dono. Fica em primeiro lugar em runtimeConfig.modelFallback.options; as demais reservas do agente vem depois.",
+        "description": "Opcao OpenCode gratuita. E o modelo principal do marketing (marketing_free) e a primeira reserva do SysAdmin (full_redundancy). NAO e mais reserva de todos os agentes.",
         "adapterType": "opencode_local",
         "model": "opencode/muse-ember-1.1-free",
         "adapterConfig": {
@@ -140,18 +140,50 @@
         "restoreAfterMinutes": 360,
         "command_note": "O OpenCode vem embutido no orquestrador e nao esta no PATH do servico; o caminho por current acompanha as atualizacoes."
       },
-      "free_tier": {
+      "marketing_free": {
+        "description": "Marketing inteiro roda no gratuito OpenCode, sem Claude pago (principal nem reserva).",
         "roles": [
-          "technical-documenter",
+          "cmo",
+          "marketing-manager",
+          "marketing-analyst",
           "marketing-assistant"
         ],
-        "last_fallback": {
-          "adapterType": "claude_local",
-          "model": "claude-haiku-4-5"
-        }
+        "adapterType": "opencode_local",
+        "model": "opencode/muse-ember-1.1-free",
+        "adapterConfig": {
+          "command": "${AGENT_MODELS_FALLBACK_COMMAND}"
+        },
+        "allowed_fallbacks": "Somente IAs gratuitas diferentes da principal (OpenRouter :free, Gemini Flash/Flash-Lite no plano gratuito, gpt-oss/Groq gratuito). Proibido qualquer modelo Claude pago (opus, sonnet, haiku) e modelo pago via OpenRouter."
       },
-      "fallback_rule": "Todo agente tem primary_fallback como primeira reserva em runtimeConfig.modelFallback; depois dela podem vir outras IAs diferentes da principal, cada opcao com adapterType explicito. So os papeis listados em no_fallback_roles (hoje nenhum) ficam sem reserva.",
-      "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
+      "no_fallback_roles": [
+        "developer",
+        "cto",
+        "devops",
+        "security",
+        "manager",
+        "design-ux",
+        "qa",
+        "technical-documenter"
+      ],
+      "no_fallback_note": "Tecnologia so Claude: adapterType/model de default, runtimeConfig.modelFallback ausente (ou options vazio) e sem modelFallbackState. Nenhuma reserva fora do adapterConfig.",
+      "full_redundancy": {
+        "description": "Unica excecao: SysAdmin tem Claude (default) como principal e TODAS as outras IAs disponiveis como reserva, porque e importante demais.",
+        "roles": [
+          "sysadmin"
+        ],
+        "fallback_order": [
+          "primary_fallback (OpenCode gratuito)",
+          "OpenRouter :free (ex.: nvidia/nemotron-3-ultra-550b-a55b:free)",
+          "OpenRouter meta/muse-ember-1.1",
+          "gemini_local auto / gemini-flash-latest / gemini-flash-lite-latest",
+          "codex_local openai/gpt-oss-120b via Groq",
+          "demais IAs conectadas no orquestrador (OpenAI, Grok etc.) quando houver credencial"
+        ],
+        "missing_rule": "IA sem credencial ou adapter nao entra; o relatorio nomeia qual e por que, sem fingir redundancia."
+      },
+      "fallback_rule": "Marketing: principal marketing_free, reservas so gratuitas. Tecnologia (no_fallback_roles): sem reserva. SysAdmin (full_redundancy): principal default + todas as outras IAs. Demais papeis (ex.: CEO) seguem default com primary_fallback como primeira reserva. Cada opcao de reserva tem adapterType explicito.",
+      "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca.",
+      "apply_rule": "Mudar adapterType/adapterConfig/runtimeConfig de agente e acao de board no orquestrador (agentes recebem 403 board_access_required). O agente que achar divergencia publica a tabela agente a agente e pede a correcao ao board; nao finge que aplicou."
     },
     "efficiency": {
       "description": "Limites da rotina diária de eficiência do CTO e do lote semanal do Manager (agents-brain-community#407). Economia de tokens: agentes de gestão rodam em lote, não a cada entrega.",

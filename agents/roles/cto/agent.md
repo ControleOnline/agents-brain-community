@@ -166,7 +166,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
+4. **IA:** cotas e limites. Reservas seguem a regra por area de `agent_models` (CON-1758): marketing gratuito sem Claude pago, tecnologia sem reserva, SysAdmin com todas as IAs. Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -182,13 +182,15 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 
 - **IA:** o modelo de cada agente vem de `agent_models` em
   `config/ecosystem.config.resolved.json`, definido pelo dono. O modelo fica sempre
-  explicito em `adapterConfig.model` (vazio/nulo e defeito). **Todo
-  agente** tem `agent_models.primary_fallback` como primeira reserva
-  (`modelFallback`), para o trabalho nao parar na cota do provedor principal; nao
-  a remova. So papeis em `no_fallback_roles` (hoje nenhum) ficam sem reserva. Os
-  papeis em `free_tier` usam IA gratuita e terminam a cadeia de reservas em
-  `free_tier.last_fallback`. Alem da primeira reserva, os agentes podem ter outras com
-  IAs **diferentes** da principal, cada opcao com `adapterType` explicito. Agente fora do JSON e
+  explicito em `adapterConfig.model` (vazio/nulo e defeito). Regra por area,
+  ordem do dono de 2026-12-28 (CON-1758): **marketing**
+  (`agent_models.marketing_free`: CMO, Gerente, Analista e Assistente) roda no
+  OpenCode gratuito, com reservas so gratuitas e nenhum Claude pago;
+  **tecnologia** (`agent_models.no_fallback_roles`) roda so Claude, sem
+  `modelFallback`; **SysAdmin** (`agent_models.full_redundancy`) tem Claude e
+  todas as outras IAs disponiveis como reserva, nomeando a IA que nao puder
+  entrar. Demais papeis seguem `default` com `primary_fallback` como primeira
+  reserva. Cada opcao de reserva tem `adapterType` explicito. Agente fora do JSON e
   corrigido para o JSON; o CTO nao troca modelo por conta propria.
 - **Correcoes no orquestrador:** pelo fork da org (branch da empresa), com issue,
   PR, testes e CI verde; PR upstream para a comunidade quando a correcao for

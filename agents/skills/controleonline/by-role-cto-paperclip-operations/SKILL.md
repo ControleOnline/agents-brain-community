@@ -78,11 +78,14 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
   diretorio ja sumiu: arquive a linha e solte o vinculo `reuse_existing` das
   issues abertas pelo banco, com backup antes e readback depois, enquanto a
   API nao fizer isso (correcao no fork: issues #182 e #230).
-- **Cota de IA:** agente parado esperando cota e sinal de reserva faltando.
-  **Todo agente tem `agent_models.primary_fallback` da configuracao como primeira
-  opcao** de `runtime_config.modelFallback` (exceto `no_fallback_roles`, hoje
-  vazio). Depois dela podem vir outras IAs **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
-  gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
+- **Cota de IA (regra por area, ordem do dono de 2026-12-28, CON-1758):**
+  marketing (`agent_models.marketing_free`) roda no OpenCode gratuito, com
+  reservas so gratuitas e nenhum Claude pago; tecnologia
+  (`agent_models.no_fallback_roles`) roda so Claude, **sem** `modelFallback`;
+  o SysAdmin (`agent_models.full_redundancy`) tem Claude e todas as outras IAs
+  disponiveis como reserva, e IA que nao puder entrar e nomeada com o motivo.
+  Agente de tecnologia parado na cota espera a cota voltar; nao ganha reserva.
+  Cada opcao de reserva tem `adapterType` explicito. Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
@@ -333,9 +336,10 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   duplicada ativa e reconciliada preservando historico e vira correcao no
   plugin.
 - Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
-  `adapterConfig.model`). Todos tem `agent_models.primary_fallback` como primeira
-  reserva em `modelFallback`; nao a remova. A cota do provedor principal e
-  compartilhada: quando ela acaba, as reservas mantem o trabalho andando.
+  `adapterConfig.model`). Reservas seguem a regra por area de `agent_models`
+  (marketing gratuito, tecnologia sem reserva, SysAdmin com todas as IAs).
+  Alterar modelo/reserva de agente e acao de board no orquestrador: sem acesso,
+  publique a tabela agente a agente e peca ao board.
 - Task normal segue a fila do GitHub/orquestrador por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas a CLI do provedor
