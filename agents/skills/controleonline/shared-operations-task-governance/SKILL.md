@@ -109,7 +109,17 @@ Todo o resto vira task: abra (ou complemente) a issue no repositório dono do
 problema, com a label de entrada, e deixe o plugin entregar ao agente do papel.
 A sessão interativa não implementa, não publica e não faz a etapa de outro
 agente "para adiantar"; acompanha pela issue e corrige a causa quando a task
-não andar. Nomes concretos (orquestrador, plugin, labels) ficam só em
+não andar.
+
+**Issue de sessão direta entra na esteira** (agents-brain-community#690):
+toda issue criada ou trabalhada fora da esteira (sessão interativa, sessão
+direta com o dono, achado de rodada) nasce **com a label de estágio** da
+etapa real (`agent:developer` se falta implementar; a etapa seguinte se já
+há entrega). Issue sem label de estágio não entra no board e nunca chega a
+QA, Security, DevOps, produção nem fechamento. Código feito fora da esteira
+entra por PR e hand-off `agent:qa`; merge direto na branch de integração
+sem os gates é proibido. Issue que a sessão deixou sem label é corrigida na
+hora pela própria sessão, com a label da etapa real. Nomes concretos (orquestrador, plugin, labels) ficam só em
 `config/ecosystem.config.resolved.json` e na skill do orquestrador em uso.
 
 ## CTO: encaminhar antes de executar

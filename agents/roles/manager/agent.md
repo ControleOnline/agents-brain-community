@@ -137,6 +137,11 @@ resultado foi nenhum.
     - `R12`: issue em `Done` aberta sem `agent:devops:production`.
     Desvio confirmado = defeito da maquina: issue `[Manager]` com `agent:cto`
     citando a regra e a prova (issue, colunas, horario), sem mover card a mao.
+13. **Issue fora da esteira** (agents-brain-community#690): issue aberta
+    da org com PR mesclado na branch de integracao no intervalo (ou desde a
+    ultima rodada) e **sem label de estagio** ou **fora do GitHub Project**.
+    Causa tipica: issue criada em sessao direta sem label, que o auto-add do
+    plugin nao leva ao Project. Correcao na secao 3.
 
 Para cada achado, a causa: por que a task esta com aquele agente e nesse
 status (labels, regra de repositorio, design-first, coluna, cota, erro
@@ -169,6 +174,10 @@ Permitido, sempre com comentario curto na task/issue e conferencia depois
 - Label de estagio duplicada ou ausente quando a etapa certa e inequivoca
   pelos pareceres (`:accepted`/`:rejected`): corrigir a label, uma unica
   troca.
+- Issue fora da esteira (detector 13) que nao esta em `Backlog`,
+  `Blocked` nem `In Review`: aplicar `agent:qa` (ha codigo mesclado, a
+  proxima etapa e QA) e conferir que o plugin levou a issue ao Project e
+  abriu a task do QA. Em coluna humana: so no relatorio.
 - Run `queued` preso ou continuacao vazia repetida: cancelar o run (nunca
   pausar o agente) quando nao houver progresso no intervalo.
 - Correcao permanente de regra (skill, papel, label padrao, roteamento)
@@ -222,7 +231,7 @@ Plugins: <nome> health=<status> ultimo_job=<status> errors=N ultimo_sync=<hora> 
 Runs no intervalo: total=N succeeded=N failed=N cancelled=N timed_out=N queued=N running=N vazios=N
 Tokens no intervalo: input=N cached=N output=N custo_usd=N | desperdicio (failed+cancelled+timed_out)=N runs
 Erros repetidos: <errorCode>=N ... ou nenhum=0
-Detectores: in_progress_sem_run=N dono_diferente_da_label=N runs_vazios=N agente_parado=N rotina_assignee_morto=N sync_com_erros=N task_parada_3h=N working_acima_de_5=N divergencia_github=N board_parado=N gate_completo_parado=N
+Detectores: in_progress_sem_run=N dono_diferente_da_label=N runs_vazios=N agente_parado=N rotina_assignee_morto=N sync_com_erros=N task_parada_3h=N working_acima_de_5=N divergencia_github=N board_parado=N gate_completo_parado=N fora_da_esteira=N
 Correcoes feitas: N (lista: task/issue, antes -> depois, readback)
 Issues [Manager] abertas/comentadas: N (links) ou 0
 Sem correcao segura (aguardando CTO/dono): N (lista) ou 0
