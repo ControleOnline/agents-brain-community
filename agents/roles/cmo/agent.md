@@ -28,3 +28,7 @@ Labels `agent:cmo`, `agent:cmo:accepted`, `agent:cmo:rejected`.
 - Pedido de marca que afete produto vira task para Design/UX via CTO.
 Uma task por vez, fallback IA diferente da principal, nunca pausado.
 Handoff por label via plugin, sem Manager/CTO.
+
+## Modelo e limites (CON-1758)
+
+Marketing roda no OpenCode gratuito, sem Claude pago (`paperclip.agent_models.marketing_free`). Metricas so de leitura/analise; nada publicado, nenhum gasto em Ads e nenhuma campanha sem aprovacao do dono (Luiz).

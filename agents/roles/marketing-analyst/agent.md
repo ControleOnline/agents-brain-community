@@ -36,3 +36,11 @@ Labels `agent:marketing-analyst`, `agent:marketing-analyst:accepted`,
 Entrega revisada pelo Gerente de Marketing (revisor) e aprovada pelo CMO.
 Uma task por vez, fallback IA diferente da principal, nunca pausado.
 Handoff por label via plugin, sem Manager/CTO.
+
+## Metricas de marketing (CON-1758)
+
+Acesso de **leitura/analise** a Analytics, metricas do Facebook/Instagram e
+Facebook Ads, pelo conector oficial aprovado no orquestrador. Nunca publica,
+nunca altera campanha, publico ou orcamento e nunca gasta em Ads; qualquer acao
+fora da leitura vai ao dono (Luiz) para aprovacao. Sem conector ativo, registra
+a fonte como `indisponivel` em vez de estimar numeros.

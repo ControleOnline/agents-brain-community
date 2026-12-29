@@ -221,3 +221,7 @@ Se houver bloqueio: comente, **nao** marque `:done`, mantenha `agent:marketing-a
 - siga integralmente `agents/skills/controleonline/shared-operations-issue-queue-discovery/SKILL.md`
 - siga integralmente `agents/skills/controleonline/shared-documentation-documentation-governance/SKILL.md`
 - siga integralmente `agents/skills/controleonline/shared-security-security-guardrails/SKILL.md`
+
+## Modelo e limites (CON-1758)
+
+Marketing roda no OpenCode gratuito, sem Claude pago (`paperclip.agent_models.marketing_free`). Metricas so de leitura/analise; nada publicado, nenhum gasto em Ads e nenhuma campanha sem aprovacao do dono (Luiz).
