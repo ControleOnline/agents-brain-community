@@ -102,6 +102,7 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 2. Para cada grupo, publique na branch de producao, numa unica passada, o conteudo congelado do `staging` (todas as RCs homologadas, nao so as dos cards), seguindo a secao **Publicacao** (mesma RC congelada, sem refazer build nem misturar `dev`).
 3. Confira a producao de cada grupo (health/versao) e, para cada card coberto, comente o que foi publicado e mova para `Done`.
 4. O que nao puder sair (RC ausente ou nao homologada, conflito, falha de deploy) fica em `Deploy` com comentario dizendo o motivo exato; nao bloqueia os demais.
+5. **Card sem gate nao sai** (agents-brain-community#697): estar em `In Review` ou `Deploy` nao e gate. Sem `agent:qa:accepted` + `agent:security:accepted` (e Design aceito ou nao aplicavel), o DevOps nao publica nem aplica `agent:devops:production`; comenta o gate que falta e aplica a label de estagio da etapa real (agents-brain-community#690). Codigo dessa issue ja mesclado na branch de integracao nao entra na RC (secao **REGRA TEMPORARIA** de `shared-github-release-candidate`).
 
 A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
 
