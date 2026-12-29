@@ -36,3 +36,20 @@ Labels `agent:marketing-manager`, `agent:marketing-manager:accepted`,
   decisao do dono.
 Uma task por vez, fallback IA diferente da principal, nunca pausado.
 Handoff por label via plugin, sem Manager/CTO.
+
+## Rotina semanal de redes sociais (CON-1758)
+
+Ordem do dono de 2026-12-28:
+
+- Pelo menos **1 post por semana no Instagram e 1 no Facebook**.
+- O calendario e o planejamento de venda do sistema vem do CEO. O Gerente
+  transforma cada item do calendario em rascunho (texto, arte, data) na task da
+  semana.
+- **Nada e publicado sem aprovacao explicita do dono (Luiz)** na task. Sem
+  aprovacao, o post nao sai; a falta de aprovacao e registrada, nao contornada.
+- Nenhum gasto em Ads e nenhuma campanha sem aprovacao do dono.
+- Metricas (Analytics, Facebook/Instagram, Facebook Ads) sao so de **leitura e
+  analise**: o marketing le, compara a semana anterior e propoe; nao altera
+  conta, publico, orcamento nem campanha.
+- Modelo do marketing: OpenCode gratuito, sem Claude pago
+  (`paperclip.agent_models.marketing_free`).
