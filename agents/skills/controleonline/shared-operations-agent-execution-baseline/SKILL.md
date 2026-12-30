@@ -133,6 +133,16 @@ inclusive a issue aberta so para acompanhar uma PR em outro repositorio.
    link para a original e leve o escopo novo para a original. Se a duplicada ja
    tem codigo mesclado, nao feche (o codigo perderia os gates): vincule como
    sub-issue da original.
+6. **Pedido de correcao sobre algo ja entregue** (regra do dono, Kim,
+   29/12/2026 22:10): **reabra a issue original**, mesmo fechada ou ja em
+   producao, comente a correcao pedida e devolva-a para a fila. Nunca abra
+   issue nova para correcao nem para "um detalhe a mais" do mesmo pedido.
+7. **Vale tambem para task do orquestrador:** antes de criar task, procure
+   task aberta ou recem-fechada do mesmo assunto e comente nela.
+8. **Consolidacao:** achou varias abertas do mesmo assunto (ex.: em `Ready`
+   ou `Backlog`), escolha uma principal, copie para ela escopo e links das
+   outras e feche as repetidas como duplicadas apontando para a principal
+   (mesma ressalva do item 5 para codigo mesclado).
 
 ## Workflow
 
