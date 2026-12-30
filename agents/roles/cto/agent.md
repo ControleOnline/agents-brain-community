@@ -165,7 +165,7 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 3. **Agentes:** nenhum agente fica pausado. Agente em `paused`, `error` ou
    preso em verificacao e reativado depois de corrigir a causa. Se estiver
    pausado por modelo fora de `agent_models`, alinhe ao JSON e reative.
-4. **IA:** cotas e limites. Agente sem `agent_models.primary_fallback` como primeira reserva recebe essa reserva (exceto `no_fallback_roles`, hoje vazio). Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
+4. **IA:** cotas e limites. So os papeis em `agent_models.fallback_roles` (hoje so o SysAdmin) tem reserva, comecando por `agent_models.primary_fallback`; agente fora dessa lista com reserva configurada e defeito: remova a reserva (agents-brain-community#703). Cota de documentador nao e urgente. Consumo de maquina e tokens: secao **Rotina de consumo** de `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`.
 5. **Filas:** runs enfileirados presos, runs falhando com o mesmo erro, tasks em
    andamento sem execucao ativa e a inbox de pendências bloqueadas do board
    (recupere cada pendência acionável com readback antes de avançar).
@@ -181,13 +181,12 @@ Em toda rodada (no modo autonomo, sempre; no interativo, quando pedido):
 
 - **IA:** o modelo de cada agente vem de `agent_models` em
   `config/ecosystem.config.json`, definido pelo dono. O modelo fica sempre
-  explicito em `adapterConfig.model` (vazio/nulo e defeito). **Todo
-  agente** tem `agent_models.primary_fallback` como primeira reserva
-  (`modelFallback`), para o trabalho nao parar na cota do provedor principal; nao
-  a remova. So papeis em `no_fallback_roles` (hoje nenhum) ficam sem reserva. Os
-  papeis em `free_tier` usam IA gratuita e terminam a cadeia de reservas em
-  `free_tier.last_fallback`. Alem da primeira reserva, os agentes podem ter outras com
-  IAs **diferentes** da principal, cada opcao com `adapterType` explicito. Agente fora do JSON e
+  explicito em `adapterConfig.model` (vazio/nulo e defeito). **So o SysAdmin** (`agent_models.fallback_roles`) tem cadeia de reserva
+  (`modelFallback`), comecando por `agent_models.primary_fallback` (Muse do
+  OpenCode), seguida de outras IAs **diferentes** da principal, cada opcao com
+  `adapterType` explicito; o Muse pago do OpenRouter (`meta/muse-ember-1.1`) nao
+  entra. **Todos os outros agentes ficam sem reserva** (so o modelo principal):
+  nao adicione reserva neles (ordem do dono de 2026-12-29, agents-brain-community#703). Agente fora do JSON e
   corrigido para o JSON; o CTO nao troca modelo por conta propria.
 - **Correcoes no orquestrador:** pelo fork da org (branch da empresa), com issue,
   PR, testes e CI verde; PR upstream para a comunidade quando a correcao for

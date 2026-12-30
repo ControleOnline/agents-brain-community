@@ -79,10 +79,12 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
   issues abertas pelo banco, com backup antes e readback depois, enquanto a
   API nao fizer isso (correcao no fork: issues #182 e #230).
 - **Cota de IA:** agente parado esperando cota e sinal de reserva faltando.
-  **Todo agente tem `agent_models.primary_fallback` da configuracao como primeira
-  opcao** de `runtime_config.modelFallback` (exceto `no_fallback_roles`, hoje
-  vazio). Depois dela podem vir outras IAs **diferentes** da principal (Gemini Flash, Flash-Lite, OpenRouter `:free`,
-  gpt-oss/Groq), cada opcao com `adapterType` explicito. Valor
+  **So o SysAdmin (`agent_models.fallback_roles`) tem reserva**, com
+  `agent_models.primary_fallback` (Muse do OpenCode) como primeira opcao de
+  `runtime_config.modelFallback` e depois outras IAs **diferentes** da principal
+  (Gemini Flash, OpenRouter `:free`, gpt-oss/Groq), cada opcao com `adapterType`
+  explicito; sem o Muse pago do OpenRouter. Os demais agentes ficam sem reserva
+  e param na cota do provedor principal (ordem do dono, agents-brain-community#703). Valor
   `***REDACTED***` gravado no fallback e defeito: corrija o dado.
 - **Limite da conta do provedor principal de IA** (janela curta) tambem para o modo autonomo: nao insista,
   a rodada seguinte retoma.
@@ -323,9 +325,9 @@ estes itens, na mesma ordem. Cada item e verificavel por API/painel.
   duplicada ativa e reconciliada preservando historico e vira correcao no
   plugin.
 - Modelos seguem `agent_models` da configuracao (modelo sempre explicito em
-  `adapterConfig.model`). Todos tem `agent_models.primary_fallback` como primeira
-  reserva em `modelFallback`; nao a remova. A cota do provedor principal e
-  compartilhada: quando ela acaba, as reservas mantem o trabalho andando.
+  `adapterConfig.model`). So o SysAdmin tem reserva
+  (`agent_models.fallback_roles`); nos demais `modelFallback.options` fica
+  vazio e nao se adiciona reserva (agents-brain-community#703).
 - Task normal segue a fila do GitHub/orquestrador por prioridade, sem
   pressa, porque o credito e limitado. Governanca e correcao de
   plugin que precisam entrar na hora podem ser delegadas a CLI do provedor

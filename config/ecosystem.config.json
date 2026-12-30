@@ -143,9 +143,12 @@
         },
         "env_note": "O executavel embutido na via ACP e antigo para o modelo padrao; o env aponta para o CLI atualizado do servidor."
       },
-      "no_fallback_roles": [],
+      "fallback_roles": [
+        "sysadmin"
+      ],
+      "fallback_roles_note": "Ordem do dono (Kim, 2026-12-29 21:40 BRT, agents-brain-community#703): so o SysAdmin tem cadeia de reserva; todos os outros agentes usam so o modelo principal (Claude), sem reserva.",
       "primary_fallback": {
-        "description": "Primeira reserva de TODOS os agentes, definida pelo dono. Fica em primeiro lugar em runtimeConfig.modelFallback.options; as demais reservas do agente vem depois.",
+        "description": "Primeira reserva do SysAdmin (unico papel em fallback_roles), definida pelo dono: o Muse do OpenCode, nunca o Muse pago do OpenRouter (meta/muse-ember-1.1).",
         "adapterType": "opencode_local",
         "model": "opencode/muse-ember-1.1-free",
         "adapterConfig": {
@@ -158,13 +161,9 @@
         "roles": [
           "technical-documenter",
           "marketing-assistant"
-        ],
-        "last_fallback": {
-          "adapterType": "claude_local",
-          "model": "claude-haiku-4-5"
-        }
+        ]
       },
-      "fallback_rule": "Todo agente tem primary_fallback como primeira reserva em runtimeConfig.modelFallback; depois dela podem vir outras IAs diferentes da principal, cada opcao com adapterType explicito. So os papeis listados em no_fallback_roles (hoje nenhum) ficam sem reserva.",
+      "fallback_rule": "So os papeis em fallback_roles (hoje so sysadmin) tem runtimeConfig.modelFallback, com primary_fallback em primeiro lugar e depois outras IAs gratuitas/baratas diferentes da principal, cada opcao com adapterType explicito; o Muse pago do OpenRouter (meta/muse-ember-1.1) nao entra. Todos os outros agentes ficam com modelFallback.options vazio: nao adicione reserva neles.",
       "fallback_state_rule": "Ao trocar o modelo principal, remova runtimeConfig.modelFallbackState: o primary guardado nele seria restaurado e desfaria a troca."
     },
     "efficiency": {
