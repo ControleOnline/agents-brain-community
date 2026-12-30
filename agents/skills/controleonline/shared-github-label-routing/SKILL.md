@@ -356,7 +356,7 @@ aplica. O código fica no fork do orquestrador, em
 | R05 | Uma vez em `Working`, fica até `In Review` (exceção: R17). |
 | R06 | Pipeline Design/UX → Developer → QA → Security → DevOps; rejeição volta ao Developer limpando os gates seguintes. |
 | R07 | Gates completos acordam o DevOps na mesma rodada; hand-off do DevOps sem `devops:production` vai para `In Review`, nunca `Done`. |
-| R08 | Teto de simultâneas (campo do Project, hoje 5) contando a coluna `Working` inteira; Deploy e SysAdmin fora do teto; abaixo do teto, repõe. |
+| R08 | Teto de simultâneas (campo do Project, hoje 5) contando as execuções de agente na coluna `Working`; Deploy, SysAdmin e card de pessoa sem task de agente viva (R15) fora do teto; abaixo do teto, repõe (paperclip#348, ordem de 29/12). |
 | R09 | Prioridade SysAdmin > CTO > DevOps; governança antes do resto, salvo servidor fora; blocos por módulo. |
 | R10 | `Backlog`, `Blocked` e colunas humanas intocáveis; `In Review` nunca reroteado nem devolvido a `Ready`. |
 | R11 | Regra de publicação vigente vem da configuração, com expiração explícita. |
