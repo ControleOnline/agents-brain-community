@@ -27,7 +27,7 @@ Esta skill define o protocolo de descoberta e captura na fila para quando o prom
 
 Sempre que um agent **criar** uma issue/task **ou** abrir/atuar em uma PR:
 
-1. Crie a issue no repositorio adequado (ou identifique a PR).
+1. Antes de criar, pesquise a issue anterior e registre a busca (`shared-operations-agent-execution-baseline`, secao **Antes de criar issue**); so entao crie a issue no repositorio adequado, como sub-issue da original quando for parte dela (ou identifique a PR).
 2. **Associe-a imediatamente** ao projeto `<PROJECT_URL>` (ProjectV2 da org, number `1`) — **na mesma hora**.
 3. Defina o Status do item no board (`Ready` na entrada padrao, ou a coluna coerente com o estado real se ja houver ownership/etapa).
 4. Aplique as labels `agent:*` necessarias.
