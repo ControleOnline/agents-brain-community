@@ -1,20 +1,20 @@
 {
-  "version": "0.3.102",
+  "version": "0.3.103",
   "rc": 1,
-  "branch": "rc/0.3.102-rc.1",
-  "baseMaster": "efaf7bd1ba9d87b43e25bb2d416ba848f313fce2",
-  "baseTag": "v0.3.101",
+  "branch": "rc/0.3.103-rc.1",
+  "baseMaster": "0dd486bb78fb03ca00952dc7804ff030c4c0b743",
+  "baseTag": "v0.3.102",
   "tasks": [
-    700
+    348
   ],
-  "taskRepository": "ControleOnline/agents-brain-community",
+  "taskRepository": "ControleOnline/paperclip",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "bcd71a28ed36be508335f19071d4dde58e6b7433"
+    "ControleOnline/agents-brain-community": "a881a078b6488300336e849bbfa2e957b71b8ae6"
   },
   "composition": {
-    "task-700": [
-      "bcd71a28ed36be508335f19071d4dde58e6b7433"
+    "task-348": [
+      "a881a078b6488300336e849bbfa2e957b71b8ae6"
     ]
   }
 }
