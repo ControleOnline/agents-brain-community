@@ -112,6 +112,28 @@ Excecoes de prioridade:
   fluxo do board/orquestrador) entra na hora, interrompendo a task atual se
   preciso; depois a task interrompida e retomada.
 
+## Antes de criar issue (todos os agents)
+
+Regra do dono (Luiz, 29/12/2026, agents-brain-community#705): **ninguem cria
+issue sem pesquisar as anteriores.** Vale para todo papel e para sessao direta,
+inclusive a issue aberta so para acompanhar uma PR em outro repositorio.
+
+1. **Pesquise** issues abertas e fechadas da org pelo titulo, tela/rota,
+   servico e sintoma, sem acento e com sinonimos
+   (`gh api search/issues -f q="org:<OWNER> <termos>"`).
+2. **Mesma coisa ja existe:** nao crie. Comente a evidencia nova na original
+   (reabra se estiver fechada; regra de uma task por issue, agents-brain-community#539).
+3. **Parte de uma issue existente** (outro repositorio, nova etapa, escopo
+   complementar): crie so se a PR for em outro repositorio, e ja como
+   **sub-issue** da original (`POST /repos/<OWNER>/<repo>/issues/<n>/sub_issues`).
+   Na original fica o escopo inteiro; na sub-issue, so a parte daquele repositorio.
+4. **Realmente nova:** registre no corpo a busca feita, no formato
+   `Busca: <termos> → sem issue anterior` (ou a lista do que achou e por que nao serve).
+5. **Achou duplicada criada por outro:** feche a mais nova como duplicada com
+   link para a original e leve o escopo novo para a original. Se a duplicada ja
+   tem codigo mesclado, nao feche (o codigo perderia os gates): vincule como
+   sub-issue da original.
+
 ## Workflow
 
 1. leia o `agents/roles/<agent>/agent.md` canonico do papel atual
