@@ -103,6 +103,7 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 3. Confira a producao de cada grupo (health/versao) e, para cada card coberto, comente o que foi publicado e mova para `Done`.
 4. O que nao puder sair (RC ausente ou nao homologada, conflito, falha de deploy) fica em `Deploy` com comentario dizendo o motivo exato; nao bloqueia os demais.
 5. **Card sem gate nao sai** (agents-brain-community#697): estar em `In Review` ou `Deploy` nao e gate. Sem `agent:qa:accepted` + `agent:security:accepted` (e Design aceito ou nao aplicavel), o DevOps nao publica nem aplica `agent:devops:production`; comenta o gate que falta e aplica a label de estagio da etapa real (agents-brain-community#690). Codigo dessa issue ja mesclado na branch de integracao nao entra na RC (secao **REGRA TEMPORARIA** de `shared-github-release-candidate`).
+6. **Publicacao horaria de In Review (agents-brain-community#700)**, enquanto vale a REGRA TEMPORARIA de limpeza do board de `shared-github-release-candidate`. Ao levar um card com gates completos a In Review, nao espere a coluna `Deploy`. Agende o monitor da propria task para no maximo 60 min. Ao acordar, publique pelos passos 1 a 5 todos os cards de In Review com gates completos, junto com os de `Deploy`. Monitor de In Review acima de 60 min e desvio.
 
 A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
 
