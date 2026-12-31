@@ -33,7 +33,11 @@ incluidos, devem passar.
 - autorizacao e controle de acesso foram validados
 - exposicao de dados e leituras indevidas foram revisadas
 - IDOR, mass assignment e alteracao indevida de status foram considerados
-- o `securityFilter` do service equivalente foi localizado e validado para proteger leitura e escrita quando aplicavel
+- **escopo por empresa (obrigatorio, nunca "nao se aplica"):** todo endpoint que recebe empresa ou pessoa na requisicao (query, corpo, rota ou IRI) limita o acesso as empresas do usuario pelo padrao da casa: `securityFilter` do service com `PeopleService::getMyCompanies()`, e `1 = 0` quando nao ha empresa. Referencias: `OrderService`, `InvoiceService`
+  - vale para leitura **e** gravacao, e tambem para controllers sem entidade propria (integracao externa, relatorio, exportacao, OAuth de conexao, webhook configurado pelo usuario)
+  - `ROLE_HUMAN` ou estar logado nao e autorizacao; `getRepository(People::class)->find($idDaRequisicao)` sem esse filtro e recusa
+  - ha teste de recusa com **outra** empresa em cada endpoint tocado, e ele falha se o filtro for removido
+  - a resposta para empresa alheia e igual a de empresa inexistente
 - as regras sensiveis do dominio e o `AGENTS.md` do escopo foram conferidos
 
 ## Auditoria do Project #1
