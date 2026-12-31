@@ -126,6 +126,20 @@ marketplace) vive em
 `agents/skills/controleonline/shared-operations-module-system/SKILL.md`.
 Leia antes de criar, enxugar ou atualizar modulo, pacote ou servico.
 
+## Fluxo de status do pedido de compra (regra do dono, 31/12/2026)
+
+Todo pedido de compra segue este fluxo, e todo agente usa só ele (telas, filtros, importadores, relatórios):
+
+1. **Cotação** (`quote`, real_status `pending`)
+2. **Pedido de compra** (`purchase order`, `open`)
+3. **Aguardando entrega** (`waiting delivery`, `open`)
+4. **Entregue** (`received`, `open`)
+5. **Conferido** (`checked`, `closed`): só aqui a mercadoria entra no estoque.
+
+- A NF-e de compra importada da SEFAZ cria o pedido em **aguardando entrega**: a nota sai dias antes da mercadoria chegar.
+- Cancelado (`canceled`) desfaz a entrada, se houver.
+- Detalhe técnico: `api-platform-accounting/docs/technical/Compras-Fluxo-Status.md`.
+
 ## Comunicacao e seguranca editorial
 
 - Responder ao dono em PT-BR, curto, com status so do que falta; nao
