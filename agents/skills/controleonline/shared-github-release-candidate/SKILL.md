@@ -57,6 +57,10 @@ Enquanto vigente:
 5. Supera, so nesse periodo, a espera humana em In Review e a janela de Deploy de domingo (agents-brain-community#595). Nao pedir confirmacao a cada leva.
 6. Ready continua em blocos (modulo/tema, bloco inteiro de uma vez). Backlog sobe para Ready por grupo pela governanca, sem mover card a mao.
 
+## Pedido direto do dono: sem gates de aprovacao (Luiz, 2027-01-01)
+
+Os gates de aprovacao (`agent:design-ux:accepted`, `agent:qa:accepted`, `agent:security:accepted`, review) valem so para o fluxo dos agentes do orquestrador. O que o CTO executa a pedido direto do dono nao espera essas aprovacoes: termina, gera a versao (RC, master, deploy) e entrega. O manifesto da RC registra na `validation` que foi pedido direto do dono.
+
 ## Entrega em In Review: sem estacionar (agents-brain-community#639)
 
 - Gates completos (`agent:developer:done`, `agent:qa:accepted`, `agent:security:accepted` e, para tela, `agent:design-ux:accepted`) mais a RC/payload pronto em homologacao: o destino e **In Review** na mesma rodada. O DevOps passa a task do orquestrador para `in_review` e o plugin move o card (transicao `in_review` → In Review, so para o DevOps).

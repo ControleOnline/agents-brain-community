@@ -120,17 +120,12 @@ smoke daquela tela (um spec por tela) e compara as capturas com o prototipo
 aceito. Divergencia visual ou texto sem traducao reprova
 (`by-role-qa-README`).
 
-### Aceite do Design/UX antes de publicar (Kim, 24/12/2026, agents-brain-community#632)
+### Aceite do Design/UX antes de publicar (agents-brain-community#632)
 
-**Substitui #350/#355 na parte de publicacao.** Nenhuma tela vai para RC, homologacao,
-producao ou release sem `agent:design-ux:accepted`. O Design/UX ve a tela implementada,
-no celular e no desktop, e aprova **antes** de publicar.
-
-- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
-  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
-- Vale para todos, inclusive a sessao do CTO, e para `hotfix` com tela.
-- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
-- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
+Nenhuma tela vai para RC, homologacao, producao ou release sem `agent:design-ux:accepted`
+(celular e desktop). Regra unica, com a dispensa de task sem tela e a excecao de pedido
+direto do dono: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`, secao
+**Aceite do Design/UX antes de publicar**.
 
 ## Fase 2 — Aceite da tela antes de publicar (bloqueia publicacao, #632)
 

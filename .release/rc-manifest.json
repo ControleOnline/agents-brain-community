@@ -1,20 +1,33 @@
 {
-  "version": "0.3.107",
+  "version": "0.3.109",
   "rc": 1,
-  "branch": "rc/0.3.107-rc.1",
-  "baseMaster": "c99dace252dd0cac04ef67ae385b4eef1d6bd68d",
-  "baseTag": "v0.3.106",
+  "branch": "rc/0.3.109-rc.1",
+  "baseMaster": "926cfae68f7e1fea0e15ca2095ffbc501d9f792a",
+  "baseTag": "v0.3.107",
   "tasks": [
-    717
+    632
   ],
   "taskRepository": "ControleOnline/agents-brain-community",
   "frozen": true,
   "repositories": {
-    "ControleOnline/agents-brain-community": "a4251775443502e0649eb84d8e4f37befb19dde5"
+    "ControleOnline/agents-brain-community": "15d0c7314d80a6e8a6ab843a62957e13548d469c"
   },
   "composition": {
-    "task-717": [
-      "a4251775443502e0649eb84d8e4f37befb19dde5"
+    "task-632": [
+      "21dc0f1915218ec69b6ee04570bdfdb67f8c42e0",
+      "15d0c7314d80a6e8a6ab843a62957e13548d469c"
     ]
-  }
+  },
+  "sources": {
+    "task-632": [
+      "dfa6ac2 (PR #715)",
+      "79ec5df (PR #724)"
+    ],
+    "alreadyInMaster": [
+      "125b84f (PR #633)",
+      "1dda365 (PR #635)"
+    ]
+  },
+  "governance": "direct-to-production (paperclip.governance_repositories)",
+  "note": "rc/0.3.108-rc.1 (#696, PR #721) is open without QA/Security gates; this RC does not stack on it"
 }
