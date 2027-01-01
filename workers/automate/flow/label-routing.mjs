@@ -1,8 +1,12 @@
 // Stage labels routed by the orchestrator GitHub plugin (agents-brain-community#307).
 // Canonical rules: agents/skills/controleonline/shared-github-label-routing/SKILL.md
 
+import { DBA_REJECTED_LABEL, DBA_STAGE_LABEL, databaseReviewPending } from './database-review.mjs';
+
 export const STAGE_LABELS = {
   developer: 'agent:developer',
+  // Conditional stage: only for tasks that change the database (agents-brain-community#717).
+  dba: DBA_STAGE_LABEL,
   qa: 'agent:qa',
   security: 'agent:security',
   devops: 'agent:devops',
@@ -22,6 +26,7 @@ export const ALL_STAGE_LABELS = Object.values(STAGE_LABELS);
 // Pre-publication pipeline, in order. Later stages win when several are present.
 export const PIPELINE_STAGES = [
   STAGE_LABELS.developer,
+  STAGE_LABELS.dba,
   STAGE_LABELS.qa,
   STAGE_LABELS.security,
   STAGE_LABELS.devops,
@@ -40,6 +45,7 @@ const REQUIRED_DECISION = {
  */
 export const NEXT_STAGE = {
   developer: { delivered: STAGE_LABELS.qa },
+  dba: { accepted: STAGE_LABELS.qa, rejected: STAGE_LABELS.developer },
   qa: { accepted: STAGE_LABELS.security, rejected: STAGE_LABELS.developer },
   security: { accepted: STAGE_LABELS.devops, rejected: STAGE_LABELS.developer },
   // Single Design/UX agent (agents-brain-community#355): post-publication rejection goes to the Developer.
@@ -82,10 +88,13 @@ export function stageLabelsOf(labels) {
  * Picks the most advanced stage whose prerequisite decision is present.
  * A rejection (`agent:qa:rejected` / `agent:security:rejected`) without a later
  * acceptance sends the task back to the Developer.
+ * `agent:dba` is conditional: it waits for the Developer, and QA, Security and DevOps wait for it.
  */
 export function resolvePipelineStage(labels) {
   const present = PIPELINE_STAGES.filter((stage) => labels.includes(stage));
   if (present.length === 0) return null;
+  if (present.includes(STAGE_LABELS.developer) && present.includes(STAGE_LABELS.dba)) return STAGE_LABELS.developer;
+  if (databaseReviewPending(labels) && !present.includes(STAGE_LABELS.developer)) return STAGE_LABELS.dba;
   for (const stage of [...present].reverse()) {
     const required = REQUIRED_DECISION[stage];
     if (!required || labels.includes(required)) return stage;
@@ -107,7 +116,10 @@ export function collapsePipelineStages(labels) {
   const present = PIPELINE_STAGES.filter((stage) => labels.includes(stage));
   if (present.length <= 1) return null;
   const keep = resolvePipelineStage(labels);
-  const kept = labels.filter((label) => !PIPELINE_STAGES.includes(label) || label === keep);
+  // agent:dba behind a live Developer is the memory of a pending review, not a duplicate stage.
+  const waiting = keep === STAGE_LABELS.developer ? STAGE_LABELS.dba : null;
+  const kept = labels.filter((label) => !PIPELINE_STAGES.includes(label) || label === keep || label === waiting);
+  if (kept.length === labels.length) return null;
   return kept.includes(keep) ? kept : [...kept, keep];
 }
 
@@ -115,12 +127,14 @@ export function collapsePipelineStages(labels) {
  * Labels after an agent finishes its stage: drops its own stage label and adds
  * the next one in a single write. A Developer delivery also drops the QA and
  * Security decisions of the previous round, so the new delivery is validated
- * again. Returns null for an unknown transition.
+ * again. With a database review due (agent:dba or agent:dba:rejected) it goes to the DBA
+ * instead of QA; agent:dba:accepted stays, and the plugin asks again only when the database
+ * files change. Returns null for an unknown transition.
  */
 export function transitionLabels(labels, role, outcome) {
   const outcomes = NEXT_STAGE[role];
   if (!outcomes || !(outcome in outcomes)) return null;
-  const next = outcomes[outcome];
+  const next = role === 'developer' && databaseReviewPending(labels) ? STAGE_LABELS.dba : outcomes[outcome];
   const own = STAGE_LABELS[role] ?? `agent:${role}`;
   const stale = new Set([own]);
   if (role === 'developer') {
@@ -128,6 +142,7 @@ export function transitionLabels(labels, role, outcome) {
       stale.add(`agent:${gate}:accepted`);
       stale.add(`agent:${gate}:rejected`);
     }
+    stale.add(DBA_REJECTED_LABEL);
   } else {
     stale.add(`agent:${role}:accepted`);
     stale.add(`agent:${role}:rejected`);

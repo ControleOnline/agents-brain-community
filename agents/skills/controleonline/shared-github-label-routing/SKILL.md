@@ -37,6 +37,7 @@ url key do agente:
 | Label de estágio | Agente no orquestrador (url key) |
 | --- | --- |
 | `agent:developer` | Developer (`developer`) |
+| `agent:dba` | DBA (`dba`), só em tarefa com mudança de banco (#717) |
 | `agent:qa` | QA (`qa`) |
 | `agent:security` | Security (`security`) |
 | `agent:devops` | DevOps (`devops`) |
@@ -55,6 +56,9 @@ url key do agente:
 | --- | --- | --- | --- | --- |
 | (entrada) | issue em `Ready` importada pelo plugin | — | — (agente default do plugin) | Developer |
 | Developer | entrega publicada (`DELIVERY_PROOF:`) | `agent:developer` | `agent:developer:done` + `agent:qa` | QA |
+| Developer | entrega com mudança de banco (#717) | `agent:developer`, `agent:dba:rejected` | `agent:developer:done` + `agent:dba` | DBA |
+| DBA | aceito | `agent:dba`, `agent:dba:rejected` | `agent:dba:accepted` + `agent:qa` | QA |
+| DBA | devolvido com a proposta pronta | `agent:dba` | `agent:dba:rejected` + `agent:developer` | Developer |
 | QA | aprovado | `agent:qa` | `agent:qa:accepted` + `agent:security` | Security |
 | QA | recusado | `agent:qa` | `agent:qa:rejected` + `agent:developer` | Developer |
 | Security | aprovado | `agent:security` | `agent:security:accepted` + `agent:devops` | DevOps |
@@ -107,6 +111,30 @@ pós-publicação); nenhum deles busca task por conta própria. Ao concluir a do
 `agent:technical-documenter` por `agent:technical-documenter:done` e **não** envia a
 task ao CTO. A recusa de Design/UX usa o roteamento: `agent:design-ux:rejected` +
 `agent:developer` devolve a task ao Developer.
+
+## Mudança de banco — etapa do DBA (agents-brain-community#717)
+
+Regra do dono (31/12/2026): toda criação ou mudança no banco passa pelo DBA,
+depois do Developer e antes de QA e Security. Tarefa sem banco não passa por ele.
+
+- **O que conta:** arquivo em `migrations/`, mudança no mapeamento do Doctrine e SQL
+  que cria ou altera estrutura, nos repositórios `api-*`. Teste e documentação não
+  contam.
+- **Quem aplica:** o plugin do orquestrador. A cada rodada ele lê os arquivos dos
+  PRs atualizados e põe `agent:dba` na issue que o PR cita (`Closes #1`,
+  `repo#1` ou a branch `task-N`), com um comentário (issue 416 do fork,
+  `database-review.ts`). O Developer que já sabe da mudança põe a label na entrega.
+- **PR sem issue não recebe label.** Cite a issue no PR.
+- **Espera:** com `agent:developer` na issue, `agent:dba` só guarda a pendência. Sem
+  ela, QA, Security e DevOps esperam o DBA. É a única exceção a uma label de
+  estágio por vez.
+- **Depois do aceite:** arquivo de banco alterado de novo pede nova revisão.
+  Correção de QA ou Security que não toca o banco mantém `agent:dba:accepted`.
+- **Gate:** `agent:dba` ou `agent:dba:rejected` deixa os gates incompletos, e o
+  plugin não entrega a tarefa ao DevOps. Além disso, `rc-release.mjs` lê os commits
+  da RC e recusa mudança de banco sem `agent:dba:accepted`, mesmo sem label.
+- **Seis tags:** continuam seis. Com revisão pendente, `agent:dba:accepted` também
+  falta.
 
 ## Fechamento (Manager e rotina mensal do CTO)
 

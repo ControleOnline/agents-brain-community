@@ -19,9 +19,9 @@
   "admission": {
     "maxOpenPerAgent": 1,
     "maxWorking": 5,
-    "priority": ["bloco-atual", "p0", "agent:sysadmin", "controleonline/agents-brain-community", "controleonline/paperclip", "controleonline/monitor-service", "controleonline/api-monitor", "controleonline/app-monitor", "controleonline/teampass", "critico", "governanca", "agent:devops", "agent:security", "agent:qa", "agent:design-ux", "agent:developer", "agent:technical-documenter", "agent:tutorial-assistant"],
+    "priority": ["bloco-atual", "p0", "agent:sysadmin", "controleonline/agents-brain-community", "controleonline/paperclip", "controleonline/monitor-service", "controleonline/api-monitor", "controleonline/app-monitor", "controleonline/teampass", "critico", "governanca", "agent:devops", "agent:security", "agent:qa", "agent:dba", "agent:design-ux", "agent:developer", "agent:technical-documenter", "agent:tutorial-assistant"],
     "exclusiveAgent": "SysAdmin",
-    "stages": ["SysAdmin", "DevOps", "CTO", "Security", "QA", "Developer", "Design/UX", "Technical Documenter"],
+    "stages": ["SysAdmin", "DevOps", "CTO", "Security", "QA", "DBA", "Developer", "Design/UX", "Technical Documenter"],
     "stageGate": "priority",
     "dispatchOnPoll": true
   }

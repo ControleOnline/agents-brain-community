@@ -130,6 +130,10 @@ Ao concluir o freeze (manifesto `frozen: true` + homologacao alinhada), **obriga
 11. Se qualquer correcao for necessaria apos o freeze, **nao altere a RC homologada**: gere `rc.N+1` e repita a promocao a homologacao (e a label da nova RC).
 12. Quando o humano autorizar **Deploy**, promova a **mesma** RC congelada para a branch de producao.
 
+## Gate de banco (agents-brain-community#717)
+
+Task com mudanca de banco so entra em RC com `agent:dba:accepted` e sem `agent:dba` ou `agent:dba:rejected`. `rc-release.mjs` confere isso nos commits e recusa a RC. Em RC montada a mao (agregador), o DevOps confere a label de cada task com arquivo em `migrations/`, mapeamento do Doctrine ou SQL de estrutura. Sem a label, devolva a task com `agent:dba`. O mesmo vale para a limpeza temporaria do board.
+
 ## Gate de producao
 
 Antes da branch de producao:
