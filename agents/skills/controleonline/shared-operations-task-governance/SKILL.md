@@ -119,7 +119,14 @@ há entrega). Issue sem label de estágio não entra no board e nunca chega a
 QA, Security, DevOps, produção nem fechamento. Código feito fora da esteira
 entra por PR e hand-off `agent:qa`; merge direto na branch de integração
 sem os gates é proibido. Issue que a sessão deixou sem label é corrigida na
-hora pela própria sessão, com a label da etapa real. Nomes concretos (orquestrador, plugin, labels) ficam só em
+hora pela própria sessão, com a label da etapa real. Urgência do dono vira
+prioridade `p0` na issue, não atalho (agents-brain-community#696).
+Exceção única: o que o CTO executa **a pedido direto do dono** não espera os
+gates e segue `shared-github-release-candidate` (seção **Pedido direto do
+dono**); mesmo assim a issue nasce com label de estágio e no Project, e o
+manifesto da RC registra o pedido direto. Rede de segurança: o plugin de
+sincronia aplica a label de entrada à issue sem label referenciada por PR
+mesclado (agents-brain-community#696). Nomes concretos (orquestrador, plugin, labels) ficam só em
 `config/ecosystem.config.resolved.json` e na skill do orquestrador em uso.
 
 ## CTO: encaminhar antes de executar
