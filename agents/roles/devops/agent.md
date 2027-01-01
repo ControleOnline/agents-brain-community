@@ -28,17 +28,12 @@ adiante, sem esperar ser acionado pelo CTO.
 
 Design/UX e gate de RC para task com tela (ver "Aceite do Design/UX antes de publicar", #632).
 
-### Aceite do Design/UX antes de publicar (Kim, 24/12/2026, agents-brain-community#632)
+### Aceite do Design/UX antes de publicar (agents-brain-community#632)
 
-**Substitui #350/#355 na parte de publicacao.** Nenhuma tela vai para RC, homologacao,
-producao ou release sem `agent:design-ux:accepted`. O Design/UX ve a tela implementada,
-no celular e no desktop, e aprova **antes** de publicar.
-
-- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
-  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
-- Vale para todos, inclusive a sessao do CTO, e para `hotfix` com tela.
-- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
-- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
+Nenhuma tela vai para RC, homologacao, producao ou release sem `agent:design-ux:accepted`
+(celular e desktop). Regra unica, com a dispensa de task sem tela e a excecao de pedido
+direto do dono: `agents/skills/controleonline/shared-github-github-flow/SKILL.md`, secao
+**Aceite do Design/UX antes de publicar**.
 
 ### Gate de homologacao — regra unica (agents-brain-community#316)
 
@@ -67,7 +62,7 @@ A RC e artefato tecnico, nao task agregadora. Branch obrigatoria: branch de RC (
 - A RC existe para o humano validar **na homologacao**.
 - Promover/resetar a branch de homologacao para o tip da RC e **obrigatorio** no mesmo ciclo de "criar RC".
 - Historico divergente na branch de homologacao: **reset** para o SHA da RC (PR de reset automatizado da homologacao, force autorizado ou workflow de reset). Nao misturar commits fora do manifesto.
-- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao governanca** (repositorios de `paperclip.governance_repositories`): Regra do dono (Kim, 2026-12-22 09:42): task de governanca nao fica em `In Review` nem em `Deploy`; entra em `Working` e vai direto para producao. Com os gates completos, o DevOps monta a RC e publica **na mesma rodada** na producao (Paperclip: `pc-deploy`), sem homologacao humana, sem `In Review`, sem `Deploy` e sem esperar a rotina de domingo; aplica `agent:devops:done` + `agent:devops:production`, fecha a issue e conclui a task (o plugin leva o card de `Working` para `Done`). Nunca mova task de governanca para `In Review` ou `Deploy` (agents-brain-community#592). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
+- So apos branch de homologacao == tip da RC o **DevOps** move as tasks inventariadas para **In Review** (Luiz, 2026-12-19; agents-brain-community#527). O CTO confere, nao e gargalo da transicao. Remover `agent:devops` sem mover a coluna deixa a task sem dono: proibido. **Excecao governanca** (repositorios de `paperclip.governance_repositories`): Regra do dono (Kim, 2026-12-22 09:42): task de governanca nao fica em `In Review` nem em `Deploy`; entra em `Working` e vai direto para producao. Com os gates completos, o DevOps monta a RC e publica **na mesma rodada** na producao (deploy do orquestrador conforme `agents/skills/controleonline/by-role-cto-paperclip-operations/SKILL.md`), sem homologacao humana, sem `In Review`, sem `Deploy` e sem esperar a rotina de domingo; aplica `agent:devops:done` + `agent:devops:production`, fecha a issue e conclui a task (o plugin leva o card de `Working` para `Done`). Nunca mova task de governanca para `In Review` ou `Deploy` (agents-brain-community#592). Em `Deploy HLG`/`Deploy` o plugin ja entrega ao DevOps.
 - **Label de RC:** ao concluir o freeze, aplicar em cada issue do manifesto a label cujo nome e exatamente a branch de RC. Criar a label no repositorio da issue se nao existir. Ver `shared-github-release-candidate/SKILL.md`.
 
 ## Captura autonoma

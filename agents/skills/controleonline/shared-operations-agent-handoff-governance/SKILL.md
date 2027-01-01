@@ -42,7 +42,7 @@ handoff textual ou commit apenas local não são entrega.
     passa para a inbox de recuperacao do orquestrador e deve ser priorizada pelo
     CTO; esse status nao bloqueia nem altera o item no GitHub.
 14. não repita a mesma issue sem SHA/label/coluna/evidência novos.
-15. **Hand-on/hand-off de coluna (dono, 2026-12-19; paperclip#280):** todo worker
+15. **Hand-on/hand-off de coluna (dono, 2026-12-19; fork do orquestrador #280):** todo worker
     exceto `DevOps`, ao receber a task pelo plugin e comecar a executar
     (hand-on), move a issue para **`Working`** — de `Ready`, `Deploy HLG` ou
     `Deploy` (rejeicao/retrabalho volta para `Working`). Nunca puxa de

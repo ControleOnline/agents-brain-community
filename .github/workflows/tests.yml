@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [dev, staging, master]
+  push:
+    branches: [dev, staging, master]
+
+permissions:
+  contents: read
+
+jobs:
+  node-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Governance rules are guarded by tests/*.test.mjs (agents-brain-community#632).
+      - name: Run repository test suite
+        run: npm test
