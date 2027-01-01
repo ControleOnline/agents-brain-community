@@ -17,6 +17,7 @@ handoff textual ou commit apenas local não são entrega.
    - o CTO **nao** e etapa de roteamento: nenhuma etapa devolve a task ao CTO para que ele encaminhe a proxima; cada agente grava o proximo estagio na issue e o plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) entrega a mesma task ao agente da label
    - a issue tem no maximo **uma** label de estagio (`agent:<papel>`) por vez; labels `agent:<papel>:accepted|rejected|done` sao decisoes e nao roteiam
    - `Developer` e autonomo: pega sozinho a proxima task dele, uma por vez, implementa na branch da task (criada da branch de producao), **merge na branch de integracao**, task em `Working`, e troca `agent:developer` por `agent:qa`
+   - `DBA` entra so quando ha mudanca de banco (agents-brain-community#717), entre o Developer e o QA: corrige a migration e as entidades na branch da task, registra `agent:dba:accepted` e troca `agent:dba` por `agent:qa`, ou registra `agent:dba:rejected` com a proposta pronta e troca por `agent:developer`
    - `QA` registra `agent:qa:accepted` e troca `agent:qa` por `agent:security`, ou registra `agent:qa:rejected` e troca por `agent:developer`
    - `Security` registra `agent:security:accepted` e troca `agent:security` por `agent:devops`, ou registra `agent:security:rejected` e troca por `agent:developer`
    - rejeicao de QA ou Security: o plugin entrega ao `Developer`, que corrige e reinicia a esteira por `agent:qa`

@@ -7,9 +7,10 @@
 // (Backlog, Blocked, In Review, Deploy) sao intocaveis pelos automaticos.
 // Uma execucao por issue: --execution-id e obrigatorio para aplicar.
 import { execFileSync } from "node:child_process";
+import { databaseReviewPending, missingDatabaseGate } from "../workers/automate/flow/database-review.mjs";
 
 export const AGENTS = [
-  "sysadmin", "cto", "design-ux", "developer", "qa", "security",
+  "sysadmin", "cto", "design-ux", "developer", "dba", "qa", "security",
   "devops", "technical-documenter", "manager",
 ];
 export const HUMAN_COLUMNS = ["Backlog", "Blocked", "In Review", "Deploy"];
@@ -24,6 +25,7 @@ export const REQUIRED_GATES = [
 ];
 const RESULT_LABEL = {
   developer: { done: "agent:developer:done", approved: "agent:developer:done" },
+  dba: { approved: "agent:dba:accepted", rejected: "agent:dba:rejected" },
   qa: { approved: "agent:qa:accepted", rejected: "agent:qa:rejected" },
   security: { approved: "agent:security:accepted", rejected: "agent:security:rejected" },
   "design-ux": { approved: "agent:design-ux:prototype-accepted" },
@@ -32,6 +34,7 @@ const RESULT_LABEL = {
 };
 const DEFAULT_NEXT = {
   "design-ux": "developer", developer: "qa",
+  dba: { approved: "qa", rejected: "developer" },
   qa: { approved: "security", rejected: "developer" },
   security: { approved: "devops", rejected: "developer" },
   devops: null, "technical-documenter": null,
@@ -63,7 +66,8 @@ export function planTransition(input) {
     if (currentColumn !== "Working" && workingCount !== null && workingCount >= workingLimit)
       errors.push(`limite Working atingido: ${workingCount}/${workingLimit}`);
     if (errors.length) return { ok: false, errors };
-    for (const l of labels) if (isStageLabel(l) && l !== stageLabel(agent)) remove.add(l);
+    // agent:dba atras do Developer e a pendencia de revisao do banco (#717), nao estagio duplicado.
+    for (const l of labels) if (isStageLabel(l) && l !== stageLabel(agent) && !(agent === "developer" && l === "agent:dba")) remove.add(l);
     add.add(stageLabel(agent));
     column = "Working";
     nextAgent = agent;
@@ -87,12 +91,16 @@ export function planTransition(input) {
     const def = DEFAULT_NEXT[agent];
     nextAgent = next !== undefined ? next
       : (def && typeof def === "object" ? def[result] : def);
+    // Mudanca de banco (agents-brain-community#717): o Developer entrega ao DBA, nao ao QA.
+    if (agent === "developer" && nextAgent === "qa" && databaseReviewPending(currentLabels)) nextAgent = "dba";
+    if (agent === "developer") remove.add("agent:dba:rejected");
     if (nextAgent && !AGENTS.includes(nextAgent)) return { ok: false, errors: [`proximo agente invalido: ${nextAgent}`] };
     remove.add(stageLabel(agent));
     if (agent === "devops") {
       const finalLabels = new Set([...labels, ...add]);
       const missing = REQUIRED_GATES.filter((g) => !finalLabels.has(g));
       if (!DESIGN_GATES.some((g) => finalLabels.has(g))) missing.push("gate design (prototype-accepted|design-nao-aplicavel|accepted)");
+      if (missingDatabaseGate([...finalLabels])) missing.push("agent:dba:accepted");
       if (missing.length) return { ok: false, errors: [`gates incompletos para In Review: ${missing.join(", ")}`] };
       column = "In Review";
       nextAgent = null;

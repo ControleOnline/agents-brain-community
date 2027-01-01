@@ -7,6 +7,7 @@ import {
   retryableError,
 } from '../../src/retry.js';
 import { defaultOwner, userAgent } from '../common/ecosystem-config.mjs';
+import { databaseReviewPending } from '../flow/database-review.mjs';
 
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 const REST_URL = 'https://api.github.com';
@@ -464,6 +465,8 @@ async function main() {
     const qaApproved = approvalPresent(issue, pullRequests, qaApprovedLabel);
     const designApproved = [designApprovedLabel, ...DESIGN_NOT_APPLICABLE_LABELS].some((label) => approvalPresent(issue, pullRequests, label));
     if (!securityApproved || !qaApproved || !designApproved) continue;
+    // agents-brain-community#717: a database review still due (or refused) keeps the task out.
+    if (databaseReviewPending(issueLabels(issue))) continue;
 
     const stagingPullRequests = pullRequests.filter((pr) => pr.baseRefName === stagingBranch);
     const mergedStagingPullRequests = stagingPullRequests.filter((pr) => pr.mergedAt);

@@ -138,6 +138,7 @@ que a task esta no inventario.
 - a branch da task nasce **sempre** da branch de producao (nunca da branch de integracao) e entra na **branch de integracao** por **PR** branch da task → branch de integracao; para chegar a branch de producao, só por RC criada a partir da branch de producao com manifesto
 - `Developer` é autônomo: pega sozinho a próxima task dele, uma por vez, e entrega trocando a label de estágio `agent:developer` → `agent:qa`
 - o plugin GitHub do orquestrador (`naming.orchestrator.github_plugin`) roteia pela label: `QA` aprovado troca para `agent:security`, `Security` aprovado troca para `agent:devops`; recusa troca para `agent:developer`. O `CTO` não é etapa de roteamento (`agents/skills/controleonline/shared-github-label-routing/SKILL.md`)
+- mudança de banco passa pelo `DBA` (`agent:dba`) entre o Developer e o `QA`, e só entra em RC com `agent:dba:accepted` (agents-brain-community#717; `agents/roles/dba/agent.md`)
 - O gate de RC exige o par `agent:qa:accepted` + `agent:security:accepted`
 - `Design/UX` são autônomos e atuam **depois da publicação**, por labels; não bloqueiam a publicação. Ajuste pedido volta a task para `todo` (issue reaberta em `Ready`)
 - Documentadores só pegam tasks publicadas com `agent:design-ux:accepted`
@@ -165,6 +166,7 @@ branch e exige o check; o workflow faz a comparação recursiva dos gitlinks.
 
 Labels oficiais de review na task:
 
+- `agent:dba:accepted` / `agent:dba:rejected` (só com mudança de banco)
 - `agent:qa:accepted` / `agent:qa:rejected`
 - `agent:security:accepted` / `agent:security:rejected`
 - `agent:design-ux:accepted` / `agent:design-ux:rejected`

@@ -1,3 +1,5 @@
+import { DBA_ACCEPTED_LABEL, databaseReviewPending } from '../flow/database-review.mjs';
+
 /**
  * Lista oficial das seis tags de entrega completa (agents-brain-community#318).
  *
@@ -26,6 +28,11 @@ export const DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:design-nao-aplicavel';
 export const LEGACY_DESIGN_NOT_APPLICABLE_TAG = 'agent:design-ux:not-applicable';
 export const DESIGN_TAGS = Object.freeze(['agent:design-ux:prototype-accepted', 'agent:design-ux:accepted']);
 
+/** Conditional gate (agents-brain-community#717): a task sent to the DBA is complete only after the acceptance. */
+function databaseMissing(present) {
+  return databaseReviewPending([...present]) ? [DBA_ACCEPTED_LABEL] : [];
+}
+
 function labelName(label) {
   return typeof label === 'string' ? label : label?.name;
 }
@@ -34,7 +41,10 @@ function labelName(label) {
 export function classifyDelivery(labels = []) {
   const present = new Set(labels.map(labelName).filter(Boolean));
   const designWaived = (present.has(DESIGN_NOT_APPLICABLE_TAG) || present.has(LEGACY_DESIGN_NOT_APPLICABLE_TAG)) && !present.has('agent:design-ux:prototype-rejected');
-  const missing = COMPLETE_DELIVERY_TAGS.filter((tag) => !present.has(tag) && !(designWaived && DESIGN_TAGS.includes(tag)));
+  const missing = [
+    ...COMPLETE_DELIVERY_TAGS.filter((tag) => !present.has(tag) && !(designWaived && DESIGN_TAGS.includes(tag))),
+    ...databaseMissing(present),
+  ];
   return { complete: missing.length === 0, missing };
 }
 

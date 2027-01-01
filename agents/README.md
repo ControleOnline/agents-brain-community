@@ -23,6 +23,7 @@ agents/
 
 - `agents/roles/cto/agent.md`
 - `agents/roles/developer/agent.md`
+- `agents/roles/dba/agent.md` (só tarefas com mudança de banco, #717)
 - `agents/roles/qa/agent.md`
 - `agents/roles/security/agent.md`
 - `agents/roles/devops/agent.md`
