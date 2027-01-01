@@ -102,6 +102,13 @@ logo após o fork:
 gh repo edit <OWNER>/<repo> --enable-wiki --enable-issues
 ```
 
+### Todo serviço é fork da base (regra do dono, 31/12/2026)
+
+- **Todo código PHP** é um fork da `api-community`, só com os módulos necessários.
+- **Todo código React** é um fork do `app-community`, só com os módulos necessários.
+- Não existem scripts PHP/JS avulsos espalhados em servidores. Um serviço novo (receptor de webhook, worker, painel) nasce como fork da base, com deploy pelo workflow do fork.
+- **Todos os workers, sem exceção** (webhooks, Messenger, crons, impressão, IA), ficam num único projeto de workers, fork da `api-community`.
+
 ### Forks
 
 Um fork na org (para corrigir ou contribuir com um projeto de terceiros)
