@@ -56,7 +56,7 @@ Enquanto vigente:
 
 ## Pedido direto do dono: sem gates de aprovacao (Luiz, 2027-01-01)
 
-Os gates de aprovacao (`agent:design-ux:accepted`, `agent:qa:accepted`, `agent:security:accepted`, review) valem so para o fluxo dos agentes do Paperclip. O que o CTO executa a pedido direto do dono nao espera essas aprovacoes: termina, gera a versao (RC, master, deploy) e entrega. O manifesto da RC registra na `validation` que foi pedido direto do dono.
+Os gates de aprovacao (`agent:design-ux:accepted`, `agent:qa:accepted`, `agent:security:accepted`, review) valem so para o fluxo dos agentes do orquestrador. O que o CTO executa a pedido direto do dono nao espera essas aprovacoes: termina, gera a versao (RC, master, deploy) e entrega. O manifesto da RC registra na `validation` que foi pedido direto do dono.
 
 ## Entrega em In Review: sem estacionar (agents-brain-community#639)
 

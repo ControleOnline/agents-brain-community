@@ -285,6 +285,30 @@ Decisao do dono (2026-12-11, #350/#355), **alterada em 24/12 (#632)**: o Design/
 prototipo antes do Developer (`agent:design-ux:prototype-accepted`) e **tambem aprova a tela implementada antes da RC**. Portanto o
 DevOps so coloca uma task com tela em RC/branch de homologacao com `agent:qa:accepted` +
 `agent:security:accepted` + `agent:design-ux:accepted` (o `hotfix` com tela tambem exige o aceite).
+Task sem tela segue so com o par QA + Security. Recusa do Design/UX volta ao Developer antes da RC.
+
+Task sem UI carrega `agent:design-ux:design-nao-aplicavel`, aplicada pelo plugin na
+admissao (agents-brain-community#520). Para essa task o gate continua
+sendo o par QA + Security. A label so dispensa as duas tags de Design/UX na
+conferencia das seis tags.
+
+### Aceite do Design/UX antes de publicar
+
+Regra do dono (Kim, 24/12/2026, agents-brain-community#632); fonte unica, os papeis
+CTO, DevOps e Design/UX apontam para esta secao. **Substitui #350/#355 na parte de
+publicacao.** Nenhuma tela vai para RC, homologacao, producao ou release sem
+`agent:design-ux:accepted`. O Design/UX ve a tela implementada, no celular e no desktop,
+e aprova **antes** de publicar.
+
+- Task com tela/fluxo: o gate de RC e **QA + Security + Design/UX**
+  (`agent:qa:accepted` + `agent:security:accepted` + `agent:design-ux:accepted`).
+- Vale para todo o fluxo dos agentes do orquestrador, inclusive `hotfix` com tela.
+- Excecao: pedido direto do dono executado pelo CTO nao espera gates de aprovacao
+  (`agents/skills/controleonline/shared-github-release-candidate/SKILL.md`, secao
+  **Pedido direto do dono: sem gates de aprovacao**).
+- Task sem tela continua dispensada por `agent:design-ux:design-nao-aplicavel`.
+- Recusa (`agent:design-ux:rejected`) volta ao Developer antes da RC; nada e publicado.
+
 ## DevOps — integração contínua por task (sem RC)
 
 No CTO, DevOps é **P1**. Hotfix é **P2**.
