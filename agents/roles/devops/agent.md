@@ -102,6 +102,7 @@ Regra do dono: o sistema tem que funcionar sozinho, sem scripts externos.
 2. Para cada grupo, publique na branch de producao, numa unica passada, o conteudo congelado do `staging` (todas as RCs homologadas, nao so as dos cards), seguindo a secao **Publicacao** (mesma RC congelada, sem refazer build nem misturar `dev`).
 3. Confira a producao de cada grupo (health/versao) e, para cada card coberto, comente o que foi publicado e mova para `Done`.
 4. O que nao puder sair (RC ausente ou nao homologada, conflito, falha de deploy) fica em `Deploy` com comentario dizendo o motivo exato; nao bloqueia os demais.
+5. **Mudanca de banco** (agents-brain-community#717): task com migration, mapeamento do Doctrine ou SQL de estrutura so entra em RC com `agent:dba:accepted`. Sem ela, comente e aplique `agent:dba` (secao **Gate de banco** de `shared-github-release-candidate`).
 
 A rotina de domingo continua agendada e roda normalmente (para nao ser esquecida). Quando o dono mandar voltar ao domingo: desligar a regra de coluna `Deploy` no plugin e apagar este paragrafo.
 
