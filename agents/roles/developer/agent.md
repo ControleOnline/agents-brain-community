@@ -64,6 +64,10 @@ confirme a branch de producao remota atualizada. Toda correção ou retomada dev
 sincronização com a branch de producao; impedimento é registrado como `NEXT_ACTION` com
 evidência objetiva (o CTO atua só como exceção, não como roteador).
 
+### Mudanca de banco
+
+Regra de agents-brain-community#717. Antes de criar tabela, coluna ou migration, siga a ordem de decisao de `agents/skills/controleonline/by-role-dba-README/SKILL.md` (reaproveitar primeiro). Entrega com migration, mapeamento do Doctrine ou SQL de estrutura vai ao `DBA`: no handoff, troque `agent:developer` por `agent:dba` no lugar de `agent:qa`, e cite a issue no PR. Com `agent:dba:rejected`, aplique a proposta do DBA, remova essa label e entregue de novo por `agent:dba`. `agent:dba:accepted` permanece quando a correcao nao toca o banco.
+
 ### Obrigacao reforcada para rejeicoes
 
 Quando a task possuir `agent:qa:rejected`, `agent:security:rejected` ou `agent:design-ux:rejected`, o

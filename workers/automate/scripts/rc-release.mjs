@@ -18,13 +18,19 @@
  * closed. Single repository only (no gitlinks); aggregators with submodules
  * follow the manual rite in `shared-github-release-candidate`.
  *
+ * A task whose commits change the database enters the RC only with
+ * agent:dba:accepted on its issue (agents-brain-community#717). The commits are
+ * read here, so a missing label does not hide the change. `--issue-repo` names
+ * the repository of the issues when it is not the one being released.
+ *
  * Usage:
- *   node workers/automate/scripts/rc-release.mjs freeze  --dir <clone> --repo OWNER/REPO --tasks 320,346 [--version X.Y.Z] [--apply]
+ *   node workers/automate/scripts/rc-release.mjs freeze  --dir <clone> --repo OWNER/REPO --tasks 320,346 [--issue-repo OWNER/REPO] [--version X.Y.Z] [--apply]
  *   node workers/automate/scripts/rc-release.mjs publish --dir <clone> --repo OWNER/REPO --pr N [--apply]
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { databaseFilesOfDiff, missingDatabaseGate } from '../flow/database-review.mjs';
 
 export const MAX_TASKS = 5;
 
@@ -103,6 +109,7 @@ export function parseArgs(argv) {
     if (arg === '--dir') opts.dir = value();
     else if (arg === '--repo') opts.repo = value();
     else if (arg === '--tasks') opts.tasks = parseTasks(value());
+    else if (arg === '--issue-repo') opts.issueRepo = value();
     else if (arg === '--version') opts.version = value();
     else if (arg === '--pr') opts.pr = Number(value());
     else if (arg === '--prod') opts.prod = value();
@@ -139,7 +146,17 @@ function freeze(opts) {
     picks[task] = selectTaskCommits(task, log, inProd);
     if (!picks[task].length) throw new Error(`task-${task} has no commit outside ${opts.prod}`);
   }
-  const plan = { command: 'freeze', branch, version, rc, baseMaster, baseTag, picks, apply: opts.apply };
+  const database = {};
+  for (const task of opts.tasks) {
+    const files = databaseFilesOfDiff(git('show', '--format=', ...picks[task]));
+    if (!files.length) continue;
+    database[task] = files;
+    const issueRepo = opts.issueRepo ?? opts.repo;
+    const labels = JSON.parse(run('gh', ['api', `repos/${issueRepo}/issues/${task}/labels?per_page=100`], opts.dir)).map((l) => l.name);
+    const missing = missingDatabaseGate(labels, files);
+    if (missing) throw new Error(`${issueRepo}#${task} changes the database (${files.join(', ')}) without ${missing}: hand it to the DBA with agent:dba`);
+  }
+  const plan = { command: 'freeze', branch, version, rc, baseMaster, baseTag, picks, database, apply: opts.apply };
   if (!opts.apply) return plan;
 
   git('checkout', '--quiet', '-B', branch, prod);
