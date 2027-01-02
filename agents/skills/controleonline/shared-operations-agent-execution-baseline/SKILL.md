@@ -75,6 +75,23 @@ banco, conta de servico e usuario de deploy.
 - Ao rotacionar, atualize o item existente em vez de criar outro; ao remover um
   acesso, marque o item como desativado.
 - Na issue, registre so o nome/rotulo do item no cofre, nunca o valor.
+- **Agente gera e gerencia a senha, o dono nao cria nem precisa saber**
+  (ordem do dono, CON-1899): toda senha de conta, servico, integracao ou
+  acesso tecnico e gerada pelo agente (forte, aleatoria, no minimo 24
+  caracteres, pelo gerador do sistema, ex.: `openssl rand`), gravada no cofre
+  e gerenciada (rotacao, desativacao) pelo agente. Nao peca ao dono para
+  criar, escolher ou guardar senha; ele so entra no que for genuinamente
+  humano (segundo fator no celular dele, documento pessoal, aceite de
+  contrato, cadastro que exige a pessoa). Segredo nunca aparece em chat,
+  issue, comentario, memoria, log ou relatorio, nem para o dono.
+- **Organizacao do cofre por empresa/projeto/tipo:** item novo entra na
+  subpasta certa (empresa ou projeto, e dentro dela o tipo: Hospedagem,
+  APIs, Integracoes etc.), nunca na pasta raiz generica. Pessoal so o dono
+  ve; item de empresa so quem tem acesso a ela; cliente nunca ve outra
+  empresa. Antes de mover item existente, confira dono e permissao da pasta
+  de origem e de destino; sem certeza, nao mova e registre. Reorganizacao
+  so com inventario antes/depois por contagem e rotulo, sem valores.
+  Estrutura e API: `agents/roles/sysadmin/agent.md`, secao **Cofre oficial**.
 
 ## Uma task por vez (todos os agents)
 
