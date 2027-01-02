@@ -110,6 +110,18 @@ codigo pelo plugin de sincronia, nao por uma rodada de IA.
   health `ready` pode estar com o sync falhando toda rodada (`errors > 0` no
   ultimo job). Saude se confere no ultimo job/sync de cada plugin e nos runs
   do intervalo, nunca so no health do servico ou do plugin.
+- **Automacao de host usa credencial de board propria, sem validade curta
+  (agents-brain-community#738):** a chave de board da CLI vence em 30 dias.
+  O rotador do token do GitHub usava essa chave; quando ela venceu, a rotacao
+  passou a receber 401 e o sync de issues parou por ~1h40 sem alerta. Toda
+  automacao que chama a API do orquestrador (rotador, monitor) tem chave
+  nomeada propria, criada por `POST /api/board-api-keys` com
+  `expiresAt: null`, guardada em arquivo proprio `0600`, nunca a credencial
+  da CLI. Falha da automacao (resposta diferente de 2xx) abre ou comenta uma
+  unica task para o SysAdmin, nao so escreve no log. Sync do plugin
+  rejeitado por 401 seguidos aparece no health do plugin (fork, #437).
+  Sync parado com 401: confira primeiro o log do rotador e `expires_at` da
+  chave usada, antes de mexer no plugin.
 - **Rotina com assignee morto cancela em silencio:** rotina ativa apontando
   para agente `terminated`/`paused`/`error` nao executa; o run cancela com
   `agent_not_invokable`. Confira assignee vivo e `nextRunAt` de toda rotina
