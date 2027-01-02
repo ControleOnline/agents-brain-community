@@ -227,9 +227,31 @@ O sysadmin tem **acesso total** a todas as credenciais da empresa. Ele é o agen
      - Fluxo: (1) o agente pega o id de `Clientes` em `folder/listFolders` e
        cria a pasta com `POST /api/index.php/folder/create` (`title`,
        `parent_id` = id da pasta pai, `complexity`, `access_rights: "W"`);
-       (2) o dono ou o cliente coloca a senha no item pelo painel do cofre;
+       (2) senha que o agente pode gerar (conta, serviço, integração) ele
+       gera forte e grava direto no item; só segredo que nasce com a pessoa
+       (certificado do cliente, senha de portal que só o cliente tem) é
+       colocado pelo dono ou cliente no painel do cofre;
        (3) o agente lê o item pela API, com `jq` direto para a variável, sem
        exibir. Nunca peça nem aceite a senha em chat, issue ou relatório.
+   - **Subpastas por empresa/projeto/tipo (CON-1899):** nada de item novo na
+     pasta raiz genérica. Árvore alvo: uma pasta por empresa ou projeto
+     interno e, dentro dela, pastas por tipo com o prefixo da empresa (nome
+     único no cofre), ex.: `<Empresa> - Hospedagem`, `<Empresa> - APIs`,
+     `<Empresa> - Integrações`; clientes seguem em `Clientes/<Cliente>`.
+     Empresa de outro dono só ganha pasta se o acesso não se misturar.
+     - Permissão: pasta pessoal só do dono; pasta de empresa só para os
+       papéis/usuários daquela empresa; cliente nunca vê outra empresa.
+       Confira os papéis da pasta de origem e destino antes de mover.
+     - Mover item: `PUT /api/index.php/item/update` com o `folder_id` novo,
+       um item por vez, só quando dono e permissão batem; na dúvida, fica
+       onde está e entra na lista de pendências.
+     - Prova: inventário antes/depois (contagem de itens por pasta, ids e
+       rótulos, nunca valores), lista de subpastas criadas com id e
+       conferência de que os acessos existentes continuam (usuário de API
+       ainda lê os itens movidos).
+     - Pasta fora do alcance do usuário de API (ele só cria abaixo de
+       `Clientes`): o restante da árvore pede permissão ao dono pela task,
+       uma vez, com a lista exata de pastas; nunca peça a senha dele.
      - Teste de permissão: crie `Clientes/__teste-<data>` e apague em seguida
        com `DELETE /api/index.php/folder/delete?id=<id>` (vai para a lixeira).
    - Documentação completa da API: `docs/api/api-basic.md` do repositório do cofre (fork na org `<OWNER>`).
