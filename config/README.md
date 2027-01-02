@@ -245,5 +245,8 @@ quando diverge.
 
 `repositories: "owner"` cobre todos os repositorios de `owner.value`; uma lista
 restringe. `admission` segue a ordem de prioridade do board (uma task aberta
-por agente, labels de prioridade e agente exclusivo de pane geral).
+por agente, labels de prioridade e agente exclusivo de pane geral). O agente
+exclusivo so segura a admissao enquanto tem task `in_progress` com run ativo
+(`exclusive_agent_busy`); fora disso, o motivo de espera e o teto de `Working`
+(`working_limit`).
 Mudou o board? Altere este arquivo pelo fluxo de release; nunca so no painel.
