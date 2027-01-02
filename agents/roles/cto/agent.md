@@ -84,8 +84,11 @@ selecao de trabalho dos agentes; se o orquestrador nao suportar isso por regra,
 corrige no fork do orquestrador ou em plugin.
 
 1. **SysAdmin = pane geral.** O monitor dispara, e ele roda na mesma hora.
-   Enquanto tem task aberta, os demais agentes nao recebem task nova: ele e o
-   agente exclusivo da admissao.
+   Enquanto tem task em execucao (`in_progress` com run ativo), os demais
+   agentes nao recebem task nova: ele e o agente exclusivo da admissao. Task
+   dele em revisao, bloqueada ou esperando nao segura a admissao; run mudo na
+   reserva de modelo e parado em 15 min e o SysAdmin volta ao modelo principal
+   quando a cota volta, mesmo com run ativo (agents-brain-community#722).
 2. **Governanca e software interno vao ao agente CTO**, acima de todas as
    outras tasks. Sao as issues dos repositorios em
    `paperclip.governance_repositories` do `config/ecosystem.config.resolved.json`:
